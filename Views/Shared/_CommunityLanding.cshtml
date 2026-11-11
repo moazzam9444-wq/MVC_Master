@@ -1,0 +1,46 @@
+@model string
+@{
+    var teams = Model == "teams";
+    var title = teams ? "Teams" : "Challenges";
+    var player = User.IsInRole("player");
+    var guest = User.Identity?.IsAuthenticated != true;
+    var destination = teams ? "/Pages/Teams/teams.html" : "/Pages/Challenges/challenges.html";
+}
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>@title | KICKS</title>
+ <link rel="stylesheet" href="/css/style.css"><link rel="stylesheet" href="/css/account.css">
+ <link rel="stylesheet" href="/css/premium-shell.css"><link rel="stylesheet" href="/css/kicks-system.css">
+ <script src="/js/theme.js"></script><script src="/js/navigation.js?v=community-nav-1" defer></script>
+ <script src="/js/data-store.js?v=coordinated-writes-1" defer></script>
+ @await Html.PartialAsync("_AuthState")
+ <script src="/js/account.js?identity-1" defer></script>
+ @await Html.PartialAsync("_Phase8Head")
+</head>
+<body class="kx-page">
+ <main class="kx-wrap" style="padding-block:clamp(48px,8vw,100px)">
+  <h1 class="kx-display">@(teams ? "Your people. Your team." : "Find your next rival.")</h1>
+  <p class="kx-copy">@(teams ? "Build a squad, find teammates and make matchday happen together." : "Challenge another team, agree a match and organise your next game on a local pitch.")</p>
+  <section class="kx-panel" style="margin-top:32px;max-width:760px" aria-labelledby="communityAccess">
+   <h2 class="kx-h2" id="communityAccess">@(teams ? "Football is better together" : "A match worth playing")</h2>
+   <p class="kx-copy">@(teams ? "Players can discover teams, request to join a squad and manage their membership. Captains organise their roster." : "Player accounts can follow their team's challenges. Current team captains can send and respond to match proposals.")</p>
+   @if (guest)
+   {
+    <p class="kx-copy">Sign in with a player account to @(teams ? "explore the team directory" : "view your team's challenges").</p>
+    <a class="kx-btn kx-btn--primary" style="margin-top:24px" href="/Pages/Auth/login.html?returnTo=@Uri.EscapeDataString(teams ? "/Pages/Teams/explore.html" : destination)">Sign in to explore @title.ToLowerInvariant()</a>
+   }
+   else if (player)
+   {
+    <a class="kx-btn kx-btn--primary" style="margin-top:24px" href="@destination">Open @title.ToLowerInvariant()</a>
+   }
+   else
+   {
+    <p class="kx-copy">@(teams ? "Team membership and roster tools are available to player accounts." : "Team challenges are available to player accounts.") With your current account, you can explore Open Games and tournaments.</p>
+    <a class="kx-btn kx-btn--primary" style="margin-top:24px" href="/Pages/OpenGames/open-games.html">Explore Open Games</a>
+   }
+  </section>
+ </main>
+</body>
+</html>

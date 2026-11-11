@@ -76,8 +76,8 @@ async function contrast(p,selector){return p.locator(selector).first().evaluate(
    if(width===1440||width===390)await capture(q,role+'-overview-'+width+'-'+mode);
   }
   await q.setViewportSize({width:1440,height:1000});
-  check(await q.locator('.premium-links a').filter({hasText:'Teams'}).count()===(role==='player'?1:0),role+' header has role-appropriate Teams navigation');
-  check(await q.locator('.premium-links a').filter({hasText:'Challenges'}).count()===(role==='player'?1:0),role+' header has role-appropriate Challenges navigation');
+  check(await q.locator('.premium-links a').filter({hasText:'Teams'}).count()===1,role+' header has role-appropriate Teams navigation');
+  check(await q.locator('.premium-links a').filter({hasText:'Challenges'}).count()===1,role+' header has role-appropriate Challenges navigation');
   const metric=q.locator('.stat-card').first();await metric.focus();await q.keyboard.press('Enter');await q.waitForFunction(()=>document.activeElement.id==='viewTitle');check(true,role+' KPI focuses destination heading after rendering');
   if(role==='admin'){
    check(await q.locator('#sqlAccountFilters [name=Status]').inputValue()==='Pending','approval KPI opens pending queue');

@@ -14,6 +14,10 @@ public class HomeController : Controller
     [HttpGet("/index.html")]
     public IActionResult Index() => View();
 
+    // Public introduction only; the Teams directory and APIs keep their player authorization.
+    [HttpGet("/Pages/Teams/explore.html")]
+    public IActionResult TeamsIntroduction() => View("~/Views/Shared/_CommunityLanding.cshtml", "teams");
+
     [HttpGet("/Pages/About/about.html")]
     public IActionResult About() => View();
 

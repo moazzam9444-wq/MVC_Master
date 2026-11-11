@@ -90,10 +90,10 @@ try {
         }
         if(!$ready){throw 'Isolated application did not become ready.'}
         $started=$false
-        foreach($entry in @(@('auth-final',58),@('field',33),@('booking',46),@('teams',30),@('activities',47),@('tournaments',45),@('stripe',39),@('phase8',229),@('routes',43),@('phase8-1',278),@('phase8-1-final',23))){
+        foreach($entry in @(@('auth-final',58),@('field',33),@('booking',46),@('teams',30),@('activities',47),@('tournaments',45),@('stripe',39),@('phase8',229),@('routes',45),@('phase8-1',278),@('phase8-1-final',23))){
             if($entry[0] -eq $FromSuite){$started=$true};if(!$started){continue}
             if($entry[0] -eq 'phase8'){$env:KICKS_PHASE8_STAGE='after'}
-            if($entry[0] -eq 'routes'){Run-Suite 'edge-routes' 'node' @('tests/phase8-routes.cjs') 43;continue}
+            if($entry[0] -eq 'routes'){Run-Suite 'edge-routes' 'node' @('tests/phase8-routes.cjs') 45;continue}
             if($entry[0] -eq 'phase8-1-final'){Run-Suite 'edge-phase8-1-final' 'node' @('tests/phase8-1-final-browser.cjs') 23;continue}
             if($entry[0] -eq 'phase8-1'){Run-Suite 'edge-phase8-1' 'node' @('tests/phase8-1-browser.cjs') 278;continue}
             $env:KICKS_TEST_EVIDENCE=Join-Path $evidence ('edge-'+$entry[0])
