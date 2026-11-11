@@ -7,10 +7,12 @@
  const surfaces=cards.map(card=>card.querySelector('.kickoff-surface'));
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  const short=matchMedia('(max-height:650px)');
+ const narrow=matchMedia('(max-width:767px)');
  let frame=0;
  function render(){
   frame=0;
-  const enabled=!reduce.matches&&!short.matches;
+  const enabled=!reduce.matches&&!short.matches&&!narrow.matches;
+  if(!enabled){surfaces.forEach(surface=>{surface.style.removeProperty('transform');surface.style.removeProperty('--kickoff-dim');});return;}
   const rects=cards.map(card=>card.getBoundingClientRect());
   const tops=cards.map(card=>parseFloat(getComputedStyle(card).top)||0);
   surfaces.forEach((surface,i)=>{
@@ -23,7 +25,7 @@
  const schedule=()=>{if(!frame) frame=requestAnimationFrame(render);};
  addEventListener('scroll',schedule,{passive:true});
  addEventListener('resize',schedule,{passive:true});
- reduce.addEventListener('change',schedule);short.addEventListener('change',schedule);
+ reduce.addEventListener('change',schedule);short.addEventListener('change',schedule);narrow.addEventListener('change',schedule);
  const observer=new ResizeObserver(schedule);cards.forEach(card=>observer.observe(card));
  schedule();
 })();

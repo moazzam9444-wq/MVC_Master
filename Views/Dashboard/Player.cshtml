@@ -9,26 +9,26 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@@400;500;600;700&family=Oswald:wght@@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../css/style.css">
-<link rel="stylesheet" href="../../css/dashboard.css?v=dashboard-tables-3">
+<link rel="stylesheet" href="../../css/dashboard.css?v=phase81-1">
 
-<script src="../../js/navigation.js?v=1" defer></script>
+<script src="../../js/navigation.js?v=phase81-1" defer></script>
 <script src="../../js/dialogs.js?v=1" defer></script>
 
 
 <script src="../../js/data-store.js?v=coordinated-writes-1" defer></script>
 @await Html.PartialAsync("_AuthState")
 <script src="../../js/account.js?identity-1" defer></script>
-<link rel="stylesheet" href="/css/server-bookings.css?v=1"><script src="/js/server-bookings.js?v=duration-2" defer></script>
-<script src="../../js/dashboard-overview.js?v=phase6-1" defer>
+<link rel="stylesheet" href="/css/server-bookings.css?v=1"><script src="/js/server-bookings.js?v=phase81-1" defer></script>
+<script src="../../js/dashboard-overview.js?v=phase81-1" defer>
 </script>
 <link rel="stylesheet" href="../../css/meetings.css?v=messages-1">
 
 
-<script src="/js/server-workspace.js?v=phase8-1" defer></script>
+<script src="/js/server-workspace.js?v=phase81-1" defer></script>
 <script src="../../js/dashboard-messages.js?v=1" defer></script>
 <script src="../../js/jordan-places.js?v=1" defer></script>
 <script src="../../js/place-resolver.js?v=1" defer></script>
-<script src="../../js/dashboard.js?v=phase6-1" defer>
+<script src="../../js/dashboard.js?v=phase81-1" defer>
 </script>
 <link rel="stylesheet" href="../../css/account.css?v=accounts-8">
 
@@ -44,12 +44,12 @@
 <script src="../../assets/opendesign-football/js/vendor/gsap.min.js" defer></script>
 
 <link rel="stylesheet" href="../../css/kicks-system.css?v=1">
-<link rel="stylesheet" href="../../css/kicks-secondary.css?v=1">
-<script src="../../js/secondary-presentation.js?v=1" defer></script>
+<link rel="stylesheet" href="../../css/kicks-secondary.css?v=phase81-1">
+<script src="../../js/secondary-presentation.js?v=phase81-1" defer></script>
 <link rel="stylesheet" href="../../css/focused-refinement.css?v=1">
 <script src="../../assets/opendesign-football/js/vendor/ScrollTrigger.min.js" defer></script>
 <script src="../../js/focused-motion.js?v=1" defer></script>
-<link rel="stylesheet" href="../../css/dashboard-workspace.css?v=1"><link rel="stylesheet" href="../../css/table-pagination.css?v=1"><script src="../../js/table-pagination.js?v=1" defer></script>@await Html.PartialAsync("_Phase8Head")
+<link rel="stylesheet" href="../../css/dashboard-workspace.css?v=phase81-1"><link rel="stylesheet" href="../../css/table-pagination.css?v=1"><script src="../../js/table-pagination.js?v=1" defer></script>@await Html.PartialAsync("_Phase8Head")
 </head>
 <body class="account-loading kx-page kx-secondary kx-focused" data-dashboard="@Model.Role">
 <a class="dash-skip" href="#dashboardMain">Skip to dashboard</a>
@@ -69,13 +69,13 @@
 </span>
 <strong>Your workspace</strong>
 <p>Manage your account and football activity.</p>
-<a href="../Teams/teams.html">Teams ↗</a><a href="../Challenges/challenges.html">Challenge Me ↗</a><a href="../../index.html">← Back to website</a><button class="sidebar-logout" type="button" data-logout>Log out ↗</button>
+<a href="../Teams/teams.html">Teams →</a><a href="../Challenges/challenges.html">Challenge Me →</a><a href="../../index.html">← Back to website</a><button class="sidebar-logout" type="button" data-logout>Log out →</button>
 </div>
 </aside>
 <main id="dashboardMain" class="dash-main">
 <header class="dash-top">
 <div>
-<p class="dash-eyebrow">YOUR GAME. YOUR SPACE.</p>
+
 <h1 id="viewTitle">Overview</h1>
 </div>
 <a class="avatar-link" href="#profile">
@@ -116,7 +116,7 @@
 </p>
 <div class="editor-actions">
 <button type="button" class="dash-btn secondary" data-close="editorDialog">Cancel</button>
-<button class="dash-btn">Save changes ↗</button>
+<button class="dash-btn">Save changes →</button>
 </div>
 </form>
 </dialog>

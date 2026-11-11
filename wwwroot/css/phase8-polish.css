@@ -41,7 +41,7 @@ body[data-dashboard] :is(.row-actions,.workspace-actions){display:flex;gap:10px;
 body[data-dashboard] :is(.table-wrap,.dashboard-table-wrap){min-width:0;max-width:100%;border:1px solid var(--p8-line);border-radius:8px;overflow-x:auto;scrollbar-gutter:auto}
 body[data-dashboard] :is(.dashboard-table,.records-table,.overview-table){width:100%;min-width:0;border-collapse:collapse;table-layout:auto;margin:0;font-size:13px;line-height:1.6}
 body[data-dashboard] :is(.dashboard-table,.records-table,.overview-table) :is(td,th){padding:16px 18px;vertical-align:middle;white-space:normal;overflow-wrap:anywhere;max-width:360px;border-bottom:1px solid var(--p8-line)}
-body[data-dashboard] :is(.dashboard-table,.records-table,.overview-table) th{font-size:11px;font-weight:700;letter-spacing:.065em;text-transform:uppercase;background:var(--kx-raised,#e9eee6);color:var(--p8-muted);text-align:left}
+body[data-dashboard] :is(.dashboard-table,.records-table,.overview-table) th{font-size:12px;font-weight:700;letter-spacing:.065em;text-transform:uppercase;background:var(--kx-raised,#e9eee6);color:var(--p8-muted);text-align:left}
 body[data-dashboard] :is(.dashboard-table,.records-table,.overview-table) tbody tr:last-child td{border-bottom:0}
 body[data-dashboard] :is(.dashboard-table,.records-table,.overview-table) tbody tr:hover{background:color-mix(in srgb,var(--p8-accent) 3%,var(--p8-surface))}
 body[data-dashboard] :is(td small,.table-secondary){display:block;margin-top:4px;font-size:12px;line-height:1.55;color:var(--p8-muted);white-space:normal;overflow-wrap:anywhere}
@@ -127,14 +127,14 @@ body[data-dashboard] .stat-card small{margin-top:auto;font-size:12px}
  body[data-dashboard] .phase8-responsive tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:18px;border-bottom:1px solid var(--p8-line)}
  body[data-dashboard] .phase8-responsive tbody tr:last-child{border:0}
  body[data-dashboard] .phase8-responsive tbody td{display:block;min-width:0;width:auto;max-width:none;padding:0;border:0;background:transparent}
- body[data-dashboard] .phase8-responsive td::before{content:attr(data-label);display:block;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--p8-muted);margin-bottom:6px}
+ body[data-dashboard] .phase8-responsive td::before{content:attr(data-label);display:block;font-size:12px;font-weight:700;letter-spacing:.025em;text-transform:uppercase;color:var(--p8-muted);margin-bottom:6px}
  body[data-dashboard] .phase8-responsive td:first-child,body[data-dashboard] .phase8-responsive td:has(.row-actions),body[data-dashboard] .phase8-responsive td[colspan]{grid-column:1/-1}
  body[data-dashboard] .phase8-responsive td[colspan]::before{display:none}
  .p8-messages{grid-template-columns:minmax(0,1fr)}.p8-contacts{border-right:0;border-bottom:1px solid var(--p8-line)}.p8-thread{padding:18px}.p8-contacts>div{display:flex;gap:8px;overflow:auto}.p8-contacts button{min-width:140px}.p8-bubble{max-width:95%}
  .phase8-settings .form-grid{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:480px){
- body[data-dashboard] .stat-card{padding:16px;min-height:150px}.metric-arrow{right:12px;top:16px}
+ body[data-dashboard] .stat-card{padding:16px;min-height:130px}.metric-arrow{right:12px;top:16px}
  body[data-dashboard] .stat-card strong{font-size:36px}
  body[data-dashboard] .stats-grid{gap:12px}
  body[data-dashboard] .dash-top{flex-wrap:wrap}
@@ -146,3 +146,19 @@ body[data-dashboard] .stat-card small{margin-top:auto;font-size:12px}
  :is(.act-tools,.tu-tools)>label{min-width:0;flex-basis:100%}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.001ms!important;transition-duration:.001ms!important}}
+
+/* Shared form structure and recovery, using the existing theme tokens. */
+.p81-form-section{grid-column:1/-1;min-width:0;margin:0;padding:20px 0 0;border:0;border-top:1px solid var(--p8-line)}
+.p81-form-section legend{float:none;width:auto;margin:0 0 16px;padding:0 8px 0 0;font-size:18px;font-weight:700;color:var(--p8-ink)}
+.p81-form-section>.form-grid,.p81-form-section>.tu-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.p81-necessity{display:inline-block;margin-left:8px;font-size:12px;font-weight:400;color:var(--p8-muted)}
+.p81-error-summary{margin-bottom:24px;padding:20px;border:2px solid var(--kx-danger,#a32b3c);border-radius:6px;color:var(--p8-ink);background:var(--p8-surface)}
+.p81-error-summary h3{font-size:20px;margin:0 0 12px}.p81-error-summary ul{margin:0;padding-left:22px}.p81-error-summary a{color:var(--kx-danger,#a32b3c);text-decoration:underline}
+.p81-field-error{margin:6px 0 0;font-size:13px;color:var(--kx-danger,#a32b3c)}
+[aria-invalid=true]{border-color:var(--kx-danger,#a32b3c)!important}
+#viewTitle,[id$=Error],.p81-error-summary{scroll-margin-top:110px}
+#sqlFieldDialog .editor-actions{display:flex;justify-content:flex-end;gap:12px;padding-top:24px;border-top:1px solid var(--p8-line);margin-top:24px}
+.p81-photo-placeholder{display:grid;place-items:center;min-height:120px;padding:24px;border:1px dashed var(--p8-line);border-radius:8px;color:var(--p8-muted);background:var(--kx-raised,#e9eee6);text-align:center}
+@media(max-width:600px){.p81-form-section>.form-grid,.p81-form-section>.tu-fields{grid-template-columns:minmax(0,1fr)}.p81-form-section{padding-top:16px}}
+:is(#sqlFieldDialog,#form-dialog,#tuEditor,#actEditor) label{font-size:13px;line-height:1.6}
+:is(#sqlFieldDialog,#form-dialog,#tuEditor,#actEditor) :is(input:not([type=checkbox]):not([type=radio]),select,textarea){font-size:16px;line-height:1.5}

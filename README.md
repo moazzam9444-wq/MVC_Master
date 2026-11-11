@@ -309,4 +309,4 @@ Mutating integration/browser suites require `KICKS_TEST_CONNECTION` targeting a 
 
 Created by **moazzam9444**, as recorded in the repository's commit history.
 
-[GitHub repository](https://github.com/moazzam9444-wq/MVC_Master) · [Phase 8 final report](docs/phase8/FINAL-REPORT.md) · [Route inventory](docs/phase8/ROUTE-INVENTORY.md)
+[GitHub repository](https://github.com/moazzam9444-wq/MVC_Master) · [Phase 8 final report](docs/phase8/FINAL-REPORT.md) · [Phase 8.1 refinement report](docs/phase8-1/FINAL-REPORT.md) · [Route inventory](docs/phase8/ROUTE-INVENTORY.md)

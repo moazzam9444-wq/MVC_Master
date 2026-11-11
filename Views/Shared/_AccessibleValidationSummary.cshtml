@@ -1,0 +1,17 @@
+@if (ViewData.ModelState.ErrorCount > 0)
+{
+    <div id="authSummary" class="validation-summary-errors p81-error-summary" role="alert" tabindex="-1" aria-labelledby="authErrorTitle">
+        <h2 id="authErrorTitle">Check your details</h2>
+        <ul>
+        @foreach (var entry in ViewData.ModelState)
+        {
+            if (entry.Value is null) { continue; }
+            var fieldId = entry.Key switch { "FullName" => "fullName", "Email" => "email", "Password" => "password", "ConfirmPassword" => "confirmPassword", _ => "" };
+            foreach (var error in entry.Value.Errors)
+            {
+                <li>@if (fieldId.Length > 0) { <a href="#@fieldId">@error.ErrorMessage</a> } else { @error.ErrorMessage }</li>
+            }
+        }
+        </ul>
+    </div>
+}

@@ -5,7 +5,7 @@ const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_pro
 const {chromium}=require(process.env.KICKS_PLAYWRIGHT_PATH||'C:/Users/USER/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
 const root=path.resolve(__dirname,'..'),base=process.env.KICKS_TEST_URL;
 if(!/^http:\/\/127\.0\.0\.1:5630$/.test(base||''))throw Error('Phase 8 requires the isolated host on 5630.');
-const stage=process.env.KICKS_PHASE8_STAGE==='before'?'before':'after',dir=path.join(root,'.local/phase8',stage);
+const stage=process.env.KICKS_PHASE8_STAGE==='before'?'before':'after',dir=path.join(root,process.env.KICKS_PHASE8_EVIDENCE||'.local/phase8',stage);
 fs.mkdirSync(dir,{recursive:true});
 const marker='booking-browser-'+crypto.randomUUID().replaceAll('-',''),reviewMarker='auth-browser-'+crypto.randomUUID().replaceAll('-',''),reviewToken=crypto.randomBytes(32).toString('hex');
 const results=[],errors=[],network=[];let browser,bridge;

@@ -24,6 +24,7 @@
     revenue: "Payment review",
     feedback: "Feedback",
     messages: "Messages",
+    teams: "My team", challenges: "Challenges",
   };
   const viewsByRole = {
     player: [
@@ -31,19 +32,18 @@
       "bookings",
       "memberships",
       "registrations",
+      "teams", "challenges",
       "messages",
       "profile",
     ],
-    owner: ["overview", "fields", "bookings", "games", "memberships", "tournaments", "messages", "profile"],
+    owner: ["overview", "fields", "bookings", "games", "tournaments", "messages", "profile"],
     admin: [
       "overview",
       "fields",
       "bookings",
       "games",
       "tournaments",
-      "memberships",
       "users",
-      "registrations",
       "revenue",
       "feedback",
       "messages",
@@ -63,6 +63,9 @@
     profile: '<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',
     settings: '<path d="M4 7h16M4 17h16"/><circle cx="8" cy="7" r="3"/><circle cx="16" cy="17" r="3"/>',
   };
+  sidebarIcons.teams = sidebarIcons.users;
+  sidebarIcons.challenges = sidebarIcons.games;
+  if(role==='owner')labels.games='Games & players';
   sidebarIcons.messages = '<rect x="3" y="4" width="18" height="14" rx="3"/><path d="m4 6 8 6 8-6M7 18v3l4-3"/>';
   sidebarIcons.memberships = sidebarIcons.games;
   sidebarIcons.registrations = sidebarIcons.tournaments;
@@ -121,7 +124,12 @@
     `<button class="dash-btn ${secondary ? "secondary" : ""}" ${attrs}>${text}</button>`;
   function renderDashboard() {
     if (!KicksAuth.requireRole(role)) return;
-    view = location.hash.slice(1) || "overview";
+    window.KicksPanelFocus?.begin(location.hash || '#overview');
+    const [section, query=''] = location.hash.slice(1).split('?');
+    const panelOptions = new URLSearchParams(query);
+    view = section || "overview";
+    if(role!=='player'&&view==='memberships')view='games';
+    if(role!=='player'&&view==='registrations')view='tournaments';
     if(view==='meetings'){view='messages';history.replaceState(null,'',location.pathname+location.search+'#messages');}
     if (!views.includes(view)) view = "overview";
     if (view !== "profile") profileEditing = false;
@@ -153,6 +161,7 @@
       sidebarProfile.innerHTML = photo + '<span><strong>'+escapeHtml(u.name)+'</strong><small>'+escapeHtml(role === 'owner' ? 'Field owner' : role)+' account</small></span><b aria-hidden="true">↗</b>';
     }
     getElement("storageWarning").hidden = store.persistent();
+    if(["teams","challenges"].includes(view)){location.assign("/Pages/"+(view==="teams"?"Teams/teams.html":"Challenges/challenges.html"));return;}
     if(["tournaments","registrations"].includes(view)){location.assign("/Pages/Tournaments/tournaments.html?mode="+(role==="owner"?"mine":role==="player"&&view==="registrations"?"registered":"browse"));return;}
     if(["games","memberships"].includes(view)){location.assign("/Pages/OpenGames/open-games.html?mode="+(role==="owner"?"mine":view==="memberships"?"joined":"browse"));return;}
     if(view === "bookings" && ['player','owner'].includes(role)){KicksBookings.render();return;}
@@ -172,20 +181,15 @@
     } else if(view==='settings'&&role==='admin'){KicksWorkspace.settings();return;
     } else if(view==='feedback'&&role==='admin'){KicksWorkspace.ledger('feedback');return;
     } else if (view === "users" && role === "admin") {
-      const target = getElement("dashboardView");
-      target.innerHTML = '<section class="dash-panel"><p>Loading accounts…</p></section>';
-      fetch('/Pages/Auth/accounts', { credentials: 'same-origin', cache: 'no-store' }).then(async response => {
-        if (!response.ok || response.redirected) throw Error('Sign in as an administrator to review accounts.');
-        const html = await response.text();
-        if (view === 'users') { target.innerHTML = html; decorateDashboardTables(); }
-      }).catch(error => { if(view === 'users') target.textContent = error.message; });
+      KicksWorkspace.accounts(1,panelOptions.get('status')||'all');
     } else if (view === "messages") KicksDashboardMessages.render();
     else if (view === "feedback") renderFeedback();
-    else if (view === "revenue") renderRevenue();
+    else if (view === "revenue") renderRevenue(1,panelOptions.get('review')==='true');
     else if (view === "profile" || view === "settings")
       renderProfileOrSettings();
     else renderTable(view);
     decorateDashboardTables();
+    if(["profile","settings"].includes(view))window.KicksPanelFocus?.complete();
   }
   function decorateDashboardTables() {
     getElement("dashboardView").querySelectorAll("table").forEach(table => {
@@ -364,8 +368,8 @@
   }
   async function renderRevenue(page=1,review=false) {
     if(role!=="admin")return;
-    const target=getElement('dashboardView');target.innerHTML='<section class="dash-panel"><p>Loading sandbox payments…</p></section>';
-    try{const r=await fetch('/payments/history?'+new URLSearchParams({page,review}),{credentials:'same-origin',cache:'no-store'});if(!r.ok||r.redirected)throw Error('Administrator access is required.');const html=await r.text();if(view==='revenue')target.innerHTML=html;}catch(e){if(view==='revenue')target.textContent=e.message;}
+    const target=getElement('dashboardView'),restore=window.KicksPanelFocus?.capture(target);target.innerHTML='<section class="dash-panel"><p>Loading sandbox payments…</p></section>';
+    try{const r=await fetch('/payments/history?'+new URLSearchParams({page,review}),{credentials:'same-origin',cache:'no-store'});if(!r.ok||r.redirected)throw Error('Administrator access is required.');const html=await r.text();if(view==='revenue'){target.innerHTML=html;window.KicksPanelFocus?.complete(restore);}}catch(e){if(view==='revenue'){target.textContent=e.message;window.KicksPanelFocus?.complete(restore);}}
   }
   document.addEventListener('click',e=>{const b=e.target.closest('[data-payment-page]');if(b&&view==='revenue')renderRevenue(Number(b.dataset.paymentPage),b.dataset.review.toLowerCase()==='true');});
   function renderTable(collectionName) {
@@ -1112,6 +1116,8 @@
   });
   window.addEventListener("hashchange", renderDashboard);
   store.watchActivityClock(() => {
+    // Background refresh must not replace a field, dialog opener or focused record.
+    if(document.querySelector('dialog[open]') || getElement('dashboardView').contains(document.activeElement))return;
     if (["overview", "games", "tournaments", "bookings", "memberships", "registrations"].includes(view)) renderDashboard();
   });
   // Compatibility summaries support existing activity modules without reloading the SQL overview.

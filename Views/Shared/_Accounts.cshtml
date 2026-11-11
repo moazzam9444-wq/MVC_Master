@@ -39,5 +39,5 @@
         }
         </tbody>
     </table></div>
-    <nav class="kicks-table-pagination" aria-label="Account pages">@if(page>1){<button data-account-page="@(page-1)">Previous</button>}<span>Page @(page) of @Math.Max(1,(total+19)/20) · @total account(s)</span>@if(page*20<total){<button data-account-page="@(page+1)">Next</button>}</nav>
+    <nav class="kicks-table-pagination" aria-label="Account pages">@if(page>1){<button data-account-page="@(page-1)">Previous</button>}<span>Page @(page) of @Math.Max(1,(total+19)/20) · @total @(total==1?"account":"accounts")</span>@if(page*20<total){<button data-account-page="@(page+1)">Next</button>}</nav>
 </section>

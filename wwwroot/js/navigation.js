@@ -2,15 +2,17 @@
 (() => {
   'use strict';
   const root = new URL('../', document.currentScript.src), url = path => new URL(path, root).href;
-  const routes = [['Home','index.html'],['Fields','Pages/Fields/fields.html'],['Open games','Pages/OpenGames/open-games.html'],['Teams','Pages/Teams/teams.html'],['Challenges','Pages/Challenges/challenges.html'],['Tournaments','Pages/Tournaments/tournaments.html'],['About','Pages/About/about.html'],['Contact','Pages/Contact/contact.html']];
+  let profileRole;
+  try { profileRole=JSON.parse(document.getElementById('kicks-auth-state')?.textContent||'{}').profile?.role; } catch {}
+  const routes = [['Home','index.html'],['Fields','Pages/Fields/fields.html'],['Open games','Pages/OpenGames/open-games.html'],['Teams','Pages/Teams/teams.html'],['Challenges','Pages/Challenges/challenges.html'],['Tournaments','Pages/Tournaments/tournaments.html'],['About','Pages/About/about.html'],['Contact','Pages/Contact/contact.html']].filter(([name])=>!['Teams','Challenges'].includes(name)||!['owner','admin'].includes(profileRole));
   const current = location.pathname.toLowerCase();
   const active = path => path === 'index.html' ? current === root.pathname.toLowerCase() || current.endsWith('/index.html') : current.includes('/' + path.split('/')[1].toLowerCase() + '/');
   const previous = document.querySelector('#site-header, nav.navbar');
   const extra = previous ? [...previous.querySelectorAll('a[href]')].filter(a => !routes.some(([,p])=>new URL(a.href).pathname===new URL(url(p)).pathname) && !/Auth\/login|football\.html/i.test(a.href) && !a.matches('.brand,.navbar-brand')) : [];
   const header = document.createElement('header'); header.id='site-header'; header.className='premium-nav';
-  header.innerHTML=`<div class="premium-nav-inner"><a class="premium-brand" href="${url('index.html')}" aria-label="KICKS Football home"><span class="premium-brand-slash" aria-hidden="true">/</span><span>KICKS<small>FOOTBALL</small></span></a><div class="premium-menu" id="mobile-menu"><nav class="premium-panel" id="mainNavbar" aria-label="Main navigation"><ul class="premium-links">${routes.map(([name,p])=>`<li><a class="nav-link${active(p)?' active':''}" ${active(p)?'aria-current="page"':''} href="${url(p)}">${name}</a></li>`).join('')}</ul><div id="navbarAccount" class="navbar-account"><a class="account-login" href="${url('Pages/Auth/login.html')}">Log in <span aria-hidden="true">↗</span></a></div></nav></div><div class="premium-tools"><div data-theme-control></div><button class="navbar-toggler premium-menu-toggle" id="menu-toggle" type="button" aria-controls="mainNavbar" aria-expanded="false" aria-label="Open navigation"><span>Menu</span><span class="premium-menu-lines" aria-hidden="true"><i></i><i></i></span></button></div></div>`;
+  header.innerHTML=`<div class="premium-nav-inner"><a class="premium-brand" href="${url('index.html')}" aria-label="KICKS Football home"><span class="premium-brand-slash" aria-hidden="true">/</span><span>KICKS<small>FOOTBALL</small></span></a><div class="premium-menu" id="mobile-menu"><nav class="premium-panel" id="mainNavbar" aria-label="Main navigation"><ul class="premium-links">${routes.map(([name,p])=>`<li><a class="nav-link${active(p)?' active':''}" ${active(p)?'aria-current="page"':''} href="${url(p)}">${name}</a></li>`).join('')}</ul><div id="navbarAccount" class="navbar-account"><a class="account-login" href="${url('Pages/Auth/login.html')}">Log in <span aria-hidden="true">→</span></a></div></nav></div><div class="premium-tools"><div data-theme-control></div><button class="navbar-toggler premium-menu-toggle" id="menu-toggle" type="button" aria-controls="mainNavbar" aria-expanded="false" aria-label="Open navigation"><span>Menu</span><span class="premium-menu-lines" aria-hidden="true"><i></i><i></i></span></button></div></div>`;
   const list=header.querySelector('.premium-links');
-  for(const link of extra){if([...list.querySelectorAll('a')].some(a=>a.href===link.href))continue;const li=document.createElement('li'),a=document.createElement('a');a.href=link.href;a.textContent=link.textContent.trim();a.className='nav-link';li.append(a);list.append(li);}
+  for(const link of extra){if([...list.querySelectorAll('a')].some(a=>a.href===link.href))continue;if(['owner','admin'].includes(profileRole)&&/\/Pages\/(Teams|Challenges)\//i.test(link.href))continue;const li=document.createElement('li'),a=document.createElement('a');a.href=link.href;a.textContent=link.textContent.trim();a.className='nav-link';li.append(a);list.append(li);}
   document.getElementById('mobile-menu')?.remove();
   if(previous)previous.replaceWith(header);else document.body.prepend(header);
   document.body.classList.add('kicks-shell');
@@ -27,6 +29,9 @@
   addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(scrollState);}},{passive:true});scrollState();
   function ready(){
     window.KicksAuth?.refreshNavigation();
+    if(['owner','admin'].includes(profileRole))for(const link of document.querySelectorAll('footer a[href]')){
+      if(/\/Pages\/(Teams|Challenges)\//i.test(new URL(link.href).pathname))link.hidden=true;
+    }
     const theme=document.querySelector('.theme-toggle');if(theme)header.querySelector('[data-theme-control]').append(theme);
     const form=document.getElementById('authForm'),submit=document.getElementById('submitAuth');
     if(form&&submit){const update=()=>form.setAttribute('aria-busy',String(submit.disabled));new MutationObserver(update).observe(submit,{attributes:true,attributeFilter:['disabled']});update();

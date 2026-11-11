@@ -13,8 +13,8 @@
  const summary={items:[],total:0};let filter={Page:1,Period:'all',Search:''};
  async function refreshSummary(){try{Object.assign(summary,await request('/bookings/data'));window.dispatchEvent(new Event('kicks-data-change'));}catch{}}
  async function render(changes={}){
-  Object.assign(filter,changes);const target=document.getElementById('dashboardView');target.innerHTML='<section class="dash-panel"><p>Loading reservations…</p></section>';
-  try{const html=await request('/bookings?'+new URLSearchParams(filter));if(location.hash==='#bookings')target.innerHTML=html;}catch(error){if(location.hash==='#bookings')target.textContent=error.message;}
+  Object.assign(filter,changes);const target=document.getElementById('dashboardView'),restore=window.KicksPanelFocus?.capture(target);target.innerHTML='<section class="dash-panel"><p>Loading reservations…</p></section>';
+  try{const html=await request('/bookings?'+new URLSearchParams(filter));if(location.hash==='#bookings'){target.innerHTML=html;window.KicksPanelFocus?.complete(restore);}}catch(error){if(location.hash==='#bookings'){target.textContent=error.message;window.KicksPanelFocus?.complete(restore);}}
  }
  function dialog(html){document.getElementById('sqlBookingDialog')?.remove();const node=document.createElement('dialog');node.id='sqlBookingDialog';node.innerHTML=html;document.body.append(node);node.querySelector('[data-booking-close]').onclick=()=>node.close();node.showModal();return node;}
  document.addEventListener('submit',event=>{if(event.target.id!=='sqlBookingFilters')return;event.preventDefault();render({...Object.fromEntries(new FormData(event.target)),Page:1});});

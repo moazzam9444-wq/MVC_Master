@@ -32,7 +32,9 @@
  #how .kickoff-copy > p { font-size:13px; line-height:1.6; margin-bottom:16px; }
  #how .kickoff-meta { gap:6px 12px; padding-top:12px; }
  #how .kickoff-meta li { font-size:9px; }
- #how .kickoff-cards { padding-bottom:140px; }
+ #how .kickoff-card {position:relative;top:auto}
+ #how .kickoff-surface {transform:none!important;--kickoff-dim:0!important}
+ #how .kickoff-cards {gap:24px;padding-bottom:40px}
 }
 @media(max-height:650px), (prefers-reduced-motion:reduce) {
  #how .kickoff-card { position:relative; top:auto; margin-bottom:0; }

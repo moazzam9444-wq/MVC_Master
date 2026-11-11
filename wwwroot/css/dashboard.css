@@ -434,8 +434,8 @@ body {
 }
 .table-wrap {
   overflow: auto;
-  border: 1px solid #dfe7e1;
-  background: white;
+  border: 1px solid var(--kx-line,#dfe7e1);
+  background: var(--kx-surface,white);
   border-radius: 9px;
 }
 table {

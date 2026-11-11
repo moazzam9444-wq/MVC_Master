@@ -11,13 +11,13 @@
  }
  let ledgerSearch='',accountsSearch='',accountStatus='all',panelVersion=0;
  async function panel(url,hash){
-  const host=document.getElementById('dashboardView'),version=++panelVersion;
+  const host=document.getElementById('dashboardView'),version=++panelVersion,restore=window.KicksPanelFocus?.capture(host);
   host.innerHTML='<section class="p8-loading" role="status">Loading records…</section>';
-  try{const html=await request(url);if(location.hash===hash&&version===panelVersion)host.innerHTML=html;}
-  catch(e){if(location.hash!==hash||version!==panelVersion)return;host.innerHTML='<section class="p8-error" role="alert"><p></p><button class="dash-btn secondary">Retry</button></section>';host.querySelector('p').textContent=e.message;host.querySelector('button').onclick=()=>panel(url,hash);}
+  try{const html=await request(url);if(location.hash.split('?')[0]===hash&&version===panelVersion){host.innerHTML=html;window.KicksPanelFocus?.complete(restore);}}
+  catch(e){if(location.hash.split('?')[0]!==hash||version!==panelVersion)return;host.innerHTML='<section class="p8-error" role="alert"><p></p><button class="dash-btn secondary">Retry</button></section>';host.querySelector('p').textContent=e.message;host.querySelector('button').onclick=()=>panel(url,hash);window.KicksPanelFocus?.complete(restore);}
  }
  const ledger=(kind,page=1)=>panel('/dashboard/records/'+kind+'?'+new URLSearchParams({page,search:ledgerSearch}),'#'+kind);
- const accounts=(page=1)=>panel('/Pages/Auth/accounts?'+new URLSearchParams({page,search:accountsSearch,status:accountStatus}),'#users');
+ const accounts=(page=1,status=accountStatus)=>{accountStatus=['all','Pending','Active','Inactive','Rejected'].includes(status)?status:'all';return panel('/Pages/Auth/accounts?'+new URLSearchParams({page,search:accountsSearch,status:accountStatus}),'#users');};
  const settings=()=>panel('/dashboard/settings','#settings');
  document.addEventListener('submit',async event=>{
   const form=event.target;
@@ -37,7 +37,7 @@
   return items.map(m=>`<article class="p8-bubble ${m.senderId===actor?'outgoing':'incoming'}"><p>${esc(m.body)}</p><small>${esc(new Date(m.createdAt).toLocaleString('en-GB',{timeZone:'Asia/Amman',dateStyle:'medium',timeStyle:'short'}))}${m.senderId===actor?(m.readAt?' · Read':' · Sent'):''}</small></article>`).join('');
  }
  async function messages(){
-  const host=document.getElementById('messagesPanel');if(!host)return;const version=++renderVersion;
+  const host=document.getElementById('messagesPanel');if(!host)return;const version=++renderVersion,restore=window.KicksPanelFocus?.capture(host);
   host.innerHTML='<div class="p8-loading" role="status">Loading conversations…</div>';
   try{
    const contacts=await request('/api/messages/contacts?'+new URLSearchParams({page:contactPage,search:contactSearch}));
@@ -45,7 +45,7 @@
    const person=contacts.items.find(p=>p.id===selected);if(!person)selected=null;
    const thread=person?await request('/api/messages/'+person.id):{items:[]};
    if(version!==renderVersion||!host.isConnected)return;
-   host.innerHTML=`<div class="panel-heading"><div><h2>Direct messages</h2><p>Your booking contacts, opposing captains and the KICKS administrator.</p></div></div>
+   host.innerHTML=`<div class="panel-heading"><div><h2>Direct messages</h2><p>Your booking contacts, opposing captains and the KICKS administrator.</p></div><button type="button" class="dash-btn secondary" id="refreshMessages">Refresh</button></div><p id="messagesUpdated" class="phase8-footnote" role="status">Updated ${esc(new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Amman',hour:'2-digit',minute:'2-digit',second:'2-digit'}))} Amman · Refresh to check for new messages.</p>
     <div class="p8-messages"><aside class="p8-contacts"><h3>Conversations</h3>
     <form id="messageContactSearch"><label for="messageSearch">Find a contact</label><input id="messageSearch" type="search" maxlength="100" value="${esc(contactSearch)}"><button class="dash-btn secondary">Search</button></form>
     <div>${contacts.items.map(p=>`<button type="button" data-message-person="${p.id}" aria-pressed="${p.id===selected}">${esc(p.name)}</button>`).join('')||'<p>No eligible contacts yet. Contacts appear after a booking or team challenge.</p>'}</div>
@@ -55,6 +55,8 @@
    for(const b of host.querySelectorAll('[data-message-person]'))b.onclick=()=>{selected=Number(b.dataset.messagePerson);messages();};
    for(const b of host.querySelectorAll('[data-contact-page]'))b.onclick=()=>{contactPage=Number(b.dataset.contactPage);messages();};
    host.querySelector('#messageContactSearch').onsubmit=e=>{e.preventDefault();contactSearch=host.querySelector('#messageSearch').value.trim();contactPage=1;messages();};
+   host.querySelector('#refreshMessages').onclick=()=>messages();
+   window.KicksPanelFocus?.complete(restore);
    if(!person)return;
    let before=thread.items[0]?.id;
    const older=host.querySelector('#olderMessages');
@@ -69,7 +71,7 @@
     catch(error){host.querySelector('#messageError').textContent=error.message;}finally{messageBusy=false;if(b.isConnected)b.disabled=false;}
    };
    const history=host.querySelector('.p8-history');history.scrollTop=history.scrollHeight;
-  }catch(e){if(version!==renderVersion||!host.isConnected)return;host.innerHTML='<div class="p8-error" role="alert"><p></p><button class="dash-btn secondary">Retry conversations</button></div>';host.querySelector('p').textContent=e.message;host.querySelector('button').onclick=messages;}
+  }catch(e){if(version!==renderVersion||!host.isConnected)return;host.innerHTML='<div class="p8-error" role="alert"><p></p><button class="dash-btn secondary">Retry conversations</button></div>';host.querySelector('p').textContent=e.message;host.querySelector('button').onclick=messages;window.KicksPanelFocus?.complete(restore);}
  }
  window.KicksWorkspace={ledger,accounts,settings,messages};
 })();

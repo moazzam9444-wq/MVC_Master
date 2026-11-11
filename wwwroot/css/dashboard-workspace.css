@@ -11,7 +11,7 @@ body[data-dashboard] .workspace-overview{display:grid;gap:22px;min-width:0}
 body[data-dashboard] .workspace-intro{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:22px 24px;background:var(--kx-surface);border:1px solid var(--kx-line);border-left:3px solid var(--kx-accent);border-radius:10px;color:var(--kx-text)}
 body[data-dashboard] .workspace-intro h2{font:600 clamp(26px,2.6vw,36px)/1.15 var(--kx-display);margin:3px 0 8px;color:var(--kx-text)}
 body[data-dashboard] .workspace-intro p{margin:0;color:var(--kx-muted);font-size:13px}
-body[data-dashboard] .workspace-intro .workspace-eyebrow{font-size:10px;letter-spacing:.13em;font-weight:700;color:var(--kx-accent)}
+body[data-dashboard] .workspace-intro .workspace-eyebrow{font-size:12px;letter-spacing:.13em;font-weight:700;color:var(--kx-accent)}
 body[data-dashboard] .workspace-actions{display:flex;gap:10px;flex-wrap:wrap;flex-shrink:0}
 body[data-dashboard] .stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0;padding:0;min-width:0;background:transparent;border:0}
 body[data-dashboard=player] .stats-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -55,7 +55,7 @@ body[data-dashboard] .kx-ledger-intro{display:block;background:transparent;paddi
 body[data-dashboard] .reservations-heading{display:flex;min-height:0;padding:0;background:transparent}
 body[data-dashboard] .reservations-heading h2{font:600 28px/1.2 var(--kx-display)}
 body[data-dashboard] .reservations-tools{padding:0;background:transparent;border:0}
-body[data-dashboard] .records-table td:last-child .dash-btn{min-height:34px;padding:7px 10px;margin:3px;font-size:11px;white-space:nowrap}
+body[data-dashboard] .records-table td:last-child .dash-btn{min-height:44px;padding:10px 12px;margin:3px;font-size:13px;white-space:nowrap}
 body[data-dashboard] #messagesPanel{margin:0;border:1px solid var(--kx-line);border-radius:10px;background:var(--kx-surface);box-shadow:none}
 body[data-dashboard] .messages-heading{padding:22px;border-color:var(--kx-line);background:var(--kx-surface)}
 body[data-dashboard] .messages-heading h2{font:600 30px/1.2 var(--kx-display);color:var(--kx-text)}
@@ -102,3 +102,22 @@ body[data-dashboard] .message-contact[aria-pressed=true]{background:var(--kx-rai
   #serverAccounts .account-review-form label{display:grid;grid-column:1/-1;gap:10px}
   #serverAccounts .account-review-form select,#serverAccounts .account-review-form .dash-btn{width:100%}
 }
+
+/* Role-specific hierarchy; all metrics retain their server values and destinations. */
+body[data-dashboard] .workspace-quiet .stat-card{min-height:118px;padding:18px}
+body[data-dashboard] .workspace-quiet .stat-card strong{font-size:34px;margin:8px 0}
+body[data-dashboard] .workspace-quiet .stat-card small{font-size:12px}
+body[data-dashboard] .workspace-single-column{grid-template-columns:minmax(0,1fr)}
+body[data-dashboard] :is(.workspace-first-use,.workspace-next-booking){display:flex;align-items:center;justify-content:space-between;gap:24px}
+body[data-dashboard] :is(.workspace-first-use,.workspace-next-booking) h2{margin:0 0 10px;font-size:28px}
+body[data-dashboard] :is(.workspace-first-use,.workspace-next-booking) p{margin:0;max-width:65ch;font-size:14px;color:var(--kx-muted)}
+body[data-dashboard] .workspace-next-booking{border-left:3px solid var(--kx-accent)}
+body[data-dashboard] .workspace-compact-empty{min-height:0;padding:18px;text-align:left;justify-items:start;background:var(--kx-raised);border-radius:6px}
+body[data-dashboard] .workspace-compact-empty p{max-width:none;margin:0}
+@media(min-width:901px){body[data-dashboard] .kx-dashboard-toolbar{display:none}}
+body[data-dashboard] .kx-dashboard-breadcrumb{display:none}
+@media(max-width:767px){body[data-dashboard] :is(.workspace-first-use,.workspace-next-booking){align-items:stretch;flex-direction:column}body[data-dashboard] .workspace-quiet .stat-card{min-height:128px;padding:16px}}
+body[data-dashboard] .profile-view-actions>p{color:var(--kx-muted);font-size:13px}
+
+body[data-dashboard] .workspace-single-column .phase8-status-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+@media(max-width:767px){body[data-dashboard] .workspace-single-column .phase8-status-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}

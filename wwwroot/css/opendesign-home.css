@@ -38,3 +38,44 @@ html[data-theme="dark"] .opendesign-home .venues .demo-note{color:#aab9bd}
 .faq-list details p{padding-top:18px;line-height:1.7}
 @media(max-width:1100px){.primary-nav{gap:12px}.primary-nav a:not(.btn){font-size:11px}.brand-sub{display:none}}
 @media(max-width:650px){.faq-layout{grid-template-columns:1fr;gap:24px}.kicks-faq{padding-block:60px}.empty-fields-copy{padding:25px}.home-search-results{align-items:start;font-size:12px}}
+
+/* Homepage hierarchy and readable surface states. */
+.opendesign-home .hero{min-height:calc(100svh - 80px);padding-top:64px}
+.opendesign-home .hero-eyebrow,.opendesign-home .hero-cities{font-size:12px;letter-spacing:.12em}
+.opendesign-home .hero-title{line-height:.86;letter-spacing:-.025em;text-wrap:balance}
+.opendesign-home .hero-sub{max-width:36ch;color:#e0e8e2}
+.opendesign-home .search label{font-size:12px;letter-spacing:.04em;line-height:1.4}
+.opendesign-home .search :is(input,select){font-size:15px;min-height:44px}
+.opendesign-home .home-empty{font:400 15px/1.7 var(--font-body);letter-spacing:0;text-transform:none;color:#465d50}
+.opendesign-home .tour-caption .home-empty{padding:20px 24px;background:#f5faf6;color:#183b29;border-radius:8px;max-width:46ch}
+.opendesign-home .game-row{transition:background .18s,border-color .18s}
+.opendesign-home .venue{transition:box-shadow .22s,border-color .22s}
+.opendesign-home .closing .kicker{color:#062b20;font-size:12px}
+.opendesign-home .closing-note{color:#f4f7f2;font-size:12px;letter-spacing:.08em}
+.opendesign-home .btn{min-height:48px;font-size:13px;transition:background .18s,color .18s,box-shadow .18s}
+.opendesign-home :is(.venue-link,.venue-meta,.game-info p,.game-spots){font-size:13px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .opendesign-home .venue:hover{box-shadow:0 12px 32px #07111f14;border-color:#688374}
+ .opendesign-home .venue-media img{transition:transform .45s cubic-bezier(.22,1,.36,1)}
+ .opendesign-home .venue:hover .venue-media img{transform:scale(1.025)}
+}
+@media(max-width:767px){
+ .opendesign-home .hero{min-height:calc(100svh - 72px);padding-top:48px}
+ .opendesign-home .hero-title{font-size:clamp(72px,18vw,126px)}
+ .opendesign-home .hero-row{gap:24px}
+ .opendesign-home .hero-actions{gap:12px}
+ .opendesign-home .hero-actions .btn{flex:1}
+ .opendesign-home .tour-caption{inset:auto 16px 16px}
+ .opendesign-home .tour-caption .home-empty{padding:16px;font-size:14px}
+}
+html[data-theme=dark] .opendesign-home .home-empty{color:#c0d0c7}
+html[data-theme=dark] .opendesign-home .tour-caption .home-empty{background:#101d29;color:#f2f5ef}
+@media(prefers-reduced-motion:reduce){.opendesign-home *{animation:none!important;scroll-behavior:auto!important}}
+.opendesign-home .home-loading{min-height:120px;display:flex;align-items:center}
+.opendesign-home .home-noscript{padding-block:16px;font-size:15px;color:#f4f7f2}.opendesign-home .home-noscript a{color:#b6ff48;text-decoration:underline}
+
+.opendesign-home .site-footer .footer-col :is(a,p){font-size:13px;line-height:1.8}
+.opendesign-home .site-footer :is(.footer-tagline,.footer-bottom){font-size:12px;line-height:1.7}
+.opendesign-home .site-footer .footer-col h3{font-size:12px;letter-spacing:.08em}
+
+@media(max-width:420px){.opendesign-home .search{grid-template-columns:minmax(0,1fr)}.opendesign-home .search-field{border-right:0;border-bottom:1px solid #ffffff24;padding-block:14px}.opendesign-home .search-submit{min-height:56px;width:100%}}
