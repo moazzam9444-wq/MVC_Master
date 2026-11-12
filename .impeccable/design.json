@@ -1,0 +1,739 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-11T12:35:48.797Z",
+  "title": "Design System: KICKS",
+  "extensions": {
+    "colorMeta": {
+      "premium-night": {
+        "role": "neutral",
+        "displayName": "Night Navy",
+        "canonical": "#07111f",
+        "tonalRamp": [
+          "oklch(15% 0.0047 256.39)",
+          "oklch(25% 0.0141 256.39)",
+          "oklch(35% 0.0236 256.39)",
+          "oklch(45% 0.0330 256.39)",
+          "oklch(58% 0.0330 256.39)",
+          "oklch(71% 0.0319 256.39)",
+          "oklch(84% 0.0176 256.39)",
+          "oklch(95% 0.0055 256.39)"
+        ]
+      },
+      "premium-lime": {
+        "role": "primary",
+        "displayName": "Football Lime",
+        "canonical": "#b6ff48",
+        "tonalRamp": [
+          "oklch(15% 0.0311 129.15)",
+          "oklch(25% 0.0932 129.15)",
+          "oklch(35% 0.1553 129.15)",
+          "oklch(45% 0.2175 129.15)",
+          "oklch(58% 0.2175 129.15)",
+          "oklch(71% 0.2102 129.15)",
+          "oklch(84% 0.1160 129.15)",
+          "oklch(95% 0.0362 129.15)"
+        ]
+      },
+      "lime-hover": {
+        "role": "primary",
+        "displayName": "Lime Hover",
+        "canonical": "#cdff7f",
+        "tonalRamp": [
+          "oklch(15% 0.0236 126.97)",
+          "oklch(25% 0.0708 126.97)",
+          "oklch(35% 0.1181 126.97)",
+          "oklch(45% 0.1653 126.97)",
+          "oklch(58% 0.1653 126.97)",
+          "oklch(71% 0.1598 126.97)",
+          "oklch(84% 0.0882 126.97)",
+          "oklch(95% 0.0276 126.97)"
+        ]
+      },
+      "premium-page": {
+        "role": "neutral",
+        "displayName": "Cool Page",
+        "canonical": "#f4f6f8",
+        "tonalRamp": [
+          "oklch(15% 0.0005 247.86)",
+          "oklch(25% 0.0015 247.86)",
+          "oklch(35% 0.0024 247.86)",
+          "oklch(45% 0.0034 247.86)",
+          "oklch(58% 0.0034 247.86)",
+          "oklch(71% 0.0033 247.86)",
+          "oklch(84% 0.0018 247.86)",
+          "oklch(95% 0.0006 247.86)"
+        ]
+      },
+      "premium-surface": {
+        "role": "neutral",
+        "displayName": "Clear Surface",
+        "canonical": "#fff",
+        "tonalRamp": [
+          "oklch(15% 0.0000 89.88)",
+          "oklch(25% 0.0000 89.88)",
+          "oklch(35% 0.0000 89.88)",
+          "oklch(45% 0.0000 89.88)",
+          "oklch(58% 0.0000 89.88)",
+          "oklch(71% 0.0000 89.88)",
+          "oklch(84% 0.0000 89.88)",
+          "oklch(95% 0.0000 89.88)"
+        ]
+      },
+      "premium-text": {
+        "role": "neutral",
+        "displayName": "Field Ink",
+        "canonical": "#12222b",
+        "tonalRamp": [
+          "oklch(15% 0.0040 234.21)",
+          "oklch(25% 0.0119 234.21)",
+          "oklch(35% 0.0198 234.21)",
+          "oklch(45% 0.0277 234.21)",
+          "oklch(58% 0.0277 234.21)",
+          "oklch(71% 0.0267 234.21)",
+          "oklch(84% 0.0148 234.21)",
+          "oklch(95% 0.0046 234.21)"
+        ]
+      },
+      "premium-muted": {
+        "role": "neutral",
+        "displayName": "Muted Slate",
+        "canonical": "#55676c",
+        "tonalRamp": [
+          "oklch(15% 0.0033 216.41)",
+          "oklch(25% 0.0099 216.41)",
+          "oklch(35% 0.0165 216.41)",
+          "oklch(45% 0.0231 216.41)",
+          "oklch(58% 0.0231 216.41)",
+          "oklch(71% 0.0224 216.41)",
+          "oklch(84% 0.0123 216.41)",
+          "oklch(95% 0.0039 216.41)"
+        ]
+      },
+      "premium-line": {
+        "role": "neutral",
+        "displayName": "Touchline",
+        "canonical": "#dce3e7",
+        "tonalRamp": [
+          "oklch(15% 0.0013 232.37)",
+          "oklch(25% 0.0040 232.37)",
+          "oklch(35% 0.0067 232.37)",
+          "oklch(45% 0.0093 232.37)",
+          "oklch(58% 0.0093 232.37)",
+          "oklch(71% 0.0090 232.37)",
+          "oklch(84% 0.0050 232.37)",
+          "oklch(95% 0.0016 232.37)"
+        ]
+      },
+      "premium-soft": {
+        "role": "neutral",
+        "displayName": "Soft Surface",
+        "canonical": "#edf2f3",
+        "tonalRamp": [
+          "oklch(15% 0.0008 211.04)",
+          "oklch(25% 0.0024 211.04)",
+          "oklch(35% 0.0039 211.04)",
+          "oklch(45% 0.0055 211.04)",
+          "oklch(58% 0.0055 211.04)",
+          "oklch(71% 0.0053 211.04)",
+          "oklch(84% 0.0029 211.04)",
+          "oklch(95% 0.0009 211.04)"
+        ]
+      },
+      "premium-dark-page": {
+        "role": "neutral",
+        "displayName": "Dark Page",
+        "canonical": "#0a131e",
+        "tonalRamp": [
+          "oklch(15% 0.0038 254.00)",
+          "oklch(25% 0.0113 254.00)",
+          "oklch(35% 0.0189 254.00)",
+          "oklch(45% 0.0265 254.00)",
+          "oklch(58% 0.0265 254.00)",
+          "oklch(71% 0.0256 254.00)",
+          "oklch(84% 0.0141 254.00)",
+          "oklch(95% 0.0044 254.00)"
+        ]
+      },
+      "premium-dark-surface": {
+        "role": "neutral",
+        "displayName": "Dark Surface",
+        "canonical": "#101d29",
+        "tonalRamp": [
+          "oklch(15% 0.0043 247.34)",
+          "oklch(25% 0.0128 247.34)",
+          "oklch(35% 0.0213 247.34)",
+          "oklch(45% 0.0298 247.34)",
+          "oklch(58% 0.0298 247.34)",
+          "oklch(71% 0.0288 247.34)",
+          "oklch(84% 0.0159 247.34)",
+          "oklch(95% 0.0050 247.34)"
+        ]
+      },
+      "premium-dark-text": {
+        "role": "neutral",
+        "displayName": "Dark Foreground",
+        "canonical": "#f2f5ef",
+        "tonalRamp": [
+          "oklch(15% 0.0012 128.56)",
+          "oklch(25% 0.0037 128.56)",
+          "oklch(35% 0.0061 128.56)",
+          "oklch(45% 0.0085 128.56)",
+          "oklch(58% 0.0085 128.56)",
+          "oklch(71% 0.0082 128.56)",
+          "oklch(84% 0.0046 128.56)",
+          "oklch(95% 0.0014 128.56)"
+        ]
+      },
+      "premium-dark-muted": {
+        "role": "neutral",
+        "displayName": "Dark Muted Slate",
+        "canonical": "#b1c1ca",
+        "tonalRamp": [
+          "oklch(15% 0.0031 232.21)",
+          "oklch(25% 0.0093 232.21)",
+          "oklch(35% 0.0155 232.21)",
+          "oklch(45% 0.0217 232.21)",
+          "oklch(58% 0.0217 232.21)",
+          "oklch(71% 0.0210 232.21)",
+          "oklch(84% 0.0116 232.21)",
+          "oklch(95% 0.0036 232.21)"
+        ]
+      },
+      "premium-dark-line": {
+        "role": "neutral",
+        "displayName": "Dark Touchline",
+        "canonical": "#2a3e4a",
+        "tonalRamp": [
+          "oklch(15% 0.0047 235.29)",
+          "oklch(25% 0.0141 235.29)",
+          "oklch(35% 0.0235 235.29)",
+          "oklch(45% 0.0329 235.29)",
+          "oklch(58% 0.0329 235.29)",
+          "oklch(71% 0.0318 235.29)",
+          "oklch(84% 0.0176 235.29)",
+          "oklch(95% 0.0055 235.29)"
+        ]
+      },
+      "premium-dark-soft": {
+        "role": "neutral",
+        "displayName": "Dark Soft Surface",
+        "canonical": "#192a37",
+        "tonalRamp": [
+          "oklch(15% 0.0047 242.34)",
+          "oklch(25% 0.0142 242.34)",
+          "oklch(35% 0.0237 242.34)",
+          "oklch(45% 0.0331 242.34)",
+          "oklch(58% 0.0331 242.34)",
+          "oklch(71% 0.0320 242.34)",
+          "oklch(84% 0.0177 242.34)",
+          "oklch(95% 0.0055 242.34)"
+        ]
+      },
+      "on-night": {
+        "role": "neutral",
+        "displayName": "On Night",
+        "canonical": "#f4f7f2",
+        "tonalRamp": [
+          "oklch(15% 0.0010 132.41)",
+          "oklch(25% 0.0031 132.41)",
+          "oklch(35% 0.0052 132.41)",
+          "oklch(45% 0.0073 132.41)",
+          "oklch(58% 0.0073 132.41)",
+          "oklch(71% 0.0071 132.41)",
+          "oklch(84% 0.0039 132.41)",
+          "oklch(95% 0.0012 132.41)"
+        ]
+      },
+      "on-night-muted": {
+        "role": "neutral",
+        "displayName": "On Night Muted",
+        "canonical": "#c9d9e1",
+        "tonalRamp": [
+          "oklch(15% 0.0029 229.07)",
+          "oklch(25% 0.0088 229.07)",
+          "oklch(35% 0.0147 229.07)",
+          "oklch(45% 0.0205 229.07)",
+          "oklch(58% 0.0205 229.07)",
+          "oklch(71% 0.0198 229.07)",
+          "oklch(84% 0.0109 229.07)",
+          "oklch(95% 0.0034 229.07)"
+        ]
+      },
+      "kx-accent": {
+        "role": "primary",
+        "displayName": "Functional Green",
+        "canonical": "#245e3a",
+        "tonalRamp": [
+          "oklch(15% 0.0122 153.54)",
+          "oklch(25% 0.0365 153.54)",
+          "oklch(35% 0.0609 153.54)",
+          "oklch(45% 0.0852 153.54)",
+          "oklch(58% 0.0852 153.54)",
+          "oklch(71% 0.0824 153.54)",
+          "oklch(84% 0.0454 153.54)",
+          "oklch(95% 0.0142 153.54)"
+        ]
+      },
+      "kx-positive": {
+        "role": "semantic",
+        "displayName": "Positive Foreground",
+        "canonical": "#245c37",
+        "tonalRamp": [
+          "oklch(15% 0.0122 152.17)",
+          "oklch(25% 0.0365 152.17)",
+          "oklch(35% 0.0609 152.17)",
+          "oklch(45% 0.0852 152.17)",
+          "oklch(58% 0.0852 152.17)",
+          "oklch(71% 0.0824 152.17)",
+          "oklch(84% 0.0455 152.17)",
+          "oklch(95% 0.0142 152.17)"
+        ]
+      },
+      "kx-positive-bg": {
+        "role": "semantic",
+        "displayName": "Positive Surface",
+        "canonical": "#e6f2df",
+        "tonalRamp": [
+          "oklch(15% 0.0040 133.73)",
+          "oklch(25% 0.0121 133.73)",
+          "oklch(35% 0.0201 133.73)",
+          "oklch(45% 0.0282 133.73)",
+          "oklch(58% 0.0282 133.73)",
+          "oklch(71% 0.0273 133.73)",
+          "oklch(84% 0.0150 133.73)",
+          "oklch(95% 0.0047 133.73)"
+        ]
+      },
+      "kx-warning": {
+        "role": "semantic",
+        "displayName": "Warning Foreground",
+        "canonical": "#76500b",
+        "tonalRamp": [
+          "oklch(15% 0.0132 75.52)",
+          "oklch(25% 0.0397 75.52)",
+          "oklch(35% 0.0661 75.52)",
+          "oklch(45% 0.0926 75.52)",
+          "oklch(58% 0.0926 75.52)",
+          "oklch(71% 0.0895 75.52)",
+          "oklch(84% 0.0494 75.52)",
+          "oklch(95% 0.0154 75.52)"
+        ]
+      },
+      "kx-warning-bg": {
+        "role": "semantic",
+        "displayName": "Warning Surface",
+        "canonical": "#fff0ce",
+        "tonalRamp": [
+          "oklch(15% 0.0067 87.03)",
+          "oklch(25% 0.0202 87.03)",
+          "oklch(35% 0.0337 87.03)",
+          "oklch(45% 0.0471 87.03)",
+          "oklch(58% 0.0471 87.03)",
+          "oklch(71% 0.0456 87.03)",
+          "oklch(84% 0.0251 87.03)",
+          "oklch(95% 0.0079 87.03)"
+        ]
+      },
+      "kx-danger": {
+        "role": "semantic",
+        "displayName": "Danger Foreground",
+        "canonical": "#af2b3a",
+        "tonalRamp": [
+          "oklch(15% 0.0239 19.79)",
+          "oklch(25% 0.0718 19.79)",
+          "oklch(35% 0.1196 19.79)",
+          "oklch(45% 0.1675 19.79)",
+          "oklch(58% 0.1675 19.79)",
+          "oklch(71% 0.1619 19.79)",
+          "oklch(84% 0.0893 19.79)",
+          "oklch(95% 0.0279 19.79)"
+        ]
+      },
+      "kx-danger-bg": {
+        "role": "semantic",
+        "displayName": "Danger Surface",
+        "canonical": "#fff0f1",
+        "tonalRamp": [
+          "oklch(15% 0.0023 12.78)",
+          "oklch(25% 0.0070 12.78)",
+          "oklch(35% 0.0116 12.78)",
+          "oklch(45% 0.0163 12.78)",
+          "oklch(58% 0.0163 12.78)",
+          "oklch(71% 0.0157 12.78)",
+          "oklch(84% 0.0087 12.78)",
+          "oklch(95% 0.0027 12.78)"
+        ]
+      },
+      "kx-dark-positive": {
+        "role": "semantic",
+        "displayName": "Dark Positive Foreground",
+        "canonical": "#c0f59e",
+        "tonalRamp": [
+          "oklch(15% 0.0180 133.84)",
+          "oklch(25% 0.0539 133.84)",
+          "oklch(35% 0.0899 133.84)",
+          "oklch(45% 0.1258 133.84)",
+          "oklch(58% 0.1258 133.84)",
+          "oklch(71% 0.1216 133.84)",
+          "oklch(84% 0.0671 133.84)",
+          "oklch(95% 0.0210 133.84)"
+        ]
+      },
+      "kx-dark-positive-bg": {
+        "role": "semantic",
+        "displayName": "Dark Positive Surface",
+        "canonical": "#1c3228",
+        "tonalRamp": [
+          "oklch(15% 0.0048 163.87)",
+          "oklch(25% 0.0144 163.87)",
+          "oklch(35% 0.0241 163.87)",
+          "oklch(45% 0.0337 163.87)",
+          "oklch(58% 0.0337 163.87)",
+          "oklch(71% 0.0326 163.87)",
+          "oklch(84% 0.0180 163.87)",
+          "oklch(95% 0.0056 163.87)"
+        ]
+      },
+      "kx-dark-warning": {
+        "role": "semantic",
+        "displayName": "Dark Warning Foreground",
+        "canonical": "#f5d083",
+        "tonalRamp": [
+          "oklch(15% 0.0149 84.68)",
+          "oklch(25% 0.0447 84.68)",
+          "oklch(35% 0.0745 84.68)",
+          "oklch(45% 0.1043 84.68)",
+          "oklch(58% 0.1043 84.68)",
+          "oklch(71% 0.1009 84.68)",
+          "oklch(84% 0.0557 84.68)",
+          "oklch(95% 0.0174 84.68)"
+        ]
+      },
+      "kx-dark-warning-bg": {
+        "role": "semantic",
+        "displayName": "Dark Warning Surface",
+        "canonical": "#352d1b",
+        "tonalRamp": [
+          "oklch(15% 0.0046 86.54)",
+          "oklch(25% 0.0137 86.54)",
+          "oklch(35% 0.0228 86.54)",
+          "oklch(45% 0.0319 86.54)",
+          "oklch(58% 0.0319 86.54)",
+          "oklch(71% 0.0309 86.54)",
+          "oklch(84% 0.0170 86.54)",
+          "oklch(95% 0.0053 86.54)"
+        ]
+      },
+      "kx-dark-danger": {
+        "role": "semantic",
+        "displayName": "Dark Danger Foreground",
+        "canonical": "#ffb0b8",
+        "tonalRamp": [
+          "oklch(15% 0.0133 12.60)",
+          "oklch(25% 0.0398 12.60)",
+          "oklch(35% 0.0664 12.60)",
+          "oklch(45% 0.0929 12.60)",
+          "oklch(58% 0.0929 12.60)",
+          "oklch(71% 0.0898 12.60)",
+          "oklch(84% 0.0496 12.60)",
+          "oklch(95% 0.0155 12.60)"
+        ]
+      },
+      "kx-dark-danger-bg": {
+        "role": "semantic",
+        "displayName": "Dark Danger Surface",
+        "canonical": "#342028",
+        "tonalRamp": [
+          "oklch(15% 0.0048 353.90)",
+          "oklch(25% 0.0144 353.90)",
+          "oklch(35% 0.0239 353.90)",
+          "oklch(45% 0.0335 353.90)",
+          "oklch(58% 0.0335 353.90)",
+          "oklch(71% 0.0324 353.90)",
+          "oklch(84% 0.0179 353.90)",
+          "oklch(95% 0.0056 353.90)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Homepage display",
+        "purpose": "Wide photographic hero; existing media queries control smaller screens. Preserved KicksDisplay and KXDisplay aliases serve local Barlow Condensed: KicksDisplay uses the same 700 file as KicksPremiumDisplay; KXDisplay retains the existing 600 and 700 faces."
+      },
+      "headline": {
+        "displayName": "Public section headline",
+        "purpose": "Condensed sporting section hierarchy."
+      },
+      "title": {
+        "displayName": "Venue card title",
+        "purpose": "Prominent real record names."
+      },
+      "workspace-display": {
+        "displayName": "Workspace heading",
+        "purpose": "Quieter role-page hierarchy."
+      },
+      "body": {
+        "displayName": "Product body",
+        "purpose": "Operational prose and readable records. Preserved KicksBody and KXBody aliases use the same local variable Manrope file as KicksPremiumBody; retain aliases used by existing shell and component styles."
+      },
+      "body-large": {
+        "displayName": "Hero supporting copy",
+        "purpose": "Larger descriptive copy."
+      },
+      "label": {
+        "displayName": "Navigation and label",
+        "purpose": "Compact sentence-case utilities."
+      },
+      "button": {
+        "displayName": "Public product button",
+        "purpose": "Existing public action variant."
+      },
+      "input": {
+        "displayName": "Product control",
+        "purpose": "Existing product field proportions."
+      },
+      "status": {
+        "displayName": "Record status",
+        "purpose": "Compact, explicit operational state wording."
+      }
+    },
+    "shadows": [
+      {
+        "name": "scrolled-navigation",
+        "value": "0 8px 24px #07111f08",
+        "purpose": "Restrained separation after scrolling."
+      },
+      {
+        "name": "mobile-navigation",
+        "value": "0 20px 40px #07111f12",
+        "purpose": "Collapsed navigation overlay."
+      },
+      {
+        "name": "native-dialog",
+        "value": "0 24px 80px #07111f38",
+        "purpose": "Shared native modal layer; ordinary cards stay flat."
+      }
+    ],
+    "motion": [
+      {
+        "name": "premium-ease",
+        "value": "cubic-bezier(.22,1,.36,1)",
+        "purpose": "Shared state and homepage settling ease."
+      },
+      {
+        "name": "button-transform",
+        "value": ".22s",
+        "purpose": "Supported public button pointer feedback."
+      },
+      {
+        "name": "card-transform",
+        "value": ".25s",
+        "purpose": "Supported fine-pointer card lift."
+      },
+      {
+        "name": "venue-image-transform",
+        "value": ".4s",
+        "purpose": "Homepage venue image hover; maximum scale 1.025."
+      },
+      {
+        "name": "hero-text-duration",
+        "value": "650ms",
+        "purpose": "Homepage title, support and search entry; content is readable before enhancement."
+      },
+      {
+        "name": "hero-text-stagger",
+        "value": "75ms",
+        "purpose": "Short index-based homepage entry stagger."
+      },
+      {
+        "name": "photograph-settle-duration",
+        "value": "900ms",
+        "purpose": "One small hero, community and tournament photograph settle."
+      },
+      {
+        "name": "observed-card-duration",
+        "value": "420ms",
+        "purpose": "One-shot observed venue-card entry."
+      },
+      {
+        "name": "entry-distance-wide",
+        "value": "22px",
+        "purpose": "Wider homepage text/card entry distance."
+      },
+      {
+        "name": "entry-distance-narrow",
+        "value": "10px",
+        "purpose": "Homepage entry below 768px."
+      },
+      {
+        "name": "fine-pointer-lift",
+        "value": "translateY(-2px)",
+        "purpose": "Supported cards/buttons only, guarded by hover and fine pointer."
+      },
+      {
+        "name": "press-feedback",
+        "value": "translateY(0) scale(.985)",
+        "purpose": "Immediate supported public-button feedback; disabled for reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "navigation-compact",
+        "value": "1279px"
+      },
+      {
+        "name": "public-compact",
+        "value": "1000px"
+      },
+      {
+        "name": "workspace-stack",
+        "value": "900px"
+      },
+      {
+        "name": "workspace-content-stack",
+        "value": "800px"
+      },
+      {
+        "name": "mobile",
+        "value": "767px"
+      },
+      {
+        "name": "workspace-messages-stack",
+        "value": "560px"
+      },
+      {
+        "name": "narrow",
+        "value": "359px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Public football action; existing lime primary variant.",
+      "html": "<button class=\"ds-button-primary\" type=\"button\">Find a pitch <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button>",
+      "css": ".ds-button-primary{display:inline-flex;align-items:center;justify-content:center;gap:18px;min-height:46px;padding:13px 20px;border:1px solid transparent;border-radius:8px;font:800 13px/1.5 var(--premium-body,KicksPremiumBody,Manrope,Arial,sans-serif);letter-spacing:0;text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s,transform .22s var(--premium-ease,cubic-bezier(.22,1,.36,1));touch-action:manipulation}.ds-button-primary:focus-visible{outline:3px solid var(--kx-accent,#245e3a);outline-offset:4px}.ds-button-primary:disabled{opacity:.45;cursor:not-allowed;transform:none}@media(hover:hover) and (pointer:fine){.ds-button-primary:hover:not(:disabled){transform:translateY(-2px)}}.ds-button-primary:active:not(:disabled){transform:translateY(0) scale(.985);transition-duration:0s}@media(prefers-reduced-motion:reduce){.ds-button-primary{transition:none;transform:none!important}}.ds-button-primary{background:var(--premium-lime,#b6ff48);color:var(--premium-night,#07111f);border-color:var(--premium-lime,#b6ff48)}.ds-button-primary:hover:not(:disabled){background:#cdff7f;border-color:#cdff7f}"
+    },
+    {
+      "name": "Ink button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "Dark product action; the existing dark-theme variant switches to lime.",
+      "html": "<button class=\"ds-button-ink\" type=\"button\">View fields</button>",
+      "css": ".ds-button-ink{display:inline-flex;align-items:center;justify-content:center;gap:18px;min-height:46px;padding:13px 20px;border:1px solid transparent;border-radius:8px;font:800 13px/1.5 var(--premium-body,KicksPremiumBody,Manrope,Arial,sans-serif);letter-spacing:0;text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s,transform .22s var(--premium-ease,cubic-bezier(.22,1,.36,1));touch-action:manipulation}.ds-button-ink:focus-visible{outline:3px solid var(--kx-accent,#245e3a);outline-offset:4px}.ds-button-ink:disabled{opacity:.45;cursor:not-allowed;transform:none}@media(hover:hover) and (pointer:fine){.ds-button-ink:hover:not(:disabled){transform:translateY(-2px)}}.ds-button-ink:active:not(:disabled){transform:translateY(0) scale(.985);transition-duration:0s}@media(prefers-reduced-motion:reduce){.ds-button-ink{transition:none;transform:none!important}}.ds-button-ink{background:var(--kx-night,#07111f);color:#f4f7f2;border-color:var(--kx-night,#07111f)}:host-context(html[data-theme=dark]) .ds-button-ink{background:var(--kx-lime,#b6ff48);color:var(--kx-night,#07111f);border-color:var(--kx-lime,#b6ff48)}"
+    },
+    {
+      "name": "Secondary button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Surface-backed alternative for a lower-emphasis action.",
+      "html": "<button class=\"ds-button-secondary\" type=\"button\">View details</button>",
+      "css": ".ds-button-secondary{display:inline-flex;align-items:center;justify-content:center;gap:18px;min-height:46px;padding:13px 20px;border:1px solid transparent;border-radius:8px;font:800 13px/1.5 var(--premium-body,KicksPremiumBody,Manrope,Arial,sans-serif);letter-spacing:0;text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s,transform .22s var(--premium-ease,cubic-bezier(.22,1,.36,1));touch-action:manipulation}.ds-button-secondary:focus-visible{outline:3px solid var(--kx-accent,#245e3a);outline-offset:4px}.ds-button-secondary:disabled{opacity:.45;cursor:not-allowed;transform:none}@media(hover:hover) and (pointer:fine){.ds-button-secondary:hover:not(:disabled){transform:translateY(-2px)}}.ds-button-secondary:active:not(:disabled){transform:translateY(0) scale(.985);transition-duration:0s}@media(prefers-reduced-motion:reduce){.ds-button-secondary{transition:none;transform:none!important}}.ds-button-secondary{background:var(--kx-surface,#fff);color:var(--kx-text,#12222b);border-color:var(--kx-line,#dce3e7)}.ds-button-secondary:hover:not(:disabled){background:var(--kx-raised,#edf2f3);border-color:var(--kx-accent,#245e3a)}"
+    },
+    {
+      "name": "Ghost button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Context-inheriting outlined action, shown on the permanent navy surface.",
+      "html": "<div class=\"ds-ghost-context\"><button class=\"ds-button-ghost\" type=\"button\">Explore Open Games</button></div>",
+      "css": ".ds-button-ghost{display:inline-flex;align-items:center;justify-content:center;gap:18px;min-height:46px;padding:13px 20px;border:1px solid transparent;border-radius:8px;font:800 13px/1.5 var(--premium-body,KicksPremiumBody,Manrope,Arial,sans-serif);letter-spacing:0;text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s,transform .22s var(--premium-ease,cubic-bezier(.22,1,.36,1));touch-action:manipulation}.ds-button-ghost:focus-visible{outline:3px solid var(--kx-accent,#245e3a);outline-offset:4px}.ds-button-ghost:disabled{opacity:.45;cursor:not-allowed;transform:none}@media(hover:hover) and (pointer:fine){.ds-button-ghost:hover:not(:disabled){transform:translateY(-2px)}}.ds-button-ghost:active:not(:disabled){transform:translateY(0) scale(.985);transition-duration:0s}@media(prefers-reduced-motion:reduce){.ds-button-ghost{transition:none;transform:none!important}}.ds-ghost-context{display:inline-block;background:var(--premium-night,#07111f);color:#f4f7f2;padding:24px;border-radius:12px}.ds-button-ghost{background:transparent;color:inherit;border-color:currentColor}"
+    },
+    {
+      "name": "Text field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "The existing product control proportions, label and keyboard focus.",
+      "html": "<label class=\"ds-field-label\" for=\"ds-field-search\">Search fields</label><input class=\"ds-field-input\" id=\"ds-field-search\" type=\"search\" placeholder=\"Field name or location\" />",
+      "css": ".ds-field-label{display:block;margin-bottom:8px;color:var(--premium-text,#12222b);font:700 12px/1.6 var(--premium-body,KicksPremiumBody,Manrope,Arial,sans-serif)}.ds-field-input{display:block;width:100%;max-width:420px;min-height:48px;padding:11px 13px;border:1px solid var(--kx-line,#dce3e7);border-radius:8px;background:var(--kx-surface,#fff);color:var(--kx-text,#12222b);font:500 15px/1.5 var(--premium-body,KicksPremiumBody,Manrope,Arial,sans-serif);caret-color:var(--kx-accent,#245e3a)}.ds-field-input::placeholder{color:var(--kx-muted,#55676c);opacity:1}.ds-field-input:hover{border-color:var(--kx-accent,#245e3a)}.ds-field-input:focus-visible{outline:3px solid var(--kx-accent,#245e3a);outline-offset:4px}.ds-field-input:disabled{cursor:not-allowed}"
+    },
+    {
+      "name": "Global navigation links",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Theme-aware links with an active touchline; preview uses existing public routes.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Public navigation preview\"><a class=\"ds-nav-link\" aria-current=\"page\" href=\"/Pages/Fields/fields.html\">Fields</a><a class=\"ds-nav-link\" href=\"/Pages/Teams/teams.html\">Teams</a><a class=\"ds-nav-link\" href=\"/Pages/Challenges/challenges.html\">Challenges</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:var(--premium-surface,#fff);color:var(--premium-text,#12222b);border-bottom:1px solid var(--premium-line,#dce3e7);padding:0 24px}.ds-nav-link{position:relative;padding:16px 0;color:var(--premium-muted,#55676c);font:650 12px/1.5 var(--premium-body,KicksPremiumBody,Manrope,Arial,sans-serif);text-decoration:none;white-space:nowrap}.ds-nav-link:hover,.ds-nav-link[aria-current=page]{color:var(--premium-text,#12222b)}.ds-nav-link::after{content:\"\";position:absolute;inset:auto 0 8px;height:2px;border-radius:2px;background:#3e7d13;transform:scaleX(0);transform-origin:right;transition:transform .3s var(--premium-ease,cubic-bezier(.22,1,.36,1))}.ds-nav-link:hover::after,.ds-nav-link[aria-current=page]::after{transform:scaleX(1);transform-origin:left}.ds-nav-link:focus-visible{outline:3px solid var(--kx-accent,#245e3a);outline-offset:4px}:host-context(html[data-theme=dark]) .ds-nav-link::after{background:var(--premium-lime,#b6ff48)}@media(max-width:1279px){.ds-nav-link{font:700 28px/1.2 var(--premium-display,KicksPremiumDisplay,'Arial Narrow',sans-serif);padding:14px 0}.ds-nav-link::after{display:none}}@media(prefers-reduced-motion:reduce){.ds-nav-link::after{transition:none}}"
+    },
+    {
+      "name": "Positive record status",
+      "kind": "chip",
+      "refersTo": "status-positive",
+      "description": "Existing semantic state wording and current-color dot; a display status, not an action.",
+      "html": "<span class=\"ds-status\" data-status=\"Published\">Published</span>",
+      "css": ".ds-status{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:5px 10px;border:1px solid transparent;border-radius:99px;background:var(--kx-positive-bg,#e6f2df);color:var(--kx-positive,#245c37);font:700 11px/1.4 var(--premium-body,KicksPremiumBody,Manrope,Arial,sans-serif);letter-spacing:0;overflow-wrap:anywhere}.ds-status::before{content:\"\";flex:0 0 5px;width:5px;height:5px;border-radius:50%;background:currentColor}"
+    },
+    {
+      "name": "Record card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Shared record surface, border and supported fine-pointer lift. Tournament directory cards use a full-width vertical image/body layout; preview text explicitly marks record placeholders.",
+      "html": "<article class=\"ds-record-card\"><div class=\"ds-record-copy\"><h3 class=\"ds-record-title\">Field name from record</h3><p class=\"ds-record-meta\">Location and price from record</p><a class=\"ds-record-link\" href=\"/Pages/Fields/fields.html\">View fields <span aria-hidden=\"true\">↗</span></a></div></article>",
+      "css": ".ds-record-card{max-width:400px;border:1px solid var(--premium-line,#dce3e7);border-radius:14px;background:var(--premium-surface,#fff);color:var(--premium-text,#12222b);overflow:hidden;box-shadow:none;transition:transform .25s var(--premium-ease,cubic-bezier(.22,1,.36,1)),border-color .2s}.ds-record-copy{padding:24px}.ds-record-title{margin:0;font:700 30px/1.1 var(--premium-display,KicksPremiumDisplay,'Arial Narrow',sans-serif);letter-spacing:-.01em;overflow-wrap:anywhere}.ds-record-meta{margin:12px 0 24px;color:var(--premium-muted,#55676c);font:400 12px/1.7 var(--premium-body,KicksPremiumBody,Manrope,Arial,sans-serif)}.ds-record-link{display:inline-flex;align-items:center;gap:12px;min-height:44px;color:var(--kx-accent,#245e3a);font:750 12px/1.6 var(--premium-body,KicksPremiumBody,Manrope,Arial,sans-serif);text-decoration:none}.ds-record-link:hover{text-decoration:underline}.ds-record-link:focus-visible{outline:3px solid var(--kx-accent,#245e3a);outline-offset:4px}@media(hover:hover) and (pointer:fine){.ds-record-card:hover{transform:translateY(-2px);border-color:#8fa89b}}@media(prefers-reduced-motion:reduce){.ds-record-card{transition-property:background-color,color,border-color;transform:none!important}}"
+    },
+    {
+      "name": "Native dialog surface",
+      "kind": "custom",
+      "refersTo": "dialog",
+      "description": "The shared dialog presentation. The preview is nonmodal and its native dialog form closes it.",
+      "html": "<dialog class=\"ds-dialog\" open aria-labelledby=\"ds-dialog-title\"><h2 id=\"ds-dialog-title\" class=\"ds-dialog-title\">Confirm action</h2><p class=\"ds-dialog-copy\">Keep the existing action explanation and validation here.</p><form method=\"dialog\" class=\"ds-dialog-actions\"><button class=\"ds-dialog-close\" type=\"submit\">Close</button></form></dialog>",
+      "css": ".ds-dialog{position:relative;width:min(560px,calc(100% - 24px));max-height:88dvh;margin:0;padding:clamp(20px,3vw,36px);border:1px solid var(--premium-line,#dce3e7);border-radius:16px;background:var(--premium-surface,#fff);color:var(--premium-text,#12222b);box-shadow:0 24px 80px #07111f38}.ds-dialog::backdrop{background:#07111fb8;backdrop-filter:blur(4px)}.ds-dialog-title{margin:0 0 16px;font:700 36px/1.1 var(--premium-display,KicksPremiumDisplay,'Arial Narrow',sans-serif);letter-spacing:-.015em}.ds-dialog-copy{color:var(--premium-muted,#55676c);font:400 14px/1.8 var(--premium-body,KicksPremiumBody,Manrope,Arial,sans-serif)}.ds-dialog-actions{display:flex;justify-content:flex-end;gap:12px;margin-top:24px}.ds-dialog-close{min-height:44px;padding:11px 16px;border:1px solid var(--premium-line,#dce3e7);border-radius:8px;background:var(--premium-surface,#fff);color:var(--premium-text,#12222b);font:700 12px/1.4 var(--premium-body,KicksPremiumBody,Manrope,Arial,sans-serif);cursor:pointer}.ds-dialog-close:hover{background:var(--premium-soft,#edf2f3)}.ds-dialog-close:focus-visible{outline:3px solid var(--kx-accent,#245e3a);outline-offset:4px}"
+    },
+    {
+      "name": "Homepage search command",
+      "kind": "custom",
+      "refersTo": "search-command",
+      "description": "White search surface in both themes, with actual field labels and no fabricated options or availability.",
+      "html": "<div class=\"ds-search\"><label class=\"ds-search-field\">City<select class=\"ds-search-input\"><option value=\"\">Select a city</option></select></label><label class=\"ds-search-field\">Date<input class=\"ds-search-input\" type=\"date\" /></label><label class=\"ds-search-field\">Time<input class=\"ds-search-input\" type=\"time\" /></label><button class=\"ds-search-submit\" type=\"button\">Find a pitch <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button></div>",
+      "css": ".ds-search{display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:0;padding:10px;border-radius:12px;background:#fff;color:#12222b;font-family:var(--premium-body,KicksPremiumBody,Manrope,Arial,sans-serif)}.ds-search-field{display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0;padding:12px 20px;border-right:1px solid #dce3e7;font:650 11px/1.5 var(--premium-body,KicksPremiumBody,Manrope,Arial,sans-serif);color:#55676c}.ds-search-input{width:100%;min-width:0;min-height:32px;padding:0;border:0;background:transparent;color:#12222b;color-scheme:light;font:650 14px/1.5 var(--premium-body,KicksPremiumBody,Manrope,Arial,sans-serif)}.ds-search-input option{background:#fff;color:#12222b}.ds-search-input:focus-visible,.ds-search-submit:focus-visible{outline:3px solid var(--kx-accent,#245e3a);outline-offset:4px}.ds-search-submit{display:flex;align-items:center;justify-content:space-between;gap:28px;min-height:64px;padding:14px 24px;border:0;border-radius:8px;background:var(--premium-lime,#b6ff48);color:var(--premium-night,#07111f);font:800 13px/1.5 var(--premium-body,KicksPremiumBody,Manrope,Arial,sans-serif);cursor:pointer}.ds-search-submit svg{transition:transform .25s var(--premium-ease,cubic-bezier(.22,1,.36,1))}.ds-search-submit:hover svg{transform:translateX(4px)}@media(max-width:1000px){.ds-search{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ds-search-field{border-right:0;border-bottom:1px solid #dce3e7;min-height:84px;padding:14px 18px}.ds-search-field:first-child{border-right:1px solid #dce3e7}.ds-search-field:nth-child(3){border-bottom:0}.ds-search-submit{margin:8px}}@media(max-width:767px){.ds-search{grid-template-columns:minmax(0,1fr);padding:8px;border-radius:10px}.ds-search-field{min-height:74px;padding:10px 14px;border-right:0!important;border-bottom:1px solid #dce3e7!important}.ds-search-input{font-size:15px}.ds-search-submit{min-height:52px;margin:8px 0 0;padding:12px 18px}}@media(prefers-reduced-motion:reduce){.ds-search-submit svg{transition:none;transform:none!important}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "An invitation to local football",
+    "overview": "KICKS pairs oversized, condensed football lettering and existing football photography with clear, spacious surfaces. Navy provides the sporting foundation; lime draws attention to the next football action. The recurring touchline is a fine separator or restrained corner detail.\n\nPublic storytelling has room for expressive type and generous photographs. Directories, forms, payment reviews and role workspaces use the same identity with a quieter hierarchy, readable records and immediate feedback. Density follows the task; the homepage composition is not a template for operational screens.\n\nThis document records the implemented Phase 8.2 presentation layer in [premium-design.css](wwwroot/css/premium-design.css), loaded through the existing [_Phase8Head.cshtml](Views/Shared/_Phase8Head.cshtml). Preserved [kicks-system.css](wwwroot/css/kicks-system.css) and [phase8-polish.css](wwwroot/css/phase8-polish.css) supply component behavior and semantic states. The frontmatter is a portable record of observed values; the CSS cascade remains the runtime authority.",
+    "keyCharacteristics": [
+      "Local Barlow Condensed display lettering and Manrope body text.",
+      "Navy, lime, cool neutral surfaces and honest football photography.",
+      "Fine touchline separators, compact controls and gently curved panels.",
+      "Flat resting surfaces, restrained pointer feedback and visible keyboard focus.",
+      "Theme-aware operational states and responsive layouts."
+    ],
+    "rules": [
+      {
+        "name": "The Theme Pair Rule",
+        "body": "Use the existing CSS variables so foreground, background and status colors switch together. Do not copy the light frontmatter snapshot into runtime inline styles. Some inherited controls still use the `kx-*` family; preserve those component contracts rather than replacing every legacy alias.",
+        "section": "colors"
+      },
+      {
+        "name": "The Search Contrast Rule",
+        "body": "The homepage search command deliberately stays white with dark text and light native controls in both themes. Keep this scoped exception readable against the navy photograph.",
+        "section": "colors"
+      },
+      {
+        "name": "The Record Legibility Rule",
+        "body": "Keep table and price numerals tabular. Preserve labels, dates, amounts and validation in body lettering; condensed type is for headings and prominent totals.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Surface Rule",
+        "body": "Use borders and tonal separation for ordinary cards, forms and panels. Reserve modal depth for content that actually overlays the page.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** reuse the shared presentation layer and existing component hooks in this MVC application.",
+      "**Do** use navy/lime identity, local display/body fonts and existing football photography.",
+      "**Do** bind records, availability, status and empty states to the existing server-backed content.",
+      "**Do** keep focus visible, controls touchable, reduced motion usable and both themes readable.",
+      "**Do** preserve semantic forms, native dialogs, responsive record labels and current routes."
+    ],
+    "donts": [
+      "**Don't** invent statistics, availability, testimonials, people or fixture content to fill a surface.",
+      "**Don't** replace controller, authorization, payment, validation or data contracts while applying this visual system.",
+      "**Don't** copy homepage-scale headings or photographic compositions into every operational screen.",
+      "**Don't** add heavy card shadows, continuous decoration or spatial motion that blocks use.",
+      "**Don't** replace local fonts or introduce another component framework for a styling change."
+    ]
+  }
+}

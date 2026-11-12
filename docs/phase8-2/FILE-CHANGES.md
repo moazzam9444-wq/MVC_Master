@@ -1,0 +1,48 @@
+# Phase8.2 delivery files
+
+44 added or modified files; no file removed. Backend and existing test files unchanged. Most Razor changes update asset cache versions; homepage presentation, shared imports and standalone theme support account for markup changes.
+
+- `.impeccable/design.json`
+- `DESIGN.md`
+- `PRODUCT.md`
+- `README.md`
+- `Views/Auth/AccessDenied.cshtml`
+- `Views/Auth/Login.cshtml`
+- `Views/Auth/Register.cshtml`
+- `Views/Challenges/Index.cshtml`
+- `Views/Dashboard/Admin.cshtml`
+- `Views/Dashboard/Owner.cshtml`
+- `Views/Dashboard/Player.cshtml`
+- `Views/Demo/Catalogue.cshtml`
+- `Views/Demo/Simulation.cshtml`
+- `Views/Fields/Details.cshtml`
+- `Views/Fields/Index.cshtml`
+- `Views/Home/About.cshtml`
+- `Views/Home/Contact.cshtml`
+- `Views/Home/Index.cshtml`
+- `Views/Home/Status.cshtml`
+- `Views/OpenGames/Details.cshtml`
+- `Views/OpenGames/Index.cshtml`
+- `Views/Payments/Review.cshtml`
+- `Views/Payments/Unavailable.cshtml`
+- `Views/Shared/_CommunityLanding.cshtml`
+- `Views/Shared/_Phase8Head.cshtml`
+- `Views/Teams/Index.cshtml`
+- `Views/Tournaments/Details.cshtml`
+- `Views/Tournaments/Index.cshtml`
+- `docs/phase8-2/DESIGN-PLAN.md`
+- `docs/phase8-2/FILE-CHANGES.md`
+- `docs/phase8-2/FINAL-REPORT.md`
+- `docs/phase8-2/SCREENSHOTS.md`
+- `docs/phase8-2/TEST-RESULTS.md`
+- `scripts/phase8-2-database-safety.ps1`
+- `scripts/phase8-2-preservation-check.ps1`
+- `scripts/phase8-2-source-audit.cjs`
+- `scripts/test-phase8-2.ps1`
+- `tests/phase8-2-browser.cjs`
+- `tests/phase8-2-fallback-browser.cjs`
+- `tests/phase8-2-payment-browser.cjs`
+- `wwwroot/assets/opendesign-football/js/main.js`
+- `wwwroot/css/premium-design.css`
+- `wwwroot/css/premium-shell.css`
+- `wwwroot/js/site-polish.js`

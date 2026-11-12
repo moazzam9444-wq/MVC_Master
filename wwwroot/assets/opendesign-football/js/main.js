@@ -9,14 +9,14 @@
     for (const animation of active.values()) animation.cancel();
     active.clear();
   }
-  function reveal(element, delay = 0, hero = false) {
+  function reveal(element, delay = 0, hero = false, image = false) {
     if (reduced.matches || element.contains(document.activeElement)) return;
     try {
-      const distance = innerWidth < 768 ? 8 : 16;
-      const animation = element.animate([
-        { opacity: hero ? .72 : .82, transform: `translateY(${distance}px)` },
-        { opacity: 1, transform: 'translateY(0)' }
-      ], { duration: hero ? 620 : 420, delay, easing: 'cubic-bezier(.22,1,.36,1)' });
+      const distance = innerWidth < 768 ? 10 : 22;
+      const frames = image
+        ? [{ opacity: .88, transform: 'scale(1.025)' }, { opacity: 1, transform: 'scale(1)' }]
+        : [{ opacity: hero ? .72 : .86, transform: `translateY(${distance}px)` }, { opacity: 1, transform: 'translateY(0)' }];
+      const animation = element.animate(frames, { duration: image ? 900 : hero ? 650 : 420, delay, easing: 'cubic-bezier(.22,1,.36,1)' });
       active.set(element, animation);
       animation.finished.catch(() => {}).finally(() => {
         if (active.get(element) === animation) active.delete(element);
@@ -25,7 +25,7 @@
   }
   function scan() {
     if (!observer || reduced.matches) return;
-    document.querySelectorAll('[data-reveal],.pitch-editorial,.game-row').forEach(element => {
+    document.querySelectorAll('.people-media,.tour-media,.pitch-editorial').forEach(element => {
       if (seen.has(element)) return;
       seen.add(element); observer.observe(element);
     });
@@ -41,10 +41,12 @@
       observer = new IntersectionObserver(entries => {
         for (const { target, isIntersecting } of entries) {
           if (!isIntersecting) continue;
-          observer.unobserve(target); reveal(target);
+          observer.unobserve(target); reveal(target, 0, false, target.matches('.people-media,.tour-media'));
         }
       }, { threshold: .08 });
-      document.querySelectorAll('.hero-eyebrow,.hero-title,.hero-row,.search').forEach((element, index) => reveal(element, index * 65, true));
+      document.querySelectorAll('.hero-title .hero-line > span,.hero-row,.search').forEach((element, index) => reveal(element, index * 75, true));
+      const heroImage = document.querySelector('.hero-media img');
+      if (heroImage) reveal(heroImage, 0, true, true);
       scan();
     } catch { settle(); document.body.dataset.homeMotion = 'fallback'; }
   }
