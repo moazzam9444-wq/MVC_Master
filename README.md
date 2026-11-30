@@ -1,316 +1,264 @@
 <div align="center">
 
-<h1>KICKS</h1>
-<p><strong>Football Field Booking &amp; Sports Management Platform</strong></p>
-<p>Book. Play. Connect.</p>
+# KICKS
 
-<p>A football workspace connecting players, field owners, and administrators—from finding a pitch to organizing the next competition.</p>
+### Your pitch. Your people. Your next match.
 
-<p>
-  <img src="https://img.shields.io/badge/.NET-10-512BD4?style=flat-square" alt=".NET 10">
-  <img src="https://img.shields.io/badge/C%23-ASP.NET_Core_MVC-25603D?style=flat-square" alt="C# and ASP.NET Core MVC">
-  <img src="https://img.shields.io/badge/EF_Core-10-512BD4?style=flat-square" alt="Entity Framework Core 10">
-  <img src="https://img.shields.io/badge/Database-SQL_Server-17324D?style=flat-square" alt="SQL Server">
-  <img src="https://img.shields.io/badge/Stripe-TEST_MODE-635BFF?style=flat-square" alt="Stripe test mode only">
-</p>
+Book a football field, find people to play with, and bring your team into the game.
 
 <p>
-  <a href="#overview">Overview</a> ·
-  <a href="#features">Features</a> ·
-  <a href="#screenshots">Screenshots</a> ·
-  <a href="#architecture">Architecture</a> ·
-  <a href="#local-setup">Local setup</a> ·
-  <a href="#testing-and-quality">Verification</a>
+  <img src="https://img.shields.io/badge/.NET-10-07111F?style=flat-square&amp;logo=dotnet&amp;logoColor=white" alt=".NET 10">
+  <img src="https://img.shields.io/badge/ASP.NET_Core-MVC-07111F?style=flat-square" alt="ASP.NET Core MVC">
+  <img src="https://img.shields.io/badge/SQL_Server-EF_Core-07111F?style=flat-square" alt="SQL Server and Entity Framework Core">
+  <img src="https://img.shields.io/badge/Ollama-qwen3%3A8b-B6FF48?style=flat-square&amp;logoColor=07111F" alt="Ollama with qwen3:8b">
+  <img src="https://img.shields.io/badge/Stripe-Test_Mode-B6FF48?style=flat-square" alt="Stripe test mode">
 </p>
+
+[Experience](#the-experience) · [Features](#what-you-can-do) · [AI Assistant](#kicks-assistant) · [Getting Started](#getting-started) · [Architecture](#architecture) · [Documentation](#documentation)
 
 </div>
 
-[![KICKS home page with its navy and lime design and pitch availability search](docs/screenshots/home.jpg)](docs/screenshots/home.jpg)
+[![Current KICKS homepage with its football photography, navy and lime identity, and booking actions](docs/screenshots/home-current.png)](docs/screenshots/home-current.png)
 
-<p align="center"><sub>Actual application capture · Microsoft Edge · Phase 8 final verification</sub></p>
+<p align="center"><sub>Current application · Public homepage · Demo preview</sub></p>
 
-## Overview
+## Built around matchday
 
-KICKS brings the practical work of community football into one ASP.NET Core MVC application. Players discover fields, reserve time, build squads, join Open Games, challenge other teams, and enter tournaments. Field owners manage venues, reservations, participation, schedules, and results. Administrators review account access, ownership documents, platform activity, feedback, and sandbox payment history.
+KICKS is a football booking and community platform for Jordan. It connects players looking for a game, captains building teams, and field owners managing their venues in one ASP.NET Core MVC application.
 
-The implemented workflows use SQL Server persistence, ASP.NET Core Identity, and server-side business rules. A shared availability check coordinates bookings, Open Games, and tournament matches so competing reservations cannot claim the same field time. Stripe-hosted **test** checkout supports priced bookings, team challenges, and tournament entries.
+The project combines a custom Razor frontend, SQL-backed business workflows, role-based workspaces, and a local AI assistant. Booking availability, prices, permissions, and competition rules are checked by existing backend services.
 
-## Features
+| Book | Play | Connect |
+| --- | --- | --- |
+| Explore fields, check available sessions, and manage reservations. | Join Open Games or enter team competitions. | Build a squad, arrange a challenge, and contact the people involved. |
 
-### Player
+## The experience
 
-- **Account access:** register as a player and sign in after administrator approval; view the Identity-backed account profile.
-- **Field discovery:** search and filter the catalogue by location, format, price, and rating; inspect images, amenities, and available sessions.
-- **Bookings:** reserve one- or two-hour sessions, review statuses and history, and cancel eligible reservations.
-- **Teams:** create a squad, browse profiles, request membership, and manage requests. Captains edit their team, review members, and transfer leadership.
-- **Open Games:** join available owner-organized games directly and leave before the participation cutoff.
-- **Challenges:** captains send and respond to team proposals, with a field reservation when one is included and confirmed.
-- **Tournaments:** captains register eligible teams for free or paid single-elimination competitions and follow fixtures and results.
-- **Payments and messages:** review JOD/USD amounts before Stripe TEST checkout and exchange SQL-persisted messages with authorized contacts.
-
-### Field owner
-
-- **Venues:** publish and edit fields, upload a field photograph, select amenities, and archive or restore listings while retaining history.
-- **Reservations:** manage own-field bookings, cancel future reservations, complete ended sessions, and inspect payment/review status.
-- **Open Games:** create games, manage permitted details and capacity, inspect joined players, and cancel upcoming games.
-- **Competitions:** create tournaments for **2–64 teams**, generate knockout draws and byes, schedule individual matches, and finalize scores or shootouts to advance winners.
-- **Dashboard:** view SQL-derived field, booking, game, participation, and tournament totals, recent reservations, and upcoming activity.
-
-### Administrator
-
-- **Account review:** search and filter registrations, approve or reject access, and deactivate eligible accounts.
-- **Ownership verification:** review private uploaded documents through administrator-only downloads.
-- **Oversight:** inspect searchable, paginated field and booking records.
-- **Financial review:** inspect SQL-backed sandbox payment history and records flagged for manual review.
-- **Platform presentation:** review submitted feedback and update the site's title, description, city, and contact presentation.
-
-## Screenshots
-
-The home image above and gallery below come from existing browser evidence. Fixture names and empty states reflect the recorded test environment. Images are cropped for focus; the administrator image shows aggregate dashboard panels with account identity and reservation records excluded. Select any image to inspect it at full size.
+A navy and lime visual identity, football photography, custom typography, responsive layouts, and light/dark themes carry through the public pages and role dashboards. The assistant supports Arabic and English messages with independent RTL/LTR handling.
 
 <table>
   <tr>
-    <th width="50%">Field discovery</th>
-    <th width="50%">Field details &amp; availability</th>
+    <th width="50%">Find your field</th>
+    <th width="50%">Find your team</th>
   </tr>
   <tr>
-    <td><a href="docs/screenshots/field-discovery.jpg"><img src="docs/screenshots/field-discovery.jpg" alt="Field search and an actual SQL-backed test venue listing" width="100%"></a></td>
-    <td><a href="docs/screenshots/field-details.jpg"><img src="docs/screenshots/field-details.jpg" alt="Venue details, available kickoff times, and session duration selection" width="100%"></a></td>
-  </tr>
-  <tr>
-    <th>Player dashboard</th>
-    <th>Field owner dashboard</th>
-  </tr>
-  <tr>
-    <td><a href="docs/screenshots/player-dashboard.png"><img src="docs/screenshots/player-dashboard.png" alt="Player overview with reservation totals, booking statuses, and upcoming activity" width="100%"></a></td>
-    <td><a href="docs/screenshots/owner-dashboard.png"><img src="docs/screenshots/owner-dashboard.png" alt="Owner overview with venue, booking, game, participation, and tournament statistics" width="100%"></a></td>
-  </tr>
-  <tr>
-    <th>Administrator overview</th>
-    <th>Booking management</th>
-  </tr>
-  <tr>
-    <td><a href="docs/screenshots/admin-dashboard.png"><img src="docs/screenshots/admin-dashboard.png" alt="Administrator aggregate overview, cropped to exclude account identity and reservation records" width="100%"></a></td>
-    <td><a href="docs/screenshots/bookings.png"><img src="docs/screenshots/bookings.png" alt="Player reservation history showing a confirmed synthetic test booking" width="100%"></a></td>
-  </tr>
-  <tr>
-    <th>Tournament discovery</th>
-    <th>Stripe test payment review</th>
-  </tr>
-  <tr>
-    <td><a href="docs/screenshots/tournaments.png"><img src="docs/screenshots/tournaments.png" alt="Single-elimination tournament catalogue with its recorded empty state" width="100%"></a></td>
-    <td><a href="docs/screenshots/stripe-test-review.png"><img src="docs/screenshots/stripe-test-review.png" alt="Pending sandbox reservation showing original JOD price, fixed USD conversion, and checkout action" width="100%"></a></td>
+    <td><a href="docs/screenshots/fields-current.png"><img src="docs/screenshots/fields-current.png" alt="Current KICKS field directory with location filters and venue discovery" width="100%"></a></td>
+    <td><a href="docs/screenshots/teams-current.png"><img src="docs/screenshots/teams-current.png" alt="Current KICKS team directory and community presentation" width="100%"></a></td>
   </tr>
 </table>
 
-See the [public screenshot provenance](docs/screenshots/README.md) for sources and crops, or the [Phase 8 screenshot index](docs/phase8/SCREENSHOTS.md) for the original local evidence inventory.
+These captures use the public pages of an isolated demo database. Sample listings are demo content. [Screenshot provenance and earlier captures →](docs/screenshots/README.md)
 
-## Technology stack
+## What you can do
 
-| Layer | Implementation |
+### Discover and participate
+
+| Feature | What it is for |
 | --- | --- |
-| Backend | C#, **.NET 10**, ASP.NET Core MVC |
-| Data access | Entity Framework Core **10.0.14**, Code First mappings and migrations |
-| Database | Microsoft SQL Server |
-| Authentication | ASP.NET Core Identity, integer-key users, cookies, account approval, and role-based authorization |
-| Frontend | Razor Views, HTML5, CSS3, JavaScript, Bootstrap **5.3.8**, and custom responsive layouts |
-| Payments | Stripe-hosted Checkout, official **Stripe.net 53.1.0**, signed webhooks, TEST mode only |
+| **Fields and bookings** | Browse venues, compare hourly prices, explore amenities, and check live availability before reserving a session. Nearby discovery uses consent-based location access. |
+| **Open Games** | Find a match to join as an individual. Joining requires an active player account, a future scheduled game, and available capacity. |
+| **Teams** | Create a squad, discover recruiting teams, and send membership requests. Captains review requests and manage their rosters; a request is not confirmed membership. |
+| **Challenges** | Send a targeted proposal from one team captain to another. Acceptance rechecks the participants, field, price, and proposed interval. |
+| **Tournaments** | Explore competitions, register eligible teams, and follow single-elimination draws, fixtures, and results. Owners can organize events for 2–64 teams. |
+| **Messages** | Communicate through authorized account, booking, and challenge relationships. Conversations remain restricted to permitted participants. |
 
-## Architecture
+### Workspaces for each role
 
-KICKS uses the MVC pattern with focused service classes. Controllers handle routes and authorization; services enforce booking, membership, competition, and payment rules. Validated ViewModels carry form input and presentation data, while EF Core maps domain and Identity entities to SQL Server. Razor renders pages and partials; JavaScript calls MVC endpoints for interactive workflows.
-
-```mermaid
-flowchart LR
-    Browser[Browser] --> MVC[Controllers and Razor Views]
-    MVC --> Identity[ASP.NET Core Identity]
-    MVC --> Services[Domain services]
-    Identity --> EF[EF Core / KicksDbContext]
-    Services --> EF
-    EF --> SQL[(SQL Server)]
-    Services --> Checkout[Stripe TEST Checkout]
-    Checkout --> Webhook[Signed webhook endpoint]
-    Webhook --> Services
-```
-
-Identity roles (`player`, `owner`, `admin`) and active-account checks control access. Resource checks restrict owners to their own venues and players to their permitted actions. SQL transactions, constraints, protected quotes, and a shared field occupancy gate protect prices, capacity, and overlapping sessions. State-changing forms use anti-forgery validation; the Stripe webhook uses signature verification.
-
-<details>
-<summary><strong>Explore the repository structure</strong></summary>
-
-```text
-KicksMvc/
-├── Controllers/             MVC pages, API actions, and role boundaries
-├── Services/                Authentication, fields, bookings, teams,
-│                           activities, tournaments, payments, workspaces
-├── Models/                  Domain entities, Identity roles, legacy mapping
-├── ViewModels/              Validated inputs and presentation models
-├── Data/                    KicksDbContext, mappings, and EF migrations
-├── Views/                   Razor pages and shared partials
-├── wwwroot/                 Styles, scripts, images, fonts, and vendor assets
-├── tests/                   SQL/API integration and browser suites
-├── scripts/                 Verification and explicit local setup helpers
-└── docs/                    Backend reports, Phase 8 evidence, screenshots
-```
-
-The [route inventory](docs/phase8/ROUTE-INVENTORY.md) documents the implemented endpoints, authorization, Razor views, and dashboard sections.
-
-</details>
-
-## Main workflows
-
-| Workflow | From intent to outcome |
+| Role | Workspace capabilities |
 | --- | --- |
-| Book a field | Find a venue → choose an available 60/120-minute session → review the server-calculated price → confirm free sessions immediately or complete payment within a 30-minute hold. |
-| Manage a venue | Approved owner publishes a field with its price, photograph, and amenities → manages reservations and activities → archives or restores the listing when needed. |
-| Captain a team | Player creates a team → reviews membership requests → manages the roster or transfers captaincy. Each player can belong to one team. |
-| Accept a challenge | Captains exchange a proposal → acceptance rechecks eligibility and availability → a free field confirms immediately; a priced field requires the challenging captain's full sandbox payment. Fieldless acceptance records an agreement without reserving a pitch. |
-| Run a tournament | Owner creates a single-elimination event → captains register teams with frozen rosters → owner generates the draw and schedules matches → finalized results advance winners through to the champion. Only scheduled matches reserve field time. |
-| Confirm a payment | Payer reviews JOD and USD amounts → pays on Stripe TEST Checkout → KICKS verifies signed webhook events and provider/SQL details → the reservation or entry is confirmed. Returning from Checkout alone cannot confirm it. |
+| **Player** | Manage bookings, memberships, registrations, teams, challenges, and permitted conversations. Captains receive the relevant team actions. |
+| **Field owner** | Publish and maintain fields, manage reservations and Open Games, organize tournaments, and edit the owner's own profile. |
+| **Administrator** | Review account applications and ownership documents, oversee platform records, review sandbox payments and feedback, and manage site presentation settings. |
 
-Sessions start on full hours within **13:00–23:00 Amman time (UTC+03:00)**. Player cancellation of confirmed bookings requires at least **three hours** before kickoff; leaving an Open Game requires at least **one hour**.
+Public listings can be browsed without signing in. Registration, approved account status, current role, and resource ownership determine which actions are available.
 
-## Database overview
+## KICKS Assistant
 
-The Phase 8 verified SQL Server schema contains **38 physical tables and 80 foreign keys**: 27 domain tables, three Stripe sandbox tables, six Identity support tables, the retained legacy `meetings` table, and EF migration history. The domain count includes `dbo.users`, which is also the Identity user table.
+A local, context-aware assistant for discovering football opportunities and understanding the website.
 
-| Area | Main relationships |
+- **Situation-based recommendations:** suggests a suitable feature based on the user's goal, explains why it fits, and offers a relevant next action.
+- **Conversation continuity:** keeps relevant goals, city, budget, and preferences available for follow-up requests; public chat history survives navigation and refresh within the tab session.
+- **Grounded website guidance:** uses **35 existing Knowledge Base topics** for feature explanations, comparisons, instructions, and navigation.
+- **Live discovery:** uses existing search and booking services for actual fields, games, teams, and competitions. It does not generate prices or availability from model knowledge.
+- **Arabic and English:** understands conversational requests, supports mixed-language conversations, and keeps message direction separate from interface language.
+- **Backend validation:** structured model outputs are validated before allowlisted services execute. Account reads remain scoped to the authenticated user.
+
+**Configured model:** `qwen3:8b` through Ollama, with `think=false`. A local fallback handles supported requests when the model is unavailable; ambiguous requests can require clarification.
+
+The assistant explains and retrieves information. Booking, payment, joining, approvals, and other state-changing actions remain on their authorized website pages. Model availability and response latency depend on the local Ollama environment.
+
+## Technology
+
+| Layer | Stack |
 | --- | --- |
-| Accounts & venues | Users own fields and ownership documents; fields link to images and amenities. |
-| Reservations | Bookings connect a player, field, and owner; team snapshots preserve historical booking participation. |
-| Teams & participation | Teams connect captains, members, recruitment positions, and membership requests; Open Games connect fields and participants. |
-| Challenges & competitions | Challenges connect teams and proposals; tournaments connect team registrations, roster snapshots, draw entries, matches, and match slots. |
-| Payments & workspace | `gateway_payments` links payers to bookings or tournament entries; `stripe_checkout_attempts` and `stripe_webhook_events` retain processing history. Messages, feedback, and site settings also persist in SQL. |
+| Application | C# · .NET 10 · ASP.NET Core MVC · Razor Views |
+| Persistence | SQL Server · Entity Framework Core 10.0.14 |
+| Identity | ASP.NET Core Identity · Cookie authentication · Role and ownership checks |
+| Frontend | HTML · CSS · JavaScript · Bootstrap · GSAP · Leaflet |
+| Assistant | Ollama · `qwen3:8b` · Structured JSON outputs · Reviewed Knowledge Base |
+| Payments | Stripe Checkout · Stripe.net 53.1.0 · Signed webhooks · Test mode only |
+| Optional sign-in | Google OAuth through the existing account and approval flow |
 
-The [EF context](Data/KicksDbContext.cs) and [migrations](Data/Migrations) are authoritative. The earlier SQL export and browser schema explorer are historical references. Uploaded files live under `App_Data` with SQL metadata; ownership proofs have private, administrator-only access. Database backups and corresponding uploaded files should be preserved together.
+## Getting started
 
-## Testing and quality
+### 1. Prepare your environment
 
-The completed **Phase 8 verification, recorded on 10 November 2026**, reports:
-
-| Verification gate | Recorded result |
-| --- | --- |
-| Acceptance assertions | **1,322 passed · 0 failed · 0 skipped** |
-| Debug and Release builds | Successful, **0 warnings / 0 errors** |
-| SQL/API and isolation checks | 733 SQL/API assertions + 20 isolation guard assertions |
-| Real Microsoft Edge testing | 569 assertions across role workflows, pages, and responsive checks |
-| Stripe TEST regression | Actual hosted Checkout and signed events; 77 SQL/API + 39 Edge assertions, included above |
-| Responsive layout matrix | **1440px · 768px · 390px · 320px** |
-| Preservation | Isolated restored-database tests, original database/file fingerprints, and integrity checks |
-
-Read the [Phase 8 final report](docs/phase8/FINAL-REPORT.md) for the complete counts, executed checks, limitations, and preservation evidence. These are recorded local acceptance results, not production, penetration-test, or accessibility certification.
-
-## Local setup
-
-### 1. Prerequisites
-
-- Windows with the **.NET 10 SDK**; Visual Studio with .NET 10/ASP.NET support is optional.
-- SQL Server reachable as `localhost`, with Windows Authentication and access to a reviewed KICKS database.
-- A checkout of the MVC implementation containing `KicksMvc.csproj`. The completed local branch is `feature/final-testing-ui-polish`; unpublished local work may not yet be available from the remote repository.
-- For optional payments: PowerShell **7+**, a Stripe test-mode account, and the official Stripe CLI available on `PATH`.
-
-Open PowerShell in the directory containing the project file:
+You need the **.NET 10 SDK**, SQL Server, and a compatible KICKS database. The documented local workflow uses Windows Authentication. Ollama is needed for model-backed assistant responses; Stripe and Google credentials are optional integrations.
 
 ```powershell
-dotnet restore
+git clone https://github.com/moazzam9444-wq/MVC_Master.git
+cd MVC_Master
+
+dotnet restore KicksMvc.sln
 dotnet tool restore
 ```
 
-The repository pins `dotnet-ef` **10.0.14** in its root tool manifest.
+**Database setup is a prerequisite.** The repository contains EF mappings and migrations, but a clone alone is not a populated demo. Prepare an authorized database matching the reviewed migration history before starting the application. Normal startup does not create a database, apply migrations, or create accounts.
 
-### 2. Prepare the database
+Read the [database artifact guidance](database/README.md) and [database setup report](docs/backend/DATABASE-SETUP-COMPLETE.md). The historical SQL export and baseline-adoption scripts are reference material, not scripts to rerun against an upgraded database.
 
-**Database preparation is a separate prerequisite.** This checkout was built against an inspected existing schema and its reviewed migration history. It does not include a verified, portable one-command database bootstrap or a demo-account/venue seed workflow. A fresh clone alone is not a populated, runnable demo.
+### 2. Configure the connection and run
 
-Use an authorized local restore matching the current migrations, or review a fresh-database provisioning plan before applying them. Read the [database setup report](docs/backend/DATABASE-SETUP-COMPLETE.md) and [database artifact guidance](database/README.md) first; the [Stripe report](docs/backend/STRIPE-SANDBOX-COMPLETE.md) describes the latest schema additions. The machine-specific baseline-adoption script and historical `KICKS-schema.sql` must not be rerun against an existing upgraded database. Ordinary application startup never creates the database, applies migrations, or creates accounts.
-
-### 3. Configure and run
-
-For the reviewed local database named `Kicks`, set a Windows-authenticated connection in the current terminal. This example contains no password:
+From the project root, store your local connection outside tracked files. Replace the database name if your reviewed database uses another name:
 
 ```powershell
+dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Server=localhost;Database=Kicks;Integrated Security=True;TrustServerCertificate=True"
+
 $env:ASPNETCORE_ENVIRONMENT = 'Development'
-$env:ConnectionStrings__DefaultConnection = 'Server=localhost;Database=Kicks;Integrated Security=True;TrustServerCertificate=True'
-dotnet run --project KicksMvc.csproj --launch-profile KicksMvc
+dotnet run --project KicksMvc.csproj --no-launch-profile --urls http://127.0.0.1:5602
 ```
 
-Open [http://127.0.0.1:5602/index.html](http://127.0.0.1:5602/index.html). Alternatively, open `KicksMvc.sln` in Visual Studio and run the **KicksMvc** profile with the equivalent local configuration. `appsettings.Development.json` is ignored by Git and can hold the local connection setting; keep secrets outside tracked files.
+Open **[http://127.0.0.1:5602/index.html](http://127.0.0.1:5602/index.html)**. You can also open `KicksMvc.sln` in Visual Studio and run the `KicksMvc` profile.
 
-New player and owner registrations require administrator approval. Historical browser demo credentials do not sign in to MVC. An empty field catalogue is expected until an approved owner publishes a venue.
+New player and owner accounts need administrator approval. There are no automatically created default accounts. Demo fixture tooling exists for isolated test databases; it is not a production seed process.
+
+### 3. Enable the AI assistant
+
+Start Ollama and pull the model configured in [appsettings.json](appsettings.json):
+
+```powershell
+ollama pull qwen3:8b
+```
+
+The application uses `http://127.0.0.1:11434/` by default. Keep Ollama running while using model-backed chat. The rest of the website still requires its SQL Server connection independently of Ollama.
 
 <details>
-<summary><strong>Explicit initialization for a newly reviewed local environment</strong></summary>
+<summary><strong>Optional integrations and explicit setup commands</strong></summary>
 
-After schema preparation, the idempotent amenities command adds the six implemented reference choices:
+#### Stripe test payments
 
-```powershell
-dotnet run --project KicksMvc.csproj --launch-profile KicksMvc -- --initialize-field-amenities
-```
-
-If the database has no administrator, the Development-only interactive command provisions the first one, using hidden password input and an explicit confirmation. It refuses to create another when an administrator already exists:
-
-```powershell
-dotnet run --project KicksMvc.csproj --launch-profile KicksMvc -- --provision-admin
-```
-
-See the [authentication report](docs/backend/AUTHENTICATION-COMPLETE.md) before provisioning. These are explicit setup operations, not actions performed by normal startup.
-
-</details>
-
-### 4. Optional Stripe TEST checkout
-
-Paid flows require valid test credentials **and a running webhook listener**. The tracked settings enable sandbox-only processing, set the approved `1.40` conversion, and use `http://127.0.0.1:5602` as the local return origin.
-
-In a separate interactive PowerShell 7+ terminal at the project root, run the existing hidden-input helper to save both test keys to .NET User Secrets:
+The integration accepts **test-mode credentials only**. Run the existing hidden-input helper in an interactive PowerShell 7+ terminal:
 
 ```powershell
 pwsh -File scripts/setup-stripe-test-secrets.ps1
 ```
 
-Build Release, then start the Development listener from that same project directory with the database configuration from step 3 available:
+Then start the local listener from the project root with the database configuration available:
 
 ```powershell
-dotnet build KicksMvc.sln --configuration Release
+dotnet build KicksMvc.csproj --configuration Release
 $env:ASPNETCORE_ENVIRONMENT = 'Development'
 dotnet bin/Release/net10.0/KicksMvc.dll --stripe-local-listener
 ```
 
-Keep this terminal open. Wait for **READY**, then start or restart the MVC application in another terminal using step 3. The wrapper runs the official Stripe CLI, stores its signing secret in User Secrets, and forwards events to `http://127.0.0.1:5602/payments/stripe/webhook`. The normal listener expects Windows-authenticated `localhost/Kicks`. Without verified webhook delivery, returning from Checkout leaves payment unconfirmed.
+Keep the listener running and wait for `READY` before starting or restarting the website. The default checkout return origin and webhook forwarding target use port `5602`. The listener expects the documented Windows-authenticated local database configuration. See the [Stripe sandbox guide](docs/backend/STRIPE-SANDBOX-COMPLETE.md) for details.
 
-Follow the [Stripe sandbox report](docs/backend/STRIPE-SANDBOX-COMPLETE.md) for the full listener and verification behavior. Never paste API keys or webhook secrets into source, commands, screenshots, or issue reports.
+#### Google sign-in
 
-### Verification without database changes
+Configure `Authentication:Google:ClientId` and `Authentication:Google:ClientSecret` through .NET User Secrets or environment configuration. The provider is enabled only when both values are present. Existing account, role, and approval rules still apply.
 
-The model inspection command does not open a database connection:
+#### First administrator and amenities
+
+After database preparation, these explicit Development setup commands are available:
+
+```powershell
+dotnet run --project KicksMvc.csproj --launch-profile KicksMvc -- --initialize-field-amenities
+dotnet run --project KicksMvc.csproj --launch-profile KicksMvc -- --provision-admin
+```
+
+Administrator provisioning is interactive and refuses to create another first administrator when one already exists. Review the [authentication guide](docs/backend/AUTHENTICATION-COMPLETE.md) before using it.
+
+</details>
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Browser[Browser and Razor UI] --> MVC[MVC controllers]
+    MVC --> Auth[Identity and authorization]
+    MVC --> Domain[Domain services]
+    MVC --> Assistant[Assistant orchestration]
+    KB[Reviewed Knowledge Base] --> Assistant
+    Assistant <--> Ollama[Local Ollama]
+    Assistant --> Domain
+    Domain --> SQL[(SQL Server)]
+    Domain --> Stripe[Stripe TEST Checkout]
+    Stripe --> Webhook[Signed webhook]
+    Webhook --> Domain
+```
+
+Controllers handle routes and authorization. Services enforce booking, membership, competition, and payment rules. EF Core owns the current data model; the assistant uses validated service calls rather than arbitrary SQL or model-generated records.
+
+<details>
+<summary><strong>Repository map</strong></summary>
+
+```text
+MVC_Master/
+├── Controllers/       MVC pages, APIs, authentication, and role boundaries
+├── Services/          Bookings, fields, teams, competitions, payments, assistant
+├── Knowledge/         Bilingual assistant topics and structured planning prompts
+├── Models/            Domain and Identity entities
+├── ViewModels/        Validated inputs and presentation models
+├── Data/              EF Core context, mappings, and migrations
+├── Views/             Razor pages and shared components
+├── wwwroot/           Styles, scripts, images, fonts, and vendor assets
+├── tests/             Integration, assistant, and browser checks
+├── scripts/           Explicit setup and verification helpers
+└── docs/              Setup notes, design reports, and verification evidence
+```
+
+</details>
+
+## Quality
+
+The repository includes SQL/API integration checks, browser workflows, authorization and privacy checks, assistant evaluations, and focused conversation regressions. Historical full-suite results and current focused checks have different scopes; the reports should be read with their recorded dates and limitations.
+
+| Area | Reference |
+| --- | --- |
+| Booking, account, and role workflows | [Phase 8 verification](docs/phase8/FINAL-REPORT.md) |
+| Premium interface and responsive refinement | [Design report](docs/phase8-2/FINAL-REPORT.md) · [Recorded test results](docs/phase8-2/TEST-RESULTS.md) |
+| Assistant goal and preference continuity | [Recommendation checks](tests/Auth.Integration/AssistantRecommendationTests.cs) |
+| Assistant topic coverage and synthesis | [Guidance checks](tests/Auth.Integration/AssistantGuidanceTests.cs) |
+| Assistant safety boundaries | [Safety checks](tests/Auth.Integration/AssistantSafetyTests.cs) |
+
+A model inspection can run without opening a database connection:
 
 ```powershell
 dotnet run --project KicksMvc.csproj --no-launch-profile -- --verify-model
 ```
 
-Mutating integration/browser suites require `KICKS_TEST_CONNECTION` targeting a separately restored local database named `Kicks_BookingTest_<yyyyMMdd>_<8 lowercase hexadecimal characters>`. They reject the original `Kicks` database; browser suites also require their isolated application URL. Follow the [Phase 8 report](docs/phase8/FINAL-REPORT.md) and suite-specific backend reports before running them.
+Mutating test suites require an explicitly configured, separately restored test database through `KICKS_TEST_CONNECTION`. Their isolation guard rejects the original `Kicks` database. Review the [test database guard](tests/Auth.Integration/TestDatabase.cs) before running fixtures or integration suites.
 
-## Security and payment boundaries
+## Operational boundaries
 
-- **Stripe integration uses TEST MODE ONLY. No real money is processed.** Live credentials are rejected by the implemented sandbox checks.
-- **JOD is the original pricing currency.** Sandbox checkout uses the approved fixed conversion **1 JOD = 1.40 USD**; this is a test policy, not a market exchange-rate feed.
-- **Payment confirmation requires verified Stripe webhooks.** Browser redirects and displayed success messages cannot authorize fulfillment.
-- **Automatic refunds and real payouts are not implemented.** Paid cancellations and withdrawals retain payment history and flag manual financial review. That review queue does not execute a refund or settlement.
-- Identity approval, current roles, active status, ownership checks, private document access, and server validation protect the implemented workflows. These controls do not imply production security certification.
+- **Scheduling:** one- or two-hour sessions start on full hours, from 13:00 and ending by 23:00, in Amman time (UTC+03:00). Availability is rechecked through the booking workflow.
+- **Payments:** Stripe is sandbox-only. JOD is the original pricing currency; test checkout uses the configured fixed conversion of **1 JOD = 1.40 USD**. A verified webhook, not a browser redirect, confirms payment.
+- **Financial review:** automatic refunds and real payouts are not implemented. A review flag does not execute a refund or settlement.
+- **Accounts:** owner profile editing is implemented. Self-service password recovery and password changes are not currently available.
+- **Private files:** credentials, local configuration, database backups, and `App_Data` uploads are excluded from Git. Preserve database backups and their associated uploads together.
 
-## Roadmap — Planned / Not Yet Implemented
+## Documentation
 
-- Email notifications and email verification.
-- Password reset, account recovery, and self-service profile editing.
-- Real-time notifications and message delivery updates.
-- Interactive booking calendar.
-- Tournament group stages.
+[Database](database/README.md) · [Authentication](docs/backend/AUTHENTICATION-COMPLETE.md) · [Bookings](docs/backend/BOOKING-COMPLETE.md) · [Teams](docs/backend/TEAMS-COMPLETE.md) · [Open Games and Challenges](docs/backend/OPEN-GAMES-CHALLENGES-COMPLETE.md) · [Tournaments](docs/backend/TOURNAMENTS-COMPLETE.md) · [Payments](docs/backend/STRIPE-SANDBOX-COMPLETE.md)
 
-## Author and repository
+[Design system](DESIGN.md) · [Route inventory](docs/phase8/ROUTE-INVENTORY.md) · [Screenshot provenance](docs/screenshots/README.md)
 
-Created by **moazzam9444**, as recorded in the repository's commit history.
+---
 
-[GitHub repository](https://github.com/moazzam9444-wq/MVC_Master) · [Phase 8 final report](docs/phase8/FINAL-REPORT.md) · [Phase 8.1 refinement report](docs/phase8-1/FINAL-REPORT.md) · [Route inventory](docs/phase8/ROUTE-INVENTORY.md)
+<div align="center">
 
-## Phase8.2 premium redesign
+**KICKS · Book. Play. Connect.**
 
-See the [complete design report](docs/phase8-2/FINAL-REPORT.md), [exact verification results](docs/phase8-2/TEST-RESULTS.md), [screenshot comparisons](docs/phase8-2/SCREENSHOTS.md) and [design system](DESIGN.md).
+Built by [moazzam9444](https://github.com/moazzam9444-wq) · [Explore the repository](https://github.com/moazzam9444-wq/MVC_Master)
+
+</div>
