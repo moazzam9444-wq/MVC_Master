@@ -1,0 +1,81 @@
+/* Integration only: the visual source remains assets/opendesign-football/css/styles.css. */
+[hidden]{display:none!important}
+.primary-nav{gap:clamp(10px,1.35vw,24px)}
+.primary-nav .navbar-account{margin-left:0}
+.primary-nav .avatar-button{background:#0b1a2c;color:#f4f7f2;border-color:#ffffff29}
+.primary-nav .account-login{white-space:nowrap}
+.primary-nav .theme-toggle{display:inline-flex;align-items:center;gap:5px;border:1px solid #ffffff29;border-radius:2px;padding:9px;background:#0b1a2c;color:#f4f7f2;font:700 10px var(--font-body);white-space:nowrap;cursor:pointer}
+.primary-nav .account-login{background:transparent;border:1px solid #ffffff29;border-radius:2px;color:#f4f7f2}
+.primary-nav .btn-nav{white-space:nowrap}
+.primary-nav a.btn-nav{color:var(--navy)}
+#mobileAccount button{display:block;width:100%;padding:16px 0;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--paper);font:600 26px var(--font-display);text-align:left;text-transform:uppercase;cursor:pointer}
+.opendesign-home .avatar-button,.opendesign-home .avatar-menu :is(a,button){font-family:var(--font-body)}
+html[data-theme="dark"] .opendesign-home :is(.venues,.people,.kicks-faq){background:#0b1a2c;color:#f4f7f2;--ink:#f4f7f2;--muted-dark:#aab9bd;--line-dark:#ffffff29}
+html[data-theme="dark"] .opendesign-home :is(.venues .kicker,.people .kicker,.game-date span,.game-spots){color:#b6ff48}
+html[data-theme="dark"] .opendesign-home .venues .demo-note{color:#aab9bd}
+.primary-nav .avatar-menu{background:#0b1a2c;color:#f4f7f2;border-color:#ffffff29}
+.primary-nav .avatar-menu :is(a,button,strong){color:#f4f7f2}
+.primary-nav .avatar-menu :is(a,button):hover{background:#152938;color:#b6ff48}
+.home-search-results{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:24px}
+.empty-fields-copy{grid-column:1/-1;padding:48px;border:1px solid var(--line-dark)}
+.empty-fields-copy h3{font:700 clamp(32px,4vw,56px)/1 var(--font-display);margin:20px 0}
+.empty-fields-copy .text-link{margin-top:24px}
+.home-empty{padding:24px 0}
+.tour-caption .fl-cup-row{display:flex;width:100%;justify-content:space-between;align-items:center;gap:20px}
+.tour-caption .fl-cup-row p{font-size:12px}
+.tour-caption .home-empty{margin:0}
+.venue--sm .venue-tag{font-size:10px}
+.game-date span{max-width:9ch}
+.game-info p+p{margin-top:5px}
+.venues .kicker,.people .kicker,.game-date span,.game-spots{color:#107348}
+.venues .demo-note{color:#52635d}
+.kicks-faq{background:var(--paper);color:var(--ink);padding:90px var(--gutter)}
+.faq-layout{max-width:var(--max);margin:auto;display:grid;grid-template-columns:1fr 1.2fr;gap:60px}
+.faq-intro h2{font:700 clamp(40px,5vw,70px)/1 var(--font-display);text-transform:uppercase;margin:20px 0}
+.faq-intro p{max-width:40ch}
+.faq-list details{border-bottom:1px solid var(--line-dark);padding:22px 0}
+.faq-list summary{cursor:pointer;display:flex;justify-content:space-between;gap:15px;font-weight:700}
+.faq-list details p{padding-top:18px;line-height:1.7}
+@media(max-width:1100px){.primary-nav{gap:12px}.primary-nav a:not(.btn){font-size:11px}.brand-sub{display:none}}
+@media(max-width:650px){.faq-layout{grid-template-columns:1fr;gap:24px}.kicks-faq{padding-block:60px}.empty-fields-copy{padding:25px}.home-search-results{align-items:start;font-size:12px}}
+
+/* Homepage hierarchy and readable surface states. */
+.opendesign-home .hero{min-height:calc(100svh - 80px);padding-top:64px}
+.opendesign-home .hero-eyebrow,.opendesign-home .hero-cities{font-size:12px;letter-spacing:.12em}
+.opendesign-home .hero-title{line-height:.86;letter-spacing:-.025em;text-wrap:balance}
+.opendesign-home .hero-sub{max-width:36ch;color:#e0e8e2}
+.opendesign-home .search label{font-size:12px;letter-spacing:.04em;line-height:1.4}
+.opendesign-home .search :is(input,select){font-size:15px;min-height:44px}
+.opendesign-home .home-empty{font:400 15px/1.7 var(--font-body);letter-spacing:0;text-transform:none;color:#465d50}
+.opendesign-home .tour-caption .home-empty{padding:20px 24px;background:#f5faf6;color:#183b29;border-radius:8px;max-width:46ch}
+.opendesign-home .game-row{transition:background .18s,border-color .18s}
+.opendesign-home .venue{transition:box-shadow .22s,border-color .22s}
+.opendesign-home .closing .kicker{color:#062b20;font-size:12px}
+.opendesign-home .closing-note{color:#f4f7f2;font-size:12px;letter-spacing:.08em}
+.opendesign-home .btn{min-height:48px;font-size:13px;transition:background .18s,color .18s,box-shadow .18s}
+.opendesign-home :is(.venue-link,.venue-meta,.game-info p,.game-spots){font-size:13px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .opendesign-home .venue:hover{box-shadow:0 12px 32px #07111f14;border-color:#688374}
+ .opendesign-home .venue-media img{transition:transform .45s cubic-bezier(.22,1,.36,1)}
+ .opendesign-home .venue:hover .venue-media img{transform:scale(1.025)}
+}
+@media(max-width:767px){
+ .opendesign-home .hero{min-height:calc(100svh - 72px);padding-top:48px}
+ .opendesign-home .hero-title{font-size:clamp(72px,18vw,126px)}
+ .opendesign-home .hero-row{gap:24px}
+ .opendesign-home .hero-actions{gap:12px}
+ .opendesign-home .hero-actions .btn{flex:1}
+ .opendesign-home .tour-caption{inset:auto 16px 16px}
+ .opendesign-home .tour-caption .home-empty{padding:16px;font-size:14px}
+}
+html[data-theme=dark] .opendesign-home .home-empty{color:#c0d0c7}
+html[data-theme=dark] .opendesign-home .tour-caption .home-empty{background:#101d29;color:#f2f5ef}
+@media(prefers-reduced-motion:reduce){.opendesign-home *{animation:none!important;scroll-behavior:auto!important}}
+.opendesign-home .home-loading{min-height:120px;display:flex;align-items:center}
+.opendesign-home .home-noscript{padding-block:16px;font-size:15px;color:#f4f7f2}.opendesign-home .home-noscript a{color:#b6ff48;text-decoration:underline}
+
+.opendesign-home .site-footer .footer-col :is(a,p){font-size:13px;line-height:1.8}
+.opendesign-home .site-footer :is(.footer-tagline,.footer-bottom){font-size:12px;line-height:1.7}
+.opendesign-home .site-footer .footer-col h3{font-size:12px;letter-spacing:.08em}
+
+@media(max-width:420px){.opendesign-home .search{grid-template-columns:minmax(0,1fr)}.opendesign-home .search-field{border-right:0;border-bottom:1px solid #ffffff24;padding-block:14px}.opendesign-home .search-submit{min-height:56px;width:100%}}

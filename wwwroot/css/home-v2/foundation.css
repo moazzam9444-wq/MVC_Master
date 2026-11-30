@@ -1,0 +1,54 @@
+/* Homepage-only foundation. Shared application styles remain untouched. */
+@font-face { font-family:Manrope; src:url('/assets/opendesign-football/assets/fonts/manrope-latin.woff2') format('woff2'); font-weight:200 800; font-display:swap; }
+html { text-size-adjust:100%; scroll-behavior:smooth; }
+body.kx-home { margin:0; font-family:Manrope,sans-serif; -webkit-font-smoothing:antialiased; overflow-x:clip;
+ --premium-page:#f4f6f8; --premium-surface:#fff; --premium-text:#12222b; --premium-muted:#55676c; --premium-night:#07111f; --premium-lime:#b6ff48;
+ --premium-body:Manrope,sans-serif; --premium-display:HomeDisplay,sans-serif;
+ --font-body:Manrope,sans-serif; --font-display:HomeDisplay,sans-serif; --font-primary:Manrope,sans-serif; --font-heading:HomeDisplay,sans-serif;
+ --paper:#f2f5ef; --ink:#12222b; --navy:#07111f; --green:#b6ff48; --line:#ffffff29; --line-dark:#dce3e7; --muted-dark:#55676c; --gutter:48px; --max:1320px; --kx-accent:#245e3a;
+ --theme-card:#fff; --theme-text:#12222b; --theme-line:#647480;
+ font-size:16px; line-height:1.6;
+}
+html[data-theme=dark] body.kx-home { --premium-page:#0a131e; --premium-surface:#101d29; --premium-text:#f2f5ef; --premium-muted:#b1c1ca; --ink:#f2f5ef; --line-dark:#2a3e4a; --muted-dark:#b1c1ca; --kx-accent:#b6ff48; --theme-card:#101d29; --theme-text:#f2f5ef; }
+.kx-home :is(h1,h2,h3,p,figure,ul) { margin:0; }
+.kx-home :is(img,svg) { max-inline-size:100%; display:block; }
+.kx-home img { block-size:auto; }
+.kx-home a { color:inherit; }
+.kx-home :is(button,input,select,textarea) { font:inherit; color:inherit; }
+.kx-home :is(a,button) { -webkit-tap-highlight-color:transparent; }
+.kx-home button { cursor:pointer; }
+.kx-home .btn { cursor:pointer; transition:transform .2s,background .2s; }
+.kx-home .btn svg { flex-shrink:0; }
+.kx-home .hero { position:relative; overflow:hidden; }
+.kx-home :is(.hero-media,.hero-shade) { position:absolute; inset:0; }
+.kx-home .hero-media { z-index:0; }
+.kx-home .hero-media img { inline-size:100%; block-size:100%; object-fit:cover; object-position:center 42%; }
+.kx-home .hero-shade { z-index:1; }
+.kx-home .hero-inner { position:relative; z-index:3; }
+.kx-home .hero-title { color:#f2f5ef; text-transform:uppercase; font-family:var(--home-display); font-weight:800; }
+.kx-home .hero-line { display:block; }
+.kx-home .hero-cities { color:#c9d9e1; }
+.kx-home .hero-sub { color:#f2f5ef; }
+.kx-home .search { display:grid; position:relative; align-items:stretch; gap:0; border:1px solid #647480; }
+.kx-home .search-field { display:flex; align-items:center; gap:14px; min-inline-size:0; border-inline-end:1px solid #647480; }
+.kx-home .search-field>svg { flex:0 0 20px; }
+.kx-home .search-field-body { min-inline-size:0; inline-size:100%; display:grid; gap:3px; }
+.kx-home .search label { font:650 12px/1.5 var(--home-body); }
+.kx-home .search :is(input,select) { inline-size:100%; min-inline-size:0; padding:0; border:0; border-radius:0; background:transparent; font-size:16px; }
+.kx-home .search select { appearance:none; padding-inline-end:20px; }
+.kx-home .select-wrap { display:flex; align-items:center; position:relative; min-inline-size:0; }
+.kx-home .select-wrap svg { position:absolute; inset-inline-end:0; pointer-events:none; }
+.kx-home .search input[type=date]::-webkit-calendar-picker-indicator { cursor:pointer; }
+.kx-home .search-submit { cursor:pointer; }
+.kx-home .home-search-results { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; margin-block:24px; }
+.kx-home .avatar-button { font-family:var(--home-body); min-block-size:44px; }
+.kx-home .navbar-account { margin:0; }
+.kx-home .avatar-menu { font-family:var(--home-body); }
+.kx-home .avatar-menu small { font-size:12px; color:#c9d9e1; }
+.kx-home .avatar-menu :is(a,button):hover { background:#233441; }
+.kx-home main>section { scroll-margin-top:100px; }
+.kx-home .site-footer .footer-bottom { padding-block-start:24px; border-block-start:1px solid #647480; }
+.kx-home .home-noscript { padding-block:24px; }
+.kx-home .p81-error-summary { padding:16px; border:2px solid currentColor; border-radius:12px; color:var(--home-text); background:var(--home-surface); }
+.kx-home .p81-error-summary a { min-block-size:44px; display:inline-flex; align-items:center; }
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }

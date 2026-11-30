@@ -16,9 +16,7 @@ async function render() {
   const parameters = new URLSearchParams({Search:search.value.trim(),Sort:sort.value === 'recommended' ? 'newest' : sort.value,Page:page});
   for (const [name,key] of [['location','City'],['type','Format'],['min','Min'],['max','Max'],['rating','Rating']]) if(applied[name]) parameters.set(key,applied[name]);
   try {
-    const response=await fetch('/api/fields?'+parameters,{cache:'no-store'});
-    if(!response.ok) throw Error('Check your search and price range, then try again.');
-    const result=await response.json(); if(version!==requestVersion)return;
+    const result=await (window.KicksNearbyCatalogue?window.KicksNearbyCatalogue.load('fields','/api/fields?'+parameters):fetch('/api/fields?'+parameters,{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Search unavailable');return r.json();})); if(version!==requestVersion)return;
     fields=result.items.map(f=>({...f,amenities:f.amenities.map(a=>a.name).join(', ')}));total=result.total;page=result.page;
   } catch(error) { if(version!==requestVersion)return;grid.replaceChildren();document.querySelector('#resultsCount').textContent=error.message;return; }
 
@@ -47,18 +45,18 @@ async function render() {
     const featured = visibleFields.indexOf(field) === 0;
     const fieldHref = 'field-details.html?id=' + encodeURIComponent(field.id);
     fieldCards += `
-      <article class="kx-venue catalog-card${featured ? ' is-featured' : ''}">
+      <article class="kx-venue catalog-card field-catalog-card">
         <a class="kx-venue-image catalog-image" href="${fieldHref}" aria-label="Explore ${KicksStore.escape(field.name)}">
-          <img src="${KicksAuth.fieldImage(field)}" alt="Football pitch at ${KicksStore.escape(field.name)}" loading="${featured ? 'eager' : 'lazy'}" decoding="async">
+          <img src="${KicksAuth.fieldImage(field)}" alt="Football pitch at ${KicksStore.escape(field.name)}" loading="lazy" decoding="async">
           <span class="kx-venue-format">${KicksStore.escape(field.type)}</span>
-          <span class="kx-venue-image-caption">${featured ? 'THE GROUND / IN FOCUS' : 'EXPLORE THE VENUE'} <span aria-hidden="true">&#8599;</span></span>
         </a>
         <div class="kx-venue-body catalog-body">
-          <div class="kx-venue-topline"><span class="kx-badge ${availabilityClass ? 'kx-badge--muted' : 'kx-badge--positive'}"><i class="kx-badge-dot" aria-hidden="true"></i>${availability}</span>${field.rating != null && Number.isFinite(Number(field.rating)) ? '<span class="kx-venue-rating"><span aria-hidden="true">&#9733;</span> ' + Number(field.rating).toFixed(1) + '</span>' : ''}</div>
-          <div class="kx-venue-title"><p class="kx-venue-city">${KicksStore.escape(field.city)}</p><h3><a href="${fieldHref}">${KicksStore.escape(field.name)}</a></h3><p class="kx-venue-location catalog-location">${KicksStore.escape(field.area)}, ${KicksStore.escape(field.city)}</p>${window.KicksNearby?.badge("fields",field.id) || ''}</div>
-          ${featured && field.description ? '<p class="kx-venue-intro">' + KicksStore.escape(field.description) + '</p>' : ''}
+          <div class="field-card-heading"><h3><a href="${fieldHref}">${KicksStore.escape(field.name)}</a></h3>${field.rating != null && Number.isFinite(Number(field.rating)) ? '<span class="kx-venue-rating"><span aria-hidden="true">&#9733;</span> ' + Number(field.rating).toFixed(1) + '<span class="kx-sr-only"> out of 5</span></span>' : ''}</div>
+          <p class="kx-venue-location catalog-location">${KicksStore.escape([field.area,field.city].filter(Boolean).join(', '))}</p>
+          ${window.KicksNearbyCatalogue?.badge(field.id) || ''}
+          ${availability!=='Published field'?'<span class="kx-badge kx-badge--positive">'+availability+'</span>':''}
           <div class="kx-venue-amenities amenities">${presentationAmenities.map(item => '<span>' + KicksStore.escape(item) + '</span>').join('') || '<span>Facilities not listed</span>'}</div>
-          <footer class="kx-venue-footer"><p><strong>${field.price}</strong><span><b>JOD</b> / hour</span></p><a class="kx-btn kx-btn--ink view-field" href="${fieldHref}" aria-label="Explore venue: ${KicksStore.escape(field.name)}">Explore venue <span aria-hidden="true">&#8599;</span></a></footer>
+          <footer class="kx-venue-footer"><p><strong>${KicksStore.escape(field.price)}</strong><span><b>JOD</b> / hour</span></p><a class="kx-btn kx-btn--ink view-field" href="${fieldHref}" aria-label="Explore venue: ${KicksStore.escape(field.name)}">View pitch <span aria-hidden="true">&#8599;</span></a></footer>
         </div>
       </article>`;
   }
@@ -175,3 +173,4 @@ render();
 window.addEventListener("kicks-nearby-change", () => { page = 1; render(); });
 
 fetch('/api/field-cities',{cache:'no-store'}).then(r=>r.json()).then(cities=>{const select=document.getElementById('location');for(const city of cities)if(![...select.options].some(o=>o.value===city))select.add(new Option(city,city));}).catch(()=>{});
+

@@ -1,0 +1,14 @@
+@model LoginViewModel
+@inject Microsoft.AspNetCore.Authentication.IAuthenticationSchemeProvider Schemes
+@{ var available = await Schemes.GetSchemeAsync("Google") is not null; }
+<form id="googleStart" class="google-start" method="post" action="/auth/google">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="returnTo" value="@Model.ReturnTo">
+    <input type="hidden" name="role" value="@(Model is RegisterViewModel register ? register.Role : "player")">
+    <button type="submit" class="google-sign-in" disabled="@(!available)" aria-describedby="googleAvailability">
+        <span class="google-symbol" aria-hidden="true">G</span> Continue with Google
+    </button>
+    @if (!available) { <p id="googleAvailability" class="google-help">Google sign-in is being configured. You can use email and password below.</p> }
+    @if (Context.Request.Query["googleError"] == "1") { <p class="google-help" role="alert">Google sign-in could not be completed. Please try again.</p> }
+</form>
+<div class="google-divider"><span>or use your email</span></div>

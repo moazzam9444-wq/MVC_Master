@@ -57,8 +57,9 @@
 <link rel="stylesheet" href="../../css/kicks-secondary.css?v=phase81-1">
 <script src="../../js/secondary-presentation.js?v=phase81-1" defer></script>
 <link rel="stylesheet" href="../../css/table-pagination.css?v=1"><script src="../../js/table-pagination.js?v=1" defer></script><link rel="stylesheet" href="/css/server-tournaments.css?v=phase6-1"><script src="/js/server-tournaments.js?v=phase6-1" defer></script>@await Html.PartialAsync("_Phase8Head")
-</head>
-  <body class="kx-page kx-secondary">
+@await Html.PartialAsync("_PublicPageIdentity")
+<link rel="stylesheet" href="/css/tournament-details-v2.css?v=2"><script src="/js/tournament-details-layout.js?v=1" defer></script></head>
+  <body class="kicks-public-page kx-page kx-secondary">
     <a class="skip-link" href="#mainContent">Skip to content</a>
     <nav class="navbar navbar-expand-xl" aria-label="Main navigation">
       <div class="container">
@@ -88,38 +89,7 @@
       </div>
     </nav>
     <main id="mainContent">@await Html.PartialAsync("_Tournaments", "details")</main>
-    <footer class="kicks-footer" aria-label="KICKS footer">
-  <div class="kf-inner">
-    <div class="kf-grid">
-      <div class="kf-intro">
-        <a class="kf-brand" href="../../index.html">KICKS</a>
-        <p>Your place to book football fields, join open games, and compete in tournaments.</p>
-      </div>
-      <div>
-        <h2>Explore</h2>
-        <nav aria-label="Footer explore">
-          <a href="../../index.html">Home</a>
-          <a href="../../Pages/Fields/fields.html">Fields</a>
-          <a href="../../Pages/OpenGames/open-games.html">Open Games</a>
-          <a href="../../Pages/Tournaments/tournaments.html">Tournaments</a><a href="../Teams/teams.html">Teams</a>
-        <a href="../Challenges/challenges.html">Challenge Me</a></nav>
-      </div>
-      <div>
-        <h2>Company</h2>
-        <nav aria-label="Footer company">
-          <a href="../../Pages/Contact/contact.html">Contact Us</a>
-          <a href="../../Pages/About/about.html">About</a>
-          <a href="../../index.html#faq">FAQ</a>
-        </nav>
-      </div>
-      <div class="kf-contact">
-        <h2>Get in Touch</h2>
-        <p class="kf-location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Jordan</p>
-      </div>
-    </div>
-    <div class="kf-bottom"><p>© 2026 KICKS. All rights reserved.</p></div>
-  </div>
-</footer>
+    @await Html.PartialAsync("_PublicFooter")
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../../js/site-polish.js?v=phase82-1" defer></script>
 <script src="../../js/jordan-places.js?v=1" defer></script>
@@ -128,3 +98,5 @@
 
 </body>
 </html>
+
+

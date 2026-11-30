@@ -12,7 +12,7 @@
         {
             <tr data-account-id="@account.Id"><td><strong class="table-primary">@account.Name</strong><small class="table-secondary">@account.Email</small>
                 @if (account.ReviewedAt is not null) { <small class="table-secondary">Reviewed @account.ReviewedAt.Value.ToOffset(TimeSpan.FromHours(3)).ToString("dd MMM yyyy HH:mm") Amman by #@account.ReviewedBy</small> }
-            </td><td>@(account.Role ?? "Unassigned")<br /><small>Requested: @account.RequestedRole</small></td><td>@account.Status</td><td class="account-review-cell"><div class="account-review-controls">
+            </td><td>@(account.Role ?? "Unassigned")<br /><small>Requested: @account.RequestedRole</small></td><td>@await Html.PartialAsync("_DashboardStatus", account.Status)</td><td class="account-review-cell"><div class="account-review-controls">
                 @foreach (var document in account.Documents)
                 { <p><a class="dash-btn secondary" href="/Pages/Auth/accounts/documents/@document.Id" download>Download @document.FileName</a></p> }
                 @if (account.Status == "Pending")

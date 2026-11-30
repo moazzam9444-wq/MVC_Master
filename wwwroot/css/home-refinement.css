@@ -1,0 +1,236 @@
+/* Homepage presentation, using the dashboard palette and control geometry. */
+body.kx-home-polish {
+  --home-night: #07111f;
+  --home-lime: #b6ff48;
+  --home-paper: #f4f6f8;
+  --home-surface: #fff;
+  --home-text: #12222b;
+  --home-muted: #55676c;
+  --home-line: #dce3e7;
+  background: var(--home-paper);
+  color: var(--home-text);
+}
+html[data-theme=dark] body.kx-home-polish {
+  --home-paper: #0a131e;
+  --home-surface: #101d29;
+  --home-text: #f2f5ef;
+  --home-muted: #aabcc5;
+  --home-line: #304250;
+}
+body.kx-home-polish a { text-decoration: none; }
+body.kx-home-polish :is(a, button):focus-visible { outline: 3px solid #438521; outline-offset: 4px; }
+body.kx-home-polish :is(.shell, .container) { width: min(1248px, calc(100% - 64px)); }
+body.kx-home-polish .premium-links .nav-link::after { display: none; }
+body.kx-home-polish .premium-links .nav-link.active { background: var(--home-paper); border-radius: 8px; }
+body.kx-home-polish :is(.venues, .people, .ed-teams, .tournaments, .kicks-faq, .flow) {
+  padding-block: 72px;
+  background: var(--home-paper);
+  color: var(--home-text);
+}
+body.kx-home-polish :is(.section-title, .ed-teams h2, .kicks-faq h2) {
+  font: 700 clamp(36px, 4vw, 54px)/1.05 var(--premium-display);
+  letter-spacing: -.02em;
+  text-transform: none;
+  color: inherit;
+  margin-block: 0 16px;
+}
+body.kx-home-polish :is(.section-copy, .section-aside p, .ed-teams-heading p) {
+  font-size: 16px; line-height: 1.65; color: var(--home-muted); max-width: 52ch;
+}
+body.kx-home-polish .section-head { border: 0; padding: 0; gap: 24px; margin-block-end: 28px; }
+body.kx-home-polish .section-aside { max-width: 420px; }
+body.kx-home-polish :is(.btn, .text-link, .play-link, .footer-toplink, .ed-club > a, .home-empty > a, .empty-fields-copy > a) {
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  min-height: 46px; padding: 11px 18px; border: 1px solid var(--home-night);
+  border-radius: 8px; background: var(--home-night); color: #fff;
+  font: 650 14px/1.5 var(--premium-body); letter-spacing: 0; text-transform: none;
+  text-decoration: none; box-shadow: none;
+  transition: background .18s ease, transform .18s ease;
+}
+body.kx-home-polish :is(.btn, .text-link, .play-link, .ed-club > a):hover { background: #1b2c40; color: #fff; transform: translateY(-2px); }
+body.kx-home-polish .closing .btn--green,
+body.kx-home-polish .closing .btn--dark { background: var(--home-lime); color: var(--home-night); border-color: var(--home-lime); }
+body.kx-home-polish .closing .btn--ghost{ color: #f2f5ef; background: transparent; border-color: #ffffff60; }
+body.kx-home-polish #fields #home-fields-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+body.kx-home-polish #fields .pitch-editorial { border-radius: 12px; border-color: var(--home-line); background: var(--home-surface); color: var(--home-text); }
+body.kx-home-polish #fields .pitch-editorial .venue-media { height: 180px; aspect-ratio: auto; }
+body.kx-home-polish #fields .pitch-copy { display: flex; flex-direction: column; gap: 24px; padding: 22px; }
+body.kx-home-polish #fields .pitch-editorial h3 { font-size: 28px; margin-block: 8px; }
+body.kx-home-polish #fields .pitch-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-block-start: auto; border: 0; padding: 0; }
+body.kx-home-polish #fields .venue-desc { display: none; }
+body.kx-home-polish #fields .venue-link { display: inline-flex; align-items: center; gap: 8px; background: var(--home-night); color: white; border: 0; border-radius: 8px; padding: 10px 12px; min-height: 44px; font-size: 13px; }
+body.kx-home-polish #fields .venue-link::after { display: none; }
+body.kx-home-polish .venues-foot { border: 0; padding: 0; margin-block-start: 24px; justify-content: flex-end; }
+body.kx-home-polish #how { min-height: 0; }
+body.kx-home-polish #how .kickoff-heading { position: static; margin-block-end: 28px; }
+body.kx-home-polish #how .kickoff-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; padding: 0; }
+body.kx-home-polish #how .kickoff-card { position: static; min-height: 0; height: auto; padding: 0; margin: 0; }
+body.kx-home-polish #how .kickoff-surface { display: block; min-height: 0; height: 100%; background: var(--home-surface); color: var(--home-text); border: 1px solid var(--home-line); border-radius: 12px; box-shadow: none; }
+body.kx-home-polish #how .kickoff-copy { padding: 28px; }
+body.kx-home-polish #how .kickoff-number { display: inline-block; margin-block-end: 24px; color: var(--home-muted); font-size: 14px; }
+body.kx-home-polish #how .kickoff-title { font-size: 30px; color: var(--home-text); text-transform: none; margin-block: 0 12px; }
+body.kx-home-polish #how .kickoff-copy p { color: var(--home-muted); font-size: 15px; line-height: 1.7; }
+body.kx-home-polish .people-grid { display: block; }
+body.kx-home-polish .people-content { padding: 0; max-width: none; }
+body.kx-home-polish #home-open-games-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-block: 28px; }
+body.kx-home-polish .game-row { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; padding: 24px; background: var(--home-surface); color: var(--home-text); border: 1px solid var(--home-line); border-radius: 12px; height: 100%; }
+body.kx-home-polish .game-row .game-date { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 12px; border: 0; padding: 0; color: var(--home-muted); }
+body.kx-home-polish .game-row .game-info { padding: 0; }
+body.kx-home-polish .game-row h3 { font: 700 28px/1.15 var(--premium-display); color: var(--home-text); }
+body.kx-home-polish .game-row p { color: var(--home-muted); font-size: 14px; line-height: 1.65; }
+body.kx-home-polish .game-row .game-spots { color: var(--home-text); background: var(--home-paper); border: 0; padding: 8px 12px; border-radius: 6px; margin-block-start: auto; }
+body.kx-home-polish .game-row .game-arrow { display: grid; place-items: center; width: 44px; height: 44px; background: var(--home-night); color: #fff; border: 0; border-radius: 8px; align-self: flex-end; }
+body.kx-home-polish .ed-teams-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; border: 0; margin-block-end: 28px; }
+body.kx-home-polish .p82-challenge { display: flex; flex-direction: column; justify-content: center; padding: 28px; border-radius: 12px; background: var(--home-night); color: white; min-height: 0; }
+body.kx-home-polish .p82-challenge h3 { font: 700 34px/1.1 var(--premium-display); color: white; }
+body.kx-home-polish .p82-challenge p { color: #c6d4dc; line-height: 1.7; margin-block: 16px 24px; }
+body.kx-home-polish .p82-challenge .text-link { background: var(--home-lime); color: var(--home-night); align-self: start; }
+body.kx-home-polish #home-team-showcase { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+body.kx-home-polish .ed-club { padding: 22px; background: var(--home-surface); color: var(--home-text); border: 1px solid var(--home-line); border-radius: 12px; }
+body.kx-home-polish .ed-club h3 { color: var(--home-text); font-size: 26px; }
+body.kx-home-polish .ed-club p { color: var(--home-muted); }
+body.kx-home-polish .tour-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 48px; }
+body.kx-home-polish .tour-copy { max-width: none; }
+body.kx-home-polish .tour-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-block-start: 24px; }
+body.kx-home-polish .tour-actions .btn--ghost { background: var(--home-surface); color: var(--home-text); border-color: var(--home-line); }
+body.kx-home-polish .bracket-wrap { display: none; }
+body.kx-home-polish .home-competition-list :is(.fl-cup-row, .home-empty) { display: block; padding: 28px; border: 1px solid var(--home-line); border-radius: 12px; background: var(--home-surface); color: var(--home-text); margin: 0; }
+body.kx-home-polish .home-competition-list .fl-cup-row strong { font: 700 30px/1.2 var(--premium-display); }
+body.kx-home-polish .home-competition-list .fl-cup-row p { font-size: 14px; color: var(--home-muted); line-height: 1.6; }
+body.kx-home-polish .home-empty { grid-column: 1 / -1; color: var(--home-muted); background: var(--home-surface); border: 1px solid var(--home-line); border-radius: 12px; padding: 28px; }
+body.kx-home-polish .closing { background: var(--home-night); color: white; padding-block: 72px; }
+body.kx-home-polish .closing-title { font-size: clamp(48px, 6vw, 80px); line-height: 1; color: white; max-width: 14ch; margin-block-end: 28px; }
+body.kx-home-polish .closing-title span { color: white; }
+body.kx-home-polish .site-footer a { text-decoration: none; }
+body.kx-home-polish .footer-col a { border: 0; padding-block: 9px; }
+body.kx-home-polish .footer-col a:hover { color: var(--home-lime); }
+@media (max-width: 1100px) {
+  body.kx-home-polish .p82-challenge { padding: 28px; }
+  body.kx-home-polish #home-open-games-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  body.kx-home-polish :is(.shell, .container) { width: calc(100% - 40px); }
+  body.kx-home-polish :is(.venues, .people, .ed-teams, .tournaments, .kicks-faq, .flow) { padding-block: 44px; }
+  body.kx-home-polish :is(.section-head, .ed-teams-heading) { display: block; }
+  body.kx-home-polish .section-aside { margin-block-start: 16px; }
+  body.kx-home-polish .ed-teams-heading > a { margin-block-start: 16px; }
+  body.kx-home-polish #fields #home-fields-grid,
+  body.kx-home-polish #how .kickoff-cards,
+  body.kx-home-polish #home-open-games-grid,
+  body.kx-home-polish #home-team-showcase,
+  body.kx-home-polish .tour-grid { grid-template-columns: 1fr; }
+  body.kx-home-polish #fields .pitch-editorial .venue-media { height: 180px; }
+  body.kx-home-polish #how .kickoff-copy { padding: 24px; }
+  body.kx-home-polish #how .kickoff-number { margin-block-end: 12px; }
+  body.kx-home-polish .tour-grid { gap: 24px; }
+  body.kx-home-polish .closing { padding-block: 48px; }
+}
+body.opendesign-home.kx-home-polish { font: 500 16px/1.65 var(--premium-body); }
+body.opendesign-home.kx-home-polish .premium-nav .nav-link { font-size: 14px; padding-inline: 10px; }
+body.opendesign-home.kx-home-polish :is(.btn, .text-link, .play-link) { font-size: 15px; }
+body.opendesign-home.kx-home-polish :is(.people-content, .tour-copy) .section-title { max-width: none; }
+body.opendesign-home.kx-home-polish .tour-copy .section-copy { color: var(--home-muted); }
+body.opendesign-home.kx-home-polish #how .section-title { font-size: clamp(36px, 4vw, 54px); }
+body.opendesign-home.kx-home-polish :is(.pitch-editorial h3, .game-info h3, .kickoff-title, .ed-club h3, .closing-title) { text-transform: none; }
+body.opendesign-home.kx-home-polish #home-open-games-grid { border: 0; padding: 0; }
+body.opendesign-home.kx-home-polish .home-empty a { color: white; text-decoration: none; margin-block-start: 12px; }
+body.opendesign-home.kx-home-polish .home-empty a span { color: inherit; text-decoration: none; }
+body.opendesign-home.kx-home-polish .ed-teams-heading > a {
+  display: inline-flex; align-items: center; min-height: 46px; padding: 11px 18px;
+  border-radius: 8px; background: var(--home-night); color: white; font-size: 15px;
+}
+body.opendesign-home.kx-home-polish .p82-challenge { display: block; margin-block-start: 24px; }
+body.opendesign-home.kx-home-polish .p82-challenge > div { padding: 0; }
+body.opendesign-home.kx-home-polish .p82-challenge .text-link { color: var(--home-night); }
+body.opendesign-home.kx-home-polish .closing-title { max-width: 16ch; }
+body.opendesign-home.kx-home-polish .site-footer :is(p, a) { font-size: 14px; }
+body.opendesign-home.kx-home-polish #how :is(.kickoff-heading, .kickoff-cards) { width: min(1248px, calc(100% - 64px)); }
+body.opendesign-home.kx-home-polish #fields .pitch-editorial h3 { text-transform: none; }
+body.opendesign-home.kx-home-polish .p82-footer-word { font-size: clamp(80px, 12vw, 160px); margin-block: 32px 16px; }
+body.opendesign-home.kx-home-polish .home-preview-notice {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 16px;
+  padding: 12px 24px; background: var(--home-surface); color: var(--home-muted);
+  border-block-end: 1px solid var(--home-line); direction: rtl; font: 500 14px/1.6 Arial, sans-serif;
+}
+body.opendesign-home.kx-home-polish .home-preview-notice span { padding: 4px 10px; background: var(--home-night); color: white; border-radius: 6px; }
+body.opendesign-home.kx-home-polish .home-preview-notice p { margin: 0; }
+body.opendesign-home.kx-home-polish .home-cup-action { display: inline-flex; gap: 12px; padding: 10px 16px; margin-block-start: 20px; border-radius: 8px; background: var(--home-night); color: white; font-size: 14px; }
+body.opendesign-home.kx-home-polish .game-row .game-date { font-size: 14px; letter-spacing: 0; text-transform: none; }
+body.opendesign-home.kx-home-polish :is(.pitch-identity h3, .game-info h3, .ed-club h3) { overflow-wrap: anywhere; }
+@media (min-width: 768px) and (max-width: 1100px) {
+  body.opendesign-home.kx-home-polish #fields #home-fields-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  body.opendesign-home.kx-home-polish #how :is(.kickoff-heading, .kickoff-cards) { width: calc(100% - 40px); }
+}
+/* Alternating section surfaces keep each group distinct from its neighbours. */
+body.opendesign-home.kx-home-polish :is(#how, .ed-teams) {
+  --home-paper: #07111f;
+  --home-surface: #101d29;
+  --home-text: #f2f5ef;
+  --home-muted: #bacbd5;
+  --home-line: #334653;
+  background: var(--home-paper);
+  color: var(--home-text);
+}
+body.opendesign-home.kx-home-polish .ed-teams-heading :is(h2, p) { color: var(--home-text); }
+body.opendesign-home.kx-home-polish .ed-teams-heading p { color: var(--home-muted); }
+body.opendesign-home.kx-home-polish .ed-teams :is(.ed-club > a, .ed-teams-heading > a, .home-empty > a) {
+  background: var(--home-lime);
+  border-color: var(--home-lime);
+  color: var(--home-night);
+}
+body.opendesign-home.kx-home-polish .ed-teams .home-empty > a span { color: inherit; }
+body.opendesign-home.kx-home-polish .ed-teams .p82-challenge { background: var(--home-surface); border: 1px solid var(--home-line); }
+body.opendesign-home.kx-home-polish #tournaments { background: var(--home-surface); }
+body.opendesign-home.kx-home-polish #tournaments .home-competition-list :is(.fl-cup-row, .home-empty) { background: var(--home-paper); }
+body.opendesign-home.kx-home-polish .site-footer { border-block-start: 1px solid #334653; }
+html[data-theme=dark] body.opendesign-home.kx-home-polish :is(#how, .ed-teams) {
+  --home-paper: #172c3d;
+}
+body.opendesign-home.kx-home-polish #how {
+  --home-paper: #f4f6f8;
+  --home-surface: #fff;
+  --home-text: #12222b;
+  --home-muted: #55676c;
+  --home-line: #dce3e7;
+}
+body.opendesign-home.kx-home-polish #fields { background: var(--home-surface); }
+html[data-theme=dark] body.opendesign-home.kx-home-polish #how {
+  --home-paper: #172c3d;
+  --home-surface: #101d29;
+  --home-text: #f2f5ef;
+  --home-muted: #bacbd5;
+  --home-line: #334653;
+}
+/* Full-width sections share a consistent content shell. */
+body.opendesign-home.kx-home-polish main { display: flow-root; background: #e7edf2; }
+html[data-theme=dark] body.opendesign-home.kx-home-polish main { background: #060e18; }
+body.opendesign-home.kx-home-polish main > section:not(.kx-cinema) {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding-block: 88px;
+}
+body.opendesign-home.kx-home-polish #how { background: var(--home-surface); }
+body.opendesign-home.kx-home-polish #fields { background: var(--home-paper); }
+body.opendesign-home.kx-home-polish .game-row .game-date span { width: auto; max-width: none; white-space: nowrap; font: 600 14px/1.5 var(--premium-body); letter-spacing: 0; text-transform: none; }
+body.opendesign-home.kx-home-polish .ed-club-format { color: var(--home-muted); border-color: var(--home-line); }
+body.opendesign-home.kx-home-polish .skip-link { position: fixed; inset-block-start: 12px; inset-inline-start: 12px; transform: translateY(calc(-100% - 24px)); z-index: 2000; }
+body.opendesign-home.kx-home-polish .skip-link:focus { transform: none; }
+html:has(body.kx-home-polish) { scroll-behavior: smooth; scroll-padding-block-start: 100px; }
+html.lenis, html.lenis body { height: auto; }
+html.lenis.lenis-smooth { scroll-behavior: auto; }
+@media (max-width: 767px) {
+  body.opendesign-home.kx-home-polish main > section:not(.kx-cinema) { width: 100%; margin: 0; border-radius: 0; padding-block: 56px; }
+  body.opendesign-home.kx-home-polish main > section:not(.kx-cinema) :is(.shell, .container),
+  body.opendesign-home.kx-home-polish #how :is(.kickoff-heading, .kickoff-cards) { width: calc(100% - 40px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(body.kx-home-polish) { scroll-behavior: auto; }
+  body.kx-home-polish :is(a, button) { transition: none; }
+}
+

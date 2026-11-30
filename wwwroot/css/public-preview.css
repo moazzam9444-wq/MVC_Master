@@ -1,0 +1,8 @@
+.public-preview-banner { direction:rtl;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 24px;padding:14px 24px;background:#eaf0f2;color:#12222b;border-bottom:1px solid #b9cbd2;font:500 13px/1.7 KicksPremiumBody,Arial,sans-serif; }
+.public-preview-banner>div { display:flex;flex-wrap:wrap;gap:8px 16px; }
+.public-preview-banner strong { font-weight:750; }
+.public-preview-banner button { min-height:44px;padding:8px 16px;border:1px solid #07111f;border-radius:6px;background:#07111f;color:#fff;font-family:inherit;font-size:13px;font-weight:650;cursor:pointer; }
+.public-preview-banner p { margin:0; }
+.public-preview-banner p:empty { display:none; }
+.public-preview-banner button:focus-visible { outline:3px solid #245e3a;outline-offset:3px; }
+@media(max-width:600px) { .public-preview-banner { padding:12px 20px;justify-content:space-between; } }

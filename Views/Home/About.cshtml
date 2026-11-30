@@ -36,8 +36,9 @@
 <link rel="stylesheet" href="../../css/kicks-secondary.css?v=phase81-1">
 <script src="../../js/secondary-presentation.js?v=phase81-1" defer></script>
 <link rel="stylesheet" href="../../css/table-pagination.css?v=1"><script src="../../js/table-pagination.js?v=1" defer></script>@await Html.PartialAsync("_Phase8Head")
-</head>
-<body class="kx-page kx-secondary">
+@await Html.PartialAsync("_PublicPageIdentity")
+<link rel="stylesheet" href="/css/about-editorial.css?v=text-2"></head>
+<body class="kicks-public-page kx-page kx-secondary">
 <a class="skip-link" href="#mainContent">Skip to content</a>
 <nav class="navbar navbar-expand-xl" aria-label="Main navigation">
 <div class="container">
@@ -70,96 +71,13 @@
 </div>
 </div>
 </nav>
-<main id="mainContent">
-<section class="about-hero">
-<div class="container about-grid">
-<div>
-<p class="eyebrow">ABOUT KICKS · MADE FOR LOCAL FOOTBALL</p>
-<h1 id="aboutTitle">More football.<br>Less organising.</h1>
-<p id="aboutDescription">KICKS makes it easier to find a pitch, bring players together and get the next game on.</p>
-<a class="about-button" href="../Fields/fields.html">Explore the fields</a>
-</div>
-<div class="about-playbook" aria-label="Three steps to get your next football game started">
-<div class="playbook-heading"><span>THE KICKS PLAYBOOK</span><span aria-hidden="true">01 — 03</span></div>
-<div class="playbook-step"><span>01</span><div><strong>Find your pitch</strong><small>Compare locations and formats.</small></div><i aria-hidden="true">↗</i></div>
-<div class="playbook-step"><span>02</span><div><strong>Bring your team</strong><small>Book a slot or join an open game.</small></div><i aria-hidden="true">↗</i></div>
-<div class="playbook-step"><span>03</span><div><strong>Play together</strong><small>Take part in local tournaments.</small></div><i aria-hidden="true">↗</i></div>
-<div class="playbook-mark" aria-hidden="true">K</div>
-</div>
-</div>
-</section>
-<section class="container about-story">
-<p class="eyebrow">WHY KICKS EXISTS</p>
-<div class="story-grid">
-<h2>Football is better<br>when everyone can join.</h2>
-<div>
-<p>Finding a place to play can take too much time. KICKS brings fields, bookings, open matches and tournaments into one clear place, so players can spend less time arranging and more time playing.</p>
-<p>It is designed around the people who make local football happen: players, field owners and administrators.</p>
-</div>
-</div>
-<div class="about-values">
-<article>
-<span>01 / FOR PLAYERS</span>
-<h3>Make the next match happen.</h3>
-<p>Find a field, keep track of bookings and join games or tournaments.</p>
-</article>
-<article>
-<span>02 / FOR FIELD OWNERS</span>
-<h3>Put your pitch on the map.</h3>
-<p>Share field details, publish open matches and organise tournaments.</p>
-</article>
-<article>
-<span>03 / FOR ADMINS</span>
-<h3>Keep the game in order.</h3>
-<p>Manage the platform’s fields, accounts, bookings and competitions.</p>
-</article>
-</div>
-</section>
-<section class="container about-contact">
-<div>
-<p class="eyebrow">LET’S TALK FOOTBALL</p>
-<h2>Have a question<br>about KICKS?</h2>
-</div>
-<div>
-<p id="aboutCity">Jordan</p>
-<p id="aboutContact" hidden></p>
-
-<a class="about-button" href="../OpenGames/open-games.html">See open games</a>
-</div>
-</section>
+<main id="mainContent" class="about-kicks">
+<section class="about-introduction about-introduction-text" aria-labelledby="aboutTitle"><div class="about-shell"><div class="about-intro-copy"><h1 id="aboutTitle">More football.<br>Less organising.</h1><div class="about-intro-explanation"><p id="aboutDescription">KICKS makes it easier to find a pitch, bring players together and get the next game on.</p><div><p class="about-intro-support">From booking a local field to joining a game or building a team, it all starts with a shared love of football.</p><a class="about-action about-action-navy" href="../Fields/fields.html">Explore the fields <span aria-hidden="true">↗</span></a></div></div></div></div></section>
+<section class="about-purpose" aria-labelledby="aboutPurpose"><div class="about-shell about-purpose-grid"><div><h2 id="aboutPurpose">Football is better<br>when everyone<br>can join.</h2><p>Finding a place to play can take too much time. KICKS brings fields, bookings, open matches and tournaments into one clear place, so players can spend less time arranging and more time playing.</p><p>It is designed around the people who make local football happen: players, field owners and administrators.</p></div><div class="about-journey"><h3>Your next game, made simpler.</h3><a href="../Fields/fields.html"><div><strong>Find your pitch</strong><span>Compare locations and formats.</span></div><span aria-hidden="true">↗</span></a><a href="../OpenGames/open-games.html"><div><strong>Bring your team</strong><span>Book a slot or join an open game.</span></div><span aria-hidden="true">↗</span></a><a href="../Tournaments/tournaments.html"><div><strong>Play together</strong><span>Take part in local tournaments.</span></div><span aria-hidden="true">↗</span></a></div></div></section>
+<section class="about-people" aria-labelledby="aboutPeople"><div class="about-shell"><header class="about-people-heading"><h2 id="aboutPeople">Built around<br>the people who play.</h2><p>One place for the different roles that keep local football moving.</p></header><div class="about-role-list"><article><div class="about-role-name"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="3"/><path d="M3 21v-4a6 6 0 0 1 12 0v4M17 5a3 3 0 0 1 0 6m1 4a5 5 0 0 1 3 5"/></svg><span>For players</span></div><div><h3>Make the next match happen.</h3><p>Find a field, keep track of bookings and join games or tournaments.</p></div><a href="../OpenGames/open-games.html" class="about-role-link">Find a game <span aria-hidden="true">↗</span></a></article><article><div class="about-role-name"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M12 5v14"/><circle cx="12" cy="12" r="3"/></svg><span>For field owners</span></div><div><h3>Put your pitch on the map.</h3><p>Share field details, publish open matches and organise tournaments.</p></div><a href="../Contact/contact.html" class="about-role-link">Talk to KICKS <span aria-hidden="true">↗</span></a></article><article><div class="about-role-name"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 3v6c0 4-8 9-8 9s-8-5-8-9V6Z"/><path d="m8 12 3 3 5-6"/></svg><span>For admins</span></div><div><h3>Keep the game in order.</h3><p>Manage the platform’s fields, accounts, bookings and competitions.</p></div></article></div></div></section>
+<section class="about-conversation" aria-labelledby="aboutQuestion"><div class="about-shell about-conversation-grid"><div><h2 id="aboutQuestion">Have a question<br>about KICKS?</h2><p>Let’s talk football.</p></div><div class="about-conversation-actions"><p id="aboutCity">Jordan</p><p id="aboutContact" hidden></p><div><a class="about-action about-action-lime" href="../Contact/contact.html">Get in touch <span aria-hidden="true">↗</span></a><a class="about-action about-action-outline" href="../OpenGames/open-games.html">See open games <span aria-hidden="true">↗</span></a></div></div></div></section>
 </main>
-<footer class="kicks-footer" aria-label="KICKS footer">
-  <div class="kf-inner">
-    <div class="kf-grid">
-      <div class="kf-intro">
-        <a class="kf-brand" href="../../index.html">KICKS</a>
-        <p>Your place to book football fields, join open games, and compete in tournaments.</p>
-      </div>
-      <div>
-        <h2>Explore</h2>
-        <nav aria-label="Footer explore">
-          <a href="../../index.html">Home</a>
-          <a href="../../Pages/Fields/fields.html">Fields</a>
-          <a href="../../Pages/OpenGames/open-games.html">Open Games</a>
-          <a href="../../Pages/Tournaments/tournaments.html">Tournaments</a><a href="../Teams/teams.html">Teams</a>
-        <a href="../Challenges/challenges.html">Challenge Me</a></nav>
-      </div>
-      <div>
-        <h2>Company</h2>
-        <nav aria-label="Footer company">
-          <a href="../../Pages/Contact/contact.html">Contact Us</a>
-          <a href="../../Pages/About/about.html">About</a>
-          <a href="../../index.html#faq">FAQ</a>
-        </nav>
-      </div>
-      <div class="kf-contact">
-        <h2>Get in Touch</h2>
-        <p class="kf-location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Jordan</p>
-      </div>
-    </div>
-    <div class="kf-bottom"><p>© 2026 KICKS. All rights reserved.</p></div>
-  </div>
-</footer>
+@await Html.PartialAsync("_PublicFooter")
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@@5.3.8/dist/js/bootstrap.bundle.min.js">
 </script>
 <script src="../../js/site-polish.js?v=phase82-1" defer></script>

@@ -3,7 +3,7 @@
   'use strict';
   const store=window.KicksStore;
   const esc=value=>store.escape(String(value??''));
-  let sqlFields=[],sqlTotal=0,sqlGames=[],gamesError=false,sqlTournaments=[],tournamentsError=false,sitePresentation={},fieldsLoading=true,gamesLoading=true,tournamentsLoading=true,fieldsError=false;
+  let sqlGamesTotal=null,sqlFields=[],sqlTotal=0,sqlGames=[],gamesError=false,sqlTournaments=[],tournamentsError=false,sitePresentation={},fieldsLoading=true,gamesLoading=true,tournamentsLoading=true,fieldsError=false;
   const fieldsGrid=document.getElementById('home-fields-grid');
   const gamesGrid=document.getElementById('home-open-games-grid');
   const cupsGrid=document.getElementById('home-tournaments-grid');
@@ -36,12 +36,12 @@
     if(city.dataset.cities!==cities.join('|')){city.dataset.cities=cities.join('|');city.replaceChildren(new Option('All locations',''),...cities.map(c=>new Option(c,c)));city.value=selected;}
     date.min=ammanNow().date;
     const matches=fields.filter(f=>!filters||!filters.city||f.city===filters.city);
-    const cards=matches.slice(0,filters?12:3);fieldsGrid.setAttribute('aria-busy',String(fieldsLoading));fieldsGrid.innerHTML=fieldsLoading?'<p class="home-empty home-loading" role="status">Finding pitches…</p>':fieldsError?'<p class="home-empty" role="alert">Field information is temporarily unavailable. Please refresh to retry.</p>':cards.length?cards.map(fieldCard).join(''):emptyFields();
+    const cards=matches.slice(0,filters?12:3);fieldsGrid.setAttribute('aria-busy',String(fieldsLoading));if(!window.KicksHomePhaseB)fieldsGrid.innerHTML=fieldsLoading?'<p class="home-empty home-loading" role="status">Finding pitches…</p>':fieldsError?'<p class="home-empty" role="alert">Field information is temporarily unavailable. Please refresh to retry.</p>':cards.length?cards.map(fieldCard).join(''):emptyFields();
     if(filters){resultBar.hidden=false;const description=[filters.city,filters.date,filters.time].filter(Boolean).join(' · ');status.textContent=`${sqlTotal} ${sqlTotal===1?'field matches':'fields match'}${description?' · '+description:''}.${sqlTotal>12?' Showing the first 12.':''} Explore the field details.`;}
     const byStart=(a,b)=>(a.date+a.time).localeCompare(b.date+b.time);
     gamesGrid.setAttribute('aria-busy',String(gamesLoading));
     cupsGrid.setAttribute('aria-busy',String(tournamentsLoading));
-    gamesGrid.innerHTML=gamesLoading?'<p class="home-empty home-loading" role="status">Loading Open Games…</p>':gamesError?'<p class="home-empty">Game information is temporarily unavailable.</p>':sqlGames.filter(g=>Date.parse(g.startsAt)>Date.now()).slice(0,3).map(gameCard).join('')||'<p class="home-empty">No upcoming games yet. Check back for your next kick-off.</p>';
+    if(!window.KicksHomePhaseB)gamesGrid.innerHTML=gamesLoading?'<p class="home-empty home-loading" role="status">Loading Open Games…</p>':gamesError?'<p class="home-empty">Game information is temporarily unavailable.</p>':sqlGames.filter(g=>Date.parse(g.startsAt)>Date.now()).slice(0,3).map(gameCard).join('')||'<p class="home-empty">No upcoming games yet. Check back for your next kick-off.</p>';
     cupsGrid.innerHTML=tournamentsLoading?'<p class="home-empty home-loading" role="status">Loading tournaments…</p>':tournamentsError?'<p class="home-empty">Tournament information is temporarily unavailable.</p>':sqlTournaments.filter(t=>t.status!=='Completed').slice(0,1).map(cupCard).join('')||'<p class="home-empty">No active or upcoming tournaments yet. Get your team ready for the next one.</p>';
     document.getElementById('homeCities').textContent=cities.length?cities.join(' · '):'Jordan / Everyone’s game';
 
@@ -49,7 +49,9 @@
     if(aboutTitle&&settings.title?.trim())aboutTitle.textContent=settings.title;
     if(aboutDescription&&settings.description?.trim())aboutDescription.textContent=settings.description;
     if(contact&&settings.contact){contact.textContent=settings.contact;contact.hidden=false;}
-    document.dispatchEvent(new CustomEvent('kicks:home-rendered'));
+    const presentation={tournaments:sqlTournaments,tournamentsLoading,tournamentsError,fields:sqlFields,fieldsTotal:sqlTotal,games:sqlGames,gamesTotal:sqlGamesTotal,fieldsLoading,gamesLoading,fieldsError,gamesError,filtered:!!filters};
+    window.KicksHomeHighlights=presentation;
+    document.dispatchEvent(new CustomEvent('kicks:home-rendered',{detail:presentation}));
   }
   if(store){
     for(let hour=13;hour<=22;hour++)time.add(new Option(`${String(hour).padStart(2,'0')}:00`,`${String(hour).padStart(2,'0')}:00`));
@@ -80,9 +82,16 @@
   }
 
 
+function retryHighlights(){
 fetch('/api/tournaments',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{tournamentsLoading=false;sqlTournaments=data.items;renderHighlights();}).catch(()=>{tournamentsLoading=false;tournamentsError=true;renderHighlights();});
-fetch('/api/games',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{gamesLoading=false;sqlGames=data.items;renderHighlights();}).catch(()=>{gamesLoading=false;gamesError=true;renderHighlights();});
+fetch('/api/games',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{gamesLoading=false;sqlGames=data.items;sqlGamesTotal=data.total;renderHighlights();}).catch(()=>{gamesLoading=false;gamesError=true;renderHighlights();});
 fetch('/api/fields?Sort=newest',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{fieldsLoading=false;sqlTotal=data.total;sqlFields=data.items.map(f=>({...f,amenities:f.amenities.map(a=>a.name).join(', ')}));renderHighlights();}).catch(()=>{fieldsLoading=false;fieldsError=true;renderHighlights();});
 fetch('/api/field-cities',{cache:'no-store'}).then(r=>r.json()).then(cities=>{for(const name of cities)if(![...city.options].some(o=>o.value===name))city.add(new Option(name,name));}).catch(()=>{});
 fetch('/api/site-presentation',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{sitePresentation=data||{};renderHighlights();}).catch(()=>{});
+ }
+ document.addEventListener('kicks:home-retry',()=>{
+  fieldsLoading=gamesLoading=tournamentsLoading=true;fieldsError=gamesError=tournamentsError=false;
+  renderHighlights();retryHighlights();
+ });
+ retryHighlights();
 })();

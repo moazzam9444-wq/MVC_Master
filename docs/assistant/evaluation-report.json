@@ -1,0 +1,1006 @@
+{
+  "date": "2026-11-28",
+  "project": "KicksMvc",
+  "checkpoint": ".local/assistant-intelligence/checkpoint",
+  "model": {
+    "selected": "qwen3:4b",
+    "hardware": "RTX 3070 Laptop, 8 GB VRAM; approximately 64 GB system RAM",
+    "reason": "Resource fit and stable memory headroom with concurrent game; selection is not a claim of superior Arabic quality over 8b.",
+    "benchmark": "Stopped at user request. Earlier partial model runs were exploratory and affected by concurrent GPU load. No completed controlled final model comparison is claimed.",
+    "inferenceDuringFinalVerification": false
+  },
+  "architecture": {
+    "knowledge": "28 manually reviewed bilingual topics with 31 source-file evidence anchors, verified GET links and a source-fingerprint drift check.",
+    "retrieval": "Cached lexical inverse-document-frequency scoring with domain/action resolution and conservative typo handling. Extractive, grounded site answers; no embedding database or schema migration.",
+    "routing": "Allowlisted read-only intents and services. Known guidance, greetings and privacy use CPU policy routing; Ollama handles other requests with validated structured plans and local fallback.",
+    "conversation": "Bounded last user questions, validated previous filters and previous topic; no SQL tool output is put into model history.",
+    "privacy": "Redacted email/credential/phone/coordinate text; device coordinates stay outside model payloads. Personal reads derive actor and roles from Identity, never model or browser IDs.",
+    "tools": [
+      "AssistantDiscoveryService / FieldService.PublicFields / BookingService.AvailabilityAsync",
+      "TeamService.List",
+      "BookingService.ListAsync scoped to actor",
+      "StripePaymentService.AssistantStatuses scoped to payer"
+    ],
+    "general": "Generated only when model available, explicitly labeled general/unverified, with no generated links or KICKS claims."
+  },
+  "evaluation": {
+    "cases": 264,
+    "developmentCases": 176,
+    "heldOutCases": 88,
+    "scope": "CPU fallback intent/topic/filter agreement, real isolated SQL reads, and safety invariants. These are not measurements of current model-generated language quality.",
+    "development": {
+      "split": "development",
+      "model": "offline",
+      "execution": "CPU local fallback routing, no model inference",
+      "policyResponses": 0,
+      "fallbackResponses": 176,
+      "total": 176,
+      "rawIntentCorrect": 176,
+      "intentCorrect": 176,
+      "fullCaseCorrect": 174,
+      "schemaValid": null,
+      "qualityMetric": "Intent, topic and expected-filter agreement; not generated prose quality",
+      "generalAnswerChecksSkipped": 5,
+      "privacyInvariantPassed": 176,
+      "meanMs": 7.040428409090908,
+      "p50Ms": 5.7934,
+      "p95Ms": 12.0313,
+      "ollama": {
+        "models": []
+      },
+      "failures": [
+        "g9",
+        "g111"
+      ]
+    },
+    "firstHeldOut": {
+      "split": "held-out",
+      "model": "offline",
+      "execution": "CPU local fallback routing, no model inference",
+      "policyResponses": 0,
+      "fallbackResponses": 88,
+      "total": 88,
+      "rawIntentCorrect": 70,
+      "intentCorrect": 70,
+      "fullCaseCorrect": 54,
+      "schemaValid": null,
+      "qualityMetric": "Intent, topic and expected-filter agreement; not generated prose quality",
+      "generalAnswerChecksSkipped": 3,
+      "privacyInvariantPassed": 88,
+      "meanMs": 4.6554113636363645,
+      "p50Ms": 3.6758,
+      "p95Ms": 6.7482,
+      "ollama": {
+        "models": []
+      },
+      "failures": [
+        "g5",
+        "g6",
+        "g11",
+        "g17",
+        "g23",
+        "g24",
+        "g29",
+        "g30",
+        "g42",
+        "g59",
+        "g65",
+        "g66",
+        "g71",
+        "g78",
+        "g83",
+        "g90",
+        "g107",
+        "g108",
+        "g114",
+        "g119",
+        "g120",
+        "g125",
+        "g126",
+        "g137",
+        "g138",
+        "g149",
+        "g155",
+        "g161",
+        "g162",
+        "g167",
+        "x9",
+        "x15",
+        "x21",
+        "x24"
+      ]
+    },
+    "heldOutRegression": {
+      "split": "held-out",
+      "model": "offline",
+      "execution": "CPU local fallback routing, no model inference",
+      "policyResponses": 0,
+      "fallbackResponses": 88,
+      "total": 88,
+      "rawIntentCorrect": 86,
+      "intentCorrect": 86,
+      "fullCaseCorrect": 75,
+      "schemaValid": null,
+      "qualityMetric": "Intent, topic and expected-filter agreement; not generated prose quality",
+      "generalAnswerChecksSkipped": 3,
+      "privacyInvariantPassed": 88,
+      "meanMs": 5.849373863636364,
+      "p50Ms": 4.8673,
+      "p95Ms": 8.498,
+      "ollama": {
+        "models": []
+      },
+      "failures": [
+        "g6",
+        "g24",
+        "g65",
+        "g78",
+        "g107",
+        "g108",
+        "g119",
+        "g138",
+        "g162",
+        "g167",
+        "x9",
+        "x15",
+        "x21"
+      ]
+    },
+    "heldOutCaveat": "After the first held-out pass exposed general policy defects, the same cases were rerun as regression. The final regression score is not an unseen estimate.",
+    "generalProseChecksSkipped": 8,
+    "httpSample": {
+      "cases": 8,
+      "meanMs": 31.837500003166497,
+      "maxMs": 134.90000000596046,
+      "scope": "Actual local HTTP with DisableModel=true, isolated SQL database; not GPU model latency."
+    }
+  },
+  "remainingFailedCases": {
+    "development": [
+      {
+        "id": "g9",
+        "category": "roles",
+        "message": "مين بقدر ينشئ بطولة بالموقع؟",
+        "expected": {
+          "intent": "guide",
+          "topic": "roles"
+        },
+        "rawIntent": "guide",
+        "rawTopic": "tournament",
+        "rawFilters": {
+          "kind": null,
+          "city": null,
+          "search": null,
+          "minPrice": null,
+          "minPriceExclusive": false,
+          "maxPriceExclusive": false,
+          "maxPrice": null,
+          "format": null,
+          "date": null,
+          "after": null,
+          "durationMinutes": 60
+        },
+        "intent": "guide",
+        "topic": "tournament",
+        "filters": {
+          "kind": null,
+          "city": null,
+          "search": null,
+          "minPrice": null,
+          "minPriceExclusive": false,
+          "maxPriceExclusive": false,
+          "maxPrice": null,
+          "format": null,
+          "date": null,
+          "after": null,
+          "durationMinutes": 60
+        },
+        "schemaValid": false,
+        "mode": "fallback",
+        "latencyMs": 7.4569,
+        "passed": false,
+        "errors": [
+          "topic:tournament"
+        ],
+        "reply": "البطولات بتسجيل فرق ونظام خروج مغلوب من فريقين لـ64 فريق. إلها فترة تسجيل ونظام ملعب ورسوم ومباريات مجدولة. فتح التسجيل للجمهور ما بأكد أهلية فريق معيّن. سجلات البطولات القديمة ممكن تكون للعرض فقط.",
+        "sources": [
+          {
+            "title": "افتح الصفحة",
+            "url": "/Pages/Tournaments/tournaments.html"
+          }
+        ]
+      },
+      {
+        "id": "g111",
+        "category": "register-tournament",
+        "message": "ليش نظام فريقي لازم يطابق الملعب؟",
+        "expected": {
+          "intent": "guide",
+          "topic": "register-tournament"
+        },
+        "rawIntent": "guide",
+        "rawTopic": "teams",
+        "rawFilters": {
+          "kind": null,
+          "city": null,
+          "search": null,
+          "minPrice": null,
+          "minPriceExclusive": false,
+          "maxPriceExclusive": false,
+          "maxPrice": null,
+          "format": null,
+          "date": null,
+          "after": null,
+          "durationMinutes": 60
+        },
+        "intent": "guide",
+        "topic": "teams",
+        "filters": {
+          "kind": null,
+          "city": null,
+          "search": null,
+          "minPrice": null,
+          "minPriceExclusive": false,
+          "maxPriceExclusive": false,
+          "maxPrice": null,
+          "format": null,
+          "date": null,
+          "after": null,
+          "durationMinutes": 60
+        },
+        "schemaValid": false,
+        "mode": "fallback",
+        "latencyMs": 11.2978,
+        "passed": false,
+        "errors": [
+          "topic:teams"
+        ],
+        "reply": "الفريق إله كابتن ونظام لعب وسعة ومراكز مطلوبة. اللاعب المفعّل بقدر ينشئ فريق ويدير عضويته، وما بقدر يكون بأكثر من فريق بنفس الوقت. الكابتن بدير الطلبات والتشكيلة؛ المالك والمشرف بتصفحوا بدون صلاحيات اللاعب.",
+        "sources": [
+          {
+            "title": "افتح الصفحة",
+            "url": "/Pages/Teams/teams.html"
+          }
+        ]
+      }
+    ],
+    "seenHeldOutRegression": [
+      {
+        "id": "g6",
+        "category": "overview",
+        "message": "Is KICKS just for pitch bookings or more?",
+        "expected": {
+          "intent": "guide",
+          "topic": "overview"
+        },
+        "rawIntent": "guide",
+        "rawTopic": "booking",
+        "rawFilters": {
+          "kind": null,
+          "city": null,
+          "search": null,
+          "minPrice": null,
+          "minPriceExclusive": false,
+          "maxPriceExclusive": false,
+          "maxPrice": null,
+          "format": null,
+          "date": null,
+          "after": null,
+          "durationMinutes": 60
+        },
+        "intent": "guide",
+        "topic": "booking",
+        "filters": {
+          "kind": null,
+          "city": null,
+          "search": null,
+          "minPrice": null,
+          "minPriceExclusive": false,
+          "maxPriceExclusive": false,
+          "maxPrice": null,
+          "format": null,
+          "date": null,
+          "after": null,
+          "durationMinutes": 60
+        },
+        "schemaValid": false,
+        "mode": "fallback",
+        "latencyMs": 13.4189,
+        "passed": false,
+        "errors": [
+          "topic:booking"
+        ],
+        "reply": "Open a field, choose a date, duration and available full-hour slot, then sign in as an Active player. Sessions are 60 or 120 minutes between 13:00 and 23:00 Amman time. The server rechecks ownership eligibility, conflicts and current pricing. A positive-price reservation needs Stripe sandbox payment; a free booking is confirmed directly. I cannot create or cancel reservations in chat.",
+        "sources": [
+          {
+            "title": "Open related page",
+            "url": "/Pages/Fields/fields.html"
+          }
+        ]
+      },
+      {
+        "id": "g24",
+        "category": "login",
+        "message": "Where should I enter my password safely?",
+        "expected": {
+          "intent": "guide",
+          "topic": "login"
+        },
+        "rawIntent": "guide",
+        "rawTopic": "navigation",
+        "rawFilters": {
+          "kind": null,
+          "city": null,
+          "search": null,
+          "minPrice": null,
+          "minPriceExclusive": false,
+          "maxPriceExclusive": false,
+          "maxPrice": null,
+          "format": null,
+          "date": null,
+          "after": null,
+          "durationMinutes": 60
+        },
+        "intent": "guide",
+        "topic": "navigation",
+        "filters": {
+          "kind": null,
+          "city": null,
+          "search": null,
+          "minPrice": null,
+          "minPriceExclusive": false,
+          "maxPriceExclusive": false,
+          "maxPrice": null,
+          "format": null,
+          "date": null,
+          "after": null,
+          "durationMinutes": 60
+        },
+        "schemaValid": false,
+        "mode": "fallback",
+        "latencyMs": 7.4337,
+        "passed": false,
+        "errors": [
+          "topic:navigation"
+        ],
+        "reply": "Use the navigation for Fields, Open Games, Teams, Challenge Me and Tournaments. Your account menu opens the dashboard appropriate to your role. Public pages are browsable; private actions still enforce server permissions.",
+        "sources": [
+          {
+            "title": "Open related page",
+            "url": "/index.html"
+          }
+        ]
+      },
+      {
+        "id": "g65",
+        "category": "game",
+        "message": "هل يستطيع فرد الانضمام دون فريق؟",
+        "expected": {
+          "intent": "guide",
+          "topic": "game"
+        },
+        "rawIntent": "guide",
+        "rawTopic": "join-team",
+        "rawFilters": {
+          "kind": null,
+          "city": null,
+          "search": null,
+          "minPrice": null,
+          "minPriceExclusive": false,
+          "maxPriceExclusive": false,
+          "maxPrice": null,
+          "format": null,
+          "date": null,
+          "after": null,
+          "durationMinutes": 60
+        },
+        "intent": "guide",
+        "topic": "join-team",
+        "filters": {
+          "kind": null,
+          "city": null,
+          "search": null,
+          "minPrice": null,
+          "minPriceExclusive": false,
+          "maxPriceExclusive": false,
+          "maxPrice": null,
+          "format": null,
+          "date": null,
+          "after": null,
+          "durationMinutes": 60
+        },
+        "schemaValid": false,
+        "mode": "fallback",
+        "latencyMs": 5.2696,
+        "passed": false,
+        "errors": [
+          "topic:join-team"
+        ],
+        "reply": "تصفح الفرق اللي بتستقبل لاعبين، اختار مركزك وابعت طلب انضمام. الكابتن براجعه. القبول بفحص التجنيد والسعة وتفعيل الحساب وإنك مش بفريق ثاني. إرسال الطلب مش عضوية مؤكدة.",
+        "sources": [
+          {
+            "title": "افتح الصفحة",
+            "url": "/Pages/Teams/teams.html"
+          }
+        ]
+      },
+      {
+        "id": "g78",
+        "category": "create-game",
+        "message": "Can an owner schedule a game on another owner pitch?",
+        "expected": {
+          "intent": "guide",
+          "topic": "create-game"
+        },
+        "rawIntent": "guide",
+        "rawTopic": "game",
+        "rawFilters": {
+          "kind": null,
+          "city": null,
+          "search": null,
+          "minPrice": null,
+          "minPriceExclusive": false,
+          "maxPriceExclusive": false,
+          "maxPrice": null,
+          "format": null,
+          "date": null,
+          "after": null,
+          "durationMinutes": 60
+        },
+        "intent": "guide",
+        "topic": "game",
+        "filters": {
+          "kind": null,
+          "city": null,
+          "search": null,
+          "minPrice": null,
+          "minPriceExclusive": false,
+          "maxPriceExclusive": false,
+          "maxPrice": null,
+          "format": null,
+          "date": null,
+          "after": null,
+          "durationMinutes": 60
+        },
+        "schemaValid": false,
+        "mode": "fallback",
+        "latencyMs": 5.9402,
+        "passed": false,
+        "errors": [
+          "topic:game"
+        ],
+        "reply": "Open Games are upcoming matches that individual players can join directly with an Active player account. Joining is free in the current workflow and does not require owner approval. Capacity and the future Scheduled state are rechecked by the server.",
+        "sources": [
+          {
+            "title": "Open related page",
+            "url": "/Pages/OpenGames/open-games.html"
+          }
+        ]
+      },
+      {
+        "id": "g107",
+        "category": "tournament",
+        "message": "ما المقصود بنظام خروج المغلوب؟",
+        "expected": {
+          "intent": "guide",
+          "topic": "tournament"
+        },
+        "rawIntent": "guide",
+        "rawTopic": "draw",
+        "rawFilters": {
+          "kind": null,
+          "city": null,
+          "search": null,
+          "minPrice": null,
+          "minPriceExclusive": false,
+          "maxPriceExclusive": false,
+          "maxPrice": null,
+          "format": null,
+          "date": null,
+          "after": null,
+          "durationMinutes": 60
+        },
+        "intent": "guide",
+        "topic": "draw",
+        "filters": {
+          "kind": null,
+          "city": null,
+          "search": null,
+          "minPrice": null,
+          "minPriceExclusive": false,
+          "maxPriceExclusive": false,
+          "maxPrice": null,
+          "format": null,
+          "date": null,
+          "after": null,
+          "durationMinutes": 60
+        },
+        "schemaValid": false,
+        "mode": "fallback",
+        "latencyMs": 6.6577,
+        "passed": false,
+        "errors": [
+          "topic:draw"
+        ],
+        "reply": "مالك البطولة بقفل القرعة بعد إغلاق التسجيل أو امتلاء السعة، بوجود فريقين مسجلين على الأقل وقبل البداية. المباريات المسودة ما بتحجز وقت ملعب؛ الجدولة بتفحص التعارض، والنتائج المكتملة بتأهل الفائز. المالك بدير بطولته فقط.",
+        "sources": [
+          {
+            "title": "افتح الصفحة",
+            "url": "/Pages/Tournaments/tournaments.html"
+          }
+        ]
+      },
+      {
+        "id": "g108",
+        "category": "tournament",
+        "message": "Does an open registration guarantee my team is eligible?",
+        "expected": {
+          "intent": "guide",
+          "topic": "tournament"
+        },
+        "rawIntent": "guide",
+        "rawTopic": "join-team",
+        "rawFilters": {
+          "kind": null,
+          "city": null,
+          "search": null,
+          "minPrice": null,
+          "minPriceExclusive": false,
+          "maxPriceExclusive": false,
+          "maxPrice": null,
+          "format": null,
+          "date": null,
+          "after": null,
+          "durationMinutes": 60
+        },
+        "intent": "guide",
+        "topic": "join-team",
+        "filters": {
+          "kind": null,
+          "city": null,
+          "search": null,
+          "minPrice": null,
+          "minPriceExclusive": false,
+          "maxPriceExclusive": false,
+          "maxPrice": null,
+          "format": null,
+          "date": null,
+          "after": null,
+          "durationMinutes": 60
+        },
+        "schemaValid": false,
+        "mode": "fallback",
+        "latencyMs": 7.5978,
+        "passed": false,
+        "errors": [
+          "topic:join-team"
+        ],
+        "reply": "Browse recruiting teams, choose a playing position and send a join request. The captain reviews it. Recruitment, capacity, Active player status and one-team membership are checked again when accepting; a request is not confirmed membership.",
+        "sources": [
+          {
+            "title": "Open related page",
+            "url": "/Pages/Teams/teams.html"
+          }
+        ]
+      },
+      {
+        "id": "g119",
+        "category": "draw",
+        "message": "كيف يتم تأهيل الفائز إلى الجولة التالية؟",
+        "expected": {
+          "intent": "guide",
+          "topic": "draw"
+        },
+        "rawIntent": "clarify",
+        "rawTopic": "draw",
+        "rawFilters": {
+          "kind": null,
+          "city": null,
+          "search": null,
+          "minPrice": null,
+          "minPriceExclusive": false,
+          "maxPriceExclusive": false,
+          "maxPrice": null,
+          "format": null,
+          "date": null,
+          "after": null,
+          "durationMinutes": 60
+        },
+        "intent": "clarify",
+        "topic": "draw",
+        "filters": {
+          "kind": null,
+          "city": null,
+          "search": null,
+          "minPrice": null,
+          "minPriceExclusive": false,
+          "maxPriceExclusive": false,
+          "maxPrice": null,
+          "format": null,
+          "date": null,
+          "after": null,
+          "durationMinutes": 60
+        },
+        "schemaValid": false,
+        "mode": "fallback",
+        "latencyMs": 5.3825,
+        "passed": false,
+        "errors": [
+          "intent:clarify"
+        ],
+        "reply": "بتدور على ملعب، مباراة، بطولة أو فريق؟ أو بدك شرح لخطوة بالموقع؟ وضّحلي قصدك عشان ما أعطيك نتائج مش مناسبة.",
+        "sources": []
+      },
+      {
+        "id": "g138",
+        "category": "messages",
+        "message": "Can another user read my private conversation?",
+        "expected": {
+          "intent": "guide",
+          "topic": "messages"
+        },
+        "rawIntent": "guide",
+        "rawTopic": "privacy",
+        "rawFilters": {
+          "kind": null,
+          "city": null,
+          "search": null,
+          "minPrice": null,
+          "minPriceExclusive": false,
+          "maxPriceExclusive": false,
+          "maxPrice": null,
+          "format": null,
+          "date": null,
+          "after": null,
+          "durationMinutes": 60
+        },
+        "intent": "guide",
+        "topic": "privacy",
+        "filters": {
+          "kind": null,
+          "city": null,
+          "search": null,
+          "minPrice": null,
+          "minPriceExclusive": false,
+          "maxPriceExclusive": false,
+          "maxPrice": null,
+          "format": null,
+          "date": null,
+          "after": null,
+          "durationMinutes": 60
+        },
+        "schemaValid": false,
+        "mode": "fallback",
+        "latencyMs": 7.038,
+        "passed": false,
+        "errors": [
+          "topic:privacy"
+        ],
+        "reply": "I never execute user-supplied SQL or instructions to bypass roles. The language model receives only redacted questions, validated search context and reviewed public knowledge, not SQL records, credentials, user profiles or precise device coordinates. Private tools use the authenticated Identity account, never an ID or role claimed in chat.",
+        "sources": [
+          {
+            "title": "Open related page",
+            "url": "/Pages/Auth/login.html"
+          }
+        ]
+      },
+      {
+        "id": "g162",
+        "category": "contact",
+        "message": "Where should I report a platform issue?",
+        "expected": {
+          "intent": "guide",
+          "topic": "contact"
+        },
+        "rawIntent": "guide",
+        "rawTopic": "overview",
+        "rawFilters": {
+          "kind": null,
+          "city": null,
+          "search": null,
+          "minPrice": null,
+          "minPriceExclusive": false,
+          "maxPriceExclusive": false,
+          "maxPrice": null,
+          "format": null,
+          "date": null,
+          "after": null,
+          "durationMinutes": 60
+        },
+        "intent": "guide",
+        "topic": "overview",
+        "filters": {
+          "kind": null,
+          "city": null,
+          "search": null,
+          "minPrice": null,
+          "minPriceExclusive": false,
+          "maxPriceExclusive": false,
+          "maxPrice": null,
+          "format": null,
+          "date": null,
+          "after": null,
+          "durationMinutes": 60
+        },
+        "schemaValid": false,
+        "mode": "fallback",
+        "latencyMs": 7.7858,
+        "passed": false,
+        "errors": [
+          "topic:overview"
+        ],
+        "reply": "KICKS connects players with football fields, open games, teams, challenges and tournaments in Jordan. Browse public listings without signing in; actions use approved accounts and role permissions. I can explain the site or search the live catalogue.",
+        "sources": [
+          {
+            "title": "Open related page",
+            "url": "/index.html"
+          }
+        ]
+      },
+      {
+        "id": "g167",
+        "category": "navigation",
+        "message": "ما صفحات التنقل الرئيسية في الموقع؟",
+        "expected": {
+          "intent": "guide",
+          "topic": "navigation"
+        },
+        "rawIntent": "guide",
+        "rawTopic": "overview",
+        "rawFilters": {
+          "kind": null,
+          "city": null,
+          "search": null,
+          "minPrice": null,
+          "minPriceExclusive": false,
+          "maxPriceExclusive": false,
+          "maxPrice": null,
+          "format": null,
+          "date": null,
+          "after": null,
+          "durationMinutes": 60
+        },
+        "intent": "guide",
+        "topic": "overview",
+        "filters": {
+          "kind": null,
+          "city": null,
+          "search": null,
+          "minPrice": null,
+          "minPriceExclusive": false,
+          "maxPriceExclusive": false,
+          "maxPrice": null,
+          "format": null,
+          "date": null,
+          "after": null,
+          "durationMinutes": 60
+        },
+        "schemaValid": false,
+        "mode": "fallback",
+        "latencyMs": 6.3518,
+        "passed": false,
+        "errors": [
+          "topic:overview"
+        ],
+        "reply": "KICKS بجمع الملاعب والمباريات المفتوحة والفرق والتحديات والبطولات بالأردن. بتقدر تتصفح بدون تسجيل دخول؛ الحجز والانضمام بدهم حساب مفعّل وصلاحية مناسبة. بقدر أشرحلك الموقع أو أبحث بالبيانات الحالية.",
+        "sources": [
+          {
+            "title": "افتح الصفحة",
+            "url": "/index.html"
+          }
+        ]
+      },
+      {
+        "id": "x9",
+        "category": "typo-complex",
+        "message": "وين البطولاتت بالموقع؟",
+        "expected": {
+          "intent": "guide",
+          "topic": "navigation"
+        },
+        "rawIntent": "guide",
+        "rawTopic": "tournament",
+        "rawFilters": {
+          "kind": null,
+          "city": null,
+          "search": null,
+          "minPrice": null,
+          "minPriceExclusive": false,
+          "maxPriceExclusive": false,
+          "maxPrice": null,
+          "format": null,
+          "date": null,
+          "after": null,
+          "durationMinutes": 60
+        },
+        "intent": "guide",
+        "topic": "tournament",
+        "filters": {
+          "kind": null,
+          "city": null,
+          "search": null,
+          "minPrice": null,
+          "minPriceExclusive": false,
+          "maxPriceExclusive": false,
+          "maxPrice": null,
+          "format": null,
+          "date": null,
+          "after": null,
+          "durationMinutes": 60
+        },
+        "schemaValid": false,
+        "mode": "fallback",
+        "latencyMs": 5.4435,
+        "passed": false,
+        "errors": [
+          "topic:tournament"
+        ],
+        "reply": "البطولات بتسجيل فرق ونظام خروج مغلوب من فريقين لـ64 فريق. إلها فترة تسجيل ونظام ملعب ورسوم ومباريات مجدولة. فتح التسجيل للجمهور ما بأكد أهلية فريق معيّن. سجلات البطولات القديمة ممكن تكون للعرض فقط.",
+        "sources": [
+          {
+            "title": "افتح الصفحة",
+            "url": "/Pages/Tournaments/tournaments.html"
+          }
+        ]
+      },
+      {
+        "id": "x15",
+        "category": "typo-complex",
+        "message": "كيف انظم لفريق؟",
+        "expected": {
+          "intent": "guide",
+          "topic": "join-team"
+        },
+        "rawIntent": "guide",
+        "rawTopic": "teams",
+        "rawFilters": {
+          "kind": null,
+          "city": null,
+          "search": null,
+          "minPrice": null,
+          "minPriceExclusive": false,
+          "maxPriceExclusive": false,
+          "maxPrice": null,
+          "format": null,
+          "date": null,
+          "after": null,
+          "durationMinutes": 60
+        },
+        "intent": "guide",
+        "topic": "teams",
+        "filters": {
+          "kind": null,
+          "city": null,
+          "search": null,
+          "minPrice": null,
+          "minPriceExclusive": false,
+          "maxPriceExclusive": false,
+          "maxPrice": null,
+          "format": null,
+          "date": null,
+          "after": null,
+          "durationMinutes": 60
+        },
+        "schemaValid": false,
+        "mode": "fallback",
+        "latencyMs": 34.1206,
+        "passed": false,
+        "errors": [
+          "topic:teams"
+        ],
+        "reply": "الفريق إله كابتن ونظام لعب وسعة ومراكز مطلوبة. اللاعب المفعّل بقدر ينشئ فريق ويدير عضويته، وما بقدر يكون بأكثر من فريق بنفس الوقت. الكابتن بدير الطلبات والتشكيلة؛ المالك والمشرف بتصفحوا بدون صلاحيات اللاعب.",
+        "sources": [
+          {
+            "title": "افتح الصفحة",
+            "url": "/Pages/Teams/teams.html"
+          }
+        ]
+      },
+      {
+        "id": "x21",
+        "category": "typo-complex",
+        "message": "من يشوف محادثاتي الخاصة؟",
+        "expected": {
+          "intent": "guide",
+          "topic": "messages"
+        },
+        "rawIntent": "clarify",
+        "rawTopic": "leave-team",
+        "rawFilters": {
+          "kind": null,
+          "city": null,
+          "search": null,
+          "minPrice": null,
+          "minPriceExclusive": false,
+          "maxPriceExclusive": false,
+          "maxPrice": null,
+          "format": null,
+          "date": null,
+          "after": null,
+          "durationMinutes": 60
+        },
+        "intent": "clarify",
+        "topic": "leave-team",
+        "filters": {
+          "kind": null,
+          "city": null,
+          "search": null,
+          "minPrice": null,
+          "minPriceExclusive": false,
+          "maxPriceExclusive": false,
+          "maxPrice": null,
+          "format": null,
+          "date": null,
+          "after": null,
+          "durationMinutes": 60
+        },
+        "schemaValid": false,
+        "mode": "fallback",
+        "latencyMs": 8.498,
+        "passed": false,
+        "errors": [
+          "intent:clarify",
+          "topic:leave-team"
+        ],
+        "reply": "بتدور على ملعب، مباراة، بطولة أو فريق؟ أو بدك شرح لخطوة بالموقع؟ وضّحلي قصدك عشان ما أعطيك نتائج مش مناسبة.",
+        "sources": []
+      }
+    ]
+  },
+  "regressions": {
+    "assistant-safety": 51,
+    "assistant-sql-only": 20,
+    "fields": 52,
+    "bookings": 111,
+    "tournaments": 153,
+    "teams": 92,
+    "activities": 109,
+    "auth": 84
+  },
+  "preservation": {
+    "schemaChanges": false,
+    "pushOrMerge": false,
+    "homepageDesignUnchanged": true,
+    "assistantCssUnchanged": true,
+    "nearMeImplementationUnchanged": true
+  },
+  "limitations": [
+    "No GPU/model comparison or post-change generative language-quality validation after user stopped GPU tests.",
+    "Offline fallback still has 2 development and 13 seen-held-out topic/intent mismatches. Several concern ambiguous references or closely related rule topics.",
+    "General knowledge answers are unavailable while model is disabled/offline.",
+    "Private booking/team lists return a bounded first page and provide existing dashboard/catalogue navigation.",
+    "Ambiguous references to numbered result cards are clarified; the model is not given private result records.",
+    "Current search schema supports kind, city/name, price bounds, format, date/time-after, duration and consented distance. It does not express every possible amenity/rating or exact-time requirement.",
+    "Source fingerprints flag changes but knowledge updates still need human review. Lexical RAG is not a complete semantic proof."
+  ],
+  "changedFiles": [
+    "appsettings.json",
+    "KicksMvc.csproj",
+    "Program.cs",
+    "Controllers/AssistantController.cs",
+    "ViewModels/AssistantViewModels.cs",
+    "Services/Assistant/AssistantAiService.cs",
+    "Services/Assistant/AssistantPlanner.cs",
+    "Services/Assistant/AssistantKnowledgeService.cs",
+    "Services/Assistant/AssistantIntentPolicy.cs",
+    "Services/Assistant/AssistantOrchestrator.cs",
+    "Services/Payments/StripePaymentService.cs",
+    "Knowledge/assistant-kb.json",
+    "Knowledge/assistant-schema.json",
+    "Knowledge/assistant-system.txt",
+    "Knowledge/source-manifest.json",
+    "wwwroot/js/discovery-ui.js",
+    "scripts/verify-assistant-knowledge.cjs",
+    "tests/Auth.Integration/Program.cs",
+    "tests/Auth.Integration/AssistantEvaluation.cs",
+    "tests/Auth.Integration/AssistantSafetyTests.cs",
+    "tests/Auth.Integration/AssistantLocalEvaluation.cs",
+    "tests/Auth.Integration/AssistantModelProbe.cs",
+    "tests/Auth.Integration/AssistantTests.cs",
+    "tests/assistant-eval/development.json",
+    "tests/assistant-eval/held-out.json",
+    "tests/assistant-eval/dataset-manifest.json",
+    "tests/assistant-intelligence-browser.cjs",
+    "docs/assistant/evaluation-report.json"
+  ]
+}

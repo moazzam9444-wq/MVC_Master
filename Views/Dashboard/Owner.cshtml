@@ -1,4 +1,6 @@
 @model DashboardPageViewModel
+@addTagHelper Microsoft.AspNetCore.Mvc.TagHelpers.ScriptTagHelper, Microsoft.AspNetCore.Mvc.TagHelpers
+@addTagHelper Microsoft.AspNetCore.Mvc.TagHelpers.LinkTagHelper, Microsoft.AspNetCore.Mvc.TagHelpers
 <!doctype html>
 <html lang="en">
   <head>
@@ -31,8 +33,9 @@
 <script src="../../js/dashboard-messages.js?v=1" defer></script>
     <script src="../../js/jordan-places.js?v=1" defer></script>
 <script src="../../js/place-resolver.js?v=1" defer></script>
-<link rel="stylesheet" href="/css/server-fields.css?v=1"><script src="/js/server-fields.js?v=phase81-1" defer></script>
-<script src="../../js/dashboard.js?v=phase81-1" defer></script>
+<link rel="stylesheet" href="/css/server-fields.css?v=1"><script src="/js/server-fields.js" asp-append-version="true" defer></script>
+<script src="/js/dashboard/owner-profile.js" asp-append-version="true" defer></script>
+<script src="../../js/dashboard.js" asp-append-version="true" defer></script>
   <link rel="stylesheet" href="../../css/account.css?v=accounts-8">
 
 
@@ -50,39 +53,17 @@
 <link rel="stylesheet" href="../../css/kicks-secondary.css?v=phase81-1">
 <script src="../../js/secondary-presentation.js?v=phase81-1" defer></script>
 <link rel="stylesheet" href="../../css/dashboard-workspace.css?v=phase81-1"><link rel="stylesheet" href="../../css/table-pagination.css?v=1"><script src="../../js/table-pagination.js?v=1" defer></script>@await Html.PartialAsync("_Phase8Head")
+@await Html.PartialAsync("_DashboardAssets")
+<link rel="stylesheet" href="/css/dashboard/owner-bookings.css?v=phase1">
+<link rel="stylesheet" href="/css/dashboard/owner-fields.css" asp-append-version="true">
+<link rel="stylesheet" href="/css/dashboard/owner-profile.css" asp-append-version="true">
 </head>
-  <body class="account-loading kx-page kx-secondary" data-dashboard="@Model.Role">
+  <body class="account-loading kx-dashboard kx-page kx-secondary" data-dashboard="@Model.Role">
     <a class="dash-skip" href="#dashboardMain">Skip to dashboard</a>
     <div class="dash-layout">
-      <aside class="dash-sidebar">
-        <a class="dash-brand" href="../../index.html">
-          <img src="../../assets/logo/kicks-logo.png" alt="" />
-          <span>KICKS</span>
-        </a>
-        <p class="side-label" id="roleLabel"></p>
-        <nav id="dashNav" aria-label="Dashboard navigation"></nav>
-        <a class="sidebar-profile" id="sidebarProfile" href="#profile" aria-label="My account"></a>
-<div class="side-bottom">
-          <span class="side-dot"> </span>
-          <strong>Your workspace</strong>
-          <p>Manage your account and football activity.</p>
-          <a href="../../index.html">← Back to website</a><button class="sidebar-logout" type="button" data-logout>Log out →</button>
-        </div>
-      </aside>
+      @await Html.PartialAsync("_DashboardSidebar")
       <main id="dashboardMain" class="dash-main">
-        <header class="dash-top">
-          <div>
-
-            <h1 id="viewTitle">Overview</h1>
-          </div>
-          <a class="avatar-link" href="#profile">
-            <span id="avatarLetters"> </span>
-            <div>
-              <strong id="accountName"> </strong>
-              <small id="accountRole"> </small>
-            </div>
-          </a>
-        </header>
+        @await Html.PartialAsync("_DashboardHeader")
 
         <div id="storageWarning" class="storage-warning" hidden>
           Browser storage is unavailable. Changes last only while this page
@@ -144,4 +125,3 @@
   <script src="../../js/site-polish.js?v=phase82-1" defer></script>
 </body>
 </html>
-

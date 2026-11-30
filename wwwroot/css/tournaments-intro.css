@@ -1,0 +1,157 @@
+/* Tournament hero: a football atmosphere and a bespoke cup composition. */
+body.kicks-public-page .tournament-intro{position:relative;isolation:isolate;overflow:hidden;background:#07111f;color:#f2f5ef}
+.tournament-intro::before{content:"";position:absolute;inset:0;z-index:-2;background:url("/assets/opendesign-football/assets/stock/tournament.jpg") center/cover no-repeat;opacity:.13;filter:saturate(.3)}
+.tournament-intro::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#07111f 0%,#07111fd9 42%,#07111f40 100%),linear-gradient(0deg,#07111f,transparent 45%)}
+.tournament-shell{width:min(1248px,calc(100% - 64px));margin:auto;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:50px;min-height:620px;padding:64px 0 56px}
+.tournament-copy{min-width:0}
+.tournament-label{display:flex;align-items:center;gap:12px;color:#b6ff48;font:650 14px/1.6 var(--pub-body);margin:0 0 26px}
+.tournament-label::before{content:"";width:28px;height:3px;background:#b6ff48}
+body.kicks-public-page .tournament-intro h1{font:700 clamp(76px,8vw,116px)/.94 var(--pub-display);color:#f2f5ef;letter-spacing:-.025em;margin:0 0 28px}
+.tournament-description{max-width:42ch;color:#c0d5de;font:500 17px/1.85 var(--pub-body);margin:0 0 30px}
+body.kicks-public-page .tournament-action{display:inline-flex;align-items:center;justify-content:space-between;gap:30px;min-height:52px;padding:14px 22px;background:#b6ff48;color:#07111f;border:1px solid #b6ff48;border-radius:7px;font:750 15px/1.5 var(--pub-body);text-decoration:none}
+.tournament-action:focus-visible{outline:3px solid #9bcdf0;outline-offset:5px}
+.tournament-notes{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:34px;padding-top:22px;border-top:1px solid #bed4e02b;color:#b9cfd8;font:550 12px/1.6 var(--pub-body)}
+.tournament-notes span::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:#b6ff48;margin-right:8px}
+.tournament-cup{position:relative;min-width:0;background:radial-gradient(ellipse at 50% 45%,#b6ff4812,transparent 65%)}
+body.kicks-public-page .tournament-cup>svg{display:block;position:relative;z-index:1;width:100%!important;height:auto!important;aspect-ratio:520/480;max-width:none;overflow:visible}
+.tournament-word{position:absolute;top:42%;left:50%;transform:translate(-50%,-50%) rotate(-8deg);font:700 clamp(70px,7vw,105px)/1 var(--pub-display);white-space:nowrap;color:#daeedd09}
+.tournament-art-caption{text-align:center;color:#afc9d3;font:600 13px/1.7 var(--pub-body);margin:0}
+@keyframes cup-arrive{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
+@keyframes cup-lines{from{opacity:0;stroke-dashoffset:140}to{opacity:1;stroke-dashoffset:0}}
+@media(prefers-reduced-motion:no-preference){.tournament-copy>*{animation:cup-arrive .7s cubic-bezier(.22,1,.36,1) both}.tournament-copy>:nth-child(2){animation-delay:.08s}.tournament-copy>:nth-child(3){animation-delay:.16s}.tournament-copy>:nth-child(4){animation-delay:.24s}.tournament-copy>:nth-child(5){animation-delay:.32s}.cup-object{animation:cup-arrive 1s cubic-bezier(.22,1,.36,1) .1s both}.cup-bracket{stroke-dasharray:140;animation:cup-lines 1.2s ease-out .5s both}.tournament-action{transition:transform .18s,background-color .18s}.tournament-action:hover{transform:translateY(-2px);background:#c6ff73}}
+@media(max-width:850px){.tournament-shell{gap:24px;min-height:560px}body.kicks-public-page .tournament-intro h1{font-size:84px}.tournament-description{font-size:16px}}
+@media(max-width:600px){.tournament-shell{width:calc(100% - 40px);grid-template-columns:1fr;gap:30px;padding:48px 0 34px;min-height:0}body.kicks-public-page .tournament-intro h1{font-size:84px}.tournament-cup{width:min(100%,380px);margin:auto}body.kicks-public-page .tournament-cup>svg{max-height:330px}.tournament-notes{gap:12px 16px}.tournament-intro::after{background:linear-gradient(180deg,#07111fe6,transparent 100%)}}
+@media(prefers-reduced-motion:reduce){.tournament-copy>*,.cup-object,.cup-bracket{animation:none!important}}
+/* Editorial tournament direction: crowd photography, open space and bold typography. */
+body.kicks-public-page .tournament-intro{background:#07111f;position:relative;isolation:isolate}
+.tournament-intro::before,.tournament-intro::after{content:none}
+.tournament-shell{display:block;position:static;min-height:670px;padding:88px 0 62px}
+.tournament-copy{position:relative;z-index:3;width:52%;max-width:620px}
+body.kicks-public-page .tournament-intro h1{font-size:clamp(84px,9vw,130px);line-height:.93;letter-spacing:-.035em;margin:0 0 32px}
+.tournament-label{font-size:14px;letter-spacing:0;color:#c3d7df;margin-bottom:30px}
+.tournament-description{font-size:17px;line-height:1.9;max-width:36ch;margin-bottom:34px}
+.tournament-notes{max-width:510px;margin-top:38px;gap:12px 22px;padding-top:22px}
+.tournament-scene{position:absolute;inset:0 0 0 47%;z-index:1;overflow:hidden;background:#12222b}
+.tournament-scene img{display:block;width:100%;height:100%;object-fit:cover;object-position:62% center;filter:saturate(.42) brightness(.7);max-width:none}
+.tournament-scene::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#07111f 0%,#07111f88 15%,transparent 65%),linear-gradient(0deg,#07111fe6,transparent 48%,#07111f40)}
+.tournament-scene-type{position:absolute;right:5%;bottom:18%;z-index:2;transform:rotate(-6deg);font:700 clamp(60px,7.5vw,108px)/.94 var(--pub-display);letter-spacing:-.025em;color:#f2f5ef;opacity:.88;text-align:left;text-shadow:0 4px 25px #07111f70}
+.tournament-scene-type::after{content:"";display:block;width:60%;height:5px;background:#b6ff48;margin-top:20px}
+.tournament-scene-caption{position:absolute;right:36px;bottom:32px;z-index:3;display:flex;align-items:center;gap:10px;color:#d0e1e8;font:600 12px/1.7 var(--pub-body)}
+.tournament-scene-caption>span{width:20px;height:2px;background:#b6ff48}
+@keyframes tournament-photo-enter{from{opacity:0;transform:scale(1.045)}to{opacity:1;transform:scale(1)}}
+@keyframes tournament-type-enter{from{opacity:0;translate:35px 0}to{opacity:.88;translate:0 0}}
+@media(prefers-reduced-motion:no-preference){.tournament-scene img{animation:tournament-photo-enter 1.4s cubic-bezier(.22,1,.36,1) both}.tournament-scene-type{animation:tournament-type-enter .9s cubic-bezier(.22,1,.36,1) .25s both}}
+@media(max-width:900px){.tournament-shell{min-height:640px;padding-top:74px}.tournament-copy{width:58%}body.kicks-public-page .tournament-intro h1{font-size:100px}.tournament-description{font-size:16px}.tournament-scene{left:43%}.tournament-scene-type{font-size:76px;right:5%;bottom:24%}}
+@media(max-width:600px){.tournament-shell{padding:48px 0 0;min-height:0}.tournament-copy{width:100%;padding-bottom:30px}body.kicks-public-page .tournament-intro h1{font-size:94px}.tournament-description{max-width:40ch}.tournament-notes{margin-top:28px}.tournament-scene{position:relative;inset:auto;height:330px;margin:0 -20px}.tournament-scene img{object-position:60% center}.tournament-scene::after{background:linear-gradient(180deg,#07111f,transparent 32%),linear-gradient(0deg,#07111fbb,transparent 60%)}.tournament-scene-type{font-size:68px;right:24px;bottom:70px}.tournament-scene-caption{bottom:22px;right:24px}}
+@media(prefers-reduced-motion:reduce){.tournament-scene img,.tournament-scene-type{animation:none!important}}
+/* Let the tournament trophy communicate the subject without text covering it. */
+.tournament-scene img{object-position:72% center;filter:saturate(.85) brightness(.9)}
+.tournament-scene-type{display:none}
+.tournament-scene::after{background:linear-gradient(90deg,#07111f 0%,#07111f80 12%,transparent 38%),linear-gradient(0deg,#07111fcc,transparent 30%)}
+@media(max-width:600px){.tournament-scene{height:360px}.tournament-scene img{object-position:70% center}.tournament-scene::after{background:linear-gradient(180deg,#07111f,transparent 20%),linear-gradient(0deg,#07111fcc,transparent 35%)}}
+/* Tournament directory cards: concise competition information and a clear action. */
+body.kicks-public-page #tuCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+body.kicks-public-page #tuCards .tournament-entry{padding:0;border:1px solid var(--pub-line);border-radius:14px;overflow:hidden;background:var(--pub-surface);box-shadow:0 5px 22px #07111f05}
+body.kicks-public-page #tuCards .tournament-entry::before,body.kicks-public-page #tuCards .tournament-entry::after{content:none}
+body.kicks-public-page #tuCards .tournament-entry>a{display:flex;flex-direction:column;height:100%;text-decoration:none;color:var(--pub-ink);outline-offset:-4px}
+.tournament-entry-head{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(110deg,#07111f,#18313c);padding:22px;color:#f2f5ef}
+.tournament-entry-format{display:flex;align-items:center;justify-content:center;min-width:54px;height:54px;border:1px solid #b6ff4840;border-radius:9px;background:#b6ff4810;color:#b6ff48;font:700 24px/1 var(--pub-display)}
+.tournament-entry-status{font:650 12px/1.5 var(--pub-body);color:#d4e9d0;text-align:right;max-width:19ch}
+.tournament-entry-body{padding:24px;display:flex;flex-direction:column;flex:1}
+body.kicks-public-page #tuCards .tournament-entry-city{font:600 13px/1.5 var(--pub-body);color:var(--pub-muted);margin:0 0 10px}
+body.kicks-public-page #tuCards .tournament-entry h3{font:700 30px/1.16 var(--pub-display);color:var(--pub-ink);letter-spacing:0;margin:0 0 12px;min-height:70px}
+body.kicks-public-page #tuCards .tournament-entry-field{font:500 14px/1.75 var(--pub-body);color:var(--pub-muted);margin:0 0 22px}
+.tournament-entry-facts{display:grid;gap:16px;grid-template-columns:1.2fr 1fr;margin:0 0 24px;padding-top:18px;border-top:1px solid var(--pub-line)}
+.tournament-entry-facts dt{font:550 12px/1.6 var(--pub-body);color:var(--pub-muted)}
+.tournament-entry-facts dd{font:700 14px/1.6 var(--pub-body);color:var(--pub-ink);margin:5px 0 0}
+.tournament-entry-capacity{margin-top:auto;margin-bottom:22px}
+.tournament-entry-capacity>div:first-child{display:flex;justify-content:space-between;gap:12px;font:550 12px/1.6 var(--pub-body);color:var(--pub-muted);margin-bottom:9px}
+.tournament-entry-capacity strong{color:var(--pub-ink);font-weight:700}
+.tournament-entry-meter{height:5px;background:var(--pub-soft);border-radius:4px;overflow:hidden}
+.tournament-entry-meter>span{display:block;height:100%;background:#588c66;border-radius:4px}
+.tournament-entry-link{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;padding:12px 16px;border-radius:7px;background:#07111f;color:#f2f5ef;font:650 14px/1.5 var(--pub-body)}
+.tournament-entry-payment{color:var(--pub-muted);font:500 11px/1.6 var(--pub-body);margin-top:10px}
+body.kicks-public-page #sqlTournaments[data-detail=false] #tuFilters{display:grid;grid-template-columns:minmax(180px,1fr) minmax(240px,1.6fr) auto;align-items:end;gap:18px;padding:22px;background:var(--pub-surface);border:1px solid var(--pub-line);border-radius:12px;margin-bottom:24px}
+body.kicks-public-page #sqlTournaments[data-detail=false] #tuFilters label{display:flex;flex-direction:column;gap:8px;font:650 13px/1.5 var(--pub-body);color:var(--pub-muted)}
+body.kicks-public-page #sqlTournaments[data-detail=false] #tuFilters :is(input,select){min-height:48px;width:100%;padding:11px 13px;border:1px solid var(--pub-line);border-radius:7px;background:var(--pub-bg);color:var(--pub-ink);font:500 15px/1.5 var(--pub-body)}
+body.kicks-public-page #sqlTournaments[data-detail=false] #tuFilters button{min-height:48px;padding:12px 24px;border:1px solid #07111f;border-radius:7px;background:#07111f;color:#b6ff48;font:700 14px/1.5 var(--pub-body)}
+body.kicks-public-page #tuPages:empty{display:none}
+body.kicks-public-page #tuNotice{font:550 13px/1.7 var(--pub-body);color:var(--pub-muted);margin:20px 0}
+body.kicks-public-page #sqlTournaments :is(a,button,input,select):focus-visible{outline:3px solid #5689b0;outline-offset:3px}
+@media(hover:hover){.tournament-entry{transition:transform .18s,box-shadow .18s}.tournament-entry:hover{transform:translateY(-3px);box-shadow:0 12px 26px #07111f12}.tournament-entry:hover .tournament-entry-link{background:#17303d}}
+@media(max-width:1100px){body.kicks-public-page #tuCards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){body.kicks-public-page #tuCards{grid-template-columns:1fr}body.kicks-public-page #sqlTournaments[data-detail=false] #tuFilters{grid-template-columns:1fr;padding:18px;gap:16px}body.kicks-public-page #tuCards .tournament-entry h3{min-height:0}}
+@media(prefers-reduced-motion:reduce){.tournament-entry{transition:none!important;transform:none!important}}
+.tournament-entry-body:not(:has(.tournament-entry-payment))::after{content:"No entry fee";color:var(--pub-muted);font:500 11px/1.6 var(--pub-body);margin-top:10px}
+.tournament-entry-body:not(:has(.tournament-entry-payment))::after{content:"";display:block;min-height:17.6px}
+/* Tournament schedule layout: horizontal competition rows instead of repeated cards. */
+body.kicks-public-page #tuCards{display:flex;flex-direction:column;gap:18px}
+body.kicks-public-page #tuCards .tournament-fixture{display:grid;grid-template-columns:118px minmax(0,1fr) 176px 200px;align-items:center;gap:26px;background:var(--pub-surface);border:1px solid var(--pub-line);border-radius:10px;overflow:hidden;padding:24px 26px 24px 0;position:relative;box-shadow:none}
+.fixture-date{display:flex;flex-direction:column;align-items:center;justify-content:center;align-self:stretch;text-align:center;border-right:1px solid var(--pub-line);padding:0 14px;color:var(--pub-muted)}
+.fixture-date>span:first-child{font:700 12px/1.5 var(--pub-body)}
+body.kicks-public-page #tuCards .fixture-date>strong{font:700 56px/1.06 var(--pub-display);color:var(--pub-ink);margin:3px 0}
+.fixture-date>span:nth-last-child(2){font:650 12px/1.7 var(--pub-body);color:var(--pub-ink)}
+.fixture-date small{font:500 10px/1.6 var(--pub-body);color:var(--pub-muted);margin-top:3px}
+.fixture-competition{min-width:0}
+.fixture-labels{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.fixture-format{font:750 12px/1.5 var(--pub-body);padding:4px 8px;border-radius:4px;background:var(--pub-soft);color:var(--pub-ink)}
+.fixture-status{font:600 12px/1.5 var(--pub-body);color:#276443}
+.fixture-status::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:7px;vertical-align:middle}
+body.kicks-public-page #tuCards .fixture-competition h3{font:700 30px/1.16 var(--pub-display);color:var(--pub-ink);margin:0 0 10px;letter-spacing:0}
+body.kicks-public-page #tuCards .fixture-competition h3 a{text-decoration:none;color:inherit}
+body.kicks-public-page #tuCards .fixture-competition p{font:500 13px/1.8 var(--pub-body);color:var(--pub-muted);margin:0}
+.fixture-entry{display:grid;grid-template-columns:1fr;gap:15px;padding-left:22px;border-left:1px solid var(--pub-line)}
+.fixture-entry>div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.fixture-entry>div>span{font:500 11px/1.6 var(--pub-body);color:var(--pub-muted)}
+body.kicks-public-page #tuCards .fixture-entry strong{font:700 20px/1.4 var(--pub-body);color:var(--pub-ink)}
+.fixture-entry strong small{font:550 12px/1.4 var(--pub-body);color:var(--pub-muted)}
+.fixture-cta{display:flex;flex-direction:column;gap:10px}
+body.kicks-public-page #tuCards .fixture-cta a{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;padding:12px 16px;background:#07111f;border:1px solid #07111f;border-radius:6px;color:#f2f5ef;font:650 13px/1.5 var(--pub-body);text-decoration:none}
+.fixture-cta>span{font:500 10px/1.6 var(--pub-body);color:var(--pub-muted);text-align:center}
+html[data-theme=dark] .fixture-status{color:#b6ff48}
+@media(hover:hover){body.kicks-public-page #tuCards .tournament-fixture{transition:border-color 180ms ease,box-shadow 180ms ease}body.kicks-public-page #tuCards .tournament-fixture:hover{border-color:#8ca994;box-shadow:0 8px 24px #07111f09}body.kicks-public-page #tuCards .fixture-cta a:hover{background:#b6ff48;color:#07111f;border-color:#b6ff48}}
+@media(max-width:1100px){body.kicks-public-page #tuCards .tournament-fixture{grid-template-columns:98px minmax(0,1fr) 180px;gap:20px;padding-right:22px}.fixture-date{grid-row:1/3}.fixture-entry{grid-column:2;grid-row:2;display:flex;gap:24px;padding:0;border:0}.fixture-entry>div{flex-direction:column;gap:3px}.fixture-cta{grid-column:3;grid-row:1/3}body.kicks-public-page #tuCards .fixture-competition h3{font-size:28px}}
+@media(max-width:650px){body.kicks-public-page #tuCards .tournament-fixture{grid-template-columns:68px minmax(0,1fr);padding:22px 18px 20px 0;gap:18px 16px;border-radius:9px}.fixture-date{grid-row:1;align-self:start;padding:0 8px}.fixture-date>span:first-child{font-size:10px}body.kicks-public-page #tuCards .fixture-date>strong{font-size:44px}.fixture-date>span:nth-last-child(2){font-size:10px}.fixture-date small{font-size:9px}.fixture-entry{grid-column:2;grid-row:2;display:grid;grid-template-columns:1fr 1fr;gap:14px;padding-top:14px;border-top:1px solid var(--pub-line)}.fixture-cta{grid-column:2;grid-row:3}.fixture-cta>span{text-align:left}.fixture-labels{gap:8px;margin-bottom:10px}.fixture-status{font-size:11px}body.kicks-public-page #tuCards .fixture-competition h3{font-size:27px}body.kicks-public-page #tuCards .fixture-competition p{font-size:12px}.fixture-entry>div>span{font-size:10px}}
+@media(prefers-reduced-motion:reduce){body.kicks-public-page #tuCards .tournament-fixture{transition:none}}
+/* Admission-ticket identity: navy stock, lime date, perforated tear-off action. */
+body.kicks-public-page #tuCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+body.kicks-public-page #tuCards .tournament-ticket{position:relative;display:flex;flex-direction:column;background:#07111f;color:#f2f5ef;border:1px solid #344851;border-radius:12px;overflow:hidden;padding:0 24px 22px;box-shadow:0 10px 25px #07111f10;mask-image:radial-gradient(circle 11px at 0 calc(100% - 110px),transparent 98%,#000 100%),radial-gradient(circle 11px at 100% calc(100% - 110px),transparent 98%,#000 100%);mask-composite:intersect}
+body.kicks-public-page #tuCards .tournament-ticket .fixture-date{display:grid;grid-template-columns:1fr auto;align-items:center;justify-items:start;align-self:auto;text-align:left;border-right:0;border-bottom:1px solid #9bcdf028;background:#112b32;margin:0 -24px 24px;padding:22px 24px;min-height:128px;gap:4px 12px}
+body.kicks-public-page #tuCards .tournament-ticket .fixture-date>span:first-child{font:650 15px/1.5 var(--pub-body);color:#d4e5ea;grid-column:1;grid-row:1}
+body.kicks-public-page #tuCards .tournament-ticket .fixture-date>strong{grid-column:2;grid-row:1/4;color:#b6ff48;font:700 76px/.95 var(--pub-display);margin:0}
+body.kicks-public-page #tuCards .tournament-ticket .fixture-date>span:nth-last-child(2){grid-row:2;grid-column:1;font:700 18px/1.4 var(--pub-body);color:#f2f5ef}
+body.kicks-public-page #tuCards .tournament-ticket .fixture-date small{grid-row:3;grid-column:1;color:#afc7d3;font:500 11px/1.5 var(--pub-body);margin:0}
+body.kicks-public-page #tuCards .tournament-ticket .fixture-labels{margin-bottom:14px;gap:10px}
+body.kicks-public-page #tuCards .tournament-ticket .fixture-format{background:#ffffff0a;border:1px solid #9bcdf038;color:#c3d9e3;padding:4px 8px;font-size:12px}
+body.kicks-public-page #tuCards .tournament-ticket .fixture-status{color:#b6ff48;font:600 11px/1.6 var(--pub-body)}
+body.kicks-public-page #tuCards .tournament-ticket .fixture-competition h3{font:700 32px/1.15 var(--pub-display);color:#f2f5ef;margin:0 0 14px;min-height:74px}
+body.kicks-public-page #tuCards .tournament-ticket .fixture-competition h3 a{color:#f2f5ef;text-decoration:none}
+body.kicks-public-page #tuCards .tournament-ticket .fixture-competition p{font:500 13px/1.8 var(--pub-body);color:#afc7d3;margin:0 0 26px;min-height:47px}
+body.kicks-public-page #tuCards .tournament-ticket .fixture-entry{display:grid;grid-template-columns:1fr 1fr;gap:16px;border:0;border-top:1px solid #9bcdf026;margin-top:auto;padding:20px 0 22px}
+body.kicks-public-page #tuCards .tournament-ticket .fixture-entry>div{display:flex;flex-direction:column;align-items:start;gap:7px}
+body.kicks-public-page #tuCards .tournament-ticket .fixture-entry>div>span{font:500 11px/1.6 var(--pub-body);color:#afc7d3}
+body.kicks-public-page #tuCards .tournament-ticket .fixture-entry strong{font:700 21px/1.4 var(--pub-body);color:#f2f5ef}
+body.kicks-public-page #tuCards .tournament-ticket .fixture-entry strong small{font:550 12px/1.5 var(--pub-body);color:#afc7d3}
+body.kicks-public-page #tuCards .tournament-ticket .fixture-cta{border-top:1px dashed #9bcdf060;padding-top:22px;gap:9px;min-height:88px}
+body.kicks-public-page #tuCards .tournament-ticket .fixture-cta a{background:#b6ff48;color:#07111f;border:1px solid #b6ff48;min-height:48px;border-radius:6px;font:750 14px/1.5 var(--pub-body);padding:12px 16px}
+body.kicks-public-page #tuCards .tournament-ticket .fixture-cta>span{color:#afc7d3;text-align:left;font:500 10px/1.6 var(--pub-body)}
+body.kicks-public-page #tuCards .tournament-ticket :focus-visible{outline:3px solid #9bcdf0;outline-offset:4px}
+@media(hover:hover){body.kicks-public-page #tuCards .tournament-ticket{transition:transform 180ms ease,box-shadow 180ms ease}body.kicks-public-page #tuCards .tournament-ticket:hover{transform:translateY(-4px);box-shadow:0 14px 30px #07111f24}body.kicks-public-page #tuCards .tournament-ticket .fixture-cta a:hover{background:#c9ff7c;border-color:#c9ff7c}}
+@media(max-width:1100px){body.kicks-public-page #tuCards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){body.kicks-public-page #tuCards{grid-template-columns:1fr;gap:22px}body.kicks-public-page #tuCards .tournament-ticket .fixture-competition h3{min-height:0}body.kicks-public-page #tuCards .tournament-ticket .fixture-competition p{min-height:0}body.kicks-public-page #tuCards .tournament-ticket .fixture-cta{grid-column:auto;grid-row:auto}}
+@media(prefers-reduced-motion:reduce){body.kicks-public-page #tuCards .tournament-ticket{transition:none;transform:none}}
+/* Champions hero: one full-width celebration scene, independent of the ticket layout. */
+body.kicks-public-page .tournament-intro{min-height:660px;display:flex;align-items:center}
+.tournament-shell{min-height:660px;padding:82px 0 66px;display:flex;align-items:center}
+.tournament-copy{width:54%;max-width:660px}
+body.kicks-public-page .tournament-intro h1{font-size:clamp(76px,7.8vw,112px);line-height:.97;letter-spacing:-.03em;margin-bottom:28px}
+.tournament-label{color:#b6ff48;margin-bottom:26px}
+.tournament-description{font-size:17px;max-width:40ch;line-height:1.85}
+.tournament-scene{inset:0;z-index:-1}
+.tournament-scene img{object-position:center 40%;filter:saturate(.8) brightness(.9)}
+.tournament-scene::after{background:linear-gradient(90deg,#07111ffa 0%,#07111ff2 28%,#07111fa3 47%,#07111f1a 73%),linear-gradient(0deg,#07111fe8,transparent 44%,#07111f20)}
+.tournament-scene-caption{right:40px;bottom:28px;color:#e0ece8;font-size:12px}
+.tournament-notes{border-color:#bed4e02b;max-width:550px}
+@media(max-width:900px){body.kicks-public-page .tournament-intro{min-height:620px}.tournament-shell{min-height:620px}.tournament-copy{width:62%}body.kicks-public-page .tournament-intro h1{font-size:84px}.tournament-scene img{object-position:60% center}}
+@media(max-width:600px){body.kicks-public-page .tournament-intro{display:block;min-height:0}.tournament-shell{display:flex;flex-direction:column;min-height:0;padding:48px 0 0;align-items:stretch;gap:0}.tournament-copy{width:100%;padding-bottom:26px}body.kicks-public-page .tournament-intro h1{font-size:68px;letter-spacing:-.025em}.tournament-description{font-size:16px}.tournament-scene{position:relative;inset:auto;z-index:0;height:340px;flex:none;margin:0 -20px}.tournament-scene img{object-position:78% center}.tournament-scene::after{background:linear-gradient(180deg,#07111f,transparent 22%),linear-gradient(0deg,#07111fbc,transparent 40%)}.tournament-scene-caption{right:20px;bottom:18px;font-size:11px}}
+.tournament-scene img{object-position:center top} @media(max-width:900px){.tournament-scene img{object-position:60% top}} @media(max-width:600px){body.kicks-public-page .tournament-intro h1{font-size:clamp(52px,16vw,68px)}.tournament-scene img{object-position:78% center}}

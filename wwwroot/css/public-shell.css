@@ -1,0 +1,76 @@
+/* Public navigation and footer share the current homepage identity. */
+@font-face { font-family: KicksShellDisplay; src: url('/assets/opendesign-football/assets/fonts/barlow-condensed-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: KicksShellBody; src: url('/assets/opendesign-football/assets/fonts/manrope-latin.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
+html[data-theme] body.kicks-shell #site-header.premium-nav { background: #07111f; color: #f2f5ef; border-bottom: 1px solid #2b3a48; border-radius: 0; box-shadow: none; backdrop-filter: none; direction: ltr; }
+body.kicks-shell #site-header .premium-nav-inner { width: 100%; max-width: 1440px; height: 80px; padding: 0 48px; margin: auto; gap: 24px; }
+body.kicks-shell #site-header .premium-brand { color: #f2f5ef; text-decoration: none; }
+body.kicks-shell #site-header .premium-brand > span:last-child { font: 700 29px/1 KicksShellDisplay,sans-serif; }
+body.kicks-shell #site-header .premium-brand-slash { color: #b6ff48; }
+body.kicks-shell #site-header .premium-brand small { color: #aabbbd; font: 800 8px/1 KicksShellBody,sans-serif; letter-spacing: .18em; }
+body.kicks-shell #site-header .premium-links { gap: 18px; }
+body.kicks-shell #site-header .premium-links .nav-link { color: #f2f5ef; font: 650 14px/1.5 KicksShellBody,sans-serif; text-transform: none; letter-spacing: 0; padding: 16px 0; }
+body.kicks-shell #site-header .premium-links .nav-link.active { color: #b6ff48; background: #b6ff4815; border-radius: 8px; padding-inline: 10px; }
+body.kicks-shell #site-header .premium-links .nav-link:hover { color: #b6ff48; }
+body.kicks-shell #site-header .premium-links .nav-link::after { content: none; }
+body.kicks-shell #site-header .account-login { background: transparent; color: #f2f5ef; border: 1px solid #71808c; border-radius: 8px; min-height: 44px; padding: 12px 18px; font: 650 12px/1.5 KicksShellBody,sans-serif; }
+body.kicks-shell #site-header .account-login:hover { background: #142431; color: #f2f5ef; box-shadow: none; }
+body.kicks-shell #site-header .theme-toggle { background: #142431; border: 1px solid #455b6a; color: #f2f5ef; border-radius: 8px; min-height: 44px; padding: 9px 12px; font: 650 11px/1.5 KicksShellBody,sans-serif; }
+body.kicks-shell #site-header .theme-toggle span { color: inherit; }
+body.kicks-shell #site-header .premium-menu-toggle { color: #f2f5ef; background: transparent; border: 1px solid #71808c; border-radius: 8px; min-height: 44px; }
+body.kicks-shell #site-header .premium-menu-lines i { background: #f2f5ef; }
+body.kicks-shell #site-header .avatar-button { color: #f2f5ef; background: #142431; border: 1px solid #455b6a; font-family: KicksShellBody,sans-serif; }
+body.kicks-shell #site-header .avatar-menu { background: #101d29; color: #f2f5ef; border-color: #455b6a; }
+body.kicks-shell #site-header .avatar-menu :is(a,button,strong) { color: #f2f5ef; }
+body.kicks-shell #site-header .avatar-menu small { color: #bed0da; }
+body.kicks-shell #site-header .avatar-menu :is(a,button):hover { background: #203443; color: #b6ff48; }
+body.kicks-shell #site-header :focus-visible { outline: 2px solid #b6ff48; outline-offset: 4px; }
+
+#kicks-site-footer, #kicks-site-footer * { box-sizing: border-box; }
+html[data-theme] #kicks-site-footer { width: 100%; margin: 0; padding: 52px 0 20px; background: #07111f; color: #f2f5ef; border: 0; border-radius: 0; box-shadow: none; text-align: left; direction: ltr; font: 500 14px/1.7 KicksShellBody,sans-serif; }
+#kicks-site-footer::before, #kicks-site-footer::after { content: none; }
+#kicks-site-footer .public-footer-shell { width: min(1248px,calc(100% - 64px)); margin: auto; }
+#kicks-site-footer .footer-top { display: grid; grid-template-columns: 1.2fr .7fr 1.3fr .65fr; gap: 40px; align-items: start; margin: 0; padding: 0; }
+#kicks-site-footer .footer-brand { grid-column: auto; }
+#kicks-site-footer .brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; color: #f2f5ef; }
+#kicks-site-footer .brand-slash { font: 700 42px/1 KicksShellDisplay,sans-serif; color: #b6ff48; }
+#kicks-site-footer .brand-word { font: 700 29px/1 KicksShellDisplay,sans-serif; text-transform: uppercase; }
+#kicks-site-footer .brand-sub { color: #aabbbd; font: 800 8px/1 KicksShellBody,sans-serif; letter-spacing: .18em; }
+#kicks-site-footer p { margin: 0; font-size: 14px; }
+#kicks-site-footer .footer-tagline { margin-top: 16px; max-width: 30ch; color: #b1c1ca; line-height: 1.7; }
+#kicks-site-footer .footer-tagline strong { color: #f2f5ef; }
+#kicks-site-footer a { color: #c9d9e1; text-decoration: none; font-family: KicksShellBody,sans-serif; }
+#kicks-site-footer a:hover { color: #b6ff48; }
+#kicks-site-footer a:focus-visible { outline: 2px solid #b6ff48; outline-offset: 3px; border-radius: 3px; }
+#kicks-site-footer .footer-location { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 12px; }
+#kicks-site-footer .footer-col { display: grid; grid-template-columns: 1fr; gap: 0 16px; align-content: start; margin: 0; padding: 0; }
+#kicks-site-footer .footer-col:nth-child(3) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+#kicks-site-footer .footer-col h3 { grid-column: 1 / -1; margin: 0 0 10px; color: #c9d9e1; font: 650 13px/1.5 KicksShellBody,sans-serif; text-transform: none; letter-spacing: 0; }
+#kicks-site-footer .footer-col a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 0; border: 0; font-size: 14px; white-space: normal; }
+#kicks-site-footer .footer-bottom { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-top: 28px; padding: 16px 0 0; border-top: 1px solid #ffffff26; }
+#kicks-site-footer .footer-legal { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+#kicks-site-footer .footer-legal :is(p,a,span) { font-size: 12px; color: #b1c1ca; }
+#kicks-site-footer .footer-toplink { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 12px; font-size: 13px; border: 0; background: transparent; color: #f2f5ef; }
+@media (min-width: 768px) {
+  #kicks-site-footer .footer-bottom { padding-right: 168px; }
+}
+@media (max-width: 1279px) {
+  body.kicks-shell #site-header .premium-nav-inner { height: 72px; padding-inline: 24px; }
+  body.kicks-shell #site-header :is(.premium-menu,.premium-panel) { background: #07111f; color: #f2f5ef; }
+  body.kicks-shell #site-header .premium-menu { top: 72px; }
+  body.kicks-shell #site-header .premium-links { gap: 0; }
+  body.kicks-shell #site-header .premium-links .nav-link { min-height: 52px; padding: 16px 10px; }
+}
+@media (max-width: 1000px) {
+  #kicks-site-footer .footer-top { grid-template-columns: 1fr 1fr 1fr; gap: 24px 32px; }
+  #kicks-site-footer .footer-brand { grid-column: 1 / -1; }
+  #kicks-site-footer .footer-tagline { max-width: 56ch; }
+}
+@media (max-width: 767px) {
+  body.kicks-shell #site-header .premium-nav-inner { padding-inline: 20px; }
+  #kicks-site-footer .public-footer-shell { width: calc(100% - 40px); }
+}
+@media (max-width: 600px) {
+  #kicks-site-footer .footer-top { grid-template-columns: 1fr 1.5fr; gap: 24px; }
+  #kicks-site-footer .footer-col:last-child { grid-column: 1 / -1; grid-template-columns: repeat(3,1fr); }
+  #kicks-site-footer .footer-bottom { flex-direction: column; align-items: flex-start; margin-top: 20px; }
+}

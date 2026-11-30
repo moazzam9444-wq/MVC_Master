@@ -1,0 +1,21 @@
+/* Field discovery hero: a single coherent headline, copy and action. */
+body.kicks-public-page .field-discovery-hero{position:relative;isolation:isolate;background:#07111f;color:#f2f5ef;overflow:hidden;min-height:600px;display:flex;align-items:center}
+.field-hero-shell{width:min(1248px,calc(100% - 64px));margin:auto;position:relative;z-index:2;padding:74px 0 66px}
+.field-hero-copy{max-width:620px}
+body.kicks-public-page .field-discovery-hero h1{font:700 clamp(64px,6.9vw,100px)/.99 var(--pub-display);letter-spacing:-.025em;color:#f2f5ef;max-width:none;margin:0 0 28px;text-transform:none}
+body.kicks-public-page .field-discovery-hero .field-hero-copy>p{font:500 18px/1.8 var(--pub-body);color:#c4d7df;max-width:40ch;margin:0 0 32px}
+body.kicks-public-page .field-discovery-hero .field-hero-action{display:inline-flex;align-items:center;justify-content:space-between;gap:36px;min-height:54px;padding:15px 23px;border:1px solid #b6ff48;border-radius:7px;background:#b6ff48;color:#07111f;text-decoration:none;font:750 15px/1.5 var(--pub-body)}
+.field-hero-image{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.field-hero-image img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center 52%;filter:saturate(.85)}
+.field-hero-image::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#07111ff5 0%,#07111feb 27%,#07111f99 49%,#07111f08 80%),linear-gradient(0deg,#07111fb3,transparent 30%)}
+.field-hero-formats{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:32px;color:#bad0db;font:600 12px/1.5 var(--pub-body)}
+.field-hero-formats>span:first-child{margin-right:8px}
+.field-hero-formats>span:not(:first-child){border:1px solid #c0d6e140;background:#07111f55;color:#dce9ed;padding:7px 12px;border-radius:5px}
+body.kicks-public-page .field-discovery-hero .field-hero-caption{position:absolute;bottom:26px;right:36px;z-index:2;color:#dce9ed;font:550 12px/1.7 var(--pub-body);margin:0}
+.field-hero-action:focus-visible{outline:3px solid #9bcdf0;outline-offset:5px}
+@keyframes field-intro-in{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes field-image-in{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:no-preference){.field-hero-copy>*{animation:field-intro-in .7s cubic-bezier(.22,1,.36,1) both}.field-hero-copy>:nth-child(2){animation-delay:.1s}.field-hero-copy>:nth-child(3){animation-delay:.2s}.field-hero-copy>:nth-child(4){animation-delay:.3s}.field-hero-image img{animation:field-image-in 1.5s ease-out both}.field-hero-action{transition:background-color .18s,transform .18s}.field-hero-action:hover{background:#caff7c!important;transform:translateY(-2px)}}
+@media(max-width:850px){body.kicks-public-page .field-discovery-hero{min-height:570px}.field-hero-copy{max-width:510px}.field-hero-image img{object-position:65% center}.field-hero-image::after{background:linear-gradient(90deg,#07111ff2,#07111f99 65%,#07111f44),linear-gradient(0deg,#07111f99,transparent 40%)}}
+@media(max-width:600px){body.kicks-public-page .field-discovery-hero{min-height:600px;align-items:start}.field-hero-shell{width:calc(100% - 40px);padding:48px 0 104px}body.kicks-public-page .field-discovery-hero h1{font-size:clamp(58px,15vw,74px)}body.kicks-public-page .field-discovery-hero .field-hero-copy>p{font-size:16px;max-width:34ch}.field-hero-image img{object-position:69% center}.field-hero-image::after{background:linear-gradient(180deg,#07111fe8 0%,#07111fc4 52%,#07111f55),linear-gradient(90deg,#07111f70,transparent)}body.kicks-public-page .field-discovery-hero .field-hero-caption{right:auto;left:20px;bottom:24px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.field-hero-copy>*,.field-hero-image img{animation:none!important}}

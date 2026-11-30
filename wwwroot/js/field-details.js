@@ -5,6 +5,7 @@
   const response=await fetch('/api/fields/'+id,{cache:'no-store'});if(!response.ok)throw Error('Not found');
   const raw=await response.json();const field={...raw,amenities:raw.amenities.map(a=>a.name).join(', ')};
   select("fieldContent").hidden = false;
+  window.KicksLocation?.details(field);
   document.title = `${field.name} | KICKS`;
   const place = `${field.area}, ${field.city}`;
   for (const id of ["fieldName", "breadcrumbName"])

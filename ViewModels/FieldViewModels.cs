@@ -10,6 +10,9 @@ public sealed class FieldInputViewModel
     [Required, RegularExpression("^(5v5|6v6|7v7)$")] public string Format { get; set; } = "5v5";
     [Range(typeof(decimal), "0", "9999999999.99")] public decimal HourlyPrice { get; set; }
     public List<int> AmenityIds { get; set; } = [];
+    [Range(typeof(decimal), "-90", "90")] public decimal? Latitude {get;set;}
+    [Range(typeof(decimal), "-180", "180")] public decimal? Longitude {get;set;}
+    public bool LocationSelected {get;set;}
     public IFormFile? Photo { get; set; }
     public bool RemovePhoto { get; set; }
     [StringLength(2000)] public string? Version { get; set; }
@@ -31,5 +34,5 @@ public sealed class FieldQuery
 }
 public sealed record AmenityOption(int Id, string Name);
 public sealed record FieldDisplay(int Id, string Name, string City, string Area, string Description, string Type,
-    decimal Price, decimal Rating, bool IsArchived, string Photo, string[] Images, AmenityOption[] Amenities, string? Version);
+    decimal Price, decimal Rating, bool IsArchived, string Photo, string[] Images, AmenityOption[] Amenities, string? Version) { public decimal? Latitude {get;init;} public decimal? Longitude {get;init;} public string LocationPrecision {get;init;}="unknown"; }
 public sealed record FieldPage(IReadOnlyList<FieldDisplay> Items, int Total, int Page, int PageSize);

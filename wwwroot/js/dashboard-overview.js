@@ -2,7 +2,7 @@
 (()=>{'use strict';let generation=0;
  async function render(){
   const target=document.getElementById('dashboardView'),current=++generation,restore=window.KicksPanelFocus?.capture(target);
-  target.innerHTML='<section class="p8-loading" role="status">Loading your workspace…</section>';
+  target.replaceChildren(document.getElementById('workspaceSkeleton').content.cloneNode(true));
   try{
    const response=await fetch('/dashboard/overview',{credentials:'same-origin',cache:'no-store'});
    if(!response.ok||response.redirected)throw Error('Your workspace could not be loaded. Sign in again or retry.');

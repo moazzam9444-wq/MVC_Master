@@ -18,7 +18,7 @@
 <script src="../../js/data-store.js?v=coordinated-writes-1" defer></script>
 @await Html.PartialAsync("_AuthState")
 <script src="../../js/account.js?identity-1" defer></script>
-<script src="../../js/fields.js?v=sql-1" defer></script>
+<script src="../../js/fields.js?v=catalog-2" defer></script>
 <link rel="stylesheet" href="../../css/account.css?v=accounts-7">
 <script src="../../js/theme.js?v=premium-1"></script>
 <link rel="stylesheet" href="../../css/footer.css?v=shared-1">
@@ -34,8 +34,9 @@
 <script src="../../assets/opendesign-football/js/vendor/ScrollTrigger.min.js" defer></script>
 <script src="../../js/focused-motion.js?v=1" defer></script>
 <link rel="stylesheet" href="../../css/table-pagination.css?v=1"><script src="../../js/table-pagination.js?v=1" defer></script>@await Html.PartialAsync("_Phase8Head")
-</head>
-<body class="kx-page kx-fields-page kx-focused">
+@await Html.PartialAsync("_PublicPageIdentity")
+<link rel="stylesheet" href="/css/fields-hero.css?v=1"><link rel="stylesheet" href="/css/fields-directory.css?v=1"></head>
+<body class="kicks-public-page kx-page kx-fields-page kx-focused">
 <a class="skip-link" href="#results">Skip to fields</a>
 <nav class="navbar navbar-expand-xl" aria-label="Main navigation">
     <div class="container">
@@ -47,20 +48,17 @@
     </div>
 </nav>
 <main id="mainContent" class="kx-fields-main">
-  <section class="kx-finder-hero" aria-labelledby="fieldsTitle">
-    <div class="kx-finder-visual" aria-hidden="true"><img src="../../assets/opendesign-football/assets/stock/hero.jpg" alt=""><span>THE FLOODLIGHTS ARE CALLING.</span></div>
-    <div class="kx-wrap kx-finder-head"><div class="kx-finder-copy"><p class="kx-kicker">KICKS / VENUE DISCOVERY</p><h1 id="fieldsTitle" class="kx-display">YOUR GAME.<br><em>YOUR GROUND.</em></h1><p>Good football starts with the right place.<br>Find a pitch. Bring your people. Make it a match.</p><a href="#results" class="kx-finder-explore">Explore the grounds <span aria-hidden="true">&#8595;</span></a></div></div>
-  </section>
+  <section class="field-discovery-hero" aria-labelledby="fieldsTitle"><div class="field-hero-image"><img src="/assets/images/matchday-pitch.webp" width="1600" height="900" alt="A small football pitch under floodlights, ready for the next match" fetchpriority="high" decoding="async"></div><div class="field-hero-shell"><div class="field-hero-copy"><h1 id="fieldsTitle">Your game.<br>Your ground.</h1><p>Good football starts with the right place. Find a pitch, choose your time and bring your people.</p><a href="#results" class="field-hero-action">Explore the pitches <span aria-hidden="true">↓</span></a><div class="field-hero-formats"><span>Find your fit</span><span>5v5</span><span>6v6</span><span>7v7</span></div></div></div><p class="field-hero-caption">The pitch is ready. Make it a match.</p></section>
   <section class="kx-wrap kx-search-rail" aria-label="Find and filter fields">
-    <form id="searchForm" class="kx-search-command" role="search"><svg class="kx-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><div><label for="fieldSearch" class="kx-label">WHERE'S YOUR NEXT GAME?</label><input type="search" id="fieldSearch" placeholder="A field, a neighbourhood, your city..." autocomplete="off"></div><button class="kx-btn kx-btn--primary" type="submit">Find my ground <svg class="kx-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></form>
-    <div class="kx-refine-heading"><p>Find your fit.</p><button id="filterToggle" class="kx-btn kx-btn--secondary kx-btn--small filter-toggle" aria-expanded="false" aria-controls="filterPanel" type="button"><svg class="kx-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18"/><circle cx="8" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></svg> Refine search</button></div>
+    <form id="searchForm" class="kx-search-command" role="search"><svg class="kx-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><div><label for="fieldSearch" class="kx-label">Search fields</label><input type="search" id="fieldSearch" placeholder="Field name, neighbourhood or city" autocomplete="off"></div><button class="kx-btn kx-btn--primary" type="submit">Search pitches <svg class="kx-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></form>
+    <div class="kx-refine-heading"><p>Filter your results</p><button id="filterToggle" class="kx-btn kx-btn--secondary kx-btn--small filter-toggle" aria-expanded="false" aria-controls="filterPanel" type="button"><svg class="kx-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18"/><circle cx="8" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></svg> Refine search</button></div>
     <section id="filterPanel" class="kx-filter-panel filter-panel" aria-label="Filter fields"><form id="filterForm">
       <div class="kx-filter-layout">
-        <div><label class="kx-label" for="location">CITY</label><select class="kx-control" id="location" name="location"><option value="">All locations</option><option>Amman</option><option>Irbid</option><option>Zarqa</option><option>Ajloun</option><option>Jerash</option><option>Mafraq</option><option>Balqa</option><option>Madaba</option><option>Karak</option><option>Tafilah</option><option>Ma'an</option><option>Aqaba</option></select></div>
-        <fieldset><legend class="kx-label">YOUR FORMAT</legend><div class="kx-type-options type-options"><label class="kx-choice"><input type="radio" name="type" value="" checked><span>All</span></label><label class="kx-choice"><input type="radio" name="type" value="5v5"><span>5v5</span></label><label class="kx-choice"><input type="radio" name="type" value="6v6"><span>6v6</span></label><label class="kx-choice"><input type="radio" name="type" value="7v7"><span>7v7</span></label></div></fieldset>
-        <fieldset><legend class="kx-label">PRICE / HOUR <small>JOD</small></legend><div class="kx-price-range"><label><span class="kx-sr-only">Minimum price</span><input class="kx-control" id="minPrice" name="min" type="number" min="0" step="1" placeholder="Min"></label><span aria-hidden="true">&#8212;</span><label><span class="kx-sr-only">Maximum price</span><input class="kx-control" id="maxPrice" name="max" type="number" min="0" step="1" placeholder="Max"></label></div></fieldset>
+        <div><label class="kx-label" for="location">City</label><select class="kx-control" id="location" name="location"><option value="">All locations</option><option>Amman</option><option>Irbid</option><option>Zarqa</option><option>Ajloun</option><option>Jerash</option><option>Mafraq</option><option>Balqa</option><option>Madaba</option><option>Karak</option><option>Tafilah</option><option>Ma'an</option><option>Aqaba</option></select></div>
+        <fieldset><legend class="kx-label">Match format</legend><div class="kx-type-options type-options"><label class="kx-choice"><input type="radio" name="type" value="" checked><span>All</span></label><label class="kx-choice"><input type="radio" name="type" value="5v5"><span>5v5</span></label><label class="kx-choice"><input type="radio" name="type" value="6v6"><span>6v6</span></label><label class="kx-choice"><input type="radio" name="type" value="7v7"><span>7v7</span></label></div></fieldset>
+        <fieldset><legend class="kx-label">Price per hour <small>JOD</small></legend><div class="kx-price-range"><label><span class="kx-sr-only">Minimum price</span><input class="kx-control" id="minPrice" name="min" type="number" min="0" step="1" placeholder="Min"></label><span aria-hidden="true">&#8212;</span><label><span class="kx-sr-only">Maximum price</span><input class="kx-control" id="maxPrice" name="max" type="number" min="0" step="1" placeholder="Max"></label></div></fieldset>
         <fieldset><legend class="kx-label">SCHEDULING · COMING LATER</legend><label class="kx-check"><input type="checkbox" name="now" value="yes" disabled title="Scheduling is not available yet">Available now</label><label class="kx-check"><input type="checkbox" name="today" value="yes" disabled title="Scheduling is not available yet">Available today</label></fieldset>
-        <fieldset><legend class="kx-label">VENUE RATING</legend><label class="kx-check"><input type="radio" name="rating" value="" checked>Any rating</label><label class="kx-check"><input type="radio" name="rating" value="4">4 stars &amp; up</label><label class="kx-check"><input type="radio" name="rating" value="3">3 stars &amp; up</label></fieldset>
+        <fieldset><legend class="kx-label">Venue rating</legend><label class="kx-check"><input type="radio" name="rating" value="" checked>Any rating</label><label class="kx-check"><input type="radio" name="rating" value="4">4 stars &amp; up</label><label class="kx-check"><input type="radio" name="rating" value="3">3 stars &amp; up</label></fieldset>
       </div>
       <div class="kx-filter-actions"><p>Space for your team. A price that fits.</p><div><button type="button" class="kx-link clear-filters" data-clear>Clear filters</button><button type="submit" class="kx-btn kx-btn--ink kx-btn--small apply-filters">Apply filters <svg class="kx-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></div>
     </form></section>
@@ -68,7 +66,7 @@
   <section class="kx-wrap kx-grounds" aria-labelledby="groundsTitle">
     <header class="kx-split-heading catalog-intro"><div><h2 id="groundsTitle" class="kx-h2">Find your next ground.</h2></div><p class="kx-copy">Real pitches. Your next match.</p></header>
     <div id="results" class="kx-results results">
-      <div class="kx-results-tools results-toolbar"><div role="status" aria-live="polite"><h2 id="resultsCount"></h2><p id="activeFilters"></p></div><div class="kx-assistant-slot" data-kx-assistant-slot></div><div class="kx-sort sort-control"><label for="sortFields" class="kx-label">SORT GROUNDS</label><select id="sortFields" class="kx-control" aria-label="Sort grounds"><option value="recommended">Recommended</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="rating">Top rated</option></select></div></div>
+      <div class="kx-results-tools results-toolbar"><div role="status" aria-live="polite"><h2 id="resultsCount"></h2><p id="activeFilters"></p></div><div class="kx-assistant-slot" data-kx-assistant-slot></div><div class="kx-sort sort-control"><label for="sortFields" class="kx-label">Sort by</label><select id="sortFields" class="kx-control" aria-label="Sort grounds"><option value="recommended">Recommended</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="rating">Top rated</option></select></div></div>
       <div id="fieldGrid" class="kx-ground-grid field-grid"></div>
       <div id="emptyState" class="kx-empty empty-state" hidden><svg class="kx-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><h3>No grounds found.</h3><p>Try another city, a wider price range or a different field name.</p><button type="button" class="kx-btn kx-btn--primary apply-filters" data-clear>Clear search &amp; filters <svg class="kx-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div>
       <div class="kx-results-bottom"><p id="resultsRange"></p><nav id="pagination" class="kx-pagination pagination-controls" aria-label="Field results pages"></nav></div>
@@ -77,38 +75,7 @@
   <section class="kx-wrap kx-next-chapter"><div><p class="kx-kicker">MAKE IT A MATCH</p><h2 class="kx-h2">The pitch is ready.<br>Find your people.</h2></div><a class="kx-btn kx-btn--secondary" href="../OpenGames/open-games.html">Explore open games <svg class="kx-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></section>
   <noscript><div class="kx-wrap kx-empty"><h2>Find a field</h2><p>Enable JavaScript to load the venue catalogue and filters.</p></div></noscript>
 </main>
-<footer class="kicks-footer" aria-label="KICKS footer">
-  <div class="kf-inner">
-    <div class="kf-grid">
-      <div class="kf-intro">
-        <a class="kf-brand" href="../../index.html">KICKS</a>
-        <p>Your place to book football fields, join open games, and compete in tournaments.</p>
-      </div>
-      <div>
-        <h2>Explore</h2>
-        <nav aria-label="Footer explore">
-          <a href="../../index.html">Home</a>
-          <a href="../../Pages/Fields/fields.html">Fields</a>
-          <a href="../../Pages/OpenGames/open-games.html">Open Games</a>
-          <a href="../../Pages/Tournaments/tournaments.html">Tournaments</a><a href="../Teams/teams.html">Teams</a>
-        <a href="../Challenges/challenges.html">Challenge Me</a></nav>
-      </div>
-      <div>
-        <h2>Company</h2>
-        <nav aria-label="Footer company">
-          <a href="../../Pages/Contact/contact.html">Contact Us</a>
-          <a href="../../Pages/About/about.html">About</a>
-          <a href="../../index.html#faq">FAQ</a>
-        </nav>
-      </div>
-      <div class="kf-contact">
-        <h2>Get in Touch</h2>
-        <p class="kf-location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Jordan</p>
-      </div>
-    </div>
-    <div class="kf-bottom"><p>© 2026 KICKS. All rights reserved.</p></div>
-  </div>
-</footer>
+@await Html.PartialAsync("_PublicFooter")
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 <script src="../../js/site-polish.js?v=phase82-1" defer></script>

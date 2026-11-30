@@ -53,9 +53,10 @@
 <link rel="stylesheet" href="../../css/kicks-system.css?v=1">
 <link rel="stylesheet" href="../../css/kicks-secondary.css?v=phase81-1">
 <script src="../../js/secondary-presentation.js?v=phase81-1" defer></script>
-<link rel="stylesheet" href="../../css/table-pagination.css?v=1"><script src="../../js/table-pagination.js?v=1" defer></script><link rel="stylesheet" href="/css/server-activities.css?v=sql-1"><script src="/js/server-activities.js?v=sql-1" defer></script>@await Html.PartialAsync("_Phase8Head")
-</head>
-  <body class="kx-page kx-secondary">
+<link rel="stylesheet" href="../../css/table-pagination.css?v=1"><script src="../../js/table-pagination.js?v=1" defer></script><link rel="stylesheet" href="/css/server-activities.css?v=sql-1"><script src="/js/server-activities.js?v=game-details-3" defer></script>@await Html.PartialAsync("_Phase8Head")
+@await Html.PartialAsync("_PublicPageIdentity")
+<link rel="stylesheet" href="/css/open-games-intro.css?v=20261125-dialog-10"></head>
+  <body class="kicks-public-page kx-page kx-secondary">
     <a class="skip-link" href="#mainContent">Skip to content</a>
     <nav class="navbar navbar-expand-xl" aria-label="Main navigation">
       <div class="container">
@@ -84,99 +85,8 @@
         </div>
       </div>
     </nav>
-    <main><section class="games-hero" aria-labelledby="gamesHeroTitle">
-          <div class="container games-hero-layout">
-            <div class="games-hero-copy">
-              <p class="games-kicker">
-                <span aria-hidden="true">●</span> SHOW UP. FIND YOUR PEOPLE.
-              </p>
-              <h1 id="gamesHeroTitle">
-                Come solo.<br /><span>Leave a teammate.</span>
-              </h1>
-              <p class="games-hero-description">
-                The best games start with new faces. Find your match, take your
-                spot and make the pitch your meeting place.
-              </p>
-              <div class="games-hero-benefits">
-                <span
-                  ><i class="bi bi-people" aria-hidden="true"></i> No team
-                  needed</span
-                ><span
-                  ><i class="bi bi-lightning-charge" aria-hidden="true"></i>
-                  Just bring your game</span
-                >
-              </div>
-              <form id="gameSearchForm" class="games-hero-search" role="search">
-                <label class="visually-hidden" for="gameSearch"
-                  >Search games or fields</label
-                ><i class="bi bi-search" aria-hidden="true"></i
-                ><input
-                  type="search"
-                  id="gameSearch"
-                  placeholder="Find a game, field or city…"
-                /><button>
-                  Find my game <span aria-hidden="true">↗</span>
-                </button>
-              </form>
-              <p class="games-hero-caption">
-                Pick your match below. All kickoff times are in Amman time.
-              </p>
-            </div>
-            <div class="spotlight-wrap">
-              <span class="spotlight-sticker" aria-hidden="true"
-                >YOUR NEXT<br />KICKABOUT ↙</span
-              >
-              <article
-                id="heroSpotlight"
-                class="hero-spotlight"
-                aria-label="Featured match"
-                hidden
-              ></article>
-              <noscript
-                ><img
-                  class="spotlight-fallback"
-                  src="../../assets/images/field3.jpg"
-                  alt="Players enjoying a football match"
-              /></noscript>
-              <p class="spotlight-caption">
-                <span aria-hidden="true">↗</span> New faces. Same love for
-                football.
-              </p>
-            </div>
-          </div>
-        </section>@await Html.PartialAsync("_Activities", "games")</main>
-    <footer class="kicks-footer" aria-label="KICKS footer">
-  <div class="kf-inner">
-    <div class="kf-grid">
-      <div class="kf-intro">
-        <a class="kf-brand" href="../../index.html">KICKS</a>
-        <p>Your place to book football fields, join open games, and compete in tournaments.</p>
-      </div>
-      <div>
-        <h2>Explore</h2>
-        <nav aria-label="Footer explore">
-          <a href="../../index.html">Home</a>
-          <a href="../../Pages/Fields/fields.html">Fields</a>
-          <a href="../../Pages/OpenGames/open-games.html">Open Games</a>
-          <a href="../../Pages/Tournaments/tournaments.html">Tournaments</a><a href="../Teams/teams.html">Teams</a>
-        <a href="../Challenges/challenges.html">Challenge Me</a></nav>
-      </div>
-      <div>
-        <h2>Company</h2>
-        <nav aria-label="Footer company">
-          <a href="../../Pages/Contact/contact.html">Contact Us</a>
-          <a href="../../Pages/About/about.html">About</a>
-          <a href="../../index.html#faq">FAQ</a>
-        </nav>
-      </div>
-      <div class="kf-contact">
-        <h2>Get in Touch</h2>
-        <p class="kf-location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Jordan</p>
-      </div>
-    </div>
-    <div class="kf-bottom"><p>© 2026 KICKS. All rights reserved.</p></div>
-  </div>
-</footer>
+    <main><section class="games-intro" aria-labelledby="gamesHeroTitle"><div class="games-intro-shell"><div class="games-intro-copy"><p class="games-intro-label">Football. Open to you.</p><h1 id="gamesHeroTitle">Come solo.<br>Play together.</h1><p class="games-intro-description">A place on the pitch. New people to play with. Find an open game, choose your spot and make your next match happen.</p><a class="games-intro-action" href="#open-game-list">Find your next game <span aria-hidden="true">↓</span></a><div class="games-intro-notes"><span>No team needed</span><span>All levels welcome</span><span>Kick-off in Amman time</span></div></div><div class="games-night-atmosphere" aria-hidden="true"><span class="games-floodlight games-floodlight-one"></span><span class="games-floodlight games-floodlight-two"></span></div></div></section><div id="open-game-list"></div>@await Html.PartialAsync("_Activities", "games")</main>
+    @await Html.PartialAsync("_PublicFooter")
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../../js/site-polish.js?v=phase82-1" defer></script>
@@ -187,3 +97,13 @@
 
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+

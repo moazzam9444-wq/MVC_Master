@@ -1,0 +1,97 @@
+body.kicks-public-page .squad-intro{padding:76px 0 64px;overflow:hidden;background:radial-gradient(ellipse at 85% 45%,#22433f80,transparent 50%),linear-gradient(120deg,#07111f,#102734);color:#f2f5ef}
+body.kicks-public-page .squad-intro .hero{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center;min-height:440px}
+body.kicks-public-page .squad-intro h1{font:700 clamp(58px,6.5vw,92px)/1.02 var(--pub-display);letter-spacing:-.025em;max-width:13ch;color:#f2f5ef;margin:0 0 26px}
+.squad-intro-label{display:flex;align-items:center;gap:12px;font:650 14px/1.6 var(--pub-body);color:#b6ff48;margin:0 0 24px}.squad-intro-label::before{content:"";height:3px;width:28px;background:#b6ff48}
+body.kicks-public-page .squad-intro .hero-description{color:#c0d5de;font:500 17px/1.85 var(--pub-body);max-width:46ch;margin:0 0 30px}
+body.kicks-public-page .squad-intro .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+body.kicks-public-page .squad-intro :is(.squad-browse,.button.primary){display:inline-flex;align-items:center;justify-content:space-between;gap:28px;min-height:52px;padding:14px 22px;border-radius:7px;background:#b6ff48;border:1px solid #b6ff48;color:#07111f;text-decoration:none;font:750 15px/1.5 var(--pub-body)}
+body.kicks-public-page .squad-intro .button.primary:not([hidden])+.squad-browse{background:transparent;color:#f2f5ef;border-color:#9bcdf060}
+body.kicks-public-page .squad-intro [hidden]{display:none!important}
+.squad-intro-notes{display:flex;gap:12px 22px;flex-wrap:wrap;padding-top:24px;margin-top:32px;border-top:1px solid #b0ccd52b;font:500 12px/1.6 var(--pub-body);color:#b4cbd5}.squad-intro-notes span::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:#b6ff48;margin-right:8px}
+.squad-emblem{position:relative;min-width:0}.squad-emblem svg{display:block;width:100%;position:relative;z-index:1}.squad-back-word{position:absolute;top:42%;left:50%;transform:translate(-50%,-50%) rotate(-8deg);font:700 clamp(70px,8vw,120px)/1 var(--pub-display);color:#d9eeed08;letter-spacing:.02em}.squad-orbit{stroke:#b6ff4833;stroke-dasharray:4 12}.squad-link{stroke:#9bcdf04a;stroke-width:1.5}
+.squad-shield{fill:#122d35;stroke:#b6ff48;stroke-width:2}.squad-shield-inner{stroke:#b6ff482e}.squad-emblem text{fill:#b6ff48;font:700 138px var(--pub-display)}.squad-person>circle:first-child{fill:#b6ff48;stroke:#07111f;stroke-width:7}.squad-person>circle:nth-child(2){fill:#07111f}.squad-person path{fill:#07111f}.squad-person-blue>circle:first-child{fill:#9bcdf0}
+.squad-emblem-caption{display:block;text-align:center;font:600 13px/1.6 var(--pub-body);color:#a9c5d0;margin-top:-12px}
+@keyframes squad-arrive{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes squad-ring{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:no-preference){.squad-intro .hero-copy{animation:squad-arrive .7s ease-out both}.squad-emblem{animation:squad-arrive .9s .12s ease-out both}.squad-orbit{transform-origin:250px 210px;animation:squad-ring 80s linear infinite}}
+.squad-intro a:focus-visible,.squad-intro button:focus-visible{outline:3px solid #9bcdf0;outline-offset:5px}
+@media(max-width:800px){body.kicks-public-page .squad-intro{padding:52px 0}body.kicks-public-page .squad-intro .hero{grid-template-columns:1fr;gap:30px}.squad-emblem{max-width:380px;margin:auto;width:100%}.squad-emblem svg{max-height:290px}body.kicks-public-page .squad-intro h1{font-size:64px}}
+@media(max-width:400px){body.kicks-public-page .squad-intro h1{font-size:56px}.squad-intro-notes{gap:12px}}
+body.kicks-public-page .squad-intro .squad-emblem>svg{width:100%!important;height:auto!important;max-width:none;aspect-ratio:500/440;display:block} body.kicks-public-page .squad-intro .hero{padding-block:0} body.kicks-public-page .squad-intro h1{font-size:clamp(56px,6vw,86px);max-width:14ch} body.kicks-public-page .squad-intro .hero-copy{padding-block:0} @media(max-width:800px){body.kicks-public-page .squad-intro h1{font-size:60px}body.kicks-public-page .squad-intro .squad-emblem>svg{max-height:300px!important}}
+/* Team directory: balanced cards and one coherent filter toolbar. */
+body.kicks-public-page #team-results .team-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+body.kicks-public-page #team-results .team-card{border:1px solid var(--pub-line);border-radius:16px;overflow:hidden;background:var(--pub-surface);box-shadow:0 5px 22px #07111f05;transition:transform 180ms ease,box-shadow 180ms ease}
+body.kicks-public-page #team-results .kx-club-identity{padding:24px;gap:16px;background:linear-gradient(120deg,#07111f,#142d38)}
+body.kicks-public-page #team-results .team-card-top{align-items:center}
+body.kicks-public-page #team-results .badge{width:62px;height:62px;min-width:62px;border-radius:12px;background:#b6ff4812;border:1px solid #b6ff4838;font-size:27px;box-shadow:none}
+body.kicks-public-page #team-results .badge::before,body.kicks-public-page #team-results .badge::after{content:none}
+body.kicks-public-page #team-results .team-card-top>.tag{background:#b6ff4812;color:#d3efbc;border:1px solid #b6ff4830;font:650 12px/1.5 var(--pub-body);border-radius:30px;padding:6px 11px}
+body.kicks-public-page #team-results .team-name{font:700 30px/1.2 var(--pub-display);color:#f2f5ef;min-height:36px}
+body.kicks-public-page #team-results .team-card-body{padding:22px 24px;gap:16px}
+body.kicks-public-page #team-results .team-meta{font:550 15px/1.6 var(--pub-body);color:var(--pub-muted)}
+body.kicks-public-page #team-results .team-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+body.kicks-public-page #team-results .team-tags .tag{font:600 12px/1.5 var(--pub-body);padding:5px 10px;background:var(--pub-soft);color:var(--pub-muted);border-radius:5px}
+body.kicks-public-page #team-results .kx-club-facts{padding-bottom:0;border:0}
+body.kicks-public-page #team-results .record-notes{margin:0;padding:0}
+body.kicks-public-page #team-results .record-notes summary{font:600 14px/1.5 var(--pub-body);color:var(--pub-muted);min-height:44px;padding:12px 0;border-top:1px solid var(--pub-line)}
+body.kicks-public-page #team-results .record-notes p{font:500 14px/1.7 var(--pub-body)}
+body.kicks-public-page #team-results .squad-bar{display:flex;flex-wrap:wrap;gap:16px;margin-top:auto;padding-top:4px;align-items:center;justify-content:space-between}
+body.kicks-public-page #team-results .squad-bar>span{font:700 15px/1.5 var(--pub-body);color:var(--pub-ink)}
+body.kicks-public-page #team-results .profile-link{display:inline-flex;align-items:center;justify-content:space-between;gap:32px;min-height:46px;padding:12px 18px;background:#07111f;color:#f2f5ef;border:1px solid #07111f;border-radius:7px;font:650 14px/1.5 var(--pub-body);text-decoration:none}
+body.kicks-public-page #discover .directory-tabs{display:flex;gap:8px;border:0;margin-bottom:20px}
+body.kicks-public-page #discover .directory-tabs button{min-height:46px;border:1px solid var(--pub-line);border-radius:7px;background:var(--pub-surface);color:var(--pub-muted);padding:11px 18px;font:650 14px/1.5 var(--pub-body)}
+body.kicks-public-page #discover .directory-tabs button[aria-selected=true]{background:#07111f;color:#b6ff48;border-color:#07111f;box-shadow:none}
+body.kicks-public-page #discover #filters{display:grid;grid-template-columns:minmax(220px,2fr) repeat(3,minmax(130px,1fr));align-items:end;gap:18px;padding:24px;border:1px solid var(--pub-line);border-radius:14px;background:var(--pub-surface);box-shadow:0 5px 18px #07111f03}
+body.kicks-public-page #discover #filters>label{display:flex;flex-direction:column;gap:8px;min-width:0;margin:0;padding:0;font:650 13px/1.5 var(--pub-body);color:var(--pub-muted);position:static}
+body.kicks-public-page #discover #filters .search>svg{display:none}
+body.kicks-public-page #discover #filters :is(input[type=search],select){width:100%;min-height:48px;border:1px solid var(--pub-line);border-radius:7px;background:var(--pub-bg);color:var(--pub-ink);padding:11px 13px;font:500 15px/1.5 var(--pub-body)}
+body.kicks-public-page #discover #filters .open-filter{grid-column:1/-1;flex-direction:row;align-items:center;gap:10px;padding-top:14px;border-top:1px solid var(--pub-line);min-height:44px;font-size:14px;cursor:pointer}
+body.kicks-public-page #discover #filters .open-filter input{width:19px;height:19px;accent-color:#32714f;flex-shrink:0}
+body.kicks-public-page #discover .results-bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:22px 0}
+body.kicks-public-page #discover .results-bar p{font:600 14px/1.6 var(--pub-body);color:var(--pub-muted)}
+body.kicks-public-page #discover .results-bar label{font:550 13px/1.5 var(--pub-body);color:var(--pub-muted);margin-left:auto;display:flex;align-items:center;gap:10px}
+body.kicks-public-page #discover #sort{min-height:44px;border:1px solid var(--pub-line);border-radius:7px;padding:10px 14px;background:var(--pub-surface);color:var(--pub-ink);font-size:14px}
+body.kicks-public-page #discover :is(button,input,select,summary):focus-visible{outline:3px solid #5689b0;outline-offset:3px}
+@media(hover:hover){body.kicks-public-page #team-results .team-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #07111f10}body.kicks-public-page #team-results .profile-link:hover{background:#17303d}}
+@media(max-width:1000px){body.kicks-public-page #discover #filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){body.kicks-public-page #team-results .team-grid{grid-template-columns:1fr;gap:20px}body.kicks-public-page #discover #filters{padding:18px;gap:16px}body.kicks-public-page #discover #filters>.search{grid-column:1/-1}body.kicks-public-page #discover #filters>label:nth-child(4){grid-column:1/-1}body.kicks-public-page #team-results .kx-club-identity{padding:22px}body.kicks-public-page #team-results .team-card-body{padding:20px 22px}body.kicks-public-page #team-results .profile-link{width:100%}}
+@media(prefers-reduced-motion:reduce){body.kicks-public-page #team-results .team-card{transition:none;transform:none!important}}
+/* Team formation composition. The hero is one full-width surface. */
+body.kicks-public-page .community-hero.squad-intro{padding:64px 0 56px;background:radial-gradient(ellipse at 85% 40%,#27534b55,transparent 52%),#07111f}
+body.kicks-public-page .community-hero.squad-intro>.hero{background:transparent!important;border:0;border-radius:0;box-shadow:none;isolation:isolate;overflow:visible;margin:0 auto;padding:0;width:min(1248px,calc(100% - 64px));min-height:460px;grid-template-columns:1.1fr 1fr;gap:50px}
+body.kicks-public-page .community-hero.squad-intro>.hero::before,body.kicks-public-page .community-hero.squad-intro>.hero::after{content:none}
+body.kicks-public-page .community-hero.squad-intro .hero-copy{background:none;padding:0!important;animation:none;position:relative;z-index:2}
+body.kicks-public-page .community-hero.squad-intro h1{font-size:clamp(64px,7.2vw,104px);line-height:.99;max-width:none;margin-bottom:26px;letter-spacing:-.025em}
+body.kicks-public-page .community-hero.squad-intro .squad-intro-label{color:#b6ff48;font-size:14px}
+body.kicks-public-page .community-hero.squad-intro .hero-description{font-size:17px;max-width:43ch;line-height:1.85}
+body.kicks-public-page .community-hero.squad-intro .hero-actions{margin-top:28px}
+.squad-formation{position:relative;min-width:0;isolation:isolate}
+body.kicks-public-page .squad-formation>svg{position:relative;display:block;width:100%!important;height:auto!important;aspect-ratio:540/470;max-width:none;z-index:1;overflow:visible}
+.formation-word{position:absolute;top:43%;left:50%;transform:translate(-50%,-50%) rotate(-9deg);font:700 clamp(62px,7vw,105px)/1 var(--pub-display);letter-spacing:-.025em;color:#d3eae60a;white-space:nowrap}
+.formation-signature{display:flex;justify-content:center;align-items:center;gap:10px;color:#b6cfd8;font:600 13px/1.6 var(--pub-body);margin-top:4px}
+.formation-signature>span{width:18px;height:2px;background:#b6ff48}
+@keyframes formation-build{from{opacity:0;transform:translate(var(--arrive-x,0px),var(--arrive-y,18px)) scale(.8)}to{opacity:1;transform:translate(0,0) scale(1)}}
+@keyframes formation-reveal{from{opacity:0;stroke-dashoffset:90}to{opacity:1;stroke-dashoffset:0}}
+@keyframes squad-copy-reveal{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.formation-shirt{transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 12px 12px #0003)}
+.shirt-one{--arrive-y:70px}.shirt-two{--arrive-x:60px;--arrive-y:20px}.shirt-three{--arrive-x:-60px;--arrive-y:20px}.shirt-four{--arrive-x:35px;--arrive-y:-45px}.shirt-five{--arrive-x:-35px;--arrive-y:-45px}
+@media(prefers-reduced-motion:no-preference){.formation-shirt{animation:formation-build .85s cubic-bezier(.2,.8,.2,1) both}.shirt-one{animation-delay:.15s}.shirt-two{animation-delay:.27s}.shirt-three{animation-delay:.39s}.shirt-four{animation-delay:.51s}.shirt-five{animation-delay:.63s}.formation-lines{animation:formation-reveal 1.1s ease-out .5s both}.squad-intro .hero-copy>*{animation:squad-copy-reveal .7s cubic-bezier(.2,.8,.2,1) both}.squad-intro .hero-copy>:nth-child(2){animation-delay:.08s}.squad-intro .hero-copy>:nth-child(3){animation-delay:.16s}.squad-intro .hero-copy>:nth-child(4){animation-delay:.24s}.squad-intro .hero-copy>:nth-child(5){animation-delay:.32s}}
+@media(prefers-reduced-motion:reduce){.formation-shirt,.formation-lines,.squad-intro .hero-copy>*{animation:none!important}}
+@media(max-width:800px){body.kicks-public-page .community-hero.squad-intro{padding:48px 0}body.kicks-public-page .community-hero.squad-intro>.hero{grid-template-columns:1fr;min-height:0;gap:26px;width:calc(100% - 40px)}body.kicks-public-page .community-hero.squad-intro h1{font-size:70px}.squad-formation{width:min(100%,400px);margin:auto}body.kicks-public-page .squad-formation>svg{max-height:320px}}
+@media(max-width:400px){body.kicks-public-page .community-hero.squad-intro h1{font-size:60px}body.kicks-public-page .community-hero.squad-intro .hero-description{font-size:16px}}
+/* Photographic direction: a real football moment, with no illustrative badges. */
+body.kicks-public-page .community-hero.squad-intro{position:relative;isolation:isolate;overflow:hidden;padding:0;background:#07111f}
+body.kicks-public-page .community-hero.squad-intro>.hero{position:static;display:block;min-height:660px;padding:76px 0 60px}
+body.kicks-public-page .community-hero.squad-intro .hero-copy{width:51%;max-width:620px;position:relative;z-index:3}
+body.kicks-public-page .community-hero.squad-intro h1{font-size:clamp(68px,7.3vw,104px);line-height:.97;letter-spacing:-.025em;margin-bottom:28px}
+body.kicks-public-page .community-hero.squad-intro .hero-description{font-size:16px;max-width:40ch;color:#c5d5dd;line-height:1.85}
+body.kicks-public-page .community-hero.squad-intro .squad-intro-notes{border:0;padding-top:0;margin-top:30px;gap:12px 20px}
+.squad-real-photo{position:absolute;inset:0 0 0 46%;overflow:hidden;z-index:1}
+.squad-real-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 48%;filter:saturate(.8);max-width:none}
+.squad-real-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#07111f 0%,#07111f90 14%,transparent 43%),linear-gradient(0deg,#07111fe6,transparent 32%,#07111f15 85%)}
+.squad-photo-caption{position:absolute;bottom:34px;right:40px;left:90px;text-align:right;z-index:2;font:550 13px/1.7 var(--pub-body);color:#e0e9e5}
+@keyframes team-photo-enter{from{opacity:0;transform:scale(1.045)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:no-preference){.squad-real-photo img{animation:team-photo-enter 1.5s cubic-bezier(.2,.7,.2,1) both}}
+@media(max-width:900px){body.kicks-public-page .community-hero.squad-intro>.hero{min-height:640px}body.kicks-public-page .community-hero.squad-intro .hero-copy{width:58%}body.kicks-public-page .community-hero.squad-intro h1{font-size:80px}.squad-real-photo{left:42%}.squad-photo-caption{right:24px;font-size:12px}}
+@media(max-width:650px){body.kicks-public-page .community-hero.squad-intro>.hero{padding:48px 0 0;min-height:0}body.kicks-public-page .community-hero.squad-intro .hero-copy{width:100%;max-width:none;padding-bottom:30px!important}body.kicks-public-page .community-hero.squad-intro h1{font-size:68px}body.kicks-public-page .community-hero.squad-intro .hero-description{max-width:45ch}.squad-real-photo{position:relative;inset:auto;height:360px;margin:0 -20px}.squad-real-photo img{object-position:center 55%}.squad-real-photo::after{background:linear-gradient(180deg,#07111f 0%,transparent 28%),linear-gradient(0deg,#07111fbd,transparent 35%)}.squad-photo-caption{bottom:20px;right:20px;left:20px;text-align:left}}
+@media(prefers-reduced-motion:reduce){.squad-real-photo img{animation:none!important}}

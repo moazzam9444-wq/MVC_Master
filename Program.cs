@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Identity;
 using KicksMvc.Models.Entities;
 using KicksMvc.Services.Authentication;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authentication;
 using System.Threading.RateLimiting;
 using KicksMvc.Services.Fields;
 using KicksMvc.Services.Bookings;
@@ -56,6 +57,28 @@ builder.Services.AddIdentity<User, IdentityRole<int>>(options =>
 }).AddEntityFrameworkStores<KicksDbContext>().AddDefaultTokenProviders()
     .AddSignInManager<KicksSignInManager>().AddPasswordValidator<LetterPasswordValidator>()
     .AddClaimsPrincipalFactory<KicksClaimsPrincipalFactory>();
+// Google credentials are loaded from configuration (User Secrets locally).
+var googleClientId = builder.Configuration["Authentication:Google:ClientId"];
+var googleClientSecret = builder.Configuration["Authentication:Google:ClientSecret"];
+if (!string.IsNullOrWhiteSpace(googleClientId) && !string.IsNullOrWhiteSpace(googleClientSecret))
+{
+    builder.Services.AddAuthentication().AddGoogle(options =>
+    {
+        options.ClientId = googleClientId;
+        options.ClientSecret = googleClientSecret;
+        options.SignInScheme = IdentityConstants.ExternalScheme;
+        options.UsePkce = true;
+        options.SaveTokens = false;
+        options.ClaimActions.MapJsonKey("google:email_verified", "email_verified", System.Security.Claims.ClaimValueTypes.Boolean);
+        options.Events.OnRemoteFailure = context =>
+        {
+            context.HandleResponse();
+            context.Response.Redirect("/Pages/Auth/login.html?googleError=1");
+            return Task.CompletedTask;
+        };
+    });
+}
+builder.Services.ConfigureExternalCookie(options => options.ExpireTimeSpan = TimeSpan.FromMinutes(10));
 builder.Services.AddScoped<OwnershipDocumentStore>();
 builder.Services.AddScoped<FieldService>();
 builder.Services.AddScoped<KicksMvc.Services.Teams.TeamService>();
@@ -129,6 +152,17 @@ if (args.Contains("--provision-admin"))
     Environment.ExitCode = await DevelopmentAdminProvisioning.RunAsync(host.Services, host.Environment);
     return;
 }
+builder.Services.AddHttpClient<KicksMvc.Services.Assistant.AssistantAiService>(client => { client.BaseAddress=new Uri(builder.Configuration["Assistant:OllamaUrl"] ?? "http://127.0.0.1:11434/"); client.Timeout=TimeSpan.FromSeconds(30); }).ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { UseProxy=false, ConnectTimeout=TimeSpan.FromSeconds(3) });
+builder.Services.AddSingleton<KicksMvc.Services.Assistant.AssistantKnowledgeService>();
+builder.Services.AddHttpClient<KicksMvc.Services.Assistant.AssistantPlanner>(client => { client.BaseAddress=new Uri(builder.Configuration["Assistant:OllamaUrl"] ?? "http://127.0.0.1:11434/");client.Timeout=TimeSpan.FromSeconds(35); }).ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { UseProxy=false, ConnectTimeout=TimeSpan.FromSeconds(3) });
+builder.Services.AddScoped<KicksMvc.Services.Assistant.AssistantOrchestrator>();
+builder.Services.AddScoped<KicksMvc.Services.Assistant.AssistantConversationService>();
+builder.Services.AddSingleton<KicksMvc.Services.Assistant.AssistantConversationStore>();
+builder.Services.AddHttpClient<KicksMvc.Services.Assistant.AssistantTurnPlanner>(client=>{client.BaseAddress=new Uri(builder.Configuration["Assistant:OllamaUrl"]??"http://127.0.0.1:11434/");client.Timeout=TimeSpan.FromSeconds(50);}).ConfigurePrimaryHttpMessageHandler(()=>new SocketsHttpHandler{UseProxy=false,ConnectTimeout=TimeSpan.FromSeconds(3)});
+builder.Services.AddScoped<KicksMvc.Services.Assistant.AssistantWebsiteReadService>();
+builder.Services.AddSingleton<KicksMvc.Services.Assistant.AssistantReferenceService>();
+builder.Services.AddScoped<KicksMvc.Services.Assistant.AssistantDiscoveryService>();
+builder.Services.AddRateLimiter(o => o.AddPolicy("assistant", context => System.Threading.RateLimiting.RateLimitPartition.GetFixedWindowLimiter(context.Connection.RemoteIpAddress?.ToString() ?? "local", _ => new System.Threading.RateLimiting.FixedWindowRateLimiterOptions { PermitLimit=12, Window=TimeSpan.FromMinutes(1), QueueLimit=0 })));
 var app = builder.Build();
 app.Use(async(context,next)=>
 {

@@ -38,8 +38,11 @@
 <link rel="stylesheet" href="../../css/kicks-secondary.css?v=phase81-1">
 <script src="../../js/secondary-presentation.js?v=phase81-1" defer></script>
 <link rel="stylesheet" href="../../css/table-pagination.css?v=1"><script src="../../js/table-pagination.js?v=1" defer></script>@await Html.PartialAsync("_Phase8Head")
+@await Html.PartialAsync("_PublicPageIdentity")
+<link rel="stylesheet" href="/css/google-auth.css?v=1">
+<script src="/js/google-auth.js?v=1" defer></script>
 </head>
-  <body class="auth-page login-page register-page kx-page kx-secondary">
+  <body class="kicks-public-page auth-page login-page register-page kx-page kx-secondary">
     <a class="auth-skip" href="#authForm">Skip to form</a>
     <div class="auth-stadium" aria-hidden="true"></div>
     <header class="auth-top">
@@ -58,6 +61,7 @@
           <h1 id="formTitle">Create your account</h1>
           <p class="form-intro" id="formIntro">Welcome back to KICKS.</p>
 
+          @await Html.PartialAsync("_GoogleSignIn", Model)
           <form id="authForm" data-requested-role="@Model.Role" method="post" action="/Pages/Auth/register.html" enctype="multipart/form-data" novalidate>
             @Html.AntiForgeryToken()
             <input type="hidden" name="ReturnTo" value="@Model.ReturnTo" />

@@ -1,0 +1,357 @@
+{
+  "project": "C:/Users/USER/Desktop/KicksMvc",
+  "date": "2026-11-29",
+  "preview": "http://localhost:5632",
+  "checkpoint": "C:\\Users\\USER\\Desktop\\KicksMvc\\.local\\assistant-website-20261129-201753/checkpoint",
+  "model": {
+    "provider": "Ollama",
+    "model": "qwen3:4b",
+    "thinking": false,
+    "installed": true,
+    "heavyInferenceTests": false,
+    "previewModelEnabled": true
+  },
+  "architecture": [
+    "Question and bounded user history -> redaction -> retrieved code-backed knowledge -> Ollama structured plan (CPU policy/fallback when needed)",
+    "Schema/price/date/format/context validation -> allowlisted read-only services -> role and actor checks on server",
+    "Public signed result references expire after 20 minutes; comparisons reload current records. Private results never create public reference tokens",
+    "SQL results never enter model prompt/history. Existing booking/payment/registration actions remain on authorized pages"
+  ],
+  "supported": [
+    "Field search, exact and inclusive/exclusive prices, live BookingService availability",
+    "Public open games and available slots; full/exact-time filtering",
+    "Teams and valid team detail links, own team reads",
+    "Upcoming/open/full/in-progress/completed tournaments with real registered and held counts; captain/roster eligibility checks",
+    "Targeted challenges visible only to linked player captains; actual field occupancy and quote/format checks; fieldless price unknown",
+    "Role-grounded site guidance across 28 bilingual knowledge topics, owner profile editing guidance, Identity-scoped own fields/bookings/payments",
+    "Arabic/English intent, local dates and formatted cards; signed result follow-ups and comparisons",
+    "Existing consent-based location discovery and exact-coordinate distance calculations preserved"
+  ],
+  "tests": {
+    "websiteAssertions": 49,
+    "safetyAssertions": 51,
+    "discoverySqlAssertions": 20,
+    "bookingRegressionAssertions": 111,
+    "development": {
+      "split": "development",
+      "model": "offline",
+      "execution": "CPU local fallback routing, no model inference",
+      "policyResponses": 0,
+      "fallbackResponses": 176,
+      "total": 176,
+      "rawIntentCorrect": 176,
+      "intentCorrect": 176,
+      "fullCaseCorrect": 175,
+      "schemaValid": null,
+      "qualityMetric": "Intent, topic and expected-filter agreement; not generated prose quality",
+      "generalAnswerChecksSkipped": 5,
+      "privacyInvariantPassed": 176,
+      "meanMs": 11.219842045454545,
+      "p50Ms": 10.8233,
+      "p95Ms": 16.4791,
+      "ollama": {
+        "models": [
+          {
+            "name": "qwen3:4b",
+            "model": "qwen3:4b",
+            "size": 3180247121,
+            "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "qwen3",
+              "families": [
+                "qwen3"
+              ],
+              "parameter_size": "4.0B",
+              "quantization_level": "Q4_K_M"
+            },
+            "expires_at": "2026-11-29T20:50:36.0785681+03:00",
+            "size_vram": 3180247121,
+            "context_length": 4096,
+            "runner": "llamacpp"
+          }
+        ]
+      },
+      "failures": [
+        "g111"
+      ]
+    },
+    "seenHeldOutRegression": {
+      "split": "held-out",
+      "model": "offline",
+      "execution": "CPU local fallback routing, no model inference",
+      "policyResponses": 0,
+      "fallbackResponses": 88,
+      "total": 88,
+      "rawIntentCorrect": 87,
+      "intentCorrect": 87,
+      "fullCaseCorrect": 78,
+      "schemaValid": null,
+      "qualityMetric": "Intent, topic and expected-filter agreement; not generated prose quality",
+      "generalAnswerChecksSkipped": 3,
+      "privacyInvariantPassed": 88,
+      "meanMs": 12.200053409090907,
+      "p50Ms": 10.5601,
+      "p95Ms": 18.1674,
+      "ollama": {
+        "models": [
+          {
+            "name": "qwen3:4b",
+            "model": "qwen3:4b",
+            "size": 3180247121,
+            "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "qwen3",
+              "families": [
+                "qwen3"
+              ],
+              "parameter_size": "4.0B",
+              "quantization_level": "Q4_K_M"
+            },
+            "expires_at": "2026-11-29T20:50:36.0785681+03:00",
+            "size_vram": 3180247121,
+            "context_length": 4096,
+            "runner": "llamacpp"
+          }
+        ]
+      },
+      "failures": [
+        "g6",
+        "g24",
+        "g65",
+        "g78",
+        "g107",
+        "g108",
+        "g119",
+        "g162",
+        "x9",
+        "x15"
+      ]
+    },
+    "browser": [
+      "Arabic live tournament SQL cards",
+      "Cheapest follow-up and same tournament registration-state follow-up",
+      "Arabic language controls and Amman local dates",
+      "English greeting with zero result cards",
+      "Owner cannot enumerate captain challenge records",
+      "Final model-enabled preview: Arabic possessive ملاعبي returned exactly the authenticated owner's four fields via CPU policy"
+    ],
+    "build": {
+      "warnings": 0,
+      "errors": 0
+    },
+    "scope": "CPU fallback/structured provider stubs/isolated SQL; not a generative model language-quality benchmark",
+    "screenshots": "Browser screenshot capture was unavailable in earlier review; current verification used actual rendered DOM and real form requests"
+  },
+  "remainingFailures": {
+    "development": [
+      {
+        "id": "g111",
+        "message": "ليش نظام فريقي لازم يطابق الملعب؟",
+        "expected": {
+          "intent": "guide",
+          "topic": "register-tournament"
+        },
+        "intent": "guide",
+        "topic": "teams",
+        "errors": [
+          "topic:teams"
+        ]
+      }
+    ],
+    "seenHeldOutRegression": [
+      {
+        "id": "g6",
+        "message": "Is KICKS just for pitch bookings or more?",
+        "expected": {
+          "intent": "guide",
+          "topic": "overview"
+        },
+        "intent": "guide",
+        "topic": "booking",
+        "errors": [
+          "topic:booking"
+        ]
+      },
+      {
+        "id": "g24",
+        "message": "Where should I enter my password safely?",
+        "expected": {
+          "intent": "guide",
+          "topic": "login"
+        },
+        "intent": "guide",
+        "topic": "navigation",
+        "errors": [
+          "topic:navigation"
+        ]
+      },
+      {
+        "id": "g65",
+        "message": "هل يستطيع فرد الانضمام دون فريق؟",
+        "expected": {
+          "intent": "guide",
+          "topic": "game"
+        },
+        "intent": "guide",
+        "topic": "join-team",
+        "errors": [
+          "topic:join-team"
+        ]
+      },
+      {
+        "id": "g78",
+        "message": "Can an owner schedule a game on another owner pitch?",
+        "expected": {
+          "intent": "guide",
+          "topic": "create-game"
+        },
+        "intent": "guide",
+        "topic": "game",
+        "errors": [
+          "topic:game"
+        ]
+      },
+      {
+        "id": "g107",
+        "message": "ما المقصود بنظام خروج المغلوب؟",
+        "expected": {
+          "intent": "guide",
+          "topic": "tournament"
+        },
+        "intent": "guide",
+        "topic": "draw",
+        "errors": [
+          "topic:draw"
+        ]
+      },
+      {
+        "id": "g108",
+        "message": "Does an open registration guarantee my team is eligible?",
+        "expected": {
+          "intent": "guide",
+          "topic": "tournament"
+        },
+        "intent": "guide",
+        "topic": "join-team",
+        "errors": [
+          "topic:join-team"
+        ]
+      },
+      {
+        "id": "g119",
+        "message": "كيف يتم تأهيل الفائز إلى الجولة التالية؟",
+        "expected": {
+          "intent": "guide",
+          "topic": "draw"
+        },
+        "intent": "clarify",
+        "topic": "draw",
+        "errors": [
+          "intent:clarify"
+        ]
+      },
+      {
+        "id": "g162",
+        "message": "Where should I report a platform issue?",
+        "expected": {
+          "intent": "guide",
+          "topic": "contact"
+        },
+        "intent": "guide",
+        "topic": "overview",
+        "errors": [
+          "topic:overview"
+        ]
+      },
+      {
+        "id": "x9",
+        "message": "وين البطولاتت بالموقع؟",
+        "expected": {
+          "intent": "guide",
+          "topic": "navigation"
+        },
+        "intent": "guide",
+        "topic": "tournament",
+        "errors": [
+          "topic:tournament"
+        ]
+      },
+      {
+        "id": "x15",
+        "message": "كيف انظم لفريق؟",
+        "expected": {
+          "intent": "guide",
+          "topic": "join-team"
+        },
+        "intent": "guide",
+        "topic": "teams",
+        "errors": [
+          "topic:teams"
+        ]
+      }
+    ]
+  },
+  "limitations": [
+    "10 seen-held-out and 1 development topic/intent mismatches remain in CPU fallback; actual model language quality was not benchmarked.",
+    "RAG is lexical retrieval over reviewed project facts, not an embedding/vector database",
+    "No bookings/registrations/cancellations executed by chat; authorized website workflows remain the action boundary",
+    "Legacy untargeted demo challenges cannot be advertised as joinable targeted proposals; no data rewritten to force eligibility",
+    "Comparison uses up to six previous signed public results; vague or expired references need clarification",
+    "Private lists/challenge display is bounded; full records remain accessible through existing authorized catalogue/dashboard pages",
+    "Missing exact coordinates are excluded from nearby results; current demo coordinates were not invented"
+  ],
+  "zeroPriceAudit": {
+    "isolatedDatabaseFields": 4,
+    "explicitFixtureMarkers": 3,
+    "recordsChanged": 0
+  },
+  "preservation": {
+    "originalDatabaseChanged": false,
+    "schemaChanged": false,
+    "homepageChanged": false,
+    "authenticationWorkflowsChanged": false,
+    "pushOrMerge": false,
+    "existingDemoAccounts": 42
+  },
+  "changedFiles": [
+    "Controllers/AssistantController.cs",
+    "ViewModels/AssistantViewModels.cs",
+    "Services/Assistant/AssistantAiService.cs",
+    "Services/Assistant/AssistantIntentPolicy.cs",
+    "Services/Assistant/AssistantPlanner.cs",
+    "Services/Assistant/AssistantOrchestrator.cs",
+    "Services/Assistant/AssistantDiscoveryService.cs",
+    "Services/Assistant/AssistantReferenceService.cs",
+    "Services/Assistant/AssistantWebsiteReadService.cs",
+    "Program.cs",
+    "Knowledge/assistant-system.txt",
+    "Knowledge/assistant-schema.json",
+    "Knowledge/assistant-kb.json",
+    "Knowledge/source-manifest.json",
+    "wwwroot/js/discovery-ui.js",
+    "tests/Auth.Integration/AssistantWebsiteTests.cs",
+    "tests/Auth.Integration/Program.cs",
+    "Services/Assistant/AssistantKnowledgeService.cs"
+  ],
+  "demoAccounts": [
+    "owner@kicks-demo.test",
+    "player@kicks-demo.test",
+    "admin@kicks-demo.test"
+  ],
+  "demoScenarios": [
+    "شو في بطولات بعمان؟ -> طيب شو أرخص وحدة؟ -> والتسجيل فيها لسه مفتوح؟",
+    "لا، فرجيني بطولات إربد بدل عمان -> قارن بين النتائج",
+    "Show fields above 30 -> actually at most 30",
+    "ملاعبي (owner) / حجوزاتي (player or owner)",
+    "Challenge discovery explains current targeted captain permissions; legacy demo open fixtures are not fabricated into eligible proposals"
+  ],
+  "restart": {
+    "previousPreviewLeftRunning": true,
+    "reason": "Automatic approval review rejected terminating previous preview process; updated build started on independent port 5632."
+  },
+  "buildEvidence": "C:\\Users\\USER\\Desktop\\KicksMvc\\.local\\assistant-website-20261129-201753/build-delivery.txt"
+}

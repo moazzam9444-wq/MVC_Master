@@ -50,45 +50,14 @@
 <script src="../../assets/opendesign-football/js/vendor/ScrollTrigger.min.js" defer></script>
 <script src="../../js/focused-motion.js?v=1" defer></script>
 <link rel="stylesheet" href="../../css/dashboard-workspace.css?v=phase81-1"><link rel="stylesheet" href="../../css/table-pagination.css?v=1"><script src="../../js/table-pagination.js?v=1" defer></script>@await Html.PartialAsync("_Phase8Head")
+@await Html.PartialAsync("_DashboardAssets")
 </head>
-<body class="account-loading kx-page kx-secondary kx-focused" data-dashboard="@Model.Role">
+<body class="account-loading kx-dashboard kx-page kx-secondary kx-focused" data-dashboard="@Model.Role">
 <a class="dash-skip" href="#dashboardMain">Skip to dashboard</a>
 <div class="dash-layout">
-<aside class="dash-sidebar">
-<a class="dash-brand" href="../../index.html">
-<img src="../../assets/logo/kicks-logo.png" alt="">
-<span>KICKS</span>
-</a>
-<p class="side-label" id="roleLabel">
-</p>
-<nav id="dashNav" aria-label="Dashboard navigation">
-</nav>
-<a class="sidebar-profile" id="sidebarProfile" href="#profile" aria-label="My account"></a>
-<div class="side-bottom">
-<span class="side-dot">
-</span>
-<strong>Your workspace</strong>
-<p>Manage your account and football activity.</p>
-<a href="../Teams/teams.html">Teams →</a><a href="../Challenges/challenges.html">Challenge Me →</a><a href="../../index.html">← Back to website</a><button class="sidebar-logout" type="button" data-logout>Log out →</button>
-</div>
-</aside>
+@await Html.PartialAsync("_DashboardSidebar")
 <main id="dashboardMain" class="dash-main">
-<header class="dash-top">
-<div>
-
-<h1 id="viewTitle">Overview</h1>
-</div>
-<a class="avatar-link" href="#profile">
-<span id="avatarLetters">
-</span>
-<div>
-<strong id="accountName">
-</strong>
-<small id="accountRole">
-</small>
-</div>
-</a>
-</header>
+@await Html.PartialAsync("_DashboardHeader")
 
 <div id="storageWarning" class="storage-warning" hidden>Browser storage is unavailable. Allow storage before saving changes.</div>
 <div id="dashboardView">
@@ -134,4 +103,3 @@
 <script src="../../js/site-polish.js?v=phase82-1" defer></script>
 </body>
 </html>
-

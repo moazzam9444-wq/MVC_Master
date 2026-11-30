@@ -57,4 +57,26 @@ public sealed class ChallengeService(KicksDbContext db,FieldService fields,Activ
         if(!string.IsNullOrWhiteSpace(input.Search)){var s=input.Search.Trim();q=q.Where(c=>c.HostTeam.Name.Contains(s)||c.OpponentTeam!=null&&c.OpponentTeam.Name.Contains(s));}
         var total=await q.CountAsync();var page=Math.Min(input.Page,Math.Max(1,(int)Math.Ceiling(total/12d)));var ids=await q.OrderByDescending(c=>c.Id).Skip((page-1)*12).Take(12).Select(c=>c.Id).ToListAsync();var items=new List<object>();foreach(var id in ids)items.Add(await Detail(actor,id));return new{Items=items,Total=total,Page=page,PageSize=12,OwnTeam=await db.Teams.Where(t=>t.CaptainId==actor).Select(t=>new{t.Id,t.Name,t.Format}).SingleOrDefaultAsync()};
     }
+    // Read-only community oversight. Never includes messages, payment links or action tokens.
+    IQueryable<Challenge> ObservationQuery()=>db.Challenges.AsNoTracking().Include(c=>c.HostTeam).Include(c=>c.OpponentTeam).Include(c=>c.Field).Include(c=>c.Booking).Include(c=>c.Requests).AsSplitQuery();
+    object Observation(Challenge c)
+    {
+        var request=c.Requests.FirstOrDefault(r=>r.TeamId==c.OpponentTeamId);
+        var status=c.Status=="Open"?(c.StartsAt<=rules.Now?"Expired":"Pending"):c.Status is "Agreed" or "Booked"?"Accepted":request?.Status=="Declined"?"Rejected":c.Status=="Cancelled"?"Cancelled":c.Status;
+        return new{c.Id,Host=c.HostTeam.Name,Target=c.OpponentTeam?.Name,c.StartsAt,EndsAt=c.StartsAt.AddMinutes(c.DurationMinutes),c.DurationMinutes,c.FieldId,Field=c.Field?.Name,c.City,c.Format,Status=status,Reserved=c.Booking?.Status=="Confirmed"||c.Booking?.Status=="Pending"&&c.Booking.PaymentDeadline>rules.Now,ReadOnly=true,CanRespond=false,CanWithdraw=false};
+    }
+    public async Task<object> Observe(ActivityListInput input)
+    {
+        var query=ObservationQuery();
+        if(!string.IsNullOrWhiteSpace(input.Search)){var search=input.Search.Trim();query=query.Where(c=>c.HostTeam.Name.Contains(search)||c.OpponentTeam!=null&&c.OpponentTeam.Name.Contains(search));}
+        var total=await query.CountAsync();var page=Math.Min(input.Page,Math.Max(1,(int)Math.Ceiling(total/12d)));
+        var items=await query.OrderByDescending(c=>c.Id).Skip((page-1)*12).Take(12).ToListAsync();
+        return new{Items=items.Select(Observation),Total=total,Page=page,PageSize=12,OwnTeam=(object?)null,ReadOnly=true};
+    }
+    public async Task<object> ObserveDetail(int id)
+    {
+        var item=await ObservationQuery().SingleOrDefaultAsync(c=>c.Id==id)??throw new ActivityException("Challenge not found.",404);
+        return Observation(item);
+    }
+
 }

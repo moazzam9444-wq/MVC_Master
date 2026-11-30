@@ -12,11 +12,11 @@ public class HomeController : Controller
 
     [HttpGet("/")]
     [HttpGet("/index.html")]
-    public IActionResult Index() => View();
+    public IActionResult Index() => View("Index");
 
-    // Public introduction only; the Teams directory and APIs keep their player authorization.
+    // Guests keep the introduction; authenticated community viewers open the directory.
     [HttpGet("/Pages/Teams/explore.html")]
-    public IActionResult TeamsIntroduction() => View("~/Views/Shared/_CommunityLanding.cshtml", "teams");
+    public IActionResult TeamsIntroduction() => Redirect("/Pages/Teams/teams.html");
 
     [HttpGet("/Pages/About/about.html")]
     public IActionResult About() => View();

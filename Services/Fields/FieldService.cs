@@ -42,7 +42,7 @@ public sealed class FieldService(KicksDbContext db, IDataProtectionProvider prot
     public FieldDisplay Display(Field f, bool management = false) => new(f.Id, f.Name, f.City, f.Area, f.Description, f.Format, f.HourlyPrice, f.Rating, f.IsArchived,
         f.Images.OrderBy(i => i.SortOrder).Select(i => "/media/fields/" + i.StorageUrl).FirstOrDefault() ?? "/assets/images/field1.jpg",
         f.Images.OrderBy(i => i.SortOrder).Select(i => "/media/fields/" + i.StorageUrl).ToArray(),
-        f.FieldAmenities.OrderBy(a => a.AmenityId).Select(a => new AmenityOption(a.AmenityId, a.Amenity.Name)).ToArray(), management ? Version(f) : null);
+        f.FieldAmenities.OrderBy(a => a.AmenityId).Select(a => new AmenityOption(a.AmenityId, a.Amenity.Name)).ToArray(), management ? Version(f) : null) { Latitude=f.Latitude,Longitude=f.Longitude,LocationPrecision=f.LocationPrecision };
     public async Task<FieldPage> ListAsync(FieldQuery input, int? ownerId = null)
     {
         var query = ownerId is int owner ? db.Fields.Where(f => f.OwnerId == owner) : PublicFields;
@@ -63,6 +63,7 @@ public sealed class FieldService(KicksDbContext db, IDataProtectionProvider prot
     }
     public async Task<FieldDisplay?> SaveAsync(int ownerId, int? id, FieldInputViewModel input)
     {
+        if(input.Latitude.HasValue != input.Longitude.HasValue || (input.LocationSelected && input.Latitude is null) || input.Latitude is < -90 or > 90 || input.Longitude is < -180 or > 180) throw new InvalidDataException("Choose a valid latitude and longitude pair.");
         var selected = input.AmenityIds.Distinct().ToArray();
         if (selected.Length > 40 || await db.Amenities.CountAsync(a => selected.Contains(a.Id)) != selected.Length) throw new InvalidDataException("Select valid amenities from the available list.");
         if (input.Photo is not null && input.RemovePhoto) throw new InvalidDataException("Choose replacement or removal, not both.");
@@ -80,6 +81,7 @@ public sealed class FieldService(KicksDbContext db, IDataProtectionProvider prot
             }
             else { field = new Field { OwnerId = ownerId }; db.Fields.Add(field); }
             if (field.City != input.City.Trim() || field.Area != input.Area.Trim()) { field.Latitude = null; field.Longitude = null; field.LocationPrecision = "unknown"; }
+            if(input.LocationSelected){ field.Latitude=input.Latitude;field.Longitude=input.Longitude;field.LocationPrecision="exact"; }
             field.Name = input.Name.Trim(); field.City = input.City.Trim(); field.Area = input.Area.Trim(); field.Description = input.Description.Trim(); field.Format = input.Format; field.HourlyPrice = input.HourlyPrice;
             var removed = field.FieldAmenities.Where(a => !selected.Contains(a.AmenityId)).ToList(); db.FieldAmenities.RemoveRange(removed); foreach (var a in removed) field.FieldAmenities.Remove(a);
             foreach (var aid in selected.Except(field.FieldAmenities.Select(a => a.AmenityId))) field.FieldAmenities.Add(new FieldAmenity { AmenityId = aid });

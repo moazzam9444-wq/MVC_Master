@@ -1,0 +1,25 @@
+@* Shared presentation icons for owner records; no interactive state. *@
+@model string
+<svg class="ledger-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    @switch (Model)
+    {
+        case "search":
+            <circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 4.5 4.5" />
+            break;
+        case "filter":
+            <path d="M4 7h16M7 12h10M10 17h4" />
+            break;
+        case "view":
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" /><circle cx="12" cy="12" r="3" />
+            break;
+        case "arrow":
+            <path d="M7 17 17 7M7 7h10v10" />
+            break;
+        case "plus":
+            <path d="M12 5v14M5 12h14" />
+            break;
+        case "edit":
+            <path d="m15 5 4 4M4 20l4-1 12-12a2.8 2.8 0 0 0-4-4L4 15l-1 6Z" />
+            break;
+    }
+</svg>

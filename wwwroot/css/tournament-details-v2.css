@@ -1,0 +1,69 @@
+/* Dedicated tournament detail page; no changes to the directory or private dashboards. */
+body.kicks-public-page #sqlTournaments[data-detail=true]{width:min(1248px,calc(100% - 64px));max-width:none;margin:0 auto;padding:36px 0 60px}
+body.kicks-public-page #sqlTournaments[data-detail=true]>.tu-heading>div{display:none}
+body.kicks-public-page #sqlTournaments[data-detail=true]>.tu-heading{border:0;padding:0;margin:0 0 16px;min-height:0}
+body.kicks-public-page #sqlTournaments[data-detail=true] #tuDetail{display:block}
+body.kicks-public-page #sqlTournaments[data-detail=true] .tu-intro{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:0 32px;padding:0;margin:0 0 32px;background:var(--pub-surface);border:1px solid var(--pub-line);border-radius:14px;overflow:hidden}
+.competition-header{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;padding:28px 32px 32px;background:#07111f;color:#f2f5ef}
+.competition-back{width:100%;display:block;margin-bottom:8px;font:600 13px/1.6 var(--pub-body);color:#bdd3df;text-decoration:none}
+.competition-heading{min-width:0;flex:1}
+body.kicks-public-page #tuDetail .competition-header h1{font:700 clamp(34px,3.8vw,52px)/1.08 var(--pub-display);color:#f2f5ef;max-width:28ch;margin:0;letter-spacing:-.02em}
+body.kicks-public-page #tuDetail .competition-header .eyebrow{font:600 14px/1.6 var(--pub-body);color:#c0d5df;letter-spacing:0;text-transform:none;margin:0 0 12px}
+body.kicks-public-page #tuDetail .competition-header .tu-status{background:#b6ff4814;color:#b6ff48;border:1px solid #b6ff4840;font:650 13px/1.6 var(--pub-body);padding:7px 12px;border-radius:6px;white-space:normal}
+body.kicks-public-page #tuDetail .competition-overview{padding:28px 0 28px 32px;min-width:0}
+body.kicks-public-page #tuDetail .competition-overview .record-facts{grid-template-columns:1fr 1fr;gap:22px 24px;margin:24px 0 0}
+body.kicks-public-page #tuDetail .competition-overview .record-facts>div{border-top:1px solid var(--pub-line);padding-top:16px}
+body.kicks-public-page #tuDetail .record-fact-label{font:600 13px/1.6 var(--pub-body);color:var(--pub-muted);margin-bottom:7px;display:block}
+body.kicks-public-page #tuDetail .record-facts p{font:550 15px/1.8 var(--pub-body);color:var(--pub-ink);margin:0;overflow-wrap:anywhere}
+body.kicks-public-page #tuDetail .record-facts a{color:#235b82;text-decoration:underline;text-underline-offset:3px}
+body.kicks-public-page #tuDetail .record-notes{margin:0;padding:0;border:0}
+body.kicks-public-page #tuDetail .record-notes summary{min-height:40px;font:700 16px/1.5 var(--pub-body);color:var(--pub-ink)}
+body.kicks-public-page #tuDetail .record-notes p{font:500 14px/1.85 var(--pub-body);color:var(--pub-muted);margin:10px 0}
+.competition-aside{padding:28px 28px 28px 0;min-width:0}
+body.kicks-public-page #tuDetail .competition-aside>img{width:100%;height:190px;object-fit:cover;border-radius:8px;display:block;margin:0 0 18px}
+body.kicks-public-page #tuDetail .competition-aside .tu-actions{display:flex;flex-direction:column;gap:10px}
+body.kicks-public-page #tuDetail .competition-aside .tu-actions>a:not(.tu-btn){display:flex;align-items:center;justify-content:center;min-height:48px;padding:12px 16px;background:#b6ff48;color:#07111f;border:1px solid #b6ff48;border-radius:7px;text-decoration:none;font:750 14px/1.6 var(--pub-body)}
+body.kicks-public-page #sqlTournaments[data-detail=true] .tu-btn{min-height:46px;padding:11px 16px;border:1px solid #b6ff48;border-radius:7px;background:#b6ff48;color:#07111f;font:700 14px/1.6 var(--pub-body)}
+body.kicks-public-page #sqlTournaments[data-detail=true] .tu-btn.secondary{border-color:var(--pub-line);color:var(--pub-ink);background:var(--pub-surface)}
+body.kicks-public-page #tuDetail>.record-tabs{display:flex;gap:8px;padding:0;border:0;margin:8px 0 22px;overflow-x:auto}
+body.kicks-public-page #tuDetail>.record-tabs button{min-height:48px;padding:12px 24px;border:1px solid var(--pub-line);border-radius:7px;background:var(--pub-surface);color:var(--pub-muted);font:650 15px/1.5 var(--pub-body);white-space:nowrap}
+body.kicks-public-page #tuDetail>.record-tabs button[aria-selected=true]{background:#07111f;color:#b6ff48;border-color:#07111f;box-shadow:none}
+body.kicks-public-page #tuDetail>.tu-panel:not(.tu-intro){padding:28px 32px;border:1px solid var(--pub-line);border-radius:12px;background:var(--pub-surface);margin:0 0 24px}
+body.kicks-public-page #tuDetail>.tu-panel>h2{font:700 30px/1.2 var(--pub-display);color:var(--pub-ink);margin:0 0 18px;padding:0 0 18px;border-bottom:1px solid var(--pub-line)}
+body.kicks-public-page #tuDetail .tu-entries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+body.kicks-public-page #tuDetail .tu-entry{padding:18px 20px;border:1px solid var(--pub-line);background:var(--pub-soft);border-radius:8px}
+body.kicks-public-page #tuDetail .tu-entry strong{font:700 17px/1.5 var(--pub-body);color:var(--pub-ink)}
+body.kicks-public-page #tuDetail .tu-entry p{font:500 13px/1.8 var(--pub-body);color:var(--pub-muted);margin:8px 0 0}
+body.kicks-public-page #tuDetail .tu-bracket{display:flex;gap:24px;min-width:max-content;padding:20px 0}
+body.kicks-public-page #tuDetail .tu-round{width:280px;flex-shrink:0}
+body.kicks-public-page #tuDetail .tu-round h3{font:700 23px/1.3 var(--pub-display);margin-bottom:18px;color:var(--pub-ink)}
+body.kicks-public-page #tuDetail .tu-match{background:var(--pub-soft);border:1px solid var(--pub-line);border-radius:9px;padding:18px;margin-bottom:18px}
+body.kicks-public-page #tuDetail .tu-match h4{font:650 13px/1.5 var(--pub-body);color:var(--pub-muted);margin:0 0 14px}
+body.kicks-public-page #tuDetail .tu-team{font:650 15px/1.6 var(--pub-body);padding:10px 0;color:var(--pub-ink)}
+body.kicks-public-page #tuDetail .tu-match p{font:500 12px/1.8 var(--pub-body);color:var(--pub-muted)}
+body.kicks-public-page #tuDetail .tu-scroll{max-width:100%;overflow:auto}
+body.kicks-public-page #tuDetail .tu-table{width:100%;min-width:670px;border-collapse:collapse;font:500 14px/1.7 var(--pub-body);font-variant-numeric:tabular-nums}
+body.kicks-public-page #tuDetail .tu-table th{background:#07111f;color:#f2f5ef;padding:14px 16px;font-size:13px;white-space:nowrap}
+body.kicks-public-page #tuDetail .tu-table td{padding:16px;border-bottom:1px solid var(--pub-line);color:var(--pub-ink)}
+body.kicks-public-page #tuDetail .tu-table tbody tr:nth-child(even){background:var(--pub-soft)}
+body.kicks-public-page #tuDetail>.record-notes{padding:20px 0;border-top:1px solid var(--pub-line)}
+body.kicks-public-page #sqlTournaments[data-detail=true] :is(a,button,summary,input,select):focus-visible{outline:3px solid #5689b0;outline-offset:3px}
+html[data-theme=dark] body.kicks-public-page #tuDetail .record-facts a{color:#9bcdf0}
+@media(max-width:900px){body.kicks-public-page #sqlTournaments[data-detail=true] .tu-intro{grid-template-columns:minmax(0,1fr) 260px;gap:0 24px}.competition-header{padding:26px}.competition-aside{padding:24px 24px 24px 0}body.kicks-public-page #tuDetail .competition-overview{padding:24px 0 24px 26px}}
+@media(max-width:650px){body.kicks-public-page #sqlTournaments[data-detail=true]{width:calc(100% - 32px);padding-top:22px}body.kicks-public-page #sqlTournaments[data-detail=true] .tu-intro{grid-template-columns:1fr;gap:0}.competition-header{padding:22px;gap:18px}.competition-heading{flex-basis:100%}body.kicks-public-page #tuDetail .competition-overview{padding:22px}body.kicks-public-page #tuDetail .competition-overview .record-facts{grid-template-columns:1fr}.competition-aside{padding:0 22px 22px}body.kicks-public-page #tuDetail .competition-aside>img{height:170px}body.kicks-public-page #tuDetail>.tu-panel:not(.tu-intro){padding:22px}body.kicks-public-page #tuDetail .tu-entries{grid-template-columns:1fr}body.kicks-public-page #tuDetail>.record-tabs button{padding-inline:18px}body.kicks-public-page #tuDetail>.tu-panel>h2{font-size:27px}}
+/* Tournament management dialogs retain native controls and existing submit handlers. */
+body.kicks-public-page #sqlTournaments[data-detail=true] dialog{width:min(780px,calc(100% - 32px));max-height:calc(100dvh - 40px);padding:30px;border:1px solid var(--pub-line);border-radius:14px;background:var(--pub-surface);color:var(--pub-ink);overflow:auto}
+body.kicks-public-page #sqlTournaments[data-detail=true] dialog::backdrop{background:#07111fb3}
+body.kicks-public-page #sqlTournaments[data-detail=true] dialog h2{font:700 32px/1.2 var(--pub-display);margin:0 48px 24px 0;color:var(--pub-ink)}
+body.kicks-public-page #sqlTournaments[data-detail=true] dialog .tu-close{width:44px;height:44px;min-height:44px;padding:0;top:18px;right:18px;border:1px solid var(--pub-line);border-radius:8px;background:var(--pub-soft);color:var(--pub-ink);font-size:24px}
+body.kicks-public-page #sqlTournaments[data-detail=true] dialog .tu-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+body.kicks-public-page #sqlTournaments[data-detail=true] dialog .wide{grid-column:1/-1}
+body.kicks-public-page #sqlTournaments[data-detail=true] dialog label{display:flex;flex-direction:column;gap:8px;min-width:0;font:650 14px/1.6 var(--pub-body)}
+body.kicks-public-page #sqlTournaments[data-detail=true] dialog :is(input,select,textarea){min-height:48px;width:100%;padding:12px 14px;background:var(--pub-bg);border:1px solid var(--pub-line);border-radius:7px;font:500 16px/1.5 var(--pub-body);color:var(--pub-ink)}
+body.kicks-public-page #sqlTournaments[data-detail=true] dialog p{font:500 14px/1.8 var(--pub-body);color:var(--pub-muted)}
+body.kicks-public-page #sqlTournaments[data-detail=true] dialog [role=alert]:empty{display:none}
+body.kicks-public-page #sqlTournaments[data-detail=true] dialog [role=alert]:not(:empty){padding:12px 16px;border-radius:7px;color:#a73535;background:#a7353510}
+body.kicks-public-page #sqlTournaments[data-detail=true] .tu-own-entry,body.kicks-public-page #sqlTournaments[data-detail=true] .tu-payment-state{font:650 14px/1.8 var(--pub-body);padding:14px;background:var(--pub-soft);border-radius:7px}
+body.kicks-public-page #sqlTournaments[data-detail=true] ::selection{background:#b6ff48;color:#07111f}
+@media(max-width:600px){body.kicks-public-page #sqlTournaments[data-detail=true] dialog{width:calc(100% - 20px);padding:22px}body.kicks-public-page #sqlTournaments[data-detail=true] dialog .tu-fields{grid-template-columns:1fr}}
+body.kicks-public-page #tuDetail .competition-header .competition-back{color:#c0d5df} body.kicks-public-page #tuDetail .competition-header .competition-back:hover{color:#b6ff48}

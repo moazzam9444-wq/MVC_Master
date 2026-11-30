@@ -106,5 +106,44 @@
     "authorUrl": "https://pixabay.com/users/tookapic-1386459/",
     "sourceUrl": "https://pixabay.com/photos/stadium-sports-fans-arena-soccer-931975/",
     "license": "Pixabay Content License (https://pixabay.com/service/license-summary/)"
+  },
+  {
+    "id": "step-book",
+    "query": "football pitch stadium turf",
+    "status": "ok",
+    "provider": "pexels",
+    "path": "assets/home-v2/step-book.webp",
+    "alt": "A view of the empty stands and football pitch at Emirates Stadium, London.",
+    "author": "Huy Phan",
+    "authorUrl": "https://www.pexels.com/@huy-phan-316220",
+    "sourceUrl": "https://www.pexels.com/photo/empty-stands-at-emirates-stadium-in-london-17160700/",
+    "license": "Pexels License (https://www.pexels.com/license/)",
+    "usage": "KICKS homepage How it works; resized WebP derivative"
+  },
+  {
+    "id": "step-play",
+    "query": "football match action players",
+    "status": "ok",
+    "provider": "pexels",
+    "path": "assets/home-v2/step-play.webp",
+    "alt": "Players compete in an intense amateur football match on a sunny day, showcasing dynamic sports action.",
+    "author": "Zsolt Bodnár",
+    "authorUrl": "https://www.pexels.com/@haromhatar",
+    "sourceUrl": "https://www.pexels.com/photo/amateur-football-match-in-action-on-sunny-day-39815030/",
+    "license": "Pexels License (https://www.pexels.com/license/)",
+    "usage": "KICKS homepage How it works; resized WebP derivative"
+  },
+  {
+    "id": "step-connect",
+    "query": "soccer team huddle",
+    "status": "ok",
+    "provider": "pexels",
+    "path": "assets/home-v2/step-connect.webp",
+    "alt": "A soccer team in yellow and black jerseys huddles together on a grassy field, showing unity and teamwork.",
+    "author": "Omar Ramadan",
+    "authorUrl": "https://www.pexels.com/@omar-ramadan-1739260",
+    "sourceUrl": "https://www.pexels.com/photo/soccer-team-in-a-huddle-10719279/",
+    "license": "Pexels License (https://www.pexels.com/license/)",
+    "usage": "KICKS homepage How it works; resized WebP derivative"
   }
 ]

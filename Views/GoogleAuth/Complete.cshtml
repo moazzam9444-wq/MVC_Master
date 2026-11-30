@@ -1,0 +1,52 @@
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@model GoogleCompletionViewModel
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>@(Model.LinkExisting ? "Link your Google account" : "Complete your registration") | KICKS</title>
+    @await Html.PartialAsync("_PublicShellAssets")
+    <link rel="stylesheet" href="/css/google-auth.css?v=1">
+</head>
+<body class="google-completion">
+<main class="google-completion-card">
+    <a class="google-home" href="/index.html">KICKS</a>
+    <h1>@(Model.LinkExisting ? "Link your Google account" : "Complete your registration")</h1>
+    <p class="google-identity">Google account <strong>@Model.Email</strong></p>
+    <div asp-validation-summary="All" class="google-errors" role="alert"></div>
+    @if (Model.LinkExisting)
+    {
+        <p>Verify the password of your existing KICKS account to connect Google. Your account must be approved and active.</p>
+        <form method="post" action="/auth/google/link">
+            @Html.AntiForgeryToken()
+            <label for="linkPassword">KICKS password</label>
+            <input id="linkPassword" name="Password" type="password" autocomplete="current-password" required maxlength="128">
+            <button type="submit">Verify and link Google</button>
+        </form>
+    }
+    else
+    {
+        <p>Choose your account type and complete your details. An administrator will review your request before you can sign in.</p>
+        <form method="post" action="/auth/google/register" enctype="multipart/form-data">
+            @Html.AntiForgeryToken()
+            <label for="googleFullName">Full name</label>
+            <input id="googleFullName" name="FullName" value="@Model.Registration.FullName" autocomplete="name" required minlength="2" maxlength="100">
+            <label for="googleRole">Account type</label>
+            <select id="googleRole" name="Role">
+                <option value="player" selected="@(Model.Registration.Role != "owner")">Player</option>
+                <option value="owner" selected="@(Model.Registration.Role == "owner")">Field owner</option>
+            </select>
+            <div id="googleOwnerProof">
+                <label for="googleProof">Field ownership proof / license <span>(required for field owners)</span></label>
+                <input id="googleProof" name="OwnerProof" type="file" accept="application/pdf,image/jpeg,image/png,image/webp">
+                <p class="google-help">PDF, JPG, PNG or WebP, up to 1 MB.</p>
+            </div>
+            <button type="submit">Submit registration for review</button>
+        </form>
+    }
+    <a class="google-back" href="/Pages/Auth/login.html">Back to log in</a>
+</main>
+<script src="/js/google-auth.js?v=1" defer></script>
+</body>
+</html>

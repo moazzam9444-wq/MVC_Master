@@ -1,0 +1,127 @@
+@import url("tables.css");
+body.kx-dashboard[data-dashboard] .workspace-overview { gap:var(--desk-gap); }
+body.kx-dashboard[data-dashboard] .workspace-intro { padding:8px 0 4px; background:transparent; border:0; box-shadow:none; border-radius:0; }
+body.kx-dashboard[data-dashboard] .workspace-intro h2 { font:700 clamp(32px,4vw,56px)/1.04 var(--desk-display); color:var(--desk-ink); letter-spacing:-.02em; text-transform:none; }
+body.kx-dashboard[data-dashboard] .workspace-intro p { color:var(--desk-muted); }
+body.kx-dashboard[data-dashboard] .workspace-intro .secondary { background:var(--desk-paper); color:var(--desk-ink); border-color:var(--desk-rule); }
+body.kx-dashboard[data-dashboard] .stats-grid { grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr)); gap:12px; }
+body.kx-dashboard[data-dashboard] .stat-card { min-height:128px; padding:18px; border-radius:var(--desk-radius); box-shadow:var(--desk-shadow); }
+body.kx-dashboard[data-dashboard] .stat-card:first-child { border-block-start:3px solid var(--desk-accent); padding-block-start:16px; }
+body.kx-dashboard[data-dashboard] .stat-card strong { font:700 42px/1 var(--desk-display); margin:10px 0 8px; }
+body.kx-dashboard[data-dashboard] .panel-heading h2 { font:700 18px/1.25 var(--desk-font); text-transform:none; }
+body.kx-dashboard[data-dashboard] .dash-panel { border-radius:var(--desk-radius); }
+.kx-dashboard .distribution-total { color:var(--desk-muted); font:500 13px var(--desk-font); }
+.kx-dashboard .distribution-total strong { font:700 32px var(--desk-display); color:var(--desk-ink); }
+.kx-dashboard .distribution-plot { height:124px; margin-block:12px; }
+.kx-dashboard .distribution-plot:not([hidden]) + ul progress { display:none; }
+.kx-dashboard .booking-countdown { color:var(--desk-accent); font-weight:700; }
+.kx-dashboard .table-wrap { overflow:auto; }
+.kx-dashboard table thead th { position:sticky; top:0; z-index:1; }
+.kx-dashboard .kx-status { border-radius:999px; }
+.kx-dashboard :is(.p8-loading,.p8-error) { padding:24px; border:1px solid var(--desk-rule); border-radius:var(--desk-radius); background:var(--desk-paper); }
+.kx-dashboard .skeleton-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+.kx-dashboard .skeleton-grid i { height:80px; background:var(--desk-soft); border-radius:8px; }
+@media(prefers-reduced-motion:no-preference) {
+    .kx-dashboard #dashboardView > section,.kx-dashboard .workspace-overview > * { animation:desk-appear .24s ease-out backwards; }
+    .kx-dashboard .workspace-overview > :nth-child(2) { animation-delay:40ms; }
+    .kx-dashboard .workspace-overview > :nth-child(3) { animation-delay:80ms; }
+    .kx-dashboard .dash-btn:active { transform:translateY(1px); }
+    @keyframes desk-appear { from { opacity:0; transform:translateY(5px); } }
+}
+@media(prefers-reduced-motion:reduce) {
+    .kx-dashboard *, .kx-dashboard *::before,.kx-dashboard *::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; }
+}
+@media(max-width:560px) {
+    body.kx-dashboard[data-dashboard] .stats-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    body.kx-dashboard[data-dashboard=player] .stat-card:last-child { grid-column:auto; }
+    body.kx-dashboard[data-dashboard] .stat-card { padding:14px; }
+}
+.kx-dashboard #dashboardView :is(.loading-state,.p8-loading):not(:has(.skeleton-grid))::after {
+    content:""; display:block; margin-top:16px; height:52px; background:var(--desk-soft); border-radius:8px;
+}
+.kx-dashboard .activity-range { display:flex; align-items:center; gap:6px; font:500 12px var(--desk-font); color:var(--desk-muted); }
+.kx-dashboard .activity-range select { padding:6px; background:var(--desk-paper); color:var(--desk-ink); border:1px solid var(--desk-rule); border-radius:6px; }
+.kx-dashboard li[data-activity-day][hidden] { display:none; }
+/* The same counts stay available to assistive technology and without canvas. */
+.kx-dashboard .distribution-plot:not([hidden]) + ul {
+    position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap;
+}
+@media(min-width:768px) {
+    .kx-dashboard :is(#sqlWorkspaceRecords,#serverAccounts) .table-wrap { max-height:68vh; }
+}
+.kx-dashboard .field-row-thumbnail { object-fit:cover; border-radius:6px; }
+.kx-dashboard .booking-row-menu summary { cursor:pointer; list-style:none; padding:4px 8px; display:inline-block; border-radius:6px; color:var(--desk-muted); }
+.kx-dashboard .booking-row-menu[open] summary,.kx-dashboard .booking-row-menu summary:hover { background:var(--desk-soft); color:var(--desk-ink); }
+.kx-dashboard .booking-row-menu a { display:block; padding:8px 4px; white-space:nowrap; }
+
+/* A field-side masthead and a connected score strip anchor the role overview. */
+.kx-dashboard :is(#sqlOverview .workspace-intro,#sectionMasthead) {
+    display:grid; grid-template-columns:minmax(0,1fr) 34%; align-content:center;
+    position:relative; isolation:isolate; overflow:hidden; gap:20px;
+    padding:clamp(24px,3vw,44px); border-radius:12px; background:var(--desk-rail); color:white;
+}
+.kx-dashboard :is(#sqlOverview .workspace-intro,#sectionMasthead)::after {
+    content:""; position:absolute; inset:0 0 0 auto; width:34%; z-index:-1;
+    background:center/cover url('/assets/home/dashboard-kicks.webp');
+    clip-path:polygon(12% 0,100% 0,100% 100%,0 100%);
+}
+.kx-dashboard :is(#sqlOverview .workspace-intro,#sectionMasthead) > div { grid-column:1; }
+.kx-dashboard :is(#sqlOverview .workspace-intro,#sectionMasthead) h2 { color:white; font-size:clamp(38px,4.2vw,64px); line-height:1.02; margin:0 0 10px; }
+.kx-dashboard :is(#sqlOverview .workspace-intro,#sectionMasthead) p { color:#dce3e7; font:500 16px/1.55 var(--desk-font); }
+.kx-dashboard :is(#sqlOverview .workspace-intro,#sectionMasthead) .workspace-actions { justify-content:flex-start; }
+.kx-dashboard :is(#sqlOverview .workspace-intro,#sectionMasthead) .secondary { color:white; background:transparent; border-color:#82949b; }
+.kx-dashboard #sqlOverview .stats-grid { gap:0; background:var(--desk-paper); border:1px solid var(--desk-rule); border-radius:12px; overflow:hidden; }
+.kx-dashboard #sqlOverview .stat-card {
+    display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-start; gap:8px;
+    min-height:174px; padding:20px; border:0; border-inline-end:1px solid var(--desk-rule); border-radius:0; box-shadow:none;
+}
+.kx-dashboard #sqlOverview .stat-card:first-child { background:var(--desk-active); color:white; }
+.kx-dashboard #sqlOverview .stat-card:last-child { border-inline-end:0; }
+.kx-dashboard #sqlOverview .stat-card .stat-top { font:700 15px/1.35 var(--desk-font); color:var(--desk-ink); padding-inline-end:12px; }
+.kx-dashboard #sqlOverview .stat-card strong { font:700 clamp(46px,4.6vw,68px)/1 var(--desk-display); margin:4px 0; }
+.kx-dashboard #sqlOverview .stat-card small { margin-block-start:auto; color:var(--desk-muted); font:500 14px/1.45 var(--desk-font); }
+.kx-dashboard #sqlOverview .stat-card:first-child :is(.stat-top,small) { color:white; }
+.kx-dashboard #sqlOverview .stat-card:first-child :is(strong,.metric-arrow) { color:var(--desk-lime); }
+.kx-dashboard #sqlOverview .stat-card:focus-visible { outline-offset:-4px; }
+.kx-dashboard.kx-secondary #dashNav a .sidebar-link-label { font:600 15px/1.4 var(--desk-font); }
+.kx-dashboard #dashboardMain .panel-heading h2,.kx-dashboard #dashboardMain .competition-head h2 { font:700 clamp(21px,2vw,28px)/1.2 var(--desk-font); letter-spacing:-.035em; }
+.kx-dashboard #dashboardMain .dash-btn,.kx-dashboard #dashboardMain table td { font-size:15px; }
+.kx-dashboard #dashboardMain .dash-top h1 { font-size:19px; }
+.kx-dashboard .competition-head,.kx-dashboard .competition-tools,.kx-dashboard .competition-pages { display:flex; align-items:center; flex-wrap:wrap; gap:12px; }
+.kx-dashboard .competition-head { justify-content:space-between; margin-block-end:24px; }
+.kx-dashboard .competition-head h2 { margin:0; }
+.kx-dashboard .competition-tools { align-items:end; padding:16px; background:var(--desk-soft); border-radius:10px; }
+.kx-dashboard .competition-tools label { display:grid; gap:6px; min-width:0; flex:1 1 160px; color:var(--desk-muted); font:600 14px/1.5 var(--desk-font); }
+.kx-dashboard .competition-tools :is(input,select) { min-width:0; width:100%; padding:10px 12px; border-radius:8px; border:1px solid var(--desk-rule); color:var(--desk-ink); background:var(--desk-paper); font:500 16px/1.5 var(--desk-font); }
+.kx-dashboard .competition-result { font:500 15px/1.6 var(--desk-font); margin:20px 0; color:var(--desk-muted); }
+.kx-dashboard .competition-rows details { padding:16px 8px; border-block-start:1px solid var(--desk-rule); }
+.kx-dashboard .competition-rows summary { cursor:pointer; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto auto; align-items:center; gap:12px; }
+.kx-dashboard .competition-rows summary::after { content:"+"; font-size:20px; }
+.kx-dashboard .competition-rows [open] summary::after { content:"−"; }
+.kx-dashboard .competition-rows summary strong { font:700 18px/1.35 var(--desk-font); overflow-wrap:anywhere; }
+.kx-dashboard .competition-rows summary > span:not(.kx-status) { color:var(--desk-muted); font-size:15px; }
+.kx-dashboard .competition-rows details p { font-size:16px; }
+.kx-dashboard .competition-rows details a { text-decoration:underline; color:var(--desk-accent); }
+@media(max-width:760px) {
+    .kx-dashboard #sqlOverview .stats-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .kx-dashboard #sqlOverview .stat-card { border-block-end:1px solid var(--desk-rule); min-height:148px; padding:16px; }
+    .kx-dashboard :is(#sqlOverview .workspace-intro,#sectionMasthead) { grid-template-columns:minmax(0,1fr); padding:20px; gap:16px; }
+    .kx-dashboard :is(#sqlOverview .workspace-intro,#sectionMasthead)::after { position:static; grid-row:1; width:calc(100% + 40px); height:92px; margin:-20px -20px 0; clip-path:none; }
+    .kx-dashboard .competition-rows summary { grid-template-columns:minmax(0,1fr) auto; }
+    .kx-dashboard .competition-rows summary > span:not(.kx-status) { grid-row:2; grid-column:1/-1; }
+    .kx-dashboard .competition-rows summary::after { display:none; }
+}
+.kx-dashboard .competition-empty { padding:clamp(20px,3vw,36px); border:1px dashed var(--desk-rule); border-radius:12px; background:var(--desk-soft); }
+.kx-dashboard .competition-empty h3 { margin:0; color:var(--desk-ink); font:700 24px/1.2 var(--desk-font); }
+.kx-dashboard .competition-empty p { margin:8px 0; font:500 16px/1.5 var(--desk-font); color:var(--desk-muted); }
+.kx-dashboard .competition-empty button { margin-block-start:8px; }
+.kx-dashboard #sectionMasthead { margin:0 auto 24px; width:100%; max-width:1520px; box-sizing:border-box; }
+.kx-dashboard #sectionMasthead[hidden] { display:none; }
+/* A lime action keeps the navy masthead legible in both themes. */
+html[data-theme] .kx-dashboard :is(#sqlOverview .workspace-intro,#sectionMasthead) .workspace-actions .dash-btn:not(.secondary) {
+    background:var(--desk-lime); color:var(--desk-rail); border:1px solid var(--desk-lime);
+}
+html[data-theme] .kx-dashboard :is(#sqlOverview .workspace-intro,#sectionMasthead) .workspace-actions .dash-btn.secondary {
+    background:transparent; color:white; border:1px solid #82949b;
+}
+html[data-theme=light] .kx-dashboard #sqlOverview .stat-card:first-child { background:var(--desk-rail); }

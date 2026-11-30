@@ -1,0 +1,18 @@
+.kx-dashboard {
+    --desk-page: var(--premium-page);
+    --desk-paper: var(--premium-surface);
+    --desk-ink: var(--premium-text);
+    --desk-muted: var(--premium-muted);
+    --desk-rule: var(--premium-line);
+    --desk-soft: var(--premium-soft);
+    --desk-accent: var(--kx-accent);
+    --desk-lime: var(--premium-lime);
+    --desk-rail: var(--premium-night);
+    --desk-active: #1c3228;
+    --desk-radius: 12px;
+    --desk-shadow: 0 2px 8px rgb(7 17 31 / 5%);
+    --desk-font: var(--premium-body);
+    --desk-display: var(--premium-display);
+    --desk-width: 240px;
+    --desk-gap: 24px;
+}

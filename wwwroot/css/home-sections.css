@@ -1,0 +1,194 @@
+/* Focused homepage refinements for the journey, community and competitions. */
+body.opendesign-home.kx-home-polish #how .kickoff-heading { margin-block-end: 36px; }
+body.opendesign-home.kx-home-polish #how .kickoff-cards { position: relative; gap: 24px; isolation: isolate; }
+body.opendesign-home.kx-home-polish .steps-connector { position: absolute; inset-inline: 12%; inset-block-start: 60px; z-index: -1; height: 2px; background: var(--home-line); }
+body.opendesign-home.kx-home-polish .steps-connector span { display: block; width: 100%; height: 100%; background: #6fa428; transform-origin: left center; }
+body.opendesign-home.kx-home-polish #how .kickoff-card { z-index: 1; }
+body.opendesign-home.kx-home-polish #how .kickoff-surface { border-radius: 16px; transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+body.opendesign-home.kx-home-polish #how .kickoff-copy { position: relative; padding: 32px; min-height: 265px; }
+body.opendesign-home.kx-home-polish #how .kickoff-number { display: block; padding-block: 15px; margin-block-end: 36px; font-weight: 650; }
+body.opendesign-home.kx-home-polish #how .kickoff-title { font-size: 32px; letter-spacing: -.015em; }
+body.opendesign-home.kx-home-polish #how .kickoff-card:first-of-type .kickoff-surface { background: var(--home-night); border-color: var(--home-night); }
+body.opendesign-home.kx-home-polish #how .kickoff-card:first-of-type :is(.kickoff-title, .kickoff-copy p) { color: #f2f5ef; }
+body.opendesign-home.kx-home-polish #how .kickoff-card:first-of-type .kickoff-number { color: var(--home-lime); }
+body.opendesign-home.kx-home-polish .step-art { position: absolute; inset-inline-end: 28px; inset-block-start: 24px; width: 64px; height: 64px; display: grid; place-items: center; background: var(--home-paper); border: 1px solid var(--home-line); border-radius: 16px; color: var(--home-text); }
+body.opendesign-home.kx-home-polish #how .kickoff-card:first-of-type .step-art { background: #182b30; color: var(--home-lime); border-color: #334c3b; }
+body.opendesign-home.kx-home-polish .step-art--pitch > span { position: relative; display: block; width: 38px; height: 28px; border: 2px solid currentColor; border-radius: 3px; }
+body.opendesign-home.kx-home-polish .step-art--pitch > span::before { content: ''; position: absolute; inset-block: 0; inset-inline-start: 50%; border-inline-start: 1px solid currentColor; }
+body.opendesign-home.kx-home-polish .step-art--pitch > span::after { content: ''; position: absolute; width: 12px; height: 12px; border: 1px solid currentColor; border-radius: 50%; inset: 6px 11px; }
+body.opendesign-home.kx-home-polish .step-art--ball > span { position: relative; width: 34px; height: 34px; border: 2px solid currentColor; border-radius: 50%; }
+body.opendesign-home.kx-home-polish .step-art--ball > span::before { content: ''; position: absolute; inset: 8px; background: currentColor; clip-path: polygon(50% 0,100% 38%,82% 100%,18% 100%,0 38%); }
+body.opendesign-home.kx-home-polish .step-art--squad > span { display: flex; align-items: center; gap: 3px; }
+body.opendesign-home.kx-home-polish .step-art--squad i { position: relative; display: block; width: 10px; height: 12px; margin-block-start: 12px; background: currentColor; border-radius: 5px 5px 2px 2px; }
+body.opendesign-home.kx-home-polish .step-art--squad i::before { content: ''; position: absolute; width: 8px; height: 8px; inset-inline-start: 1px; inset-block-start: -11px; border-radius: 50%; background: currentColor; }
+body.opendesign-home.kx-home-polish .step-art--squad i:nth-child(2) { transform: translateY(-5px); }
+
+body.opendesign-home.kx-home-polish .ed-teams-heading { margin-block-end: 32px; }
+body.opendesign-home.kx-home-polish .ed-teams-heading p { max-width: 50ch; }
+body.opendesign-home.kx-home-polish .ed-club { position: relative; padding: 28px; border-radius: 16px; box-shadow: none; transition: border-color .2s ease, transform .2s ease; }
+body.opendesign-home.kx-home-polish .ed-club-top { margin-block-end: 28px; }
+body.opendesign-home.kx-home-polish .ed-club-shield { width: 56px; height: 64px; background: #233942; }
+body.opendesign-home.kx-home-polish .ed-club > a { margin-block-start: 24px; background: transparent; border-color: #5b7262; color: #f2f5ef; }
+body.opendesign-home.kx-home-polish .ed-teams .ed-club > a { background: transparent; color: #f2f5ef; border-color: #5b7262; }
+body.opendesign-home.kx-home-polish .ed-teams .ed-club > a:hover { background: var(--home-lime); border-color: var(--home-lime); color: var(--home-night); }
+body.opendesign-home.kx-home-polish .ed-teams .team-empty { display: grid; grid-template-columns: 64px minmax(0,1fr) auto; align-items: center; gap: 24px; padding: 28px; background: #101d29; color: #bacbd5; border: 1px solid #334653; border-radius: 16px; }
+body.opendesign-home.kx-home-polish .team-empty h3 { font: 700 32px/1.15 var(--premium-display); color: #f2f5ef; margin: 0 0 8px; }
+body.opendesign-home.kx-home-polish .team-empty p { margin: 0; font-size: 15px; color: #bacbd5; }
+body.opendesign-home.kx-home-polish .team-empty > a { margin: 0; white-space: nowrap; }
+body.opendesign-home.kx-home-polish .team-empty-mark { position: relative; display: block; width: 56px; height: 64px; background: #274237; clip-path: polygon(0 0,100% 0,100% 72%,50% 100%,0 72%); }
+body.opendesign-home.kx-home-polish .team-empty-mark::after { content: ''; position: absolute; inset: 16px 18px 25px; background: var(--home-lime); clip-path: polygon(50% 0,100% 38%,82% 100%,18% 100%,0 38%); }
+body.opendesign-home.kx-home-polish .p82-challenge { display: grid; grid-template-columns: 156px minmax(0,1fr) auto; gap: 24px; align-items: center; padding: 28px; margin-block-start: 24px; border-radius: 16px; background: #152735; }
+body.opendesign-home.kx-home-polish .p82-challenge .challenge-copy { display: block; padding: 0; }
+body.opendesign-home.kx-home-polish .p82-challenge .challenge-copy h3 { font-size: 32px; margin-block: 0 8px; }
+body.opendesign-home.kx-home-polish .p82-challenge .challenge-copy p { margin: 0; max-width: none; font-size: 15px; }
+body.opendesign-home.kx-home-polish .p82-challenge .text-link { margin: 0; white-space: nowrap; }
+body.opendesign-home.kx-home-polish .p82-challenge .challenge-visual { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 12px; padding: 0; }
+body.opendesign-home.kx-home-polish .p82-challenge > a { align-self: center; }
+body.opendesign-home.kx-home-polish .challenge-shield { width: 42px; height: 50px; background: var(--home-lime); clip-path: polygon(0 0,100% 0,100% 72%,50% 100%,0 72%); transform: rotate(-9deg); transition: transform .3s ease; }
+body.opendesign-home.kx-home-polish .challenge-shield:last-child { background: #b1c9d5; transform: rotate(9deg); }
+body.opendesign-home.kx-home-polish .challenge-versus { font: 700 22px/1 var(--premium-display); color: #f2f5ef; }
+
+body.opendesign-home.kx-home-polish #tournaments .tour-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 64px; }
+body.opendesign-home.kx-home-polish #tournaments .tour-copy h2 { max-width: 8ch; font-size: clamp(48px, 5vw, 72px); }
+body.opendesign-home.kx-home-polish .home-competition-panel { overflow: hidden; border-radius: 20px; background: var(--home-night); border: 1px solid #334653; color: #f2f5ef; box-shadow: 0 12px 28px #07111f12; }
+body.opendesign-home.kx-home-polish .competition-art { position: relative; display: flex; align-items: center; justify-content: space-between; height: 150px; padding: 32px; overflow: hidden; background: radial-gradient(ellipse at 20% 50%, #b6ff481c, transparent 70%); border-block-end: 1px solid #334653; }
+body.opendesign-home.kx-home-polish .cup-mark { position: relative; width: 72px; height: 84px; flex: none; color: var(--home-lime); }
+body.opendesign-home.kx-home-polish .cup-mark::before { content: ''; position: absolute; inset: 0 14px auto; height: 42px; border: 4px solid currentColor; border-radius: 0 0 24px 24px; background: #0d201d; z-index: 1; }
+body.opendesign-home.kx-home-polish .cup-mark::after { content: ''; position: absolute; inset: 46px 33px 14px; background: currentColor; }
+body.opendesign-home.kx-home-polish .cup-mark i { position: absolute; inset: 8px 1px auto; height: 34px; border: 3px solid currentColor; border-radius: 8px 8px 24px 24px; }
+body.opendesign-home.kx-home-polish .cup-mark i::after { content: ''; position: absolute; width: 48px; height: 4px; inset-inline-start: 8px; inset-block-start: 62px; background: currentColor; border-radius: 4px; }
+body.opendesign-home.kx-home-polish .competition-bracket { position: relative; width: 180px; height: 100px; opacity: .65; }
+body.opendesign-home.kx-home-polish .competition-bracket i { position: absolute; inset-inline-start: 0; width: 80px; height: 24px; border: 1px solid #8fb68b; border-inline-start: 0; }
+body.opendesign-home.kx-home-polish .competition-bracket i:nth-child(1) { inset-block-start: 4px; }
+body.opendesign-home.kx-home-polish .competition-bracket i:nth-child(2) { inset-block-start: 72px; }
+body.opendesign-home.kx-home-polish .competition-bracket i:nth-child(3) { inset: 16px auto auto 80px; width: 60px; height: 68px; }
+body.opendesign-home.kx-home-polish .competition-bracket i:nth-child(4) { inset: 50px auto auto 140px; width: 40px; height: 0; border-block-end: 0; }
+body.opendesign-home.kx-home-polish .competition-bracket span { position: absolute; width: 9px; height: 9px; inset: 46px 0 auto auto; background: var(--home-lime); border-radius: 50%; }
+body.opendesign-home.kx-home-polish #tournaments .home-competition-list :is(.fl-cup-row, .home-empty) { padding: 28px 32px; background: transparent; color: #f2f5ef; border: 0; border-radius: 0; }
+body.opendesign-home.kx-home-polish .home-competition-panel .fl-cup-row p { color: #bacbd5; margin-block: 0 12px; }
+body.opendesign-home.kx-home-polish .home-competition-panel .fl-cup-row strong { display: block; color: #f2f5ef; font: 700 34px/1.15 var(--premium-display); margin-block-end: 14px; }
+body.opendesign-home.kx-home-polish .home-competition-panel .home-cup-action { margin-block-start: 12px; min-height: 46px; align-items: center; background: var(--home-lime); color: var(--home-night); font-size: 15px; }
+body.opendesign-home.kx-home-polish .home-competition-panel .home-empty { min-height: 130px; display: flex; align-items: center; line-height: 1.7; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  body.opendesign-home.kx-home-polish #how .kickoff-card:hover .kickoff-surface { transform: translateY(-6px); border-color: #6d954c; box-shadow: 0 10px 24px #07111f0c; }
+  body.opendesign-home.kx-home-polish .ed-club:hover { transform: translateY(-4px); border-color: #8aaf6b; }
+  body.opendesign-home.kx-home-polish .p82-challenge:hover .challenge-shield:first-child { transform: translateX(-4px) rotate(-12deg); }
+  body.opendesign-home.kx-home-polish .p82-challenge:hover .challenge-shield:last-child { transform: translateX(4px) rotate(12deg); }
+}
+@media (max-width: 1100px) {
+  body.opendesign-home.kx-home-polish #how .kickoff-copy { padding: 24px; }
+  body.opendesign-home.kx-home-polish #how .kickoff-number { margin-block-end: 40px; }
+  body.opendesign-home.kx-home-polish .step-art { width: 52px; height: 52px; inset-inline-end: 16px; }
+  body.opendesign-home.kx-home-polish .p82-challenge { grid-template-columns: 130px minmax(0,1fr); gap: 20px; }
+  body.opendesign-home.kx-home-polish .p82-challenge > a { grid-column: 2; justify-self: start; }
+  body.opendesign-home.kx-home-polish .ed-teams .team-empty { grid-template-columns: 56px minmax(0,1fr); }
+  body.opendesign-home.kx-home-polish .team-empty > a { grid-column: 2; justify-self: start; }
+  body.opendesign-home.kx-home-polish #tournaments .tour-grid { gap: 32px; }
+}
+@media (max-width: 767px) {
+  body.opendesign-home.kx-home-polish #how .kickoff-cards { gap: 16px; }
+  body.opendesign-home.kx-home-polish .steps-connector { inset-inline: 42px auto; inset-block: 40px; width: 2px; height: auto; }
+  body.opendesign-home.kx-home-polish .steps-connector span { transform-origin: center top; }
+  body.opendesign-home.kx-home-polish #how .kickoff-copy { min-height: 230px; }
+  body.opendesign-home.kx-home-polish #how .kickoff-title { font-size: 30px; }
+  body.opendesign-home.kx-home-polish #tournaments .tour-grid { grid-template-columns: 1fr; }
+  body.opendesign-home.kx-home-polish #tournaments .tour-copy h2 { max-width: none; font-size: 48px; }
+  body.opendesign-home.kx-home-polish .p82-challenge { grid-template-columns: 1fr; padding: 24px; }
+  body.opendesign-home.kx-home-polish .p82-challenge .challenge-visual { justify-content: start; }
+  body.opendesign-home.kx-home-polish .p82-challenge > a { grid-column: 1; white-space: normal; }
+  body.opendesign-home.kx-home-polish .ed-teams .team-empty { grid-template-columns: 1fr; padding: 24px; }
+  body.opendesign-home.kx-home-polish .team-empty > a { grid-column: 1; white-space: normal; }
+  body.opendesign-home.kx-home-polish .ed-club { padding: 24px; }
+  body.opendesign-home.kx-home-polish .competition-art { height: 130px; padding: 24px; }
+  body.opendesign-home.kx-home-polish .competition-bracket { width: 140px; transform: scale(.75); transform-origin: right center; }
+  body.opendesign-home.kx-home-polish #tournaments .home-competition-list :is(.fl-cup-row, .home-empty) { padding: 24px; }
+}
+/* Match cards keep the schedule, venue and availability in separate rows. */
+body.opendesign-home.kx-home-polish #games .game-row { padding: 0; gap: 0; overflow: hidden; border-radius: 16px; align-items: stretch; box-shadow: 0 3px 12px #07111f04; }
+body.opendesign-home.kx-home-polish #games .game-date { padding: 20px 24px; background: var(--home-paper); border-block-end: 1px solid var(--home-line); }
+body.opendesign-home.kx-home-polish #games .game-day,
+body.opendesign-home.kx-home-polish #games .game-start { display: flex; flex-direction: column; align-items: start; gap: 3px; width: auto; }
+body.opendesign-home.kx-home-polish #games .game-start { align-items: end; }
+body.opendesign-home.kx-home-polish #games .game-date .game-weekday { color: var(--home-text); font: 750 15px/1.4 var(--premium-body); letter-spacing: 0; white-space: nowrap; }
+body.opendesign-home.kx-home-polish #games .game-date .game-calendar-date,
+body.opendesign-home.kx-home-polish #games .game-start > span { color: var(--home-muted); font: 500 13px/1.5 var(--premium-body); letter-spacing: 0; }
+body.opendesign-home.kx-home-polish #games .game-start strong { color: var(--home-text); font: 750 30px/1.15 var(--premium-body); letter-spacing: -.04em; }
+body.opendesign-home.kx-home-polish #games .game-info { padding: 24px 24px 20px; }
+body.opendesign-home.kx-home-polish #games .game-info h3 { font-size: 30px; line-height: 1.15; margin-block: 0 12px; }
+body.opendesign-home.kx-home-polish #games .game-venue { font-size: 15px; line-height: 1.65; margin: 0; }
+body.opendesign-home.kx-home-polish #games .game-specs { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 18px; }
+body.opendesign-home.kx-home-polish #games .game-specs > span { padding: 5px 9px; border: 1px solid var(--home-line); border-radius: 6px; color: var(--home-muted); font: 600 12px/1.5 var(--premium-body); }
+body.opendesign-home.kx-home-polish #games .game-footer { display: flex; flex-direction: column; gap: 20px; padding: 0 24px 24px; margin-block-start: auto; }
+body.opendesign-home.kx-home-polish #games .game-capacity-label { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; margin-block-end: 10px; }
+body.opendesign-home.kx-home-polish #games .game-capacity-label > span { color: #28623a; font: 750 14px/1.5 var(--premium-body); }
+body.opendesign-home.kx-home-polish #games .game-capacity-label small { color: var(--home-muted); font: 500 12px/1.5 var(--premium-body); }
+body.opendesign-home.kx-home-polish #games .game-capacity progress { appearance: none; display: block; width: 100%; height: 6px; border: 0; border-radius: 8px; overflow: hidden; background: var(--home-line); color: #3c7645; }
+body.opendesign-home.kx-home-polish #games .game-capacity progress::-webkit-progress-bar { background: var(--home-line); border-radius: 8px; }
+body.opendesign-home.kx-home-polish #games .game-capacity progress::-webkit-progress-value { background: #3c7645; border-radius: 8px; }
+body.opendesign-home.kx-home-polish #games .game-capacity progress::-moz-progress-bar { background: #3c7645; border-radius: 8px; }
+body.opendesign-home.kx-home-polish #games .game-action { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; padding: 12px 16px; min-height: 48px; border: 1px solid var(--home-night); border-radius: 8px; background: var(--home-night); color: white; font: 700 15px/1.5 var(--premium-body); transition: background .2s ease, color .2s ease; }
+body.opendesign-home.kx-home-polish #games .game-action > span { font-size: 20px; }
+body.opendesign-home.kx-home-polish #games .game-row[data-game-full=true] .game-capacity-label > span { color: var(--home-muted); }
+body.opendesign-home.kx-home-polish #games .game-row[data-game-full=true] .game-action { background: var(--home-surface); border-color: var(--home-line); color: var(--home-text); }
+body.opendesign-home.kx-home-polish #games .people-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+body.opendesign-home.kx-home-polish #games .people-actions .text-link { background: var(--home-surface); color: var(--home-text); border-color: var(--home-line); }
+html[data-theme=dark] body.opendesign-home.kx-home-polish #games .game-capacity-label > span { color: var(--home-lime); }
+html[data-theme=dark] body.opendesign-home.kx-home-polish #games .game-capacity progress { color: var(--home-lime); }
+html[data-theme=dark] body.opendesign-home.kx-home-polish #games .game-capacity progress::-webkit-progress-value { background: var(--home-lime); }
+html[data-theme=dark] body.opendesign-home.kx-home-polish #games .game-capacity progress::-moz-progress-bar { background: var(--home-lime); }
+html[data-theme=dark] body.opendesign-home.kx-home-polish #games .game-action { background: var(--home-lime); color: var(--home-night); border-color: var(--home-lime); }
+
+/* A wide competition ticket gives the event details room to breathe. */
+body.opendesign-home.kx-home-polish #tournaments .tour-grid { display: block; }
+body.opendesign-home.kx-home-polish #tournaments .tour-copy { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 12px 32px; align-items: center; margin-block-end: 32px; }
+body.opendesign-home.kx-home-polish #tournaments .tour-copy h2 { grid-column: 1; max-width: none; font-size: clamp(40px, 4.5vw, 60px); margin: 0; }
+body.opendesign-home.kx-home-polish #tournaments .tour-copy .section-copy { grid-column: 1; margin: 0; max-width: 54ch; }
+body.opendesign-home.kx-home-polish #tournaments .tour-actions { grid-column: 2; grid-row: 1 / 3; margin: 0; }
+body.opendesign-home.kx-home-polish #tournaments .home-competition-panel { display: grid; grid-template-columns: 28% minmax(0,1fr); background: var(--home-surface); border-color: var(--home-line); border-radius: 20px; box-shadow: 0 8px 24px #07111f08; }
+body.opendesign-home.kx-home-polish #tournaments .competition-art { display: grid; place-items: center; justify-content: center; align-content: center; height: 100%; min-height: 320px; padding: 32px; border: 0; background: radial-gradient(ellipse at 50% 30%, #17382c, #07111f 75%); }
+body.opendesign-home.kx-home-polish #tournaments .competition-art::before { content: ''; position: absolute; inset: 50% auto auto 50%; transform: translate(-50%, -50%); width: 210px; height: 210px; border: 1px solid #b6ff482e; border-radius: 50%; background: #b6ff4805; }
+body.opendesign-home.kx-home-polish #tournaments .cup-mark { width: 96px; height: 112px; z-index: 1; }
+body.opendesign-home.kx-home-polish #tournaments .cup-mark::before { inset-inline: 14px; height: 56px; }
+body.opendesign-home.kx-home-polish #tournaments .cup-mark::after { inset: 60px 44px 20px; }
+body.opendesign-home.kx-home-polish #tournaments .cup-mark i { inset-block-start: 10px; height: 44px; }
+body.opendesign-home.kx-home-polish #tournaments .cup-mark i::after { width: 64px; inset-inline-start: 12px; inset-block-start: 82px; height: 5px; }
+body.opendesign-home.kx-home-polish #tournaments .competition-bracket { position: absolute; inset-inline-end: -10px; inset-block-end: 0; opacity: .22; transform: scale(.85); }
+body.opendesign-home.kx-home-polish #tournaments .home-competition-list { min-width: 0; }
+body.opendesign-home.kx-home-polish #tournaments .home-competition-list .fl-cup-row { display: flex; flex-direction: column; align-items: start; height: 100%; min-height: 320px; padding: 32px 36px; background: transparent; color: var(--home-text); }
+body.opendesign-home.kx-home-polish #tournaments .tournament-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-block-end: 16px; color: var(--home-muted); font: 600 14px/1.5 var(--premium-body); }
+body.opendesign-home.kx-home-polish #tournaments .tournament-meta > span + span { display: inline-flex; align-items: center; gap: 12px; }
+body.opendesign-home.kx-home-polish #tournaments .tournament-meta > span + span::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--home-muted); }
+body.opendesign-home.kx-home-polish #tournaments .home-competition-panel .fl-cup-row strong { color: var(--home-text); font-size: clamp(30px, 3vw, 42px); line-height: 1.15; margin-block: 0 24px; overflow-wrap: anywhere; }
+body.opendesign-home.kx-home-polish #tournaments .tournament-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); width: 100%; gap: 20px; margin: 0 0 24px; }
+body.opendesign-home.kx-home-polish #tournaments .tournament-facts > div { border-inline-start: 2px solid var(--home-line); padding-inline-start: 16px; }
+body.opendesign-home.kx-home-polish #tournaments .tournament-facts dt { color: var(--home-muted); font: 500 13px/1.5 var(--premium-body); margin-block-end: 6px; }
+body.opendesign-home.kx-home-polish #tournaments .tournament-facts dd { color: var(--home-text); font: 750 24px/1.3 var(--premium-body); letter-spacing: -.025em; margin: 0; overflow-wrap: anywhere; }
+body.opendesign-home.kx-home-polish #tournaments .home-cup-action { margin-block-start: auto; background: var(--home-night); color: white; padding: 12px 18px; min-height: 48px; }
+body.opendesign-home.kx-home-polish #tournaments .home-competition-list .home-empty { min-height: 320px; padding: 32px; background: var(--home-surface); color: var(--home-muted); }
+@media (hover: hover) {
+  body.opendesign-home.kx-home-polish #games .game-row:hover { border-color: #8a9e90; box-shadow: 0 8px 20px #07111f0a; }
+  body.opendesign-home.kx-home-polish #games .game-row:hover .game-action { background: var(--home-lime); color: var(--home-night); border-color: var(--home-lime); }
+}
+@media (max-width: 1100px) {
+  body.opendesign-home.kx-home-polish #tournaments .tour-copy { display: block; }
+  body.opendesign-home.kx-home-polish #tournaments .tour-copy .section-copy { margin-block: 16px 24px; }
+  body.opendesign-home.kx-home-polish #tournaments .home-competition-panel { grid-template-columns: 25% minmax(0,1fr); }
+  body.opendesign-home.kx-home-polish #tournaments .competition-art::before { width: 150px; height: 150px; }
+}
+@media (max-width: 767px) {
+  body.opendesign-home.kx-home-polish #games .game-date { padding: 18px 20px; }
+  body.opendesign-home.kx-home-polish #games .game-info { padding: 22px 20px 20px; }
+  body.opendesign-home.kx-home-polish #games .game-footer { padding: 0 20px 20px; }
+  body.opendesign-home.kx-home-polish #tournaments .home-competition-panel { grid-template-columns: 1fr; }
+  body.opendesign-home.kx-home-polish #tournaments .competition-art { min-height: 190px; }
+  body.opendesign-home.kx-home-polish #tournaments .tour-actions { display: grid; grid-template-columns: 1fr; }
+  body.opendesign-home.kx-home-polish #tournaments .tour-actions > a { justify-content: space-between; }
+  body.opendesign-home.kx-home-polish #tournaments .home-competition-list .fl-cup-row { min-height: 0; padding: 24px; }
+  body.opendesign-home.kx-home-polish #tournaments .tournament-facts { grid-template-columns: repeat(auto-fit, minmax(70px, 1fr)); gap: 12px; }
+  body.opendesign-home.kx-home-polish #tournaments .tournament-facts > div { padding-inline-start: 10px; }
+  body.opendesign-home.kx-home-polish #tournaments .tournament-facts dd { font-size: 20px; }
+  body.opendesign-home.kx-home-polish #tournaments .home-cup-action { width: 100%; justify-content: space-between; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.opendesign-home.kx-home-polish :is(.kickoff-surface, .ed-club, .challenge-shield) { transition: none; }
+}

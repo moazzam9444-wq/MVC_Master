@@ -1,0 +1,76 @@
+/* Field catalogue: consistent venue photography, concise facts and clear controls. */
+body.kicks-public-page .kx-fields-main>.kx-search-rail{margin:32px auto 0;padding:0}
+body.kicks-public-page .kx-fields-main .kx-search-command{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:18px;padding:22px 24px;border:1px solid var(--pub-line);border-radius:12px;background:var(--pub-surface);box-shadow:none}
+body.kicks-public-page .kx-search-command>div{min-width:0}
+body.kicks-public-page .kx-fields-main .kx-label{font:650 13px/1.6 var(--pub-body);color:var(--pub-muted);letter-spacing:0;text-transform:none}
+body.kicks-public-page .kx-search-command input{width:100%;min-height:48px;border:1px solid var(--pub-line);border-radius:7px;padding:11px 14px;background:var(--pub-bg);color:var(--pub-ink);font:500 16px/1.5 var(--pub-body)}
+body.kicks-public-page .kx-fields-main .kx-search-command>button{min-height:48px;background:#07111f;color:#f2f5ef;border:1px solid #07111f;border-radius:7px;padding:12px 22px;font:700 14px/1.5 var(--pub-body)}
+body.kicks-public-page .kx-fields-main .kx-refine-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0;margin:0}
+body.kicks-public-page .kx-fields-main .kx-refine-heading>p{font:650 15px/1.6 var(--pub-body);color:var(--pub-ink);margin:0}
+body.kicks-public-page .kx-fields-main #filterToggle{min-height:44px;font:650 13px/1.6 var(--pub-body);padding:10px 16px;border:1px solid var(--pub-line);border-radius:7px;color:var(--pub-ink);background:var(--pub-surface)}
+body.kicks-public-page .kx-fields-main #filterToggle[aria-expanded=true]{background:#07111f;color:#b6ff48;border-color:#07111f}
+body.kicks-public-page .kx-fields-main #filterPanel{display:none;height:auto;max-height:none;opacity:1;visibility:visible;overflow:visible;transform:none;padding:24px;margin:0 0 24px;border:1px solid var(--pub-line);border-radius:12px;background:var(--pub-surface)}
+body.kicks-public-page .kx-fields-main #filterPanel.is-open{display:block}
+body.kicks-public-page .kx-fields-main .kx-filter-layout{display:grid;grid-template-columns:1fr 1.2fr 1.2fr 1fr;gap:24px}
+body.kicks-public-page .kx-fields-main #filterPanel fieldset{min-width:0;border:0;padding:0;margin:0}
+body.kicks-public-page .kx-fields-main #filterPanel fieldset:has(input:disabled){display:none}
+body.kicks-public-page .kx-fields-main .kx-control{min-height:46px;padding:10px 12px;border:1px solid var(--pub-line);border-radius:6px;background:var(--pub-bg);color:var(--pub-ink);font:500 15px/1.5 var(--pub-body)}
+body.kicks-public-page .kx-fields-main .kx-type-options{display:flex;flex-wrap:wrap;gap:7px}
+body.kicks-public-page .kx-fields-main .kx-choice span{min-height:44px;padding:10px 12px;display:flex;align-items:center;justify-content:center;background:var(--pub-bg);border:1px solid var(--pub-line);border-radius:6px;font:650 13px/1.5 var(--pub-body);color:var(--pub-ink)}
+body.kicks-public-page .kx-fields-main .kx-choice input:checked+span{background:#07111f;color:#b6ff48;border-color:#07111f}
+body.kicks-public-page .kx-fields-main .kx-check{display:flex;align-items:center;gap:9px;min-height:36px;font:500 13px/1.6 var(--pub-body);color:var(--pub-ink)}
+body.kicks-public-page .kx-fields-main .kx-check input{width:17px;height:17px;accent-color:#32714f}
+body.kicks-public-page .kx-fields-main .kx-price-range{display:flex;align-items:center;gap:8px}
+body.kicks-public-page .kx-fields-main .kx-price-range label{min-width:0;flex:1}
+body.kicks-public-page .kx-fields-main .kx-filter-actions{border-top:1px solid var(--pub-line);margin-top:22px;padding-top:20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+body.kicks-public-page .kx-fields-main .kx-filter-actions p{font:500 13px/1.7 var(--pub-body);color:var(--pub-muted);margin:0}
+body.kicks-public-page .kx-fields-main .kx-filter-actions>div{display:flex;gap:12px;align-items:center}
+body.kicks-public-page .kx-fields-main [data-clear]{min-height:44px;font:650 13px/1.6 var(--pub-body)}
+body.kicks-public-page .kx-fields-main .kx-filter-actions .apply-filters{min-height:46px;border-radius:7px;padding:11px 18px;background:#07111f;color:#f2f5ef;font:650 14px/1.5 var(--pub-body)}
+body.kicks-public-page .kx-fields-main .kx-grounds{padding-top:20px;padding-bottom:36px}
+body.kicks-public-page .kx-fields-main .catalog-intro{display:flex;justify-content:space-between;align-items:end;gap:24px;margin:0 0 26px;padding-bottom:24px;border-bottom:1px solid var(--pub-line)}
+body.kicks-public-page .kx-fields-main .catalog-intro h2{font:700 44px/1.1 var(--pub-display);color:var(--pub-ink);margin:0}
+body.kicks-public-page .kx-fields-main .catalog-intro>p{font:500 15px/1.7 var(--pub-body);color:var(--pub-muted);margin:0}
+body.kicks-public-page .kx-fields-main .kx-results-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;border:0;padding:0;margin:0 0 24px}
+body.kicks-public-page .kx-fields-main #resultsCount{font:700 17px/1.5 var(--pub-body);color:var(--pub-ink);margin:0 0 4px}
+body.kicks-public-page .kx-fields-main #activeFilters{font:500 13px/1.6 var(--pub-body);color:var(--pub-muted);margin:0}
+body.kicks-public-page .kx-fields-main .kx-sort{display:flex;align-items:center;gap:10px}
+body.kicks-public-page .kx-fields-main .kx-sort label{margin:0}
+body.kicks-public-page #fieldGrid.kx-ground-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+body.kicks-public-page #fieldGrid .field-catalog-card{display:flex;flex-direction:column;grid-column:auto;grid-row:auto;min-width:0;overflow:hidden;border:1px solid var(--pub-line);border-radius:12px;background:var(--pub-surface);box-shadow:none;position:relative}
+body.kicks-public-page #fieldGrid .field-catalog-card::before,body.kicks-public-page #fieldGrid .field-catalog-card::after{content:none}
+body.kicks-public-page #fieldGrid .field-catalog-card .kx-venue-image{height:220px;min-height:0;display:block;position:relative;overflow:hidden;border-radius:0}
+body.kicks-public-page #fieldGrid .field-catalog-card .kx-venue-image img{display:block;width:100%;height:100%;object-fit:cover}
+body.kicks-public-page #fieldGrid .field-catalog-card .kx-venue-format{position:absolute;inset:14px auto auto 14px;padding:5px 10px;min-height:30px;border:1px solid #b6ff48;border-radius:5px;background:#b6ff48;color:#07111f;font:750 12px/1.5 var(--pub-body)}
+body.kicks-public-page #fieldGrid .field-catalog-card .kx-venue-body{display:flex;flex-direction:column;gap:0;padding:22px;min-width:0;flex:1}
+.field-card-heading{display:flex;align-items:start;justify-content:space-between;gap:14px;margin-bottom:10px}
+body.kicks-public-page #fieldGrid .field-catalog-card h3{font:700 29px/1.15 var(--pub-display);letter-spacing:0;color:var(--pub-ink);margin:0}
+body.kicks-public-page #fieldGrid .field-catalog-card h3 a{color:inherit;text-decoration:none}
+body.kicks-public-page #fieldGrid .field-catalog-card .kx-venue-rating{display:inline-flex;align-items:center;flex-shrink:0;gap:4px;padding:5px 7px;background:var(--pub-soft);border-radius:5px;color:var(--pub-ink);font:700 12px/1.5 var(--pub-body)}
+body.kicks-public-page #fieldGrid .field-catalog-card .kx-venue-rating>span:first-child{color:#916320}
+body.kicks-public-page #fieldGrid .field-catalog-card .kx-venue-location{font:500 14px/1.7 var(--pub-body);color:var(--pub-muted);margin:0 0 18px;min-height:24px}
+body.kicks-public-page #fieldGrid .field-catalog-card .kx-venue-amenities{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 24px;padding:0;border:0}
+body.kicks-public-page #fieldGrid .field-catalog-card .kx-venue-amenities span{padding:5px 8px;background:var(--pub-soft);color:var(--pub-muted);border:0;border-radius:4px;font:550 11px/1.6 var(--pub-body)}
+body.kicks-public-page #fieldGrid .field-catalog-card .kx-venue-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:18px;border-top:1px solid var(--pub-line)}
+body.kicks-public-page #fieldGrid .field-catalog-card .kx-venue-footer p{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin:0;color:var(--pub-muted)}
+body.kicks-public-page #fieldGrid .field-catalog-card .kx-venue-footer strong{font:700 30px/1 var(--pub-display);color:var(--pub-ink)}
+body.kicks-public-page #fieldGrid .field-catalog-card .kx-venue-footer p span{font:500 11px/1.6 var(--pub-body);color:var(--pub-muted)}
+body.kicks-public-page #fieldGrid .field-catalog-card .view-field{min-height:46px;padding:11px 15px;border:1px solid #07111f;border-radius:6px;background:#07111f;color:#f2f5ef;font:700 13px/1.5 var(--pub-body);gap:16px}
+body.kicks-public-page .kx-fields-main .kx-results-bottom{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:26px;padding-top:20px;border-top:1px solid var(--pub-line)}
+body.kicks-public-page .kx-fields-main #resultsRange{font:500 13px/1.7 var(--pub-body);color:var(--pub-muted);margin:0}
+body.kicks-public-page .kx-fields-main #pagination:empty{display:none}
+body.kicks-public-page .kx-fields-main #pagination button{min-width:44px;min-height:44px;padding:9px;border:1px solid var(--pub-line);border-radius:6px;background:var(--pub-surface);color:var(--pub-ink);font:650 14px/1.5 var(--pub-body)}
+body.kicks-public-page .kx-fields-main #pagination button[aria-current=page]{background:#07111f;color:#b6ff48;border-color:#07111f}
+body.kicks-public-page .kx-fields-main #pagination button:disabled{opacity:.4;cursor:not-allowed}
+body.kicks-public-page .kx-fields-main #emptyState{padding:48px 24px;text-align:center;border:1px solid var(--pub-line);border-radius:12px;background:var(--pub-surface)}
+body.kicks-public-page .kx-fields-main #emptyState h3{font:700 32px/1.2 var(--pub-display);color:var(--pub-ink)}
+body.kicks-public-page .kx-fields-main #emptyState p{font:500 15px/1.8 var(--pub-body);color:var(--pub-muted)}
+body.kicks-public-page .kx-fields-main>.kx-next-chapter{display:flex;justify-content:space-between;align-items:center;gap:30px;background:#07111f;border:0;border-radius:12px;padding:32px;margin-top:12px;margin-bottom:48px}
+body.kicks-public-page .kx-fields-main>.kx-next-chapter .kx-kicker{display:none}
+body.kicks-public-page .kx-fields-main>.kx-next-chapter h2{font:700 34px/1.15 var(--pub-display);color:#f2f5ef;margin:0}
+body.kicks-public-page .kx-fields-main>.kx-next-chapter>a{background:#b6ff48;color:#07111f;border:1px solid #b6ff48;border-radius:7px;min-height:48px;font:700 14px/1.5 var(--pub-body)}
+body.kicks-public-page .kx-fields-main :is(input,select,button,a):focus-visible{outline:3px solid #5689b0;outline-offset:3px}
+@media(hover:hover){.field-catalog-card .kx-venue-image img{transition:transform .35s ease}.field-catalog-card .kx-venue-image:hover img{transform:scale(1.035)}}
+@media(max-width:1100px){body.kicks-public-page #fieldGrid.kx-ground-grid{grid-template-columns:repeat(2,minmax(0,1fr))}body.kicks-public-page .kx-fields-main .kx-filter-layout{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){body.kicks-public-page .kx-fields-main .kx-search-command{grid-template-columns:minmax(0,1fr);padding:18px;gap:14px}body.kicks-public-page .kx-search-command>svg{display:none}body.kicks-public-page .kx-search-command>button{width:100%}body.kicks-public-page .kx-fields-main #filterPanel{padding:18px}body.kicks-public-page .kx-fields-main .kx-filter-layout{grid-template-columns:1fr;gap:20px}body.kicks-public-page .kx-fields-main .kx-filter-actions{align-items:start;flex-direction:column}body.kicks-public-page .kx-fields-main .kx-filter-actions>div{width:100%;justify-content:space-between}body.kicks-public-page #fieldGrid.kx-ground-grid{grid-template-columns:1fr;gap:22px}body.kicks-public-page .kx-fields-main .catalog-intro{display:block}body.kicks-public-page .kx-fields-main .catalog-intro h2{font-size:36px}body.kicks-public-page .kx-fields-main .catalog-intro>p{margin-top:12px}body.kicks-public-page .kx-fields-main .kx-sort{width:100%}body.kicks-public-page .kx-fields-main .kx-sort select{flex:1}body.kicks-public-page .kx-fields-main>.kx-next-chapter{padding:26px;flex-direction:column;align-items:start}body.kicks-public-page .kx-fields-main>.kx-next-chapter>a{width:100%}}
+@media(prefers-reduced-motion:reduce){.field-catalog-card .kx-venue-image img{transition:none!important;transform:none!important}}

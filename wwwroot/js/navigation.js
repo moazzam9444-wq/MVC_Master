@@ -4,7 +4,7 @@
   const root = new URL('../', document.currentScript.src), url = path => new URL(path, root).href;
   let profileRole;
   try { profileRole=JSON.parse(document.getElementById('kicks-auth-state')?.textContent||'{}').profile?.role; } catch {}
-  const routes = [['Home','index.html'],['Fields','Pages/Fields/fields.html'],['Open games','Pages/OpenGames/open-games.html'],['Teams',profileRole==='player'?'Pages/Teams/teams.html':'Pages/Teams/explore.html'],['Challenges','Pages/Challenges/challenges.html'],['Tournaments','Pages/Tournaments/tournaments.html'],['About','Pages/About/about.html'],['Contact','Pages/Contact/contact.html']];
+  const routes = [['Home','index.html'],['Fields','Pages/Fields/fields.html'],['Open games','Pages/OpenGames/open-games.html'],['Teams','Pages/Teams/teams.html'],['Challenges','Pages/Challenges/challenges.html'],['Tournaments','Pages/Tournaments/tournaments.html'],['About','Pages/About/about.html'],['Contact','Pages/Contact/contact.html']];
   const current = location.pathname.toLowerCase();
   const active = path => path === 'index.html' ? current === root.pathname.toLowerCase() || current.endsWith('/index.html') : current.includes('/' + path.split('/')[1].toLowerCase() + '/');
   const previous = document.querySelector('#site-header, nav.navbar');
@@ -29,10 +29,7 @@
   addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(scrollState);}},{passive:true});scrollState();
   function ready(){
     window.KicksAuth?.refreshNavigation();
-    if(['owner','admin'].includes(profileRole))for(const link of document.querySelectorAll('footer a[href]')){
-      if(/\/Pages\/(Teams|Challenges)\//i.test(new URL(link.href).pathname))link.hidden=true;
-    }
-    const theme=document.querySelector('.theme-toggle');if(theme)header.querySelector('[data-theme-control]').append(theme);
+    const theme=document.querySelector('.theme-toggle');if(theme)document.querySelector('[data-theme-control]')?.append(theme);
     const form=document.getElementById('authForm'),submit=document.getElementById('submitAuth');
     if(form&&submit){const update=()=>form.setAttribute('aria-busy',String(submit.disabled));new MutationObserver(update).observe(submit,{attributes:true,attributeFilter:['disabled']});update();
       if(window.gsap){const motion=gsap.matchMedia();motion.add('(prefers-reduced-motion:no-preference)',()=>{gsap.from('.premium-auth-story > *, .premium-auth-panel .form-wrap',{y:22,opacity:0,duration:.7,stagger:.09,ease:'power3.out',clearProps:'transform,opacity'});});}

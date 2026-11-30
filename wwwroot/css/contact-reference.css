@@ -1,0 +1,138 @@
+/* Contact is a task: channels and feedback together, with no promotional hero. */
+body.kicks-public-page #mainContent.contact-orbit{padding:64px 0 48px;background:var(--pub-surface);color:var(--pub-ink)}
+.contact-orbit .studio-shell{width:min(1184px,calc(100% - 64px));margin:auto}
+.contact-orbit .studio-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:88px;align-items:start}
+body.kicks-public-page #mainContent.contact-orbit h1{font:750 58px/1.1 var(--pub-body);letter-spacing:-.04em;margin:0 0 24px;color:var(--pub-ink);max-width:none}
+.contact-orbit .studio-lead{font:650 23px/1.55 var(--pub-body);color:var(--pub-ink);margin:0 0 18px}
+.contact-orbit .studio-intro{font:500 15px/1.85 var(--pub-body);color:var(--pub-muted);max-width:43ch;margin:0 0 32px}
+.contact-orbit .studio-channels{border-top:1px solid var(--pub-line)}
+.contact-orbit .studio-channel{display:flex;align-items:center;gap:16px;padding:21px 0;border-bottom:1px solid var(--pub-line);text-decoration:none;color:var(--pub-ink)}
+.contact-orbit .channel-icon{display:grid;place-items:center;width:36px;height:40px;flex:none;color:var(--pub-muted)}
+.contact-orbit .channel-icon svg{width:23px;height:23px}
+.contact-orbit .studio-channel>span:nth-child(2){flex:1;min-width:0}
+.contact-orbit .studio-channel small{display:block;font:600 12px/1.6 var(--pub-body);color:var(--pub-muted);margin-bottom:3px}
+.contact-orbit .studio-channel strong{display:block;font:650 18px/1.6 var(--pub-body);color:var(--pub-ink);overflow-wrap:anywhere}
+.contact-orbit .studio-channel>span:nth-child(2)>span{display:block;font:500 12px/1.7 var(--pub-body);color:var(--pub-muted);margin-top:3px}
+.contact-orbit .studio-channel>b{font:500 20px/1 var(--pub-body);color:var(--pub-muted)}
+.contact-orbit .studio-help{padding-top:28px}
+body.kicks-public-page .contact-orbit .studio-help h2{font:700 17px/1.5 var(--pub-body);color:var(--pub-ink);margin:0 0 8px}
+.contact-orbit .studio-help p{font:500 13px/1.85 var(--pub-body);color:var(--pub-muted);margin:0 0 14px;max-width:48ch}
+.contact-orbit .studio-help a{min-height:44px;display:inline-flex;gap:20px;align-items:center;color:var(--pub-ink);text-decoration:none;font:650 13px/1.6 var(--pub-body)}
+.contact-orbit .studio-feedback{background:#07111f;color:#f2f5ef;border-radius:14px;padding:32px;min-width:0}
+body.kicks-public-page .contact-orbit .studio-feedback h2{font:700 27px/1.25 var(--pub-body);letter-spacing:-.025em;color:#f2f5ef;margin:0 0 12px}
+.contact-orbit .studio-feedback header>p{color:#b7cdd8;font:500 14px/1.85 var(--pub-body);margin:0 0 28px;max-width:48ch}
+body.kicks-public-page #mainContent.contact-orbit .feedback-form{padding:0;background:none;border:0;border-radius:0;box-shadow:none}
+body.kicks-public-page #mainContent.contact-orbit .feedback-inputs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:22px}
+body.kicks-public-page #mainContent.contact-orbit .feedback-form label{display:flex;flex-direction:column;gap:8px;font:600 13px/1.6 var(--pub-body);color:#d4e3e9;min-width:0}
+body.kicks-public-page #mainContent.contact-orbit .feedback-form :is(input:not([type=radio]),textarea){width:100%;min-height:48px;padding:12px 13px;border:1px solid #415663;border-radius:6px;background:#132432;color:#f2f5ef;font:500 15px/1.6 var(--pub-body);box-shadow:none}
+body.kicks-public-page #mainContent.contact-orbit .feedback-form :is(input,textarea)::placeholder{color:#a9bfcc;opacity:1}
+body.kicks-public-page #mainContent.contact-orbit .feedback-form textarea{resize:vertical;min-height:126px}
+body.kicks-public-page #mainContent.contact-orbit .feedback-rating{position:relative;border:0;padding:0;margin:0 0 22px}
+body.kicks-public-page #mainContent.contact-orbit .feedback-rating legend{float:none;width:auto;font:600 13px/1.6 var(--pub-body);color:#d4e3e9;margin-bottom:10px}
+body.kicks-public-page #mainContent.contact-orbit .feedback-rating>div{display:flex;gap:8px}
+body.kicks-public-page #mainContent.contact-orbit .feedback-rating label{flex:1;position:static;min-width:0;gap:0}
+body.kicks-public-page #mainContent.contact-orbit .feedback-rating input{position:absolute;inset:0 auto auto 0;width:1px;height:1px;min-width:0;min-height:0;opacity:0;clip-path:inset(50%);padding:0;margin:0;overflow:hidden}
+body.kicks-public-page #mainContent.contact-orbit .feedback-rating label>span:not(.visually-hidden){display:flex;align-items:center;justify-content:center;padding:10px 5px;min-height:46px;background:#132432;color:#d4e3e9;border:1px solid #415663;border-radius:6px;font:650 14px/1.5 var(--pub-body)}
+body.kicks-public-page #mainContent.contact-orbit .feedback-rating input:checked+span{background:#b6ff48;color:#07111f;border-color:#b6ff48}
+body.kicks-public-page #mainContent.contact-orbit .feedback-rating input:focus-visible+span{outline:3px solid #9bcdf0;outline-offset:3px}
+body.kicks-public-page #mainContent.contact-orbit .feedback-actions{display:flex;flex-direction:column;align-items:stretch;gap:14px;margin-top:24px}
+body.kicks-public-page #mainContent.contact-orbit .feedback-actions button{min-height:50px;padding:13px 20px;background:#b6ff48;color:#07111f;border:1px solid #b6ff48;border-radius:6px;font:750 15px/1.6 var(--pub-body)}
+body.kicks-public-page #mainContent.contact-orbit .feedback-actions small{font:500 11px/1.8 var(--pub-body);color:#b7cdd8}
+body.kicks-public-page #mainContent.contact-orbit .feedback-actions button:disabled{opacity:.5;cursor:wait}
+body.kicks-public-page #mainContent.contact-orbit #feedbackStatus:empty{display:none}
+body.kicks-public-page #mainContent.contact-orbit #feedbackStatus:not(:empty){font:600 14px/1.7 var(--pub-body);padding:12px;background:#18313c;color:#e2eff0;border-radius:6px;margin:18px 0 0}
+body.kicks-public-page #mainContent.contact-orbit .p81-field-error{font:500 12px/1.7 var(--pub-body);color:#ffb7b7;margin:6px 0}
+body.kicks-public-page #mainContent.contact-orbit .p81-error-summary{border:1px solid #e09999;border-radius:7px;padding:14px;margin-bottom:22px;color:#ffb7b7}
+body.kicks-public-page #mainContent.contact-orbit .p81-error-summary h3{font:700 18px/1.4 var(--pub-body);color:#f2f5ef;margin:0 0 8px}
+body.kicks-public-page #mainContent.contact-orbit .p81-error-summary a{color:#ffb7b7;font:500 12px/1.8 var(--pub-body)}
+body.kicks-public-page #mainContent.contact-orbit .feedback-rating .p81-field-error{display:none}
+body.kicks-public-page #mainContent.contact-orbit .feedback-rating:has([aria-invalid=true]):not(:has(input:checked)){padding-bottom:28px}
+body.kicks-public-page #mainContent.contact-orbit .feedback-rating:not(:has(input:checked)) label:first-child .p81-field-error{display:block;position:absolute;bottom:0;left:0;width:100%;margin:0}
+body.kicks-public-page #mainContent.contact-orbit .p81-error-summary li:has(a[href^="#feedbackRating"]){display:none}
+body.kicks-public-page #mainContent.contact-orbit .p81-error-summary li:has(a[href="#feedbackRating1"]){display:list-item}
+.contact-orbit .studio-founder{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:24px;align-items:center;border-top:1px solid var(--pub-line);margin-top:56px;padding-top:32px}
+.contact-orbit .studio-founder>img{display:block;width:84px;height:100px;object-fit:cover;object-position:50% 12%;border-radius:7px}
+.contact-orbit .studio-founder p:first-child{font:600 11px/1.5 var(--pub-body);color:var(--pub-muted);margin:0 0 5px}
+body.kicks-public-page .contact-orbit .studio-founder h2{font:700 21px/1.4 var(--pub-body);color:var(--pub-ink);margin:0 0 7px}
+.contact-orbit .studio-founder p:last-child{font:500 13px/1.8 var(--pub-body);color:var(--pub-muted);max-width:68ch;margin:0}
+.contact-orbit .studio-founder>a{display:inline-flex;gap:24px;align-items:center;justify-content:space-between;min-height:46px;border:1px solid var(--pub-line);border-radius:6px;padding:11px 16px;font:650 13px/1.6 var(--pub-body);color:var(--pub-ink);text-decoration:none}
+.contact-orbit :is(a,button,input,textarea):focus-visible{outline:3px solid #5689b0;outline-offset:4px}
+.contact-orbit ::selection{background:#b6ff48;color:#07111f}
+@media(hover:hover){.contact-orbit .studio-channel:hover strong{color:#32714f}.contact-orbit .studio-founder>a:hover{background:var(--pub-soft)}body.kicks-public-page #mainContent.contact-orbit .feedback-actions button:hover{background:#c9ff7c}}
+@media(max-width:1000px){.contact-orbit .studio-grid{gap:40px}.contact-orbit .studio-feedback{padding:26px}body.kicks-public-page #mainContent.contact-orbit .feedback-inputs{grid-template-columns:1fr}.contact-orbit .studio-founder{grid-template-columns:84px minmax(0,1fr)}.contact-orbit .studio-founder>a{grid-column:2;width:max-content}}
+@media(max-width:700px){body.kicks-public-page #mainContent.contact-orbit{padding:42px 0}.contact-orbit .studio-shell{width:calc(100% - 40px)}.contact-orbit .studio-grid{grid-template-columns:1fr;gap:32px}body.kicks-public-page #mainContent.contact-orbit h1{font-size:48px}.contact-orbit .studio-lead{font-size:21px}.contact-orbit .studio-feedback{padding:24px 20px}.contact-orbit .studio-channel{gap:12px}.contact-orbit .studio-channel strong{font-size:17px}.contact-orbit .studio-founder{gap:18px;align-items:start;margin-top:40px}.contact-orbit .studio-founder>a{grid-column:1/-1;width:100%}}
+html[data-theme=dark] .contact-orbit .studio-channel:hover strong{color:#b6ff48}
+/* User reference: a centred contact form beneath an illuminated navy horizon. */
+body.kicks-public-page #mainContent.contact-orbit{position:relative;isolation:isolate;overflow:hidden;padding:90px 0 56px;background:#050e1b;color:#f2f5ef}
+.contact-orbit::before{content:"";position:absolute;z-index:-1;pointer-events:none;left:50%;top:35px;width:1800px;height:1050px;transform:translateX(-50%);border-radius:50%;border-top:2px solid #226bb3;background:linear-gradient(180deg,#0d3d8266,transparent 34%);box-shadow:0 -24px 90px -25px #167fcf}
+.contact-orbit::after{content:"";position:absolute;z-index:-1;pointer-events:none;inset:170px 0 0;background:radial-gradient(ellipse 500px 380px at 50% 28%,#075e8029,transparent 75%)}
+.orbit-content{width:min(650px,calc(100% - 40px));margin:auto;position:relative}
+.orbit-intro{text-align:center;margin:0 auto 30px;padding:0 10px}
+body.kicks-public-page #mainContent.contact-orbit .orbit-intro h1{font:650 40px/1.2 var(--pub-body);letter-spacing:-.035em;color:#f2f5ef;margin:0 0 18px;max-width:none}
+.contact-orbit .orbit-intro>p{font:500 16px/1.8 var(--pub-body);color:#bfd0dd;max-width:52ch;margin:auto}
+.orbit-form-panel{padding:30px;border:1px solid #294353;border-radius:14px;background:#0a1726;box-shadow:0 24px 70px #0004}
+body.kicks-public-page #mainContent.contact-orbit .feedback-form{margin:0;padding:0;border:0;background:none;box-shadow:none}
+body.kicks-public-page #mainContent.contact-orbit .feedback-inputs{grid-template-columns:1fr 1fr;gap:18px;margin-bottom:24px}
+body.kicks-public-page #mainContent.contact-orbit .feedback-form :is(input:not([type=radio]),textarea){background:#050f1d;border-color:#2c4050;border-radius:8px;min-height:50px}
+body.kicks-public-page #mainContent.contact-orbit .feedback-form textarea{min-height:112px}
+body.kicks-public-page #mainContent.contact-orbit .feedback-rating label>span:not(.visually-hidden){background:#050f1d;border-color:#2c4050;min-height:46px;border-radius:8px}
+body.kicks-public-page #mainContent.contact-orbit .feedback-rating input:checked+span{background:#b6ff48;color:#07111f;border-color:#b6ff48}
+body.kicks-public-page #mainContent.contact-orbit .feedback-actions{margin-top:22px}
+body.kicks-public-page #mainContent.contact-orbit .feedback-actions button{border-radius:28px;min-height:50px}
+body.kicks-public-page #mainContent.contact-orbit .feedback-actions small{text-align:center;font-size:11px;line-height:1.85;max-width:52ch;align-self:center}
+.orbit-direct{text-align:center;padding-top:32px;margin-top:26px;border-top:1px solid #28404e}
+body.kicks-public-page .contact-orbit .orbit-direct h2{font:650 18px/1.5 var(--pub-body);color:#f2f5ef;margin:0 0 9px;letter-spacing:-.015em}
+.contact-orbit .orbit-direct>p{font:500 13px/1.8 var(--pub-body);color:#b6cbd9;margin:0 0 18px}
+.orbit-channels{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.orbit-channels>a{display:flex;align-items:center;justify-content:space-between;gap:9px;min-height:48px;padding:11px 13px;border:1px solid #314758;border-radius:8px;background:#0a1726;color:#dce8ed;font:600 12px/1.6 var(--pub-body);text-decoration:none}
+.orbit-channels svg{width:18px;height:18px;fill:none;stroke:#9bcdf0;stroke-width:1.6;flex:none}
+.contact-orbit .orbit-direct .orbit-email-address{margin:16px 0 8px;font-size:12px;color:#b6cbd9}
+.orbit-fields-link{display:inline-flex;align-items:center;gap:16px;min-height:44px;font:600 12px/1.6 var(--pub-body);color:#b6ff48;text-decoration:none}
+.orbit-founder{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:center;padding-top:24px;margin-top:20px;border-top:1px solid #28404e}
+.orbit-founder>img{width:52px;height:62px;object-fit:cover;object-position:50% 12%;border-radius:6px}
+.orbit-founder>div>p:first-child{font:500 11px/1.6 var(--pub-body);color:#b6cbd9;margin:0 0 3px}
+body.kicks-public-page .contact-orbit .orbit-founder h2{font:650 17px/1.5 var(--pub-body);letter-spacing:0;color:#f2f5ef;margin:0}
+.orbit-founder>div>p:last-child{font:500 12px/1.8 var(--pub-body);color:#b6cbd9;margin:7px 0 0}
+.orbit-founder>a{grid-column:2;justify-self:start;display:inline-flex;gap:20px;align-items:center;min-height:44px;font:600 12px/1.6 var(--pub-body);color:#9bcdf0;text-decoration:none}
+body.kicks-public-page #mainContent.contact-orbit .feedback-form [aria-invalid=true]{border-color:#ea9b9b}
+.contact-orbit :is(a,button,input,textarea):focus-visible{outline-color:#9bcdf0}
+@keyframes orbit-enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){.orbit-intro{animation:orbit-enter .65s cubic-bezier(.22,1,.36,1) both}.orbit-form-panel{animation:orbit-enter .75s cubic-bezier(.22,1,.36,1) .08s both}}
+@media(hover:hover){.orbit-channels>a:hover{border-color:#76a9c8;background:#102234}}
+@media(max-width:600px){body.kicks-public-page #mainContent.contact-orbit{padding:58px 0 40px}.contact-orbit::before{width:1000px;height:800px;top:18px}.orbit-content{width:calc(100% - 32px)}body.kicks-public-page #mainContent.contact-orbit .orbit-intro h1{font-size:31px;line-height:1.3}.contact-orbit .orbit-intro>p{font-size:15px}.orbit-form-panel{padding:22px 18px}body.kicks-public-page #mainContent.contact-orbit .feedback-inputs{grid-template-columns:1fr}.orbit-channels{grid-template-columns:1fr}.orbit-channels>a{font-size:14px;padding:13px 16px}.orbit-founder{grid-template-columns:48px 1fr}.orbit-founder>img{width:48px;height:58px}}
+@media(prefers-reduced-motion:reduce){.orbit-intro,.orbit-form-panel{animation:none!important}}
+/* KICKS brand palette: navy surfaces, white type and restrained lime accents. */
+body.kicks-public-page #mainContent.contact-orbit{--contact-bg:#07111f;--contact-surface:#101d29;--contact-field:#0a131e;--contact-text:#f2f5ef;--contact-muted:#bed0da;--contact-line:#365060;--contact-accent:var(--pub-lime,#b6ff48);background:var(--contact-bg);color:var(--contact-text)}
+.contact-orbit::before{border-top-color:#b6ff4866;background:linear-gradient(180deg,#b6ff4810,transparent 35%);box-shadow:0 -24px 90px -25px #b6ff4845;mask-image:linear-gradient(#000 0%,#000 35%,transparent 70%)}
+.contact-orbit::after{background:radial-gradient(ellipse 500px 380px at 50% 28%,#b6ff4808,transparent 75%)}
+.contact-orbit .orbit-form-panel{background:var(--contact-surface);border-color:var(--contact-line)}
+body.kicks-public-page #mainContent.contact-orbit .orbit-intro h1,body.kicks-public-page #mainContent.contact-orbit .orbit-direct h2,body.kicks-public-page #mainContent.contact-orbit .orbit-founder h2{color:var(--contact-text)}
+.contact-orbit .orbit-intro>p,.contact-orbit .orbit-direct>p,.contact-orbit .orbit-founder p,.contact-orbit .orbit-direct .orbit-email-address{color:var(--contact-muted)}
+body.kicks-public-page #mainContent.contact-orbit .feedback-form label,body.kicks-public-page #mainContent.contact-orbit .feedback-rating legend{color:var(--contact-text)}
+body.kicks-public-page #mainContent.contact-orbit .feedback-form :is(input:not([type=radio]),textarea){background:var(--contact-field);border-color:var(--contact-line);color:var(--contact-text)}
+body.kicks-public-page #mainContent.contact-orbit .feedback-form :is(input,textarea)::placeholder{color:var(--contact-muted)}
+body.kicks-public-page #mainContent.contact-orbit .feedback-rating label>span:not(.visually-hidden){background:var(--contact-field);border-color:var(--contact-line);color:var(--contact-text)}
+body.kicks-public-page #mainContent.contact-orbit .feedback-rating input:checked+span{background:var(--contact-accent);color:#07111f;border-color:var(--contact-accent)}
+body.kicks-public-page #mainContent.contact-orbit .feedback-actions button{background:var(--contact-accent);color:#07111f;border-color:var(--contact-accent)}
+body.kicks-public-page #mainContent.contact-orbit .feedback-actions small{color:var(--contact-muted)}
+.contact-orbit .orbit-direct,.contact-orbit .orbit-founder{border-color:var(--contact-line)}
+.contact-orbit .orbit-channels>a{background:var(--contact-surface);border-color:var(--contact-line);color:var(--contact-text)}
+.contact-orbit .orbit-channels svg,.contact-orbit .orbit-founder>a,.contact-orbit .orbit-fields-link{color:var(--contact-accent);stroke:currentColor}
+.contact-orbit :is(a,button,input,textarea):focus-visible,.contact-orbit .feedback-rating input:focus-visible+span{outline-color:var(--contact-accent)}
+@media(hover:hover){.contact-orbit .orbit-channels>a:hover{background:#192a37;border-color:#b6ff4870}}
+/* Light KICKS surfaces, following the site's existing theme tokens. */
+body.kicks-public-page #mainContent.contact-orbit{--contact-bg:var(--pub-bg);--contact-surface:var(--pub-surface);--contact-field:var(--pub-bg);--contact-text:var(--pub-ink);--contact-muted:var(--pub-muted);--contact-line:var(--pub-line);--contact-link:var(--pub-ink);--contact-error:#a73535}
+.contact-orbit::before{border-top-color:#7da24b45;background:linear-gradient(180deg,#b6ff4812,transparent 35%);box-shadow:0 -24px 90px -25px #739b2420}
+.contact-orbit::after{background:radial-gradient(ellipse 500px 380px at 50% 28%,#b6ff4806,transparent 75%)}
+.contact-orbit .orbit-form-panel{box-shadow:none}
+.contact-orbit .orbit-channels svg{color:var(--green)}
+.contact-orbit .orbit-founder>a,.contact-orbit .orbit-fields-link{color:var(--contact-link);stroke:none}
+.contact-orbit .orbit-founder>div>p:first-child,.contact-orbit .orbit-founder>div>p:last-child{color:var(--contact-muted)}
+body.kicks-public-page #mainContent.contact-orbit .feedback-form .p81-field-error,body.kicks-public-page #mainContent.contact-orbit .p81-error-summary a{color:var(--contact-error)}
+body.kicks-public-page #mainContent.contact-orbit .p81-error-summary{border-color:var(--contact-error);color:var(--contact-error)}
+body.kicks-public-page #mainContent.contact-orbit .p81-error-summary h3{color:var(--contact-text)}
+body.kicks-public-page #mainContent.contact-orbit #feedbackStatus:not(:empty){background:var(--pub-soft);color:var(--contact-text)}
+body.kicks-public-page #mainContent.contact-orbit .feedback-form [aria-invalid=true]{border-color:var(--contact-error)}
+.contact-orbit :is(a,button,input,textarea):focus-visible,.contact-orbit .feedback-rating input:focus-visible+span{outline-color:var(--green)}
+@media(hover:hover){.contact-orbit .orbit-channels>a:hover{background:var(--pub-soft);border-color:#7b9b69}}
+html[data-theme=dark] body.kicks-public-page #mainContent.contact-orbit{--contact-error:#ffb7b7}

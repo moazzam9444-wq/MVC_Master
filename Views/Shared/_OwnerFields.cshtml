@@ -1,12 +1,12 @@
 @model FieldPage
-<section class="dash-panel" id="sqlFields">
- <div class="view-heading"><div><h2>My fields</h2><p>@Model.Total fields · Archived fields retain their history.</p></div><button class="dash-btn" data-field-add>Add field ↗</button></div>
+<section class="dash-panel kx-fields-manager" id="sqlFields">
+ <div class="view-heading"><div><h2>My fields</h2><p>@Model.Total @(Model.Total == 1 ? "field" : "fields") · Archived fields retain their history.</p></div><button class="dash-btn" data-field-add>@await Html.PartialAsync("_LedgerIcon", "plus")Add field</button></div>
  <p id="sqlFieldsStatus" role="status"></p>
  @if(Model.Total==0){<p class="empty-dashboard">No fields yet. Add your first pitch to KICKS.</p>}
  <div class="table-wrap"><table class="dashboard-table records-table" data-no-pagination><thead><tr><th>Field</th><th>Price / hour</th><th>Status</th><th>Actions</th></tr></thead><tbody>
  @foreach(var field in Model.Items){
- <tr><td data-label="Field"><a class="table-primary" href="/Pages/Fields/field-details.html?id=@field.Id">@field.Name ↗</a><small class="table-secondary">@field.Area, @field.City · @field.Type</small><img src="@field.Photo" alt="@field.Name" width="100" height="65" style="object-fit:cover;border-radius:6px" /></td><td data-label="Price / hour">@field.Price.ToString("0.00") JOD</td><td data-label="Status">@(field.IsArchived?"Archived":"Published")</td><td data-label="Actions"><div class="row-actions">
- @if(!field.IsArchived){<button class="dash-btn secondary" data-field-edit="@field.Id">Edit</button>}
+ <tr><td data-label="Field"><div class="owner-field-identity"><img src="@field.Photo" alt="@field.Name" width="96" height="72" class="field-row-thumbnail" loading="lazy" /><div><a class="table-primary" href="/Pages/Fields/field-details.html?id=@field.Id"><span dir="auto">@field.Name</span>@await Html.PartialAsync("_LedgerIcon", "arrow")</a><small class="table-secondary" dir="auto">@field.Area, @field.City · @field.Type</small></div></div></td><td data-label="Price / hour">@field.Price.ToString("0.00") JOD</td><td data-label="Status">@await Html.PartialAsync("_DashboardStatus", field.IsArchived ? "Archived" : "Published")</td><td data-label="Actions"><div class="row-actions">
+ @if(!field.IsArchived){<button class="dash-btn secondary" data-field-edit="@field.Id">@await Html.PartialAsync("_LedgerIcon", "edit")Edit</button>}
  <button class="dash-btn secondary" data-field-state="@field.Id" data-archived="@field.IsArchived.ToString().ToLowerInvariant()" data-version="@field.Version">@(field.IsArchived?"Restore":"Archive")</button></div></td></tr>
  }
  </tbody></table></div>

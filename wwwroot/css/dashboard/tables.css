@@ -1,0 +1,73 @@
+/* Shared ledger styling for reservations, venues, accounts and payment reviews. */
+.kx-dashboard #dashboardView .table-wrap {
+    border:1px solid var(--desk-rule); border-radius:12px; background:var(--desk-paper);
+    scrollbar-color:var(--desk-muted) var(--desk-soft); overflow:auto; max-width:100%;
+}
+.kx-dashboard #dashboardView table { width:100%; border-spacing:0; border-collapse:separate; font-variant-numeric:tabular-nums; }
+.kx-dashboard #dashboardView table thead th {
+    position:sticky; top:0; z-index:1; padding:13px 16px; vertical-align:middle; text-align:start;
+    background:var(--desk-active); color:#f2f5ef; border:0; font:650 13px/1.4 var(--desk-font);
+    letter-spacing:.015em; text-transform:none;
+}
+.kx-dashboard #dashboardView table tbody td {
+    padding:16px; vertical-align:middle; background:transparent; color:var(--desk-ink); text-align:start;
+    border:0; border-block-end:1px solid var(--desk-rule); font:500 15px/1.5 var(--desk-font); overflow-wrap:anywhere;
+}
+.kx-dashboard #dashboardView tbody tr:nth-child(even) { background:color-mix(in srgb,var(--desk-soft) 40%,var(--desk-paper)); }
+.kx-dashboard #dashboardView tbody tr:is(:hover,:focus-within) { background:var(--desk-soft); }
+.kx-dashboard #dashboardView tbody tr:last-child td { border-block-end:0; }
+.kx-dashboard #dashboardView tbody td:first-child :is(strong,.table-primary),.kx-dashboard #dashboardView td .table-primary { font:700 16px/1.4 var(--desk-font); color:var(--desk-ink); }
+.kx-dashboard #dashboardView table td small { display:block; font:500 13px/1.5 var(--desk-font); margin-block-start:4px; color:var(--desk-muted); }
+.kx-dashboard #dashboardView td[data-label*="price" i],.kx-dashboard #dashboardView td[data-label*="amount" i] { text-align:end; font-weight:650; }
+.kx-dashboard #dashboardView .row-actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-start; gap:6px; }
+.kx-dashboard #dashboardView table :is(.dash-btn,.booking-row-menu summary) { display:inline-flex; align-items:center; justify-content:center; width:auto; min-height:34px; height:auto; margin:0; padding:6px 10px; border-radius:7px; font:650 13px/1.4 var(--desk-font); }
+.kx-dashboard #dashboardView .booking-row-menu summary { background:var(--desk-soft); border:1px solid var(--desk-rule); }
+.kx-dashboard #dashboardView .dash-btn.secondary { border:1px solid var(--desk-rule); background:var(--desk-paper); color:var(--desk-ink); }
+.kx-dashboard #dashboardView .dash-btn.secondary:hover { border-color:var(--desk-accent); }
+.kx-dashboard #dashboardView :is(.phase8-filter,.reservations-tools) {
+    display:flex; flex-wrap:wrap; align-items:flex-end; gap:12px; padding:16px; margin-block:16px;
+    border:1px solid var(--desk-rule); border-radius:10px; background:var(--desk-soft);
+}
+.kx-dashboard #dashboardView :is(.phase8-filter,.reservations-tools) label { display:grid; gap:6px; min-width:0; flex:1 1 140px; font:600 14px/1.45 var(--desk-font); color:var(--desk-muted); }
+.kx-dashboard #dashboardView :is(.phase8-filter,.reservations-tools) :is(input,select) { width:100%; min-width:0; min-height:44px; padding:8px 12px; color:var(--desk-ink); background:var(--desk-paper); border:1px solid var(--desk-rule); border-radius:7px; font:500 16px/1.5 var(--desk-font); }
+.kx-dashboard #dashboardView :is(.workspace-actions,.panel-heading,.view-heading,.reservations-heading,.competition-tools,.phase8-filter,.reservations-tools) .dash-btn {
+    width:auto; min-height:44px; padding:10px 16px; display:inline-flex; align-items:center; justify-content:center; font:650 15px/1.4 var(--desk-font); border-radius:8px;
+}
+.kx-dashboard #dashboardView .kicks-table-pagination { display:flex; flex-wrap:wrap; gap:10px; align-items:center; padding:12px 0 0; font:600 14px var(--desk-font); color:var(--desk-muted); }
+.kx-dashboard #dashboardView .kicks-table-pagination button { min-height:38px; padding:6px 12px; border:1px solid var(--desk-rule); background:var(--desk-paper); color:var(--desk-ink); border-radius:7px; }
+@media(max-width:640px) {
+    .kx-dashboard #dashboardView .table-wrap { max-height:none; border:0; border-radius:0; overflow:visible; background:transparent; }
+    .kx-dashboard #dashboardView .table-wrap table,.kx-dashboard #dashboardView .table-wrap tbody { display:block; min-width:0; width:100%; }
+    .kx-dashboard #dashboardView .table-wrap thead { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip-path:inset(50%); }
+    .kx-dashboard #dashboardView .table-wrap tbody tr { display:block; margin-block:0 12px; padding:0 14px; background:var(--desk-paper); border:1px solid var(--desk-rule); border-radius:10px; }
+    .kx-dashboard #dashboardView .table-wrap tbody td { display:block; width:auto; max-width:none; padding:9px 0; border:0; text-align:start; }
+    .kx-dashboard #dashboardView .table-wrap tbody td:first-child { padding:12px 0; border-block-end:1px solid var(--desk-rule); }
+    .kx-dashboard #dashboardView .table-wrap tbody td[data-label]::before { content:attr(data-label); display:block; position:static; width:auto; margin:0 0 3px; font:650 12px/1.4 var(--desk-font); color:var(--desk-muted); text-transform:none; }
+    .kx-dashboard #dashboardView .table-wrap td:first-child[data-label]::before { display:none; }
+    .kx-dashboard #dashboardView table :is(.dash-btn,.booking-row-menu summary) { min-height:44px; }
+    .kx-dashboard #dashboardView .phase8-filter,.kx-dashboard #dashboardView .reservations-tools { padding:12px; }
+}
+
+/* Ink surfaces give actions and column headings a consistent place in each theme. */
+.kx-dashboard #dashboardView table thead th { background:var(--desk-rail); color:#f2f5ef; }
+.kx-dashboard #dashboardView :is(.phase8-filter,.reservations-tools,.competition-tools) {
+    border-block-start:3px solid var(--desk-rail);
+}
+html[data-theme=light] .kx-dashboard #dashboardView .dash-btn:not(.secondary):not(.danger),
+html[data-theme=light] .kx-dashboard :is(#editorDialog,#confirmDialog) .dash-btn:not(.secondary):not(.danger) {
+    background:var(--desk-rail); border:1px solid var(--desk-rail); color:white;
+}
+html[data-theme=light] .kx-dashboard #dashboardView .dash-btn.secondary { color:var(--desk-rail); border-color:#b7c4cc; }
+html[data-theme=light] .kx-dashboard #dashboardView .dash-btn:not(.danger):hover { background:#192a37; border-color:#192a37; color:white; }
+html[data-theme=dark] .kx-dashboard #dashboardView .dash-btn.secondary { background:#192a37; border-color:#55676c; color:#f2f5ef; }
+html[data-theme=dark] .kx-dashboard #dashboardView :is(.phase8-filter,.reservations-tools,.competition-tools) { border-block-start-color:#55676c; }
+@media(max-width:640px) {
+    .kx-dashboard #dashboardView :is(.reservations-tools,.phase8-filter,.competition-tools) {
+        display:grid; grid-template-columns:minmax(0,1fr); align-items:stretch; justify-items:stretch; gap:12px;
+    }
+    .kx-dashboard #dashboardView :is(.reservations-tools,.phase8-filter,.competition-tools) label {
+        width:100%; display:grid; align-content:start; align-items:start; justify-items:stretch; margin:0;
+    }
+    .kx-dashboard #dashboardView :is(.reservations-tools,.phase8-filter,.competition-tools) button { justify-self:start; }
+    .kx-dashboard #dashboardView .table-wrap,.kx-dashboard #dashboardView .table-wrap table,.kx-dashboard #dashboardView .table-wrap tbody { margin-inline:0; padding:0; max-width:100%; }
+}

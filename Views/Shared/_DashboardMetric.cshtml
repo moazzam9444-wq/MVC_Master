@@ -1,0 +1,5 @@
+@model WorkspaceMetric
+@{
+    var destination = Model.Label == "Awaiting approval" ? "#users?status=Pending" : Model.Label == "Payment reviews" ? "#revenue?review=true" : (ViewData["Role"] as string) == "owner" && Model.Url == "#memberships" ? "#games" : Model.Url;
+}
+<a class="stat-card statistic-link" href="@destination"><span class="stat-top">@Model.Label</span><strong data-metric="@Model.Label">@Model.Value.ToString("N0")</strong><small>@Model.Note</small><span class="metric-arrow" aria-hidden="true">→</span></a>

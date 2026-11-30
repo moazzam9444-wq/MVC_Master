@@ -1,0 +1,16 @@
+@model IReadOnlyList<WorkspaceMetric>
+<section class="dash-panel booking-distribution">
+    <div class="panel-heading"><h2>Booking status</h2><a href="#bookings">View bookings</a></div>
+    <p class="distribution-total"><strong>@Model.Sum(s => s.Value).ToString("N0")</strong> total reservations</p>
+    <div class="distribution-plot" hidden><canvas aria-hidden="true"></canvas></div>
+    <ul class="phase8-status-list">
+        @foreach (var status in Model)
+        {
+            <li data-count="@status.Value" data-label="@status.Label">
+                @await Html.PartialAsync("_DashboardStatus", status.Label)
+                <strong>@status.Value.ToString("N0")</strong>
+                <progress value="@status.Value" max="@Math.Max(1, Model.Sum(s => s.Value))" aria-label="@status.Label bookings">@status.Value</progress>
+            </li>
+        }
+    </ul>
+</section>

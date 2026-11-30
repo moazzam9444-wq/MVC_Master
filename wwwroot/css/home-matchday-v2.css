@@ -1,0 +1,395 @@
+/* KICKS Matchday. Stadium photography, fixture tickets and a consistent shell. */
+body.kx-home-polish.kx-matchday {
+  --md-page: #f4f6f8;
+  --md-surface: #fff;
+  --md-ink: #12222b;
+  --md-muted: #55676c;
+  --md-line: #dce3e7;
+  background: var(--md-page);
+}
+html[data-theme=dark] body.kx-home-polish.kx-matchday {
+  --md-page: #0a131e;
+  --md-surface: #101d29;
+  --md-ink: #f2f5ef;
+  --md-muted: #b9ccd7;
+  --md-line: #365060;
+}
+html[data-theme] body.kx-home-polish.kx-matchday :is(#how, #fields, .ed-teams, #tournaments, #faq) {
+  --home-paper: var(--md-page);
+  --home-surface: var(--md-surface);
+  --home-text: var(--md-ink);
+  --home-muted: var(--md-muted);
+  --home-line: var(--md-line);
+  background: var(--md-page);
+  color: var(--md-ink);
+}
+html[data-theme] body.kx-home-polish.kx-matchday :is(#how, .ed-teams, #faq) { background: var(--md-surface); }
+html[data-theme] body.kx-home-polish.kx-matchday :is(#games, .closing) {
+  --home-paper: #07111f;
+  --home-surface: #101d29;
+  --home-text: #f2f5ef;
+  --home-muted: #c0d1db;
+  --home-line: #3c5564;
+  background: #07111f;
+  color: #f2f5ef;
+}
+body.opendesign-home.kx-home-polish.kx-matchday main > section:not(.kx-cinema) {
+  width: 100%; margin: 0; padding-block: 96px; border: 0; border-radius: 0; box-shadow: none;
+}
+body.opendesign-home.kx-home-polish.kx-matchday main > section::before,
+body.opendesign-home.kx-home-polish.kx-matchday main > section::after,
+body.opendesign-home.kx-home-polish.kx-matchday .site-footer::before,
+body.opendesign-home.kx-home-polish.kx-matchday .site-footer::after { content: none; }
+body.opendesign-home.kx-home-polish.kx-matchday :is(.shell, .container) { width: min(1248px, calc(100% - 64px)); }
+body.opendesign-home.kx-home-polish.kx-matchday :is(.section-title, .ed-teams-heading h2) { font-size: clamp(40px, 4vw, 60px); line-height: 1.02; letter-spacing: -.025em; }
+body.kx-matchday #site-header.premium-nav { background: #07111f; color: white; border-block-end: 1px solid #2b3a48; }
+body.kx-matchday #site-header :is(.premium-brand, .premium-links .nav-link) { color: #f2f5ef; }
+body.kx-matchday #site-header .premium-brand-slash { color: #b6ff48; }
+body.kx-matchday #site-header .premium-links .nav-link.active { background: #b6ff4815; color: #b6ff48; }
+body.kx-matchday #site-header .account-login { background: transparent; border: 1px solid #71808c; color: #f2f5ef; }
+body.kx-matchday #site-header .theme-toggle { background: #142431; border-color: #455b6a; color: #f2f5ef; }
+body.kx-matchday #site-header .theme-toggle span { color: inherit; }
+body.opendesign-home.kx-home-polish.kx-matchday #site-header .menu-toggle { color: #f2f5ef; border-color: #71808c; background: transparent; }
+body.opendesign-home.kx-home-polish.kx-matchday #site-header .menu-toggle-label { color: #f2f5ef; }
+body.opendesign-home.kx-home-polish.kx-matchday #site-header .menu-toggle-lines span { background: #f2f5ef; }
+html[data-theme] body.kx-home-polish.kx-matchday #site-header .premium-menu-toggle { color: #f2f5ef; border-color: #71808c; background: transparent; }
+html[data-theme] body.kx-home-polish.kx-matchday #site-header .premium-menu-lines i { background: #f2f5ef; }
+body.opendesign-home.kx-home-polish.kx-matchday .home-preview-notice { padding-block: 6px; min-height: 40px; font-size: 13px; }
+
+/* A fixture ticket has a dark schedule and a clear, actionable body. */
+body.opendesign-home.kx-home-polish.kx-matchday #games .game-row {
+  --home-paper: #eef3f6;
+  --home-surface: #fff;
+  --home-text: #12222b;
+  --home-muted: #55676c;
+  --home-line: #d8e1e6;
+  position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 0;
+  overflow: hidden; padding: 0; border: 1px solid #667b88; border-radius: 12px;
+  background: var(--home-surface); color: var(--home-text); box-shadow: 0 10px 30px #00000015;
+}
+body.opendesign-home.kx-home-polish.kx-matchday #games .game-row::before,
+body.opendesign-home.kx-home-polish.kx-matchday #games .game-row::after {
+  content: ''; position: absolute; inset-block-start: 92px; width: 16px; height: 16px; z-index: 1;
+  border-radius: 50%; background: #07111f; pointer-events: none;
+}
+body.opendesign-home.kx-home-polish.kx-matchday #games .game-row::before { inset-inline-start: -8px; }
+body.opendesign-home.kx-home-polish.kx-matchday #games .game-row::after { inset-inline-end: -8px; }
+body.opendesign-home.kx-home-polish.kx-matchday #games .game-date {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; width: 100%;
+  min-height: 100px; padding: 20px 24px; background: #112431; color: white; border: 0; border-block-end: 1px dashed #7a909d;
+}
+body.opendesign-home.kx-home-polish.kx-matchday #games .game-day { display: flex; flex-direction: column; width: auto; min-width: 0; gap: 4px; padding: 0; background: transparent; border: 0; }
+body.opendesign-home.kx-home-polish.kx-matchday #games .game-day::before { content: none; }
+body.opendesign-home.kx-home-polish.kx-matchday #games .game-weekday { color: #f2f5ef; font: 750 15px/1.4 var(--premium-body); white-space: nowrap; }
+body.opendesign-home.kx-home-polish.kx-matchday #games .game-calendar-date { color: #c1d4df; font: 500 13px/1.5 var(--premium-body); white-space: nowrap; }
+body.opendesign-home.kx-home-polish.kx-matchday #games .game-start { display: flex; flex-direction: column; align-items: end; gap: 3px; width: auto; }
+body.opendesign-home.kx-home-polish.kx-matchday #games .game-start > span { color: #c1d4df; font: 500 12px/1.5 var(--premium-body); }
+body.opendesign-home.kx-home-polish.kx-matchday #games .game-start strong { color: #b6ff48; font: 750 34px/1.1 var(--premium-body); letter-spacing: -.035em; }
+body.opendesign-home.kx-home-polish.kx-matchday #games .game-info { padding: 24px; }
+body.opendesign-home.kx-home-polish.kx-matchday #games .game-info h3 { color: var(--home-text); font: 700 30px/1.12 var(--premium-display); margin-block: 0 12px; text-transform: none; }
+body.opendesign-home.kx-home-polish.kx-matchday #games .game-info p { color: var(--home-muted); font: 500 14px/1.6 var(--premium-body); margin: 0; }
+body.opendesign-home.kx-home-polish.kx-matchday #games .game-specs { display: flex; flex-wrap: wrap; gap: 6px; margin-block-start: 16px; }
+body.opendesign-home.kx-home-polish.kx-matchday #games .game-specs > span { padding: 5px 8px; background: var(--home-paper); border-radius: 5px; color: var(--home-muted); font: 600 12px/1.5 var(--premium-body); }
+body.opendesign-home.kx-home-polish.kx-matchday #games .game-footer { display: flex; flex-direction: column; gap: 18px; padding: 0 24px 24px; margin-block-start: auto; }
+body.opendesign-home.kx-home-polish.kx-matchday #games .game-capacity-label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-block-end: 10px; }
+body.opendesign-home.kx-home-polish.kx-matchday #games .game-capacity-label > span { color: #2c633c; font: 750 14px/1.5 var(--premium-body); }
+body.opendesign-home.kx-home-polish.kx-matchday #games .game-capacity-label small { color: var(--home-muted); font: 500 12px/1.5 var(--premium-body); }
+body.opendesign-home.kx-home-polish.kx-matchday #games progress { appearance: none; width: 100%; height: 5px; border: 0; border-radius: 4px; overflow: hidden; background: var(--home-line); color: #3c7645; }
+body.opendesign-home.kx-home-polish.kx-matchday #games progress::-webkit-progress-bar { background: var(--home-line); }
+body.opendesign-home.kx-home-polish.kx-matchday #games progress::-webkit-progress-value { background: #3c7645; }
+body.opendesign-home.kx-home-polish.kx-matchday #games progress::-moz-progress-bar { background: #3c7645; }
+body.opendesign-home.kx-home-polish.kx-matchday #games .game-action { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 48px; padding: 12px 16px; background: #07111f; color: white; border: 1px solid #07111f; border-radius: 6px; font: 700 15px/1.5 var(--premium-body); }
+
+/* The lead pitch occupies one side; two smaller pitches share the other. */
+body.opendesign-home.kx-home-polish.kx-matchday #fields #home-fields-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; align-items: stretch; }
+body.opendesign-home.kx-home-polish.kx-matchday #fields .pitch-editorial { border-radius: 10px; box-shadow: none; }
+body.opendesign-home.kx-home-polish.kx-matchday #fields .pitch-editorial:first-child { grid-column: 1; grid-row: 1 / 3; }
+body.opendesign-home.kx-home-polish.kx-matchday #fields .pitch-editorial:first-child .venue-media { height: 290px; }
+body.opendesign-home.kx-home-polish.kx-matchday #fields .pitch-editorial:first-child h3 { font-size: 38px; }
+body.opendesign-home.kx-home-polish.kx-matchday #fields .pitch-editorial:not(:first-child) { display: grid; grid-template-columns: 145px minmax(0,1fr); }
+body.opendesign-home.kx-home-polish.kx-matchday #fields .pitch-editorial:not(:first-child) .venue-media { height: 100%; min-height: 210px; }
+body.opendesign-home.kx-home-polish.kx-matchday #fields .pitch-editorial:not(:first-child) .pitch-copy { padding: 22px; gap: 20px; }
+body.opendesign-home.kx-home-polish.kx-matchday #fields .pitch-editorial:not(:first-child) h3 { font-size: 27px; }
+body.opendesign-home.kx-home-polish.kx-matchday #fields .pitch-foot { flex-wrap: wrap; }
+body.opendesign-home.kx-home-polish.kx-matchday #fields .section-aside .text-link { background: #07111f; color: white; border-color: #07111f; }
+
+/* The journey is compact; the community follows as an open, light roster. */
+body.opendesign-home.kx-home-polish.kx-matchday #how { padding-block: 72px; }
+body.opendesign-home.kx-home-polish.kx-matchday #how .kickoff-surface { border-radius: 10px; }
+body.opendesign-home.kx-home-polish.kx-matchday .ed-teams .team-profile-card { background: var(--md-surface); border-color: var(--md-line); color: var(--md-ink); }
+body.opendesign-home.kx-home-polish.kx-matchday .ed-teams-heading :is(h2,p) { color: var(--md-ink); }
+body.opendesign-home.kx-home-polish.kx-matchday .ed-teams-heading p { color: var(--md-muted); }
+body.opendesign-home.kx-home-polish.kx-matchday .ed-teams-heading > a { background: #07111f; border-color: #07111f; color: white; }
+body.opendesign-home.kx-home-polish.kx-matchday .team-profile-card .team-profile-name h3 { color: var(--md-ink); }
+body.opendesign-home.kx-home-polish.kx-matchday .team-profile-card .team-profile-name p { color: var(--md-muted); }
+body.opendesign-home.kx-home-polish.kx-matchday .team-profile .ed-club-shield { background: #07111f; border-color: #07111f; color: #b6ff48; }
+body.opendesign-home.kx-home-polish.kx-matchday .team-profile-facts { border-color: var(--md-line); }
+body.opendesign-home.kx-home-polish.kx-matchday .team-roster-count { color: var(--md-muted); }
+body.opendesign-home.kx-home-polish.kx-matchday .team-roster-count strong { color: var(--md-ink); }
+body.opendesign-home.kx-home-polish.kx-matchday .team-profile-facts .ed-club-format { color: var(--md-muted); background: var(--md-page); border-color: var(--md-line); }
+body.opendesign-home.kx-home-polish.kx-matchday .ed-teams .team-profile-card > .team-profile-link { color: var(--md-ink); background: transparent; border-color: var(--md-line); }
+body.opendesign-home.kx-home-polish.kx-matchday .ed-teams .p82-challenge { padding: 28px; margin-block-start: 28px; background: #07111f; border: 0; border-radius: 10px; }
+body.opendesign-home.kx-home-polish.kx-matchday .p82-challenge .challenge-copy :is(h3,p) { color: #f2f5ef; }
+body.opendesign-home.kx-home-polish.kx-matchday .ed-teams .team-empty { background: var(--md-page); color: var(--md-ink); border-color: var(--md-line); }
+body.opendesign-home.kx-home-polish.kx-matchday .team-empty h3 { color: var(--md-ink); }
+body.opendesign-home.kx-home-polish.kx-matchday .team-empty p { color: var(--md-muted); }
+body.opendesign-home.kx-home-polish.kx-matchday #faq summary > span { color: var(--md-ink); }
+body.opendesign-home.kx-home-polish.kx-matchday #faq .play-link { background: #07111f; color: white; border-color: #07111f; }
+body.opendesign-home.kx-home-polish.kx-matchday #faq .faq-list summary { font-size: 17px; }
+body.opendesign-home.kx-home-polish.kx-matchday .closing .closing-inner { display: flex; justify-content: space-between; align-items: center; gap: 48px; }
+body.opendesign-home.kx-home-polish.kx-matchday .closing .closing-title { color: #f2f5ef; font-size: clamp(48px, 6vw, 84px); max-width: 13ch; }
+body.opendesign-home.kx-home-polish.kx-matchday .closing .btn--dark { background: #b6ff48; color: #07111f; border-color: #b6ff48; }
+body.opendesign-home.kx-home-polish.kx-matchday .closing .btn--ghost { background: transparent; color: #f2f5ef; border-color: #8c9ba5; }
+body.opendesign-home.kx-home-polish.kx-matchday .closing-ghost { display: none; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  body.kx-matchday :is(.btn, .text-link, .game-action, .team-profile-link) { transition: transform .2s ease, background .2s ease, color .2s ease; }
+  body.kx-matchday :is(.btn, .text-link):hover { transform: translateY(-2px); }
+  body.kx-matchday :is(.btn, .text-link):active { transform: translateY(1px); }
+  body.opendesign-home.kx-home-polish.kx-matchday #games .game-row:hover .game-action { background: #b6ff48; border-color: #b6ff48; color: #07111f; }
+}
+@media (max-width: 1279px) {
+  body.kx-matchday #site-header :is(.premium-menu, .premium-panel) { background: #07111f; }
+}
+@media (max-width: 1100px) {
+  body.opendesign-home.kx-home-polish.kx-matchday #fields #home-fields-grid { grid-template-columns: 1fr 1fr; }
+  body.opendesign-home.kx-home-polish.kx-matchday #fields .pitch-editorial:first-child { grid-column: 1 / -1; grid-row: auto; display: grid; grid-template-columns: 1fr 1fr; }
+  body.opendesign-home.kx-home-polish.kx-matchday #fields .pitch-editorial:first-child .venue-media { height: 100%; min-height: 260px; }
+  body.opendesign-home.kx-home-polish.kx-matchday #fields .pitch-editorial:not(:first-child) { display: flex; }
+  body.opendesign-home.kx-home-polish.kx-matchday #fields .pitch-editorial:not(:first-child) .venue-media { height: 180px; min-height: 0; }
+  body.opendesign-home.kx-home-polish.kx-matchday .closing .closing-inner { flex-wrap: wrap; gap: 28px; }
+}
+@media (max-width: 767px) {
+  body.opendesign-home.kx-home-polish.kx-matchday :is(.shell, .container),
+  body.opendesign-home.kx-home-polish.kx-matchday #how :is(.kickoff-heading, .kickoff-cards) { width: calc(100% - 40px); }
+  body.opendesign-home.kx-home-polish.kx-matchday main > section:not(.kx-cinema) { padding-block: 56px; }
+  body.opendesign-home.kx-home-polish.kx-matchday #fields #home-fields-grid { grid-template-columns: 1fr; }
+  body.opendesign-home.kx-home-polish.kx-matchday #fields .pitch-editorial:first-child { display: flex; grid-column: auto; }
+  body.opendesign-home.kx-home-polish.kx-matchday #fields .pitch-editorial:first-child .venue-media { height: 220px; min-height: 0; }
+  body.opendesign-home.kx-home-polish.kx-matchday #fields .pitch-editorial:first-child h3 { font-size: 32px; }
+  body.opendesign-home.kx-home-polish.kx-matchday .closing .closing-inner { display: block; }
+  body.opendesign-home.kx-home-polish.kx-matchday .closing .closing-title { margin-block-end: 28px; }
+  body.opendesign-home.kx-home-polish.kx-matchday .footer-top { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 24px; }
+  body.opendesign-home.kx-home-polish.kx-matchday .footer-brand { grid-column: 1 / -1; }
+}
+html[data-theme=dark] body.opendesign-home.kx-home-polish.kx-matchday #games .game-row {
+  --home-paper: #203747; --home-surface: #142a39; --home-text: #f2f5ef; --home-muted: #c0d1db; --home-line: #435f70;
+}
+html[data-theme=dark] body.opendesign-home.kx-home-polish.kx-matchday #games .game-capacity-label > span { color: #b6ff48; }
+html[data-theme=dark] body.opendesign-home.kx-home-polish.kx-matchday #games .game-action { background: #b6ff48; color: #07111f; border-color: #b6ff48; }
+@media (prefers-reduced-motion: reduce) {
+  body.kx-matchday :is(.btn, .text-link, .game-action, .team-profile-link) { transition: none; }
+}
+
+/* FAQ: a concise introduction and a readable, responsive answer list. */
+/* Kickoff is a connected sequence, rather than three boxed promotions. */
+body.opendesign-home.kx-home-polish.kx-matchday #how .kickoff-heading { margin-bottom: 44px; }
+body.opendesign-home.kx-home-polish.kx-matchday #how .kickoff-cards { gap: 48px; }
+body.opendesign-home.kx-home-polish.kx-matchday #how .kickoff-surface { background: transparent; border: 0; border-radius: 0; box-shadow: none; transform: none; }
+body.opendesign-home.kx-home-polish.kx-matchday #how .kickoff-copy { padding: 0; min-height: 0; display: flex; flex-direction: column; align-items: flex-start; }
+body.opendesign-home.kx-home-polish.kx-matchday #how .step-art { position: relative; inset: auto; width: 88px; height: 88px; margin: 0 0 28px; border-radius: 24px; background: #07111f; border: 8px solid var(--md-surface); outline: 1px solid var(--md-line); color: #b6ff48; box-shadow: none; }
+body.opendesign-home.kx-home-polish.kx-matchday #how .kickoff-number { margin: 0 0 12px; padding: 0; font: 650 13px/1.5 var(--premium-body); color: var(--md-muted); }
+body.opendesign-home.kx-home-polish.kx-matchday #how .kickoff-title { color: var(--md-ink); font-size: 34px; line-height: 1.12; margin: 0 0 14px; }
+body.opendesign-home.kx-home-polish.kx-matchday #how .kickoff-copy p { color: var(--md-muted); font-size: 16px; line-height: 1.75; max-width: 32ch; }
+body.opendesign-home.kx-home-polish.kx-matchday #how .steps-connector { inset: 43px calc((100% - 96px)/3 - 44px) auto 44px; height: 1px; width: auto; background: var(--md-line); }
+body.opendesign-home.kx-home-polish.kx-matchday #how .steps-connector span { background: #6a992e; }
+body.opendesign-home.kx-home-polish.kx-matchday #how .kickoff-card:first-of-type .kickoff-surface { background: transparent; border: 0; }
+body.opendesign-home.kx-home-polish.kx-matchday #how .kickoff-card:first-of-type .kickoff-title { color: var(--md-ink); }
+body.opendesign-home.kx-home-polish.kx-matchday #how .kickoff-card:first-of-type :is(.kickoff-number,.kickoff-copy p) { color: var(--md-muted); }
+body.opendesign-home.kx-home-polish.kx-matchday #how .kickoff-card:first-of-type .step-art { background: #07111f; color: #b6ff48; border-color: var(--md-surface); }
+body.kx-matchday #how { scroll-margin-top: 96px; }
+@media (max-width: 767px) {
+  body.opendesign-home.kx-home-polish.kx-matchday #how .kickoff-heading { margin-bottom: 32px; }
+  body.opendesign-home.kx-home-polish.kx-matchday #how .kickoff-cards { grid-template-columns: 1fr; gap: 32px; }
+  body.opendesign-home.kx-home-polish.kx-matchday #how .kickoff-copy { padding-left: 88px; min-height: 118px; }
+  body.opendesign-home.kx-home-polish.kx-matchday #how .step-art { position: absolute; left: 0; top: 0; width: 64px; height: 64px; border-width: 6px; border-radius: 18px; }
+  body.opendesign-home.kx-home-polish.kx-matchday #how .kickoff-title { font-size: 30px; margin-bottom: 10px; }
+  body.opendesign-home.kx-home-polish.kx-matchday #how .kickoff-copy p { font-size: 15px; }
+  body.opendesign-home.kx-home-polish.kx-matchday #how .steps-connector { inset: 32px auto 80px 31px; width: 1px; height: auto; }
+}
+body.kx-matchday #faq { scroll-margin-top: 96px; }
+body.opendesign-home.kx-home-polish.kx-matchday #faq .faq-layout { grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: clamp(40px,7vw,104px); align-items: start; }
+body.opendesign-home.kx-home-polish.kx-matchday #faq .faq-intro { padding-block-start: 12px; }
+body.opendesign-home.kx-home-polish.kx-matchday #faq .faq-intro h2 { font: 700 clamp(42px,4vw,58px)/1.04 var(--premium-display); letter-spacing: -.025em; text-transform: none; max-width: 12ch; margin: 0 0 22px; }
+body.opendesign-home.kx-home-polish.kx-matchday #faq .faq-intro p { font-size: 16px; line-height: 1.65; max-width: 28ch; margin: 0 0 28px; }
+body.opendesign-home.kx-home-polish.kx-matchday #faq .play-link { display: inline-flex; min-height: 48px; align-items: center; gap: 22px; padding: 12px 20px; border-radius: 6px; font-size: 15px; }
+body.opendesign-home.kx-home-polish.kx-matchday #faq .faq-list { display: grid; gap: 10px; min-width: 0; }
+body.opendesign-home.kx-home-polish.kx-matchday #faq .faq-list details { margin: 0; padding: 0; border: 1px solid var(--md-line); border-radius: 10px; background: var(--md-page); overflow: clip; transition: border-color .2s ease, background .2s ease; }
+body.opendesign-home.kx-home-polish.kx-matchday #faq .faq-list details[open] { background: var(--md-surface); border-color: #80958a; }
+body.opendesign-home.kx-home-polish.kx-matchday #faq .faq-list summary { list-style: none; padding: 20px 24px; min-height: 80px; display: flex; align-items: center; gap: 24px; font: 650 17px/1.5 var(--premium-body); color: var(--md-ink); }
+body.opendesign-home.kx-home-polish.kx-matchday #faq summary::-webkit-details-marker { display: none; }
+body.opendesign-home.kx-home-polish.kx-matchday #faq summary > span { display: grid; place-items: center; flex: 0 0 32px; width: 32px; height: 32px; border: 1px solid var(--md-line); border-radius: 50%; background: var(--md-surface); color: var(--md-ink); font: 400 22px/1 var(--premium-body); transition: transform .25s ease, background .25s ease; }
+body.opendesign-home.kx-home-polish.kx-matchday #faq details[open] summary > span { transform: rotate(45deg); background: #07111f; border-color: #07111f; color: #b6ff48; }
+body.opendesign-home.kx-home-polish.kx-matchday #faq .faq-list details p { padding: 0 80px 24px 24px; margin: 0; color: var(--md-muted); font: 500 15px/1.8 var(--premium-body); max-width: 64ch; }
+body.opendesign-home.kx-home-polish.kx-matchday #faq summary:focus-visible { outline: 3px solid #568d22; outline-offset: -4px; border-radius: 9px; }
+@supports (interpolate-size: allow-keywords) {
+  body.kx-matchday #faq details { interpolate-size: allow-keywords; }
+  body.kx-matchday #faq details::details-content { block-size: 0; overflow: clip; transition: block-size .3s ease, content-visibility .3s allow-discrete; }
+  body.kx-matchday #faq details[open]::details-content { block-size: auto; }
+}
+@media (hover: hover) {
+  body.opendesign-home.kx-home-polish.kx-matchday #faq .faq-list details:hover { border-color: #80958a; }
+}
+@media (max-width: 767px) {
+  body.opendesign-home.kx-home-polish.kx-matchday #faq .faq-layout { grid-template-columns: minmax(0,1fr); gap: 32px; }
+  body.opendesign-home.kx-home-polish.kx-matchday #faq .faq-intro { padding: 0; }
+  body.opendesign-home.kx-home-polish.kx-matchday #faq .faq-intro h2 { max-width: 15ch; font-size: 42px; margin-bottom: 16px; }
+  body.opendesign-home.kx-home-polish.kx-matchday #faq .faq-intro p { max-width: none; margin-bottom: 20px; }
+  body.opendesign-home.kx-home-polish.kx-matchday #faq .faq-list summary { padding: 18px; gap: 16px; font-size: 16px; }
+  body.opendesign-home.kx-home-polish.kx-matchday #faq .faq-list details p { padding: 0 18px 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.kx-matchday #faq :is(details, summary > span), body.kx-matchday #faq details::details-content { transition: none; }
+}
+
+/* Clear page rhythm: an introduction on paper, a navy journey, then alternating bands. */
+html[data-theme] body.opendesign-home.kx-home-polish.kx-matchday main > .home-about {
+  padding-block: 96px; background: linear-gradient(135deg,var(--md-surface),var(--md-page)); color: var(--md-ink); scroll-margin-top: 96px;
+}
+body.kx-matchday .home-about-inner { display: grid; grid-template-columns: .9fr 1.1fr; gap: 80px; align-items: center; }
+body.kx-matchday .home-about-label { color: var(--md-muted); font: 650 14px/1.5 var(--premium-body); margin-bottom: 14px; }
+body.kx-matchday #home-about-title { font: 700 clamp(42px,4.2vw,60px)/1.06 var(--premium-display); letter-spacing: -.02em; text-transform: none; color: var(--md-ink); }
+body.kx-matchday .home-about-copy p { max-width: 56ch; font: 500 18px/1.8 var(--premium-body); color: var(--md-muted); margin: 0 0 28px; }
+body.kx-matchday .home-about-copy .btn { background: #07111f; border-color: #07111f; color: #f2f5ef; min-height: 48px; padding: 12px 20px; border-radius: 6px; gap: 24px; }
+html[data-theme=dark] body.kx-matchday .home-about-copy .btn { background: #b6ff48; border-color: #b6ff48; color: #07111f; }
+html[data-theme] body.opendesign-home.kx-home-polish.kx-matchday #how {
+  --md-surface: #0c1b29; --md-ink: #f2f5ef; --md-muted: #bed0da; --md-line: #365060;
+  --home-text: #f2f5ef; --home-muted: #bed0da;
+  background: linear-gradient(125deg,#07111f,#102633); color: #f2f5ef; padding-block: 80px;
+}
+body.opendesign-home.kx-home-polish.kx-matchday #how .kickoff-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 48px; }
+body.kx-matchday #how .kickoff-heading-copy { color: #bed0da; font: 500 16px/1.5 var(--premium-body); margin-bottom: 4px; }
+body.opendesign-home.kx-home-polish.kx-matchday #how .kickoff-copy { padding: 112px 0 0; }
+body.opendesign-home.kx-home-polish.kx-matchday #how .kickoff-number { position: absolute; inset: 0 auto auto 0; display: flex; align-items: center; gap: 18px; font: 600 14px/1.5 var(--premium-body); color: #bed0da; }
+body.kx-matchday #how .kickoff-number > span { font: 600 64px/1 var(--premium-display); letter-spacing: -.03em; color: #f2f5ef; }
+body.opendesign-home.kx-home-polish.kx-matchday #how .step-art,
+body.opendesign-home.kx-home-polish.kx-matchday #how .kickoff-card:first-of-type .step-art { position: absolute; inset: 4px 0 auto auto; width: 56px; height: 56px; border: 1px solid #365060; outline: 0; border-radius: 14px; background: #b6ff4810; color: #b6ff48; margin: 0; }
+body.opendesign-home.kx-home-polish.kx-matchday #how .steps-connector { inset: 86px 0 auto; height: 1px; width: auto; background: #365060; }
+body.opendesign-home.kx-home-polish.kx-matchday #how .steps-connector span { background: #b6ff48; }
+body.opendesign-home.kx-home-polish.kx-matchday #how .kickoff-title { font-size: 32px; }
+html[data-theme] body.opendesign-home.kx-home-polish.kx-matchday #tournaments { background: linear-gradient(135deg,#102633,#07111f); color: #f2f5ef; }
+body.opendesign-home.kx-home-polish.kx-matchday #tournaments .tour-copy :is(h2,.section-title) { color: #f2f5ef; }
+body.opendesign-home.kx-home-polish.kx-matchday #tournaments .tour-copy :is(p,.section-copy) { color: #bed0da; }
+body.opendesign-home.kx-home-polish.kx-matchday #tournaments .tour-copy .btn--green { background: #b6ff48; border-color: #b6ff48; color: #07111f; }
+body.opendesign-home.kx-home-polish.kx-matchday #tournaments .tour-copy .btn--ghost { background: transparent; border-color: #8197a4; color: #f2f5ef; }
+@media (max-width: 767px) {
+  body.kx-matchday .home-about-inner { grid-template-columns: 1fr; gap: 24px; }
+  html[data-theme] body.opendesign-home.kx-home-polish.kx-matchday main > .home-about { padding-block: 64px; }
+  body.kx-matchday #home-about-title br { display: none; }
+  body.kx-matchday .home-about-copy p { font-size: 16px; }
+  html[data-theme] body.opendesign-home.kx-home-polish.kx-matchday #how { padding-block: 56px; }
+  body.opendesign-home.kx-home-polish.kx-matchday #how .kickoff-heading { display: block; margin-bottom: 36px; }
+  body.kx-matchday #how .kickoff-heading-copy { margin-top: 14px; }
+  body.opendesign-home.kx-home-polish.kx-matchday #how .kickoff-cards { gap: 28px; }
+  body.opendesign-home.kx-home-polish.kx-matchday #how .kickoff-copy { padding: 0 0 0 72px; min-height: 146px; }
+  body.opendesign-home.kx-home-polish.kx-matchday #how .kickoff-number { position: static; margin-bottom: 12px; }
+  body.kx-matchday #how .kickoff-number > span { position: absolute; inset: -3px auto auto 0; font-size: 44px; width: 50px; background: #0c1b29; padding-bottom: 8px; }
+  body.opendesign-home.kx-home-polish.kx-matchday #how .step-art,
+  body.opendesign-home.kx-home-polish.kx-matchday #how .kickoff-card:first-of-type .step-art { display: none; }
+  body.opendesign-home.kx-home-polish.kx-matchday #how .kickoff-title { font-size: 30px; }
+  body.opendesign-home.kx-home-polish.kx-matchday #how .steps-connector { inset: 24px auto 110px 22px; width: 1px; height: auto; }
+}
+
+/* Compact footer: retain every destination without the oversized wordmark. */
+html[data-theme] body.opendesign-home.kx-home-polish.kx-matchday #main > .closing {
+  background: linear-gradient(120deg,#eaf0f2,#f4f6f8);
+  color: #12222b;
+  border-block: 1px solid #dce3e7;
+}
+body.opendesign-home.kx-home-polish.kx-matchday .closing .closing-title { color: #12222b; }
+body.opendesign-home.kx-home-polish.kx-matchday .closing .btn--dark { background: #07111f; color: #f2f5ef; border-color: #07111f; }
+body.opendesign-home.kx-home-polish.kx-matchday .closing .btn--ghost { background: transparent; color: #07111f; border-color: #71808c; }
+html[data-theme=dark] body.opendesign-home.kx-home-polish.kx-matchday #main > .closing { background: linear-gradient(120deg,#183141,#122735); border-color: #3c5564; }
+html[data-theme=dark] body.opendesign-home.kx-home-polish.kx-matchday .closing .closing-title { color: #f2f5ef; }
+html[data-theme=dark] body.opendesign-home.kx-home-polish.kx-matchday .closing .btn--dark { background: #b6ff48; color: #07111f; border-color: #b6ff48; }
+html[data-theme=dark] body.opendesign-home.kx-home-polish.kx-matchday .closing .btn--ghost { color: #f2f5ef; border-color: #91a9b7; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body.kx-matchday .venue-media img { transition: transform .7s cubic-bezier(.22,1,.36,1); }
+  body.kx-matchday .pitch-editorial:hover .venue-media img { transform: scale(1.045); }
+  body.kx-matchday :is(.btn,.text-link,.team-profile-link,.footer-toplink) > :is(svg,span[aria-hidden]) { transition: transform .25s ease; }
+  body.kx-matchday :is(.btn,.text-link,.team-profile-link,.footer-toplink):hover > :is(svg,span[aria-hidden]) { transform: translate(3px,-2px); }
+  body.kx-matchday .team-profile-card { transition: border-color .25s ease, box-shadow .25s ease; }
+  body.kx-matchday .team-profile-card:hover { border-color: #6c8d72; box-shadow: 0 10px 28px #07111f0c; }
+  body.kx-matchday .game-row .game-action { transition: background .25s ease,color .25s ease; }
+  body.kx-matchday .game-action > span { display: inline-block; transition: transform .25s ease; }
+  body.kx-matchday .game-row:hover .game-action > span { transform: translateX(4px); }
+}
+body.opendesign-home.kx-home-polish.kx-matchday .site-footer { padding-block: 40px 20px; }
+body.opendesign-home.kx-home-polish.kx-matchday .footer-top { display: grid; grid-template-columns: 1.2fr .7fr 1.3fr .65fr; gap: 40px; padding: 0; align-items: start; }
+body.opendesign-home.kx-home-polish.kx-matchday .footer-brand { grid-column: auto; }
+body.opendesign-home.kx-home-polish.kx-matchday .footer-tagline { max-width: 30ch; margin-top: 16px; line-height: 1.7; }
+body.opendesign-home.kx-home-polish.kx-matchday .footer-col { display: grid; grid-template-columns: 1fr; gap: 0 16px; align-content: start; }
+body.opendesign-home.kx-home-polish.kx-matchday .footer-col:nth-child(3) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+body.opendesign-home.kx-home-polish.kx-matchday .footer-col h3 { grid-column: 1 / -1; margin: 0 0 10px; font-size: 13px; }
+body.opendesign-home.kx-home-polish.kx-matchday .footer-col a { display: inline-flex; align-items: center; min-height: 44px; padding-block: 8px; font-size: 14px; }
+body.opendesign-home.kx-home-polish.kx-matchday .p82-footer-word { display: none; }
+body.opendesign-home.kx-home-polish.kx-matchday .footer-bottom { margin-top: 28px; padding-top: 16px; gap: 16px; }
+body.opendesign-home.kx-home-polish.kx-matchday .footer-legal { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+body.opendesign-home.kx-home-polish.kx-matchday .footer-legal :is(p,a,span) { font-size: 12px; }
+@media (max-width: 1000px) {
+  body.opendesign-home.kx-home-polish.kx-matchday .footer-top { grid-template-columns: 1fr 1fr 1fr; gap: 24px 32px; }
+  body.opendesign-home.kx-home-polish.kx-matchday .footer-brand { grid-column: 1 / -1; }
+  body.opendesign-home.kx-home-polish.kx-matchday .footer-tagline { max-width: 56ch; }
+}
+@media (max-width: 600px) {
+  body.opendesign-home.kx-home-polish.kx-matchday .footer-top { grid-template-columns: 1fr 1.5fr; gap: 24px; }
+  body.opendesign-home.kx-home-polish.kx-matchday .footer-col:last-child { grid-column: 1 / -1; grid-template-columns: repeat(3,1fr); }
+  body.opendesign-home.kx-home-polish.kx-matchday .footer-bottom { display: flex; flex-direction: column; align-items: flex-start; margin-top: 20px; }
+}
+/* Colour lives across each surface, without a separate blurred edge strip. */
+/* Team identity cards: a club-colour header, clear squad details and a primary action. */
+body.opendesign-home.kx-home-polish.kx-matchday .ed-teams .ed-club-grid { gap: 24px; align-items: stretch; }
+body.opendesign-home.kx-home-polish.kx-matchday .ed-teams .team-profile-card { position: relative; display: flex; flex-direction: column; gap: 0; padding: 24px; border-radius: 14px; overflow: hidden; }
+body.kx-matchday .team-profile-card::before { content: ''; position: absolute; inset: 0 0 auto; height: 88px; background: linear-gradient(120deg,#07111f,#173544); pointer-events: none; }
+body.kx-matchday .team-profile-card::after { content: ''; position: absolute; top: 18px; right: 27%; width: 64px; height: 64px; border: 1px solid #b6ff4826; border-radius: 50%; pointer-events: none; }
+body.opendesign-home.kx-home-polish.kx-matchday .ed-teams .team-profile { position: relative; display: block; margin: 12px 0 0; }
+body.opendesign-home.kx-home-polish.kx-matchday .team-profile .ed-club-shield { display: grid; place-items: center; width: 80px; height: 80px; margin-bottom: 20px; border: 5px solid var(--md-surface); border-radius: 18px; outline: 1px solid var(--md-line); clip-path: none; font: 750 28px/1 var(--premium-body); }
+body.kx-matchday .team-profile .ed-club-shield img { width: 100%; height: 100%; object-fit: contain; border-radius: 10px; }
+body.opendesign-home.kx-home-polish.kx-matchday .team-profile-card .team-profile-name h3 { font: 700 30px/1.15 var(--premium-display); margin: 0 0 8px; overflow-wrap: anywhere; }
+body.opendesign-home.kx-home-polish.kx-matchday .team-profile-card .team-profile-name p { font-size: 14px; margin: 0; }
+body.opendesign-home.kx-home-polish.kx-matchday .team-profile-card .team-profile-facts { margin: 24px 0 20px; padding: 18px 0; border-block: 1px solid var(--md-line); }
+body.opendesign-home.kx-home-polish.kx-matchday .team-profile-card .team-roster-count { display: flex; align-items: baseline; gap: 8px; font-size: 14px; }
+body.opendesign-home.kx-home-polish.kx-matchday .team-profile-card .team-roster-count strong { font: 700 28px/1 var(--premium-body); }
+body.opendesign-home.kx-home-polish.kx-matchday .team-profile-card .ed-club-format { position: absolute; top: 28px; right: 24px; background: #ffffff10; border: 1px solid #78919f; color: #e6eff2; padding: 5px 10px; border-radius: 5px; font: 650 13px/1.5 var(--premium-body); }
+body.opendesign-home.kx-home-polish.kx-matchday .ed-teams .team-profile-card > .team-profile-link { display: flex; justify-content: space-between; align-items: center; min-height: 48px; padding: 12px 16px; margin-top: auto; background: #07111f; border-color: #07111f; color: #f2f5ef; border-radius: 6px; font-size: 15px; }
+body.opendesign-home.kx-home-polish.kx-matchday .ed-teams .team-profile-card > .team-profile-link:hover { background: #b6ff48; border-color: #b6ff48; color: #07111f; }
+body.opendesign-home.kx-home-polish.kx-matchday .ed-teams .p82-challenge { grid-template-columns: 132px minmax(0,1fr) auto; gap: 28px; padding: 32px; border: 1px solid #345060; border-radius: 14px; background: linear-gradient(115deg,#102b3a,#07111f 75%); }
+body.opendesign-home.kx-home-polish.kx-matchday .p82-challenge .challenge-copy h3 { font-size: 32px; margin-bottom: 8px; }
+body.opendesign-home.kx-home-polish.kx-matchday .p82-challenge .challenge-copy p { font-size: 15px; color: #bed0da; }
+body.opendesign-home.kx-home-polish.kx-matchday .p82-challenge .challenge-visual { min-height: 76px; border-right: 1px solid #345060; padding-right: 28px; }
+html[data-theme=dark] body.opendesign-home.kx-home-polish.kx-matchday .ed-teams .team-profile-card > .team-profile-link { background: #b6ff48; border-color: #b6ff48; color: #07111f; }
+@media (max-width: 1000px) {
+  body.opendesign-home.kx-home-polish.kx-matchday .ed-teams .p82-challenge { grid-template-columns: 100px minmax(0,1fr); gap: 24px; }
+  body.opendesign-home.kx-home-polish.kx-matchday .p82-challenge > a { grid-column: 2; justify-self: start; }
+}
+@media (max-width: 600px) {
+  body.opendesign-home.kx-home-polish.kx-matchday .ed-teams .team-profile-card { padding: 22px; }
+  body.opendesign-home.kx-home-polish.kx-matchday .ed-teams .p82-challenge { padding: 24px; grid-template-columns: 1fr; gap: 20px; }
+  body.opendesign-home.kx-home-polish.kx-matchday .p82-challenge .challenge-visual { justify-content: flex-start; border: 0; padding: 0; min-height: 50px; }
+  body.opendesign-home.kx-home-polish.kx-matchday .p82-challenge > a { grid-column: 1; justify-self: stretch; justify-content: space-between; }
+}
+html[data-theme] body.opendesign-home.kx-home-polish.kx-matchday #main > .home-about { padding-block: 112px; }
+body.kx-matchday .home-about-inner { grid-template-columns: .85fr 1.15fr; align-items: start; gap: 88px; }
+body.kx-matchday #home-about-title { font-size: clamp(48px,4.8vw,72px); }
+body.kx-matchday .home-about-label { font-size: 16px; margin-bottom: 22px; }
+body.kx-matchday .home-about-intro { font: 500 19px/1.7 var(--premium-body); color: var(--md-muted); max-width: 28ch; margin-top: 26px; }
+body.kx-matchday .home-about-copy p { font-size: 18px; line-height: 1.85; margin-bottom: 22px; max-width: 57ch; }
+body.kx-matchday .home-about-copy .home-about-lead { color: var(--md-ink); font-size: 22px; font-weight: 600; line-height: 1.65; margin-bottom: 26px; }
+body.kx-matchday .home-about-copy .btn { margin-top: 6px; }
+@media (max-width: 900px) {
+  body.kx-matchday .home-about-inner { gap: 40px; grid-template-columns: .85fr 1.15fr; }
+}
+@media (max-width: 767px) {
+  html[data-theme] body.opendesign-home.kx-home-polish.kx-matchday #main > .home-about { padding-block: 64px; }
+  body.kx-matchday .home-about-inner { grid-template-columns: 1fr; gap: 32px; }
+  body.kx-matchday #home-about-title { font-size: clamp(44px,10vw,60px); }
+  body.kx-matchday .home-about-label { margin-bottom: 16px; }
+  body.kx-matchday .home-about-intro { font-size: 17px; max-width: 35ch; margin-top: 20px; }
+  body.kx-matchday .home-about-copy p { font-size: 16px; }
+  body.kx-matchday .home-about-copy .home-about-lead { font-size: 20px; }
+}
+html[data-theme] body.opendesign-home.kx-home-polish.kx-matchday #main > section:not(.kx-cinema)::before { content: none; }
+html[data-theme=light] body.opendesign-home.kx-home-polish.kx-matchday #main > :is(#home-about,#fields,.ed-teams,#faq) { background: linear-gradient(135deg,#ffffff 15%,#edf3f6 100%); }
+html[data-theme=dark] body.opendesign-home.kx-home-polish.kx-matchday #main > :is(#home-about,#fields,.ed-teams,#faq) { background: linear-gradient(135deg,#152734,#101d29); }
+html[data-theme] body.opendesign-home.kx-home-polish.kx-matchday #main > :is(#how,#games,#tournaments) { background: linear-gradient(125deg,#102633 0%,#07111f 85%); }
+html[data-theme] body.opendesign-home.kx-home-polish.kx-matchday .site-footer { position: relative; border-top: 0; padding-top: 52px; }
+html[data-theme] body.opendesign-home.kx-home-polish.kx-matchday .site-footer::before { content: none; }

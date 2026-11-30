@@ -1,0 +1,45 @@
+{
+  "license": "Licensed Pexels source photography; adapted with built-in ImageGen. https://www.pexels.com/license/",
+  "reference": "User-supplied animation video, sampled frame by frame. Used as pose, composition and timing reference; no source branding or betting content included.",
+  "player": {
+    "photographer": "Franco Monsalvo",
+    "url": "https://www.pexels.com/photo/soccer-player-kicking-ball-in-action-30986207/",
+    "processing": "AI-edited photographic derivative: airborne shooting pose adapted to supplied reference, plain black kit/lime socks, transparent background. This is not an unedited stock photograph or a real KICKS player."
+  },
+  "stadium": {
+    "photographer": "Siarhei Nester",
+    "url": "https://www.pexels.com/photo/illuminated-soccer-stadium-at-night-28827841/",
+    "processing": "AI-adapted photographic stadium plate, low camera angle and night lighting matched to reference, no foreground people or text."
+  },
+  "ball": {
+    "photographer": "Stephen Andrews",
+    "url": "https://www.pexels.com/photo/black-and-white-ball-on-green-grass-field-9381825/",
+    "processing": "Background/branding removed, hidden lower edge completed, night rim lighting adapted."
+  },
+  "tool": "Built-in image_gen; local WebP exports with Sharp. No runtime AI/image service dependency.",
+  "prompts": {
+    "player": "Photographic cutout of licensed source athlete, exact airborne shooting pose of user reference: arms stretched to either side, torso leaning forward, kicking leg toward lower left, trailing leg extended lower right. Plain black kit, restrained lime trim and socks. Natural stadium rim lighting, realistic anatomy and texture, transparent RGBA; no text, logo, stadium or football.",
+    "stadium": "Adapt licensed source stadium to pitch-level wide camera, dark navy night, curved crowd stands, floodlights arcing from left to upper right, real grass and natural haze. Match user reference atmosphere. No foreground player, ball, text, brand, ribbons or neon.",
+    "ball": "Extract licensed photographic black-and-white football, complete lower edge obscured by grass, remove branding, preserve realistic leather and stitched panels, natural night rim light; centered full sphere on transparent RGBA.",
+    "campaign_player": "Keep the exact existing athlete and airborne kick. Rephotograph lighting to match the supplied stadium: cool white upper-right backlight, natural lime bounce from lower left on skin, black cloth folds, socks and cleat studs. Photographic texture, damp leather, readable face, realistic shadow falloff, full uncropped silhouette on transparent RGBA. No added logos, ball, fog, outline or glow.",
+    "campaign_ball": "Redesign supplied licensed-photo-derived football into a modern thermally bonded match ball: fine white micro-texture, curved bonded panels, navy asymmetric graphics and restrained lime seams, no brand or letters. Night stadium lighting, believable sphere, full uncropped ball on transparent RGBA.",
+    "campaign_energy": "Transparent 3:1 VFX plate: fine lime light filaments and faint grey stadium haze sweeping in shallow ground-level elliptical arcs from the left quarter toward the right. Organic translucent edges, restrained long-exposure light, no broad neon tubes, person, ball, text, ground or branding."
+  },
+  "campaign_refinement": {
+    "player-campaign.webp": {
+      "source": "Existing licensed-photo-derived player.webp",
+      "processing": "Built-in ImageGen photographic relighting: retained athlete and kick pose, cool stadium key/rim, natural lime bounce on clothing, skin and cleats; real alpha retained. AI-edited photographic derivative, not an unedited stock image.",
+      "master": "exec-758e6e72-a498-4f9a-8d15-40a701f0a728.png"
+    },
+    "match-ball.webp": {
+      "source": "Existing licensed-photo-derived ball.webp",
+      "processing": "Built-in ImageGen redesign as modern thermally bonded match ball, white micro-textured leather, navy curved panels, restrained lime seams, stadium lighting; no brand markings. New AI-edited design, not a marketed commercial ball.",
+      "master": "exec-bb43efca-00bf-4b0b-807e-2f7b5789724d.png"
+    },
+    "energy-ribbon.webp": {
+      "source": "User-provided reference, visual-effect direction only",
+      "processing": "Built-in ImageGen transparent VFX light-wake plate; no source branding or players reproduced.",
+      "master": "exec-82342b16-a99f-4c92-8e4b-12c6bc07de7d.png"
+    }
+  }
+}

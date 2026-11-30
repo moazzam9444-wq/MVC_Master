@@ -1,0 +1,35 @@
+{
+  "license": "Licensed Pexels photographs adapted using built-in ImageGen. Generated VFX and original Canvas code. https://www.pexels.com/license/",
+  "reference": "User-supplied video; image assets are independently adapted from licensed source photography, not extracted advertising artwork. The reference is analyzed locally only. No reference branding or betting content is included in the website.",
+  "athlete.webp": {
+    "photographer": "Franco Monsalvo",
+    "source": "https://www.pexels.com/photo/soccer-player-kicking-ball-in-action-30986207/",
+    "processing": "AI-edited photographic derivative: airborne shot pose and night relighting adapted from supplied reference; original subject retained, all shirt manufacturer marks removed. Not an unedited photograph or actual KICKS team member.",
+    "master": "exec-549a834a-8dd9-4cff-8ad1-7e878e5841fd.png"
+  },
+  "stadium.webp": {
+    "photographer": "Siarhei Nester",
+    "source": "https://www.pexels.com/photo/illuminated-soccer-stadium-at-night-28827841/",
+    "processing": "AI-adapted ground-level enclosed stadium plate, curved stands, elevated floodlight strip, turf occupying lower frame.",
+    "master": "exec-08e795a5-35e7-4731-bd51-229e90992ab4.png"
+  },
+  "football.webp": {
+    "photographer": "Stephen Andrews",
+    "source": "https://www.pexels.com/photo/black-and-white-ball-on-green-grass-field-9381825/",
+    "processing": "Brand removed; photographic sphere reconstruction with lime bounce light and classic panels.",
+    "master": "exec-f5b28200-5458-4b3e-b2a3-6a60c925247c.png"
+  },
+  "light-wake.webp": {
+    "source": "Original generated VFX guided by the supplied reference flow shape.",
+    "processing": "Transparent organic luminous light/haze plate; animated with original Canvas compositing, open spline filaments and low-resolution light scattering; no rings or orbit graphics.",
+    "master": "exec-92b0892b-442d-4aac-81f7-7f5caf978bd1.png"
+  },
+  "fonts": "Existing local Barlow Condensed, 500 for campaign typography and existing 700 elsewhere; Manrope unchanged. No new font family. SVG fitted lettering preserves the KICKS font while matching reference line geometry.",
+  "animation": "GSAP 3.13.0 Core and existing ScrollTrigger; locally bundled MotionPathPlugin 3.13.0 from the same official GSAP npm package. Original Canvas renderer uses no framework or external service.",
+  "prompts": {
+    "athlete": "Use licensed sporting anatomy and exact reference airborne silhouette: arms extended, knee raised, trailing thigh down then calf/boot toward lower right. Plain black jersey/shorts, lime socks, dark stadium exposure and cool white upper-right/green low-left reflected light. Full uncropped photographic cutout, transparent RGBA; remove manufacturer sleeve chevrons.",
+    "stadium": "Licensed real-stadium source adapted to a tightly enclosed curved night stadium: near towering stands, bright floodlights arcing up toward top right, black upper-center negative space, close turf only in bottom 14-18 percent. No subject, ball, typography, logos or artificial neon.",
+    "football": "Classic stitched black/white photographic sphere with realistic leather seams, restrained wear, cool-white upper-right key light, strong natural lime reflected light from lower-left; no branding, scenery or external VFX, transparent RGBA.",
+    "light-wake": "Generate original transparent 3:1 VFX: dense crest near left quarter, splitting sinuous lime light veils dipping across lower center then curving upward at far right. Fine brighter cores inside turbulent translucent photographic mist. No wires, rings, electricity, person, ball, ground, branding or text."
+  }
+}

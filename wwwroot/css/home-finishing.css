@@ -1,0 +1,147 @@
+/* Quiet gradients stay within each section colour family. */
+body.opendesign-home.kx-home-polish {
+  --band-light: #f4f7fa;
+  --band-dark: #07111f;
+  --band-light-wash: #eaf1f6;
+  --band-dark-wash: #0e2432;
+  --band-light-surface: #fff;
+  --band-light-text: #12222b;
+  --band-light-muted: #55676c;
+  --band-light-line: #dce3e7;
+}
+html[data-theme=dark] body.opendesign-home.kx-home-polish {
+  --band-light: #1b3041;
+  --band-light-wash: #213b4f;
+  --band-dark-wash: #0b1b28;
+  --band-light-surface: #243b4b;
+  --band-light-text: #f2f5ef;
+  --band-light-muted: #c1d2dc;
+  --band-light-line: #445e70;
+}
+html[data-theme] body.opendesign-home.kx-home-polish :is(#how, #games, #tournaments, .closing) {
+  --band-bg: var(--band-light);
+  --band-wash: var(--band-light-wash);
+  --home-paper: var(--band-light);
+  --home-surface: var(--band-light-surface);
+  --home-text: var(--band-light-text);
+  --home-muted: var(--band-light-muted);
+  --home-line: var(--band-light-line);
+  background-color: var(--band-bg);
+  background-image: linear-gradient(180deg, var(--band-wash), var(--band-bg) 180px);
+  color: var(--home-text);
+}
+html[data-theme] body.opendesign-home.kx-home-polish :is(#fields, .ed-teams, #faq) {
+  --band-bg: var(--band-dark);
+  --band-wash: var(--band-dark-wash);
+  --home-paper: #07111f;
+  --home-surface: #101d29;
+  --home-text: #f2f5ef;
+  --home-muted: #bdced8;
+  --home-line: #3b5362;
+  background-color: var(--band-bg);
+  background-image: linear-gradient(180deg, var(--band-wash), var(--band-bg) 180px);
+  color: var(--home-text);
+}
+body.opendesign-home.kx-home-polish main > section:not(.kx-cinema) { position: relative; overflow: visible; }
+/* A fine halfway line and centre mark connect the full-width sections. */
+body.opendesign-home.kx-home-polish main > section:not(.kx-cinema)::before,
+body.opendesign-home.kx-home-polish .site-footer::before {
+  content: ''; position: absolute; inset: 0 auto auto 50%; width: min(1248px, calc(100% - 40px)); height: 1px;
+  transform: translateX(-50%); clip-path: none; pointer-events: none;
+  background: linear-gradient(90deg, transparent, #718994 18%, #718994 82%, transparent);
+}
+body.opendesign-home.kx-home-polish main > section:not(.kx-cinema)::after,
+body.opendesign-home.kx-home-polish .site-footer::after {
+  content: ''; position: absolute; inset: 0 auto auto 50%; width: 28px; height: 28px; z-index: 3;
+  transform: translate(-50%, -50%); border: 1px solid #b6ff48; border-radius: 50%; clip-path: none;
+  background: radial-gradient(circle at center, #b6ff48 0 2px, #07111f 2.5px); pointer-events: none;
+}
+body.opendesign-home.kx-home-polish #how { border: 0; }
+body.opendesign-home.kx-home-polish #fields .pitch-editorial :is(h3, .venue-price strong) { color: var(--home-text); }
+body.opendesign-home.kx-home-polish #fields .pitch-editorial :is(.venue-meta, .venue-desc, .venue-price span) { color: var(--home-muted); }
+body.opendesign-home.kx-home-polish #fields :is(.section-aside .text-link, .empty-fields-copy > a),
+body.opendesign-home.kx-home-polish #faq .play-link { background: var(--home-lime); border-color: var(--home-lime); color: var(--home-night); }
+body.opendesign-home.kx-home-polish #fields .venue-link { background: #1f3644; border: 1px solid #486170; color: #f2f5ef; }
+body.opendesign-home.kx-home-polish #fields .empty-fields-copy { background: var(--home-surface); border-color: var(--home-line); color: var(--home-text); }
+body.opendesign-home.kx-home-polish #fields .empty-fields-copy p { color: var(--home-muted); }
+body.opendesign-home.kx-home-polish #faq :is(h2, summary) { color: var(--home-text); }
+body.opendesign-home.kx-home-polish #faq :is(.faq-intro p, .faq-list details p) { color: var(--home-muted); }
+body.opendesign-home.kx-home-polish #faq .faq-list details { border-color: var(--home-line); }
+body.opendesign-home.kx-home-polish #faq .faq-list summary { min-height: 44px; font-size: 16px; }
+body.opendesign-home.kx-home-polish #faq summary > span { color: var(--home-lime); }
+body.opendesign-home.kx-home-polish .closing .closing-title { color: var(--home-text); }
+body.opendesign-home.kx-home-polish .closing .btn--dark { background: var(--home-night); border-color: var(--home-night); color: white; }
+body.opendesign-home.kx-home-polish .closing .btn--ghost { background: transparent; color: var(--home-text); border-color: var(--home-line); }
+body.opendesign-home.kx-home-polish .site-footer { position: relative; padding-block-start: 64px; border: 0; }
+
+@media (max-width: 767px) {
+  body.opendesign-home.kx-home-polish main > section:not(.kx-cinema)::after,
+  body.opendesign-home.kx-home-polish .site-footer::after { width: 24px; height: 24px; }
+  body.opendesign-home.kx-home-polish .site-footer { padding-block-start: 48px; }
+}
+
+/* The date reads as a calendar block, while the time remains the focal point. */
+body.opendesign-home.kx-home-polish #games .game-row { border-color: var(--home-line); box-shadow: 0 4px 16px #07111f05; }
+body.opendesign-home.kx-home-polish #games .game-date { background: transparent; border: 0; padding: 22px 22px 0; gap: 16px; align-items: center; }
+body.opendesign-home.kx-home-polish #games .game-day {
+  position: relative; min-width: 120px; padding: 11px 14px 11px 18px;
+  background: var(--home-paper); border: 1px solid var(--home-line); border-radius: 10px;
+}
+body.opendesign-home.kx-home-polish #games .game-day::before { content: ''; position: absolute; inset-block: 12px; inset-inline-start: 0; width: 3px; background: #537b49; border-radius: 0 3px 3px 0; }
+body.opendesign-home.kx-home-polish #games .game-date .game-weekday { font-size: 14px; letter-spacing: 0; line-height: 1.5; }
+body.opendesign-home.kx-home-polish #games .game-date .game-calendar-date { font-size: 13px; letter-spacing: 0; line-height: 1.5; }
+body.opendesign-home.kx-home-polish #games .game-start > span { font-size: 12px; }
+body.opendesign-home.kx-home-polish #games .game-start strong { font-size: 32px; font-variant-numeric: tabular-nums; }
+body.opendesign-home.kx-home-polish #games .game-info { padding: 24px 22px 22px; }
+body.opendesign-home.kx-home-polish #games .game-info h3 { font-size: 30px; line-height: 1.2; margin-block-end: 10px; }
+body.opendesign-home.kx-home-polish #games .game-specs { margin-block-start: 16px; gap: 6px; }
+body.opendesign-home.kx-home-polish #games .game-specs > span { border: 0; background: var(--home-paper); color: var(--home-muted); padding: 5px 9px; }
+body.opendesign-home.kx-home-polish #games .game-footer { padding: 0 22px 22px; gap: 18px; }
+body.opendesign-home.kx-home-polish #games .game-capacity-label small { font-size: 13px; }
+body.opendesign-home.kx-home-polish #games .game-action { min-height: 48px; font-size: 15px; border-radius: 9px; }
+html[data-theme=dark] body.opendesign-home.kx-home-polish #games .game-day::before { background: var(--home-lime); }
+
+/* Team profiles stay compact; their content determines the card height. */
+body.opendesign-home.kx-home-polish .ed-teams .team-profile-card {
+  display: flex; flex-direction: column; gap: 20px; min-height: 0; height: 100%; padding: 24px;
+  border: 1px solid #34505d; border-radius: 14px; background: #11232e; box-shadow: none;
+}
+body.opendesign-home.kx-home-polish .team-profile { display: flex; align-items: center; gap: 16px; }
+body.opendesign-home.kx-home-polish .team-profile .ed-club-shield {
+  display: grid; place-items: center; flex: 0 0 60px; width: 60px; height: 64px; margin: 0;
+  border-radius: 12px; border: 1px solid #37535e; clip-path: none; background: #1e3541;
+  color: var(--home-lime); font: 750 24px/1 var(--premium-body);
+}
+body.opendesign-home.kx-home-polish .team-profile .ed-club-shield img { width: 100%; height: 100%; padding: 6px; object-fit: contain; border-radius: 10px; }
+body.opendesign-home.kx-home-polish .team-profile-name { min-width: 0; }
+body.opendesign-home.kx-home-polish .team-profile-card .team-profile-name h3 {
+  margin: 0 0 7px; color: #f2f5ef; font: 750 21px/1.3 var(--premium-body);
+  letter-spacing: -.025em; text-transform: none; overflow-wrap: anywhere;
+}
+body.opendesign-home.kx-home-polish .team-profile-card .team-profile-name p { margin: 0; color: #b5c9d3; font: 500 14px/1.5 var(--premium-body); }
+body.opendesign-home.kx-home-polish .team-profile-facts { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block-start: 18px; border-block-start: 1px solid #2d4652; }
+body.opendesign-home.kx-home-polish .team-roster-count { display: inline-flex; align-items: baseline; gap: 8px; color: #b5c9d3; font: 500 14px/1.5 var(--premium-body); }
+body.opendesign-home.kx-home-polish .team-roster-count strong { color: #f2f5ef; font: 750 24px/1.2 var(--premium-body); }
+body.opendesign-home.kx-home-polish .team-profile-facts .ed-club-format { padding: 5px 10px; border: 1px solid #3b5663; border-radius: 6px; background: #07111f55; color: #d3e2e9; font: 600 13px/1.5 var(--premium-body); }
+body.opendesign-home.kx-home-polish .ed-teams .team-profile-card > .team-profile-link {
+  display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 46px;
+  margin-block-start: auto; padding: 11px 14px; border-color: #4c6875; border-radius: 8px;
+  background: transparent; color: #f2f5ef; font: 650 14px/1.5 var(--premium-body);
+}
+body.opendesign-home.kx-home-polish .ed-teams .team-profile-card > .team-profile-link:hover { background: var(--home-lime); border-color: var(--home-lime); color: var(--home-night); }
+body.opendesign-home.kx-home-polish .ed-teams .p82-challenge {
+  margin-block-start: 36px; padding: 32px 0 0; border: 0; border-block-start: 1px solid #36515d;
+  border-radius: 0; background: transparent;
+}
+body.opendesign-home.kx-home-polish .ed-teams-heading { margin-block-end: 32px; }
+@media (min-width: 768px) and (max-width: 1100px) {
+  body.opendesign-home.kx-home-polish #home-team-showcase { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  body.opendesign-home.kx-home-polish #games .game-date { padding: 20px 20px 0; }
+  body.opendesign-home.kx-home-polish #games .game-info { padding: 22px 20px; }
+  body.opendesign-home.kx-home-polish #games .game-footer { padding: 0 20px 20px; }
+  body.opendesign-home.kx-home-polish .ed-teams .team-profile-card { padding: 22px; gap: 18px; }
+  body.opendesign-home.kx-home-polish .team-profile-card .team-profile-name h3 { font-size: 20px; }
+  body.opendesign-home.kx-home-polish .ed-teams .p82-challenge { margin-block-start: 28px; padding-block-start: 28px; }
+}

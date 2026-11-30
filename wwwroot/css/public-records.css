@@ -1,0 +1,127 @@
+/* Record hierarchy and detail density; scoped away from Home and workspaces. */
+body.kicks-public-page .record-facts { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;margin:24px 0; }
+body.kicks-public-page .record-facts>div { min-width:0;padding-top:12px;border-top:1px solid var(--pub-line); }
+body.kicks-public-page .record-fact-label { display:block;color:var(--pub-muted);font:650 12px/1.5 var(--pub-body);margin-bottom:6px; }
+body.kicks-public-page .record-facts p { margin:0;font-size:15px;line-height:1.7; }
+body.kicks-public-page .record-notes { border-top:1px solid var(--pub-line);padding-top:12px;margin:16px 0;color:var(--pub-muted); }
+body.kicks-public-page .record-notes summary { cursor:pointer;min-height:44px;display:list-item;list-style-position:inside;font:650 14px/1.6 var(--pub-body);color:var(--pub-ink); }
+body.kicks-public-page .record-notes>p { font-size:14px;line-height:1.75;margin:12px 0; }
+body.kicks-public-page .record-tabs { display:flex;gap:8px;border-bottom:1px solid var(--pub-line);margin-top:28px; }
+body.kicks-public-page .record-tabs button { background:transparent;border:0;border-bottom:3px solid transparent;padding:14px 22px;min-height:48px;color:var(--pub-muted);font:650 15px/1.5 var(--pub-body); }
+body.kicks-public-page .record-tabs button[aria-selected=true] { color:var(--pub-ink);border-bottom-color:var(--green); }
+body.kicks-public-page #tuDetail .tu-panel { background:var(--pub-surface);color:var(--pub-ink);border:1px solid var(--pub-line);border-radius:14px;padding:28px;margin:20px 0; }
+body.kicks-public-page #tuDetail .tu-intro { grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px; }
+body.kicks-public-page #tuDetail .tu-intro>img { height:300px;object-fit:cover;border-radius:10px; }
+body.kicks-public-page #tuDetail .tu-intro h1 { font:700 clamp(32px,3.3vw,46px)/1.08 var(--pub-display);margin:8px 0 16px; }
+body.kicks-public-page #tuDetail h2 { font-size:30px;line-height:1.15;margin:0 0 18px; }
+body.kicks-public-page #tuDetail .tu-round h3 { font-size:24px;margin:0; }
+body.kicks-public-page #tuDetail :is(.tu-entry,.tu-match) { background:var(--pub-bg);color:var(--pub-ink);border:1px solid var(--pub-line);border-radius:10px;padding:18px; }
+body.kicks-public-page #tuDetail .tu-match h4 { font:650 13px/1.5 var(--pub-body);color:var(--pub-muted);margin-bottom:14px; }
+body.kicks-public-page #tuDetail .tu-match p { font-size:13px;color:var(--pub-muted); }
+body.kicks-public-page #tuDetail .tu-table :is(th,td) { font:500 14px/1.6 var(--pub-body);padding:14px;border-color:var(--pub-line); }
+body.kicks-public-page #tuDetail .tu-table th { font-weight:650;background:var(--pub-soft); }
+body.kicks-public-page #tuDetail a:not(.tu-btn) { color:var(--green);text-decoration-thickness:1px;text-underline-offset:3px; }
+body.kicks-public-page #tuDetail .tu-status { background:var(--pub-soft);color:var(--pub-ink);border-color:var(--pub-line);font-size:13px; }
+body.kicks-public-page :is(#actDetail,#team-dialog) { width:min(880px,calc(100% - 32px));padding:28px;border-radius:14px;background:var(--pub-surface);color:var(--pub-ink); }
+body.kicks-public-page #actDetailBody h2 { font:700 36px/1.1 var(--pub-display);padding-right:44px;margin:0 0 22px;color:var(--pub-ink); }
+body.kicks-public-page #actDetailBody h3 { font-size:25px;margin:20px 0; }
+body.kicks-public-page #actDetailBody .act-actions { position:sticky;bottom:-28px;padding:16px 0;background:var(--pub-surface);border-top:1px solid var(--pub-line); }
+body.kicks-public-page #actDetailBody .act-actions:empty { display:none; }
+body.kicks-public-page #actDetailBody .act-actions>a[href*="Auth/login"] { display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 20px;background:#07111f;color:#f2f5ef;border-radius:6px;font:650 15px/1.5 var(--pub-body);text-decoration:none; }
+html[data-theme=dark] body.kicks-public-page #actDetailBody .act-actions>a[href*="Auth/login"] { background:#b6ff48;color:#07111f; }
+body.kicks-public-page #team-dialog .detail-header h2 { font:700 36px/1.1 var(--pub-display);margin:0 0 10px; }
+body.kicks-public-page #team-dialog .detail-header { padding:0 0 22px; }
+body.kicks-public-page #team-dialog .detail-content { padding:0; }
+body.kicks-public-page #team-dialog .kx-club-masthead { padding:24px;min-height:0;border:0;border-radius:10px; }
+body.kicks-public-page #team-dialog .detail-header { display:grid;grid-template-columns:64px minmax(0,1fr);gap:20px;align-items:center; }
+body.kicks-public-page #team-dialog .detail-header .badge { width:64px;height:64px;font-size:26px; }
+body.kicks-public-page #team-dialog .detail-header p { margin:6px 0 0;font-size:14px; }
+body.kicks-public-page #team-dialog .detail-content h3 { font-size:24px;margin:24px 0 16px; }
+body.kicks-public-page #team-dialog .roster-list { grid-template-columns:repeat(2,minmax(0,1fr));gap:12px; }
+body.kicks-public-page #team-dialog .member { border:1px solid var(--pub-line);background:var(--pub-bg);border-radius:8px;padding:14px; }
+body.kicks-public-page #team-dialog .member p { margin:6px 0 0;color:var(--pub-muted);font-size:13px; }
+body.kicks-public-page #team-results .team-card .team-name { font-size:28px; }
+body.kicks-public-page #team-results .team-card .team-card-body { gap:12px;padding:22px; }
+body.kicks-public-page #team-results .team-card p { margin:0; }
+body.kicks-public-page #team-results .record-notes { padding:0;margin:0; }
+body.kicks-public-page #team-results .record-notes>p { margin:10px 0; }
+body.kicks-public-page #team-results .squad-bar { margin-top:auto;gap:16px;flex-wrap:wrap; }
+body.kicks-public-page #actCards .act-card { display:flex;flex-direction:column;padding:24px;border:1px solid var(--pub-line);border-radius:14px; }
+body.kicks-public-page #actCards .act-card h3 { font-size:28px;margin:0 0 14px; }
+body.kicks-public-page #actCards .act-card p { font-size:14px;margin:0 0 12px; }
+body.kicks-public-page #actCards .act-card .act-actions { margin-top:auto;padding-top:12px; }
+body.kicks-public-page #actCards .act-image { width:100%;height:170px;object-fit:cover;border-radius:8px;margin-bottom:20px; }
+body.kicks-public-page #actCards .act-card>.act-btn { margin-top:auto; }
+body.kicks-public-page #tuCards .cup-card-image { height:180px;aspect-ratio:auto; }
+body.kicks-public-page #tuCards .cup-card-image img { height:100%;object-fit:cover; }
+body.kicks-public-page #tuCards .cup-card-body { display:flex;flex-direction:column;gap:12px;padding:24px; }
+body.kicks-public-page #tuCards .cup-card-body :is(h3,p) { margin:0; }
+body.kicks-public-page #tuCards .cup-card-body h3 { font-size:28px; }
+body.kicks-public-page #tuCards .cup-card-body p { font-size:14px; }
+body.kicks-public-page #tuCards .tu-btn { margin-top:8px; }
+body.kicks-public-page #fieldContent .kx-photo-crops { display:none; }
+body.kicks-public-page #fieldContent .kx-photo-note { display:none; }
+body.kicks-public-page #fieldContent .kx-venue-gallery { display:block; }
+body.kicks-public-page #fieldContent .kx-venue-cover { min-height:0;height:360px; }
+body.kicks-public-page #fieldContent .kx-venue-identity h1 { font:700 clamp(36px,4.4vw,60px)/1.03 var(--pub-display); }
+body.kicks-public-page #fieldContent .kx-venue-chapter { padding-block:28px; }
+body.kicks-public-page #fieldContent .kx-venue-chapter h2 { font-size:30px;line-height:1.15; }
+body.kicks-public-page #fieldContent .kx-venue-chapter .kx-kicker { display:none; }
+body.kicks-public-page #fieldContent .kx-next-chapter { padding-block:32px; }
+body.kicks-public-page #fieldContent .kx-next-chapter h2 { font-size:32px; }
+body.kicks-public-page #fieldContent .kx-venue-cover { height:280px; }
+body.kicks-public-page #fieldContent .kx-venue-story .record-tabs { margin-top:0;flex-wrap:wrap;gap:0; }
+body.kicks-public-page #fieldContent .kx-venue-gallery { margin-bottom:0; }
+body.kicks-public-page #fieldContent .kx-venue-layout { margin-top:28px; }
+body.kicks-public-page #fieldContent .kx-venue-story .record-tabs button { padding:12px 18px; }
+body.kicks-public-page #fieldContent .kx-venue-chapter { border:0;padding:24px 0; }
+body.kicks-public-page #fieldContent .kx-ground-facts { margin:24px 0 0;padding:20px 0; }
+body.kicks-public-page #fieldContent .kx-venue-chapter h2 { margin-bottom:18px; }
+body.kicks-public-page #fieldContent .kx-venue-description { font-size:16px;line-height:1.8; }
+body.kicks-public-page #fieldContent .kx-next-chapter { padding:24px 0;margin-top:24px; }
+body.kicks-public-page #fieldContent .kx-next-chapter h2 { font-size:26px;line-height:1.15; }
+body.kicks-public-page #reserve { padding:22px;border-radius:12px; }
+body.kicks-public-page #reserve .kx-reservation-head>p { display:none; }
+body.kicks-public-page #reserve .kx-reservation-head { padding-bottom:16px;margin-bottom:16px; }
+body.kicks-public-page #reserve .kx-booking-summary>div:first-child { display:none; }
+body.kicks-public-page #reserve .kx-payment-caption { font-size:12px;line-height:1.6; }
+body.kicks-public-page #fieldContent .kx-chapter-heading>span { display:none; }
+body.kicks-public-page #fieldGrid .catalog-body h3 { font-size:28px; }
+body.kicks-public-page #fieldGrid .kx-venue-image { height:220px;min-height:0; }
+body.kicks-public-page #fieldGrid .catalog-card { grid-template-columns:1fr; }
+body.kicks-public-page #fieldGrid .catalog-card.is-featured { grid-column:auto; }
+body.kicks-public-page #fieldGrid.kx-ground-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:auto;gap:24px; }
+body.kicks-public-page #fieldGrid.kx-ground-grid>.kx-venue.catalog-card { display:flex;flex-direction:column;grid-column:auto;grid-row:auto;width:auto;height:auto;min-height:0; }
+body.kicks-public-page #fieldGrid .kx-venue-body { display:flex;flex:1;flex-direction:column;justify-content:flex-start;gap:16px;padding:24px; }
+body.kicks-public-page #fieldGrid .kx-venue-footer { margin-top:auto;padding-top:16px; }
+body.kicks-public-page #fieldGrid .kx-venue-title :is(h3,p) { margin:0 0 8px; }
+body.kicks-public-page #fieldGrid .kx-venue-city { display:none; }
+body.kicks-public-page #team-results .team-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px; }
+body.kicks-public-page #team-results .team-card { display:flex;flex-direction:column;gap:0;min-height:0;height:auto; }
+body.kicks-public-page #team-results .kx-club-identity { display:flex;flex-direction:column;gap:18px;padding:24px;min-width:0;background:#07111f;border:0; }
+body.kicks-public-page #team-results .team-card-top { display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:16px;width:100%;height:auto;min-height:0;padding:0;margin:0;border:0;background:transparent; }
+body.kicks-public-page #team-results .kx-club-identity::before,body.kicks-public-page #team-results .kx-club-identity::after { content:none; }
+body.kicks-public-page #team-results .record-notes { border-top:0; }
+body.kicks-public-page #fieldGrid .kx-venue-footer .kx-btn { font-size:14px;min-height:48px; }
+body.kicks-public-page #resultsCount { font:650 17px/1.5 var(--pub-body);color:var(--pub-muted); }
+body.kicks-public-page #team-results .badge { width:64px;height:64px;min-width:64px;background:#142a39;border:1px solid #365060;clip-path:none;border-radius:12px;color:#b6ff48;font:700 26px/1 var(--pub-display); }
+body.kicks-public-page #team-results .team-name { color:#f2f5ef;margin:0;max-width:none;width:auto; }
+body.kicks-public-page #team-results .team-card-body { display:flex;flex:1;flex-direction:column;gap:18px; }
+body.kicks-public-page #team-results .kx-club-facts { padding:0 0 16px;border-bottom:1px solid var(--pub-line); }
+body.kicks-public-page #team-results .squad-bar { padding-top:12px;border:0; }
+@media(min-width:768px) and (max-width:1100px){
+ body.kicks-public-page #fieldGrid.kx-ground-grid,body.kicks-public-page #team-results .team-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:767px){
+ body.kicks-public-page #fieldContent .kx-venue-story .record-tabs button { padding-inline:12px;font-size:14px; }
+ body.kicks-public-page #fieldGrid.kx-ground-grid,body.kicks-public-page #team-results .team-grid { grid-template-columns:1fr; }
+ body.kicks-public-page #tuDetail .tu-intro { grid-template-columns:1fr;gap:22px; }
+ body.kicks-public-page #tuDetail .tu-intro>img { height:200px; }
+ body.kicks-public-page #tuDetail .tu-panel { padding:20px; }
+ body.kicks-public-page .record-facts { gap:16px; }
+ body.kicks-public-page :is(#actDetail,#team-dialog) { padding:20px; }
+ body.kicks-public-page #team-dialog .roster-list { grid-template-columns:1fr; }
+ body.kicks-public-page #actDetailBody h2 { font-size:30px; }
+ body.kicks-public-page #fieldContent .kx-venue-cover { height:280px; }
+ body.kicks-public-page .record-tabs button { padding-inline:16px; }
+}

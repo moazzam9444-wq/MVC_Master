@@ -1,0 +1,63 @@
+/* Dashboard navigation owns this viewport at every breakpoint. */
+body.kx-dashboard #site-header { display:none; }
+body.kx-dashboard { --kicks-header:0px; }
+.kx-dashboard .dash-top .theme-toggle { display:inline-flex; align-items:center; gap:6px; padding:8px; color:var(--desk-ink); background:var(--desk-paper); border:1px solid var(--desk-rule); border-radius:8px; }
+body.kx-dashboard[data-dashboard] .dash-layout { display:grid; grid-template-columns:var(--desk-width) minmax(0,1fr); }
+html[data-theme] body.kx-dashboard[data-dashboard] #workspaceSidebar {
+    position:sticky; inset-block-start:0; display:flex; flex-flow:column nowrap; width:auto; height:100dvh; max-height:none;
+    padding:20px 12px 12px; gap:0; overflow:auto; background:var(--desk-rail); color:white;
+}
+.kx-dashboard .workspace-brand-row,.kx-dashboard .workspace-account,.kx-dashboard .workspace-heading { display:flex; align-items:center; gap:8px; }
+body.kx-dashboard[data-dashboard] .dash-brand { display:flex; margin:0; padding:0 8px; gap:10px; }
+body.kx-dashboard[data-dashboard] #roleLabel { display:block; margin:12px 8px 20px; padding:0; font:500 12px/1.4 var(--desk-font); color:#b1c1ca; letter-spacing:0; text-transform:capitalize; }
+.kx-dashboard.kx-secondary #workspaceSidebar #dashNav { display:flex; flex-direction:column; gap:3px; overflow:visible; }
+.kx-dashboard #dashNav .workspace-nav-group { display:block; padding:16px 12px 6px; color:#b1c1ca; font:600 11px/1.4 var(--desk-font); }
+body.kx-dashboard[data-dashboard] #dashNav a { min-height:40px; padding:8px 12px; display:flex; justify-content:flex-start; gap:12px; }
+body.kx-dashboard[data-dashboard] #dashNav a[aria-current] { background:var(--desk-active); border-color:transparent; box-shadow:inset 3px 0 var(--desk-lime); }
+body.kx-dashboard.kx-secondary[data-dashboard] #dashNav a[aria-current] :is(.sidebar-link-label,.sidebar-icon) { color:var(--desk-lime); }
+body.kx-dashboard #dashNav .sidebar-icon { display:grid; place-items:center; }
+body.kx-dashboard #dashNav .sidebar-link-label { display:block; }
+.kx-dashboard .workspace-account { position:relative; margin-block-start:auto; padding-block:20px 4px; color:white; }
+body.kx-dashboard[data-dashboard] .sidebar-profile { flex:1; min-width:0; display:flex; padding:6px; background:none; border:0; }
+.kx-dashboard .sidebar-profile b { display:none; }
+.kx-dashboard .workspace-account summary { list-style:none; cursor:pointer; padding:8px; }
+.kx-dashboard .workspace-account-menu { position:absolute; inset-inline:0; inset-block-end:100%; padding:6px; background:var(--desk-paper); color:var(--desk-ink); border:1px solid var(--desk-rule); border-radius:var(--desk-radius); z-index:2; }
+.kx-dashboard .workspace-account-menu :is(a,button) { display:block; width:100%; background:transparent; border:0; padding:10px; text-align:start; font:600 13px var(--desk-font); color:inherit; }
+body.kx-dashboard[data-dashboard] .dash-top { display:flex; justify-content:flex-start; flex-wrap:nowrap; padding:0 0 16px; gap:12px; margin-bottom:24px; }
+.kx-dashboard .workspace-heading { min-width:0; flex:1; font:500 13px var(--desk-font); color:var(--desk-muted); }
+.kx-dashboard .workspace-heading a { color:inherit; }
+body.kx-dashboard[data-dashboard] .dash-top h1 { font:700 15px/1.35 var(--desk-font); color:var(--desk-ink); }
+body.kx-dashboard[data-dashboard] .rail-toggle,.kx-dashboard .drawer-close { display:grid; place-items:center; padding:0; width:40px; height:40px; background:var(--desk-paper); color:var(--desk-ink); border:1px solid var(--desk-rule); border-radius:8px; }
+.kx-dashboard .drawer-close,.kx-dashboard .drawer-backdrop[hidden] { display:none; }
+.kx-dashboard :focus-visible { outline:3px solid var(--desk-accent); outline-offset:2px; }
+.kx-dashboard #workspaceSidebar :focus-visible { outline-color:var(--desk-lime); }
+@media(min-width:901px) {
+    .kx-dashboard.rail-compact { --desk-width:76px; }
+    .kx-dashboard.rail-compact #workspaceSidebar :is(.dash-brand span,#roleLabel,.sidebar-link-label,.workspace-nav-group,.sidebar-profile>span:nth-child(2)) { display:none; }
+    .kx-dashboard.rail-compact #dashNav { margin-block:24px; }
+    .kx-dashboard.rail-compact #dashNav a { justify-content:center; }
+    .kx-dashboard.rail-compact .workspace-account { flex-direction:column; }
+    .kx-dashboard.rail-compact .workspace-account-menu { position:fixed; inset:auto auto 16px 70px; width:150px; }
+}
+@media(max-width:900px) {
+    body.kx-dashboard[data-dashboard] .dash-layout { grid-template-columns:minmax(0,1fr); }
+    html[data-theme] body.kx-dashboard[data-dashboard] #workspaceSidebar { position:fixed; inset:0 auto 0 0; width:min(280px,85vw); z-index:1002; visibility:hidden; transform:translateX(-100%); transition:transform .2s ease-out; }
+    html[data-theme] body.kx-dashboard.drawer-open #workspaceSidebar { visibility:visible; transform:none; }
+    .kx-dashboard.drawer-open { overflow:hidden; }
+    .kx-dashboard .drawer-close { display:grid; margin-inline-start:auto; }
+    .kx-dashboard .drawer-backdrop { position:fixed; inset:0; background:rgb(7 17 31 / 62%); border:0; z-index:1001; }
+    body.kx-dashboard[data-dashboard] #dashboardMain { padding:16px 16px 48px; }
+}
+@media(max-width:540px) {
+    .kx-dashboard .workspace-heading a,.kx-dashboard .workspace-heading>span,.kx-dashboard .avatar-link>div { display:none; }
+}
+@media(min-width:901px) {
+    html[data-theme] body.kx-dashboard[data-dashboard] #workspaceSidebar { top:0; height:100dvh; }
+    .kx-dashboard.kx-secondary #workspaceSidebar #dashNav { min-height:0; overflow:auto; }
+    .kx-dashboard .workspace-account,.kx-dashboard .workspace-brand-row { flex-shrink:0; }
+}
+.kx-dashboard #dashNav a { position:relative; }
+.kx-dashboard #dashNav a[aria-current]::before {
+    content:""; position:absolute; inset-inline-start:0; inset-block:8px; width:3px; border-radius:3px; background:var(--desk-lime);
+}
+body.kx-dashboard[data-dashboard] #dashNav a[aria-current] { box-shadow:none; }

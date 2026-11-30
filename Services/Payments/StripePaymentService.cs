@@ -20,6 +20,8 @@ public sealed class StripePaymentService(KicksDbContext db, SandboxSettings sett
     public async Task<GatewayPayment?> Find(int actor,Guid id)=>await db.GatewayPayments.AsNoTracking().SingleOrDefaultAsync(p=>p.Id==id&&p.PayerId==actor);
     public async Task<Guid?> ForBooking(int actor,int id)=>await db.GatewayPayments.Where(p=>p.BookingId==id&&p.PayerId==actor).Select(p=>(Guid?)p.Id).SingleOrDefaultAsync();
     public async Task<Guid?> ForTournament(int actor,int id)=>await db.GatewayPayments.Where(p=>p.Registration!=null&&p.Registration.TournamentId==id&&p.PayerId==actor).OrderByDescending(p=>p.CreatedAt).Select(p=>(Guid?)p.Id).FirstOrDefaultAsync();
+    // Minimal payer-scoped assistant projection. Never expose account/card/session data.
+    public Task<List<AssistantPaymentStatus>> AssistantStatuses(int actor)=>db.GatewayPayments.AsNoTracking().Where(p=>p.PayerId==actor).OrderByDescending(p=>p.CreatedAt).ThenBy(p=>p.Id).Take(12).Select(p=>new AssistantPaymentStatus(p.Id,p.Booking!=null?p.Booking.Field.Name:p.Registration!.Tournament.Name,p.AmountJod,p.Status=="Pending"&&p.HoldExpiresAt<=Now?"Expired":p.Status,p.FinancialReview,p.CreatedAt)).ToListAsync();
     public async Task<PaymentHistoryPage> History(int page,bool review)
     {
         var all=db.GatewayPayments.AsNoTracking();var query=review?all.Where(p=>p.FinancialReview):all;

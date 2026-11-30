@@ -1,0 +1,184 @@
+{
+  "type": "object",
+  "properties": {
+    "intent": {
+      "type": "string",
+      "enum": [
+        "greeting",
+        "guide",
+        "search",
+        "nearby",
+        "private",
+        "general",
+        "clarify",
+        "refuse"
+      ]
+    },
+    "filters": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "fields",
+            "games",
+            "tournaments",
+            null,
+            "teams",
+            "challenges"
+          ]
+        },
+        "city": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "search": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "minPrice": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "minPriceExclusive": {
+          "type": "boolean"
+        },
+        "maxPriceExclusive": {
+          "type": "boolean"
+        },
+        "maxPrice": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "format": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "5v5",
+            "6v6",
+            "7v7",
+            null
+          ]
+        },
+        "date": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "after": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "durationMinutes": {
+          "type": "integer",
+          "enum": [
+            60,
+            120
+          ]
+        },
+        "limit": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 100
+        },
+        "exactTime": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "open",
+            "upcoming",
+            "ongoing",
+            "full",
+            "completed",
+            "all",
+            "eligible",
+            null
+          ]
+        },
+        "excludeCity": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "durationMinutes"
+      ],
+      "additionalProperties": false
+    },
+    "topic": {
+      "type": "string",
+      "enum": [
+        "none",
+        "overview",
+        "roles",
+        "signup",
+        "login",
+        "google",
+        "booking",
+        "availability",
+        "cancel-booking",
+        "payment",
+        "refund",
+        "game",
+        "leave-game",
+        "create-game",
+        "teams",
+        "join-team",
+        "leave-team",
+        "challenge",
+        "tournament",
+        "register-tournament",
+        "draw",
+        "owner-fields",
+        "location",
+        "messages",
+        "account",
+        "admin",
+        "privacy",
+        "contact",
+        "navigation"
+      ]
+    },
+    "generalAnswer": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "followUp": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "intent",
+    "topic",
+    "filters"
+  ],
+  "additionalProperties": false
+}

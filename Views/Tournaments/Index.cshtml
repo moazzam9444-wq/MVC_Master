@@ -52,9 +52,10 @@
 <link rel="stylesheet" href="../../css/kicks-system.css?v=1">
 <link rel="stylesheet" href="../../css/kicks-secondary.css?v=phase81-1">
 <script src="../../js/secondary-presentation.js?v=phase81-1" defer></script>
-<link rel="stylesheet" href="../../css/table-pagination.css?v=1"><script src="../../js/table-pagination.js?v=1" defer></script><link rel="stylesheet" href="/css/server-tournaments.css?v=phase6-1"><script src="/js/server-tournaments.js?v=phase6-1" defer></script>@await Html.PartialAsync("_Phase8Head")
-</head>
-  <body class="kx-page kx-secondary">
+<link rel="stylesheet" href="../../css/table-pagination.css?v=1"><script src="../../js/table-pagination.js?v=1" defer></script><link rel="stylesheet" href="/css/server-tournaments.css?v=phase6-1"><script src="/js/server-tournaments.js?v=tickets-4" defer></script>@await Html.PartialAsync("_Phase8Head")
+@await Html.PartialAsync("_PublicPageIdentity")
+<link rel="stylesheet" href="/css/tournaments-intro.css?v=champions-9"></head>
+  <body class="kicks-public-page kx-page kx-secondary">
     <a class="skip-link" href="#mainContent">Skip to content</a>
     <nav class="navbar navbar-expand-xl" aria-label="Main navigation">
       <div class="container">
@@ -83,64 +84,8 @@
         </div>
       </div>
     </nav>
-    <main id="mainContent"><section class="cup-hero">
-        <div class="container cup-hero-layout">
-          <div>
-            <p class="eyebrow">BRING YOUR TEAM. MAKE YOUR MARK.</p>
-            <h1>More than a match.<br /><span>Something to play for.</span></h1>
-            <p>
-              Build your squad, take on new rivals and turn your next match into
-              a story worth telling.
-            </p>
-            <a href="#sqlTournaments" class="cup-primary"
-              >Find your tournament <span aria-hidden="true">↗</span></a
-            >
-            <div class="cup-hero-tags">
-              <span>5v5 / 6v6 / 7v7</span><span>TEAMS ACROSS JORDAN</span>
-            </div>
-          </div>
-          <div class="trophy-art" aria-hidden="true">
-            <div class="trophy-orbit"></div>
-            <i class="bi bi-trophy"></i
-            ><span class="trophy-sticker"
-              >THE NEXT CHAPTER<br />IS YOURS ↗</span
-            >
-            <p>ONE TEAM. ONE GOAL.</p>
-          </div>
-        </div>
-      </section>@await Html.PartialAsync("_Tournaments", "index")</main>
-    <footer class="kicks-footer" aria-label="KICKS footer">
-  <div class="kf-inner">
-    <div class="kf-grid">
-      <div class="kf-intro">
-        <a class="kf-brand" href="../../index.html">KICKS</a>
-        <p>Your place to book football fields, join open games, and compete in tournaments.</p>
-      </div>
-      <div>
-        <h2>Explore</h2>
-        <nav aria-label="Footer explore">
-          <a href="../../index.html">Home</a>
-          <a href="../../Pages/Fields/fields.html">Fields</a>
-          <a href="../../Pages/OpenGames/open-games.html">Open Games</a>
-          <a href="../../Pages/Tournaments/tournaments.html">Tournaments</a><a href="../Teams/teams.html">Teams</a>
-        <a href="../Challenges/challenges.html">Challenge Me</a></nav>
-      </div>
-      <div>
-        <h2>Company</h2>
-        <nav aria-label="Footer company">
-          <a href="../../Pages/Contact/contact.html">Contact Us</a>
-          <a href="../../Pages/About/about.html">About</a>
-          <a href="../../index.html#faq">FAQ</a>
-        </nav>
-      </div>
-      <div class="kf-contact">
-        <h2>Get in Touch</h2>
-        <p class="kf-location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Jordan</p>
-      </div>
-    </div>
-    <div class="kf-bottom"><p>© 2026 KICKS. All rights reserved.</p></div>
-  </div>
-</footer>
+    <main id="mainContent"><section class="tournament-intro" aria-labelledby="tournamentHeroTitle"><div class="tournament-shell"><div class="tournament-copy"><p class="tournament-label">KICKS tournaments</p><h1 id="tournamentHeroTitle">Your team.<br>Your moment.</h1><p class="tournament-description">From the first kick to the final whistle. Bring your squad, take on new rivals and make your next tournament a moment to remember.</p><a href="#sqlTournaments" class="tournament-action">Explore tournaments <span aria-hidden="true">↓</span></a><div class="tournament-notes"><span>Find a competition</span><span>Enter as a team</span><span>Make your mark</span></div></div><div class="tournament-scene"><img src="/assets/images/tournament-champions-v1.webp" alt="Football teammates celebrating together and lifting a tournament trophy under the floodlights" width="1536" height="1024" fetchpriority="high" decoding="async"><div class="tournament-scene-type" aria-hidden="true">ALL TO<br>PLAY FOR.</div><div class="tournament-scene-caption"><span></span>Play together. Celebrate together.</div></div></div></section>@await Html.PartialAsync("_Tournaments", "index")</main>
+    @await Html.PartialAsync("_PublicFooter")
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../../js/site-polish.js?v=phase82-1" defer></script>
 <script src="../../js/jordan-places.js?v=1" defer></script>
@@ -150,3 +95,5 @@
 
 </body>
 </html>
+
+

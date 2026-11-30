@@ -1,0 +1,63 @@
+/* About KICKS: a readable editorial page, scoped away from the public shell. */
+.about-kicks{--about-navy:#07111f;--about-lime:#b6ff48}
+.about-kicks .about-shell{width:min(1248px,calc(100% - 64px));margin-inline:auto}
+.about-kicks :is(h1,h2,h3){font-family:var(--pub-display);font-weight:700;letter-spacing:-.02em;color:var(--pub-ink)}
+.about-kicks p{font:500 16px/1.85 var(--pub-body);color:var(--pub-muted)}
+.about-kicks .about-introduction{padding:72px 0 76px;background:var(--pub-surface)}
+.about-kicks .about-intro-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:80px;align-items:center}
+body.kicks-public-page .about-kicks h1{font-size:clamp(56px,6.5vw,88px);line-height:1.01;max-width:13ch;margin:0 0 30px}
+body.kicks-public-page .about-kicks #aboutDescription{font:600 21px/1.65 var(--pub-body);color:var(--pub-ink);max-width:37ch;margin:0 0 18px}
+.about-intro-support{max-width:44ch;margin-bottom:28px}
+.about-kicks .about-action{display:inline-flex;align-items:center;justify-content:space-between;gap:28px;min-height:52px;padding:14px 22px;border-radius:7px;text-decoration:none;font:700 15px/1.5 var(--pub-body);border:1px solid transparent}
+.about-kicks .about-action-navy{color:#f2f5ef;background:#07111f}
+.about-kicks .about-action-lime{color:#07111f;background:#b6ff48}
+.about-kicks .about-action-outline{color:#f2f5ef;background:transparent;border-color:#bad1dd70}
+.about-community-photo{margin:0;position:relative;overflow:hidden;border-radius:10px;height:470px}
+.about-community-photo img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 55%}
+.about-community-photo::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,#07111fe6)}
+.about-community-photo figcaption{position:absolute;bottom:22px;left:24px;right:24px;z-index:1;color:#f2f5ef;font:650 14px/1.7 var(--pub-body)}
+.about-kicks .about-purpose{padding:84px 0;background:#07111f;color:#f2f5ef}
+.about-purpose-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:96px;align-items:center}
+body.kicks-public-page .about-kicks .about-purpose h2{font-size:clamp(44px,4.7vw,64px);line-height:1.05;margin:0 0 26px;color:#f2f5ef}
+.about-kicks .about-purpose p{color:#c0d5df;max-width:57ch;margin:0 0 16px}
+body.kicks-public-page .about-kicks .about-journey h3{font:650 19px/1.5 var(--pub-body);color:#f2f5ef;margin:0 0 16px;letter-spacing:0}
+.about-journey>a{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 0;border-top:1px solid #b8d1db38;color:#b6ff48;text-decoration:none}
+.about-journey>a:last-child{border-bottom:1px solid #b8d1db38}
+.about-journey strong{display:block;font:700 27px/1.2 var(--pub-display);color:#f2f5ef;margin-bottom:8px}
+.about-journey div>span{font:500 14px/1.6 var(--pub-body);color:#b9d0db}
+.about-journey>a>span{font-size:24px}
+.about-kicks .about-people{padding:84px 0 88px;background:var(--pub-bg)}
+.about-people-heading{display:flex;align-items:end;justify-content:space-between;gap:40px;margin-bottom:40px}
+body.kicks-public-page .about-kicks .about-people-heading h2{font-size:clamp(42px,4.4vw,60px);line-height:1.08;margin:0}
+.about-people-heading p{max-width:34ch;margin:0 0 6px}
+.about-role-list{border-top:1px solid var(--pub-line)}
+.about-role-list article{display:grid;grid-template-columns:210px minmax(0,1fr) 180px;align-items:center;gap:32px;padding:32px 0;border-bottom:1px solid var(--pub-line)}
+.about-role-name{display:flex;align-items:center;gap:14px;font:650 14px/1.6 var(--pub-body);color:var(--pub-ink)}
+.about-kicks .about-role-name svg{width:30px;height:30px;flex:none;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+body.kicks-public-page .about-kicks .about-role-list h3{font-size:30px;line-height:1.2;margin:0 0 10px}
+.about-role-list p{margin:0;max-width:62ch;font-size:15px}
+.about-role-link{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:46px;padding:11px 16px;font:650 13px/1.6 var(--pub-body);border:1px solid var(--pub-line);border-radius:6px;text-decoration:none;color:var(--pub-ink);background:var(--pub-surface)}
+.about-kicks .about-conversation{padding:62px 0;background:#102530;color:#f2f5ef;border-bottom:1px solid #bdcdd82b}
+.about-conversation-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:50px}
+body.kicks-public-page .about-kicks .about-conversation h2{font-size:clamp(40px,4vw,54px);line-height:1.1;color:#f2f5ef;margin:0 0 14px}
+.about-kicks .about-conversation p{color:#c0d5df;margin:0 0 12px}
+.about-conversation-actions>div{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.about-kicks a:focus-visible{outline:3px solid #5689b0;outline-offset:5px}
+.about-kicks ::selection{background:#b6ff48;color:#07111f}
+@keyframes about-enter{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes about-image-enter{from{clip-path:inset(6% 0 6% 0);opacity:0}to{clip-path:inset(0);opacity:1}}
+@media(prefers-reduced-motion:no-preference){.about-intro-copy{animation:about-enter .75s cubic-bezier(.22,1,.36,1) both}.about-community-photo{animation:about-image-enter 1s cubic-bezier(.22,1,.36,1) .1s both}.about-kicks .about-action,.about-kicks .about-role-link{transition:transform .18s,background-color .18s}.about-kicks .about-action:hover,.about-kicks .about-role-link:hover{transform:translateY(-2px)}.about-journey>a:hover strong{color:#b6ff48}}
+@media(max-width:1000px){.about-kicks .about-intro-grid{gap:40px}.about-purpose-grid{gap:48px}.about-community-photo{height:440px}.about-role-list article{grid-template-columns:180px minmax(0,1fr);gap:24px}.about-role-link{grid-column:2;width:max-content;min-width:160px}}
+@media(max-width:700px){.about-kicks .about-shell{width:calc(100% - 40px)}.about-kicks .about-introduction{padding:48px 0}.about-kicks .about-intro-grid,.about-purpose-grid,.about-conversation-grid{grid-template-columns:1fr;gap:34px}body.kicks-public-page .about-kicks h1{font-size:62px}body.kicks-public-page .about-kicks #aboutDescription{font-size:19px}.about-community-photo{height:360px}.about-kicks .about-purpose,.about-kicks .about-people{padding:56px 0}.about-people-heading{display:block;margin-bottom:30px}.about-people-heading p{margin-top:20px}.about-role-list article{grid-template-columns:1fr;gap:18px;padding:28px 0}.about-role-link{grid-column:auto;width:max-content}.about-kicks .about-conversation{padding:48px 0}}
+@media(max-width:380px){body.kicks-public-page .about-kicks h1{font-size:56px}}
+@media(prefers-reduced-motion:reduce){.about-intro-copy,.about-community-photo{animation:none!important}}
+/* About is led by the product's purpose, without a stock-photo hero. */
+.about-kicks .about-introduction-text{padding:72px 0 68px;background:var(--pub-surface)}
+body.kicks-public-page .about-kicks .about-introduction-text h1{font-size:clamp(62px,7.5vw,96px);line-height:1.02;letter-spacing:-.03em;max-width:none;margin:0 0 42px;text-align:center}
+.about-intro-explanation{display:grid;grid-template-columns:1fr 1fr;gap:72px;max-width:1020px;margin:auto;padding-top:34px;border-top:1px solid var(--pub-line)}
+body.kicks-public-page .about-kicks .about-introduction-text #aboutDescription{font:600 24px/1.65 var(--pub-body);color:var(--pub-ink);margin:0;max-width:33ch}
+.about-introduction-text .about-intro-support{font-size:16px;line-height:1.85;max-width:44ch;margin:0 0 24px}
+.about-introduction-text .about-intro-copy{animation:none}
+@media(prefers-reduced-motion:no-preference){.about-introduction-text h1{animation:about-enter .75s cubic-bezier(.22,1,.36,1) both}.about-introduction-text .about-intro-explanation{animation:about-enter .75s cubic-bezier(.22,1,.36,1) .12s both}}
+@media(max-width:700px){.about-kicks .about-introduction-text{padding:48px 0}body.kicks-public-page .about-kicks .about-introduction-text h1{font-size:clamp(48px,11vw,68px);text-align:left;margin-bottom:28px}.about-intro-explanation{grid-template-columns:1fr;gap:20px;padding-top:26px}body.kicks-public-page .about-kicks .about-introduction-text #aboutDescription{font-size:21px}.about-introduction-text .about-intro-support{margin-bottom:24px}}
+@media(prefers-reduced-motion:reduce){.about-introduction-text h1,.about-introduction-text .about-intro-explanation{animation:none!important}}

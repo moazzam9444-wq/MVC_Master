@@ -147,12 +147,15 @@
       getElement("avatarLetters").innerHTML =
         '<img src="' + escapeHtml(u.avatar) + '" alt="">';
     getElement("viewTitle").textContent = labels[view];
+    updateSectionBanner();
     // نبني روابط السايدبار بالتسلسل حتى تبقى سهلة القراءة.
     let navigation = '';
     for (const section of views) {
       let active = '';
       if (view === section) active = 'aria-current="page"';
-      navigation += '<a href="#'+section+'" '+active+'><span class="sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+sidebarIcons[section]+'</svg></span><span class="sidebar-link-label">'+labels[section]+'</span></a>';
+      const group = {overview: 'Workspace', messages: 'Account', users: 'Administration'}[section];
+      if (group) navigation += '<span class="workspace-nav-group">'+group+'</span>';
+      navigation += '<a title="'+labels[section]+'" aria-label="'+labels[section]+'" href="#'+section+'" '+active+'><span class="sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+sidebarIcons[section]+'</svg></span><span class="sidebar-link-label">'+labels[section]+'</span></a>';
     }
     getElement('dashNav').innerHTML = navigation;
     const sidebarProfile = getElement('sidebarProfile');
@@ -161,9 +164,10 @@
       sidebarProfile.innerHTML = photo + '<span><strong>'+escapeHtml(u.name)+'</strong><small>'+escapeHtml(role === 'owner' ? 'Field owner' : role)+' account</small></span><b aria-hidden="true">↗</b>';
     }
     getElement("storageWarning").hidden = store.persistent();
-    if(["teams","challenges"].includes(view)){location.assign("/Pages/"+(view==="teams"?"Teams/teams.html":"Challenges/challenges.html"));return;}
-    if(["tournaments","registrations"].includes(view)){location.assign("/Pages/Tournaments/tournaments.html?mode="+(role==="owner"?"mine":role==="player"&&view==="registrations"?"registered":"browse"));return;}
-    if(["games","memberships"].includes(view)){location.assign("/Pages/OpenGames/open-games.html?mode="+(role==="owner"?"mine":view==="memberships"?"joined":"browse"));return;}
+    if (["games","memberships","tournaments","registrations","teams","challenges"].includes(view)) {
+      renderCompetitionDesk(view);
+      return;
+    }
     if(view === "bookings" && ['player','owner'].includes(role)){KicksBookings.render();return;}
     if(view === "bookings" && role === "admin"){KicksWorkspace.ledger('bookings');return;}
     if (view === "fields" && role === "owner") { KicksServerFields.render(); return; }
@@ -190,6 +194,152 @@
     else renderTable(view);
     decorateDashboardTables();
     if(["profile","settings"].includes(view))window.KicksPanelFocus?.complete();
+  }
+  function updateSectionBanner() {
+    let banner = getElement("sectionMasthead");
+    if (!banner) {
+      banner = document.createElement("header");
+      banner.id = "sectionMasthead";
+      banner.className = "workspace-intro";
+      getElement("dashboardView").before(banner);
+    }
+    banner.hidden = view === "overview";
+    if (banner.hidden) return;
+    const sections = {
+      fields:["Review pitches, locations and availability.", "#bookings"],
+      bookings:["Review reservations, session times and booking status.", role === "player" ? "#memberships" : "#fields"],
+      games:["Browse fixtures, kick-off times and player places.", "#tournaments"],
+      memberships:["Your joined games and match history.", "#bookings"],
+      tournaments:["Follow tournament dates, venues and team entries.", "#games"],
+      registrations:["Follow your team's tournament entries and schedule.", "#teams"],
+      teams:["Review your squad, captain and membership requests.", "#challenges"],
+      challenges:["Track challenges sent and received by your team.", "#teams"],
+      users:["Review access requests and manage account status.", "#feedback"],
+      revenue:["Review sandbox transactions and payments requiring attention.", "#bookings"],
+      feedback:["Read community feedback and ratings.", "#users"],
+      messages:["Read conversations and reply to your contacts.", "#profile"],
+      profile:[role === "owner" ? "View your account information and contact details." : "Manage your account information and preferences.", "#messages"],
+      settings:["Manage the site's public information and contact details.", "#profile"]
+    };
+    const [description,related] = sections[view];
+    banner.innerHTML = '<div><h2>'+labels[view]+'</h2><p>'+description+'</p></div><div class="workspace-actions"><a class="dash-btn" href="'+related+'">'+labels[related.slice(1)]+'</a><a class="dash-btn secondary" href="#overview">Overview</a></div>';
+  }
+
+  // Sidebar destinations keep the role workspace mounted. Full workflows have explicit links.
+  function renderCompetitionDesk(section) {
+    const kind = ({memberships: "games", registrations: "tournaments"})[section] || section;
+    const isTeam = kind === "teams";
+    const isChallenge = kind === "challenges";
+    const directory = {
+      games: "/Pages/OpenGames/open-games.html", tournaments: "/Pages/Tournaments/tournaments.html",
+      teams: "/Pages/Teams/teams.html", challenges: "/Pages/Challenges/challenges.html"
+    }[kind];
+    const modes = isTeam ? [["my","My team"],["requests","My requests"],["discover","All teams"]]
+      : isChallenge ? [["sent","Sent"],["received","Received"]]
+      : [...(role === "owner" ? [["mine","Organised by me"]] : role === "player"
+          ? [[kind === "games" ? "joined" : "registered","My entries"]] : []), ["browse","Browse all"]];
+    const panel = document.createElement("section");
+    panel.className = "dash-panel competition-desk";
+    const action = {games:"Open game directory", tournaments:"Open tournament directory", teams:"Manage teams", challenges:"Manage challenges"}[kind];
+    const listTitle = {games:"Game schedule",tournaments:"Tournament calendar",teams:"Team directory",challenges:"Challenge history"}[kind];
+    panel.innerHTML = '<header class="competition-head"><h2>'+listTitle+'</h2><a class="dash-btn secondary" data-directory>'+action+' ↗</a></header>'
+      + '<form class="competition-tools"><label>Show<select name="mode"></select></label><label>Search<input type="search" name="search" maxlength="100" placeholder="Search '+kind+'"></label><button class="dash-btn">Search</button></form>'
+      + '<p role="status" class="competition-result"></p><div class="competition-rows"></div><nav class="competition-pages" aria-label="Result pages"></nav>';
+    const host = getElement("dashboardView");
+    const restore = window.KicksPanelFocus?.capture(host);
+    host.replaceChildren(panel);
+    const form = panel.querySelector("form"), rows = panel.querySelector(".competition-rows");
+    const status = panel.querySelector('[role="status"]'), pages = panel.querySelector("nav");
+    for (const [value,label] of modes) form.elements.mode.add(new Option(label,value));
+    let version = 0, appliedSearch = "";
+    const date = new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Amman",dateStyle:"medium",timeStyle:"short"});
+    function row(item) {
+      const detail = document.createElement("details");
+      const summary = document.createElement("summary");
+      const title = document.createElement("strong"), meta = document.createElement("span"), badge = document.createElement("span");
+      title.textContent = isChallenge ? item.host+" vs "+item.target : item.title || item.name;
+      meta.textContent = isTeam ? [item.city,item.area,item.format].filter(Boolean).join(" · ") : [item.field,date.format(new Date(item.startsAt))+" Amman"].filter(Boolean).join(" · ");
+      badge.className = "kx-status";
+      badge.textContent = isTeam ? (item.isCaptain ? "Captain" : item.isMember ? "Member" : item.open ? "Recruiting" : "Closed") : item.status;
+      badge.dataset.status = badge.textContent;
+      summary.append(title,meta,badge);
+      const info = document.createElement("p");
+      info.textContent = isTeam ? item.count+" / "+item.capacity+" players · Captain: "+item.captain
+        : isChallenge ? item.durationMinutes+" minutes · "+(item.reserved ? "Reserved" : "No field reservation")
+        : item.count+" / "+item.capacity+(kind === "games" ? " players · "+item.durationMinutes+" minutes" : " teams · "+item.entryFee+" JOD per team");
+      const link = document.createElement("a");
+      link.href = isTeam ? directory+"?team="+item.id : isChallenge ? directory+"?mode="+form.elements.mode.value
+        : kind === "games" ? "/Pages/OpenGames/game-details.html?id="+item.id : "/Pages/Tournaments/tournament-details.html?id="+item.id;
+      link.textContent = isChallenge ? "Manage challenges ↗" : "Open full details ↗";
+      detail.append(summary,info);
+      if (Array.isArray(item.participants) && item.participants.length) {
+        const roster = document.createElement("ul");
+        roster.setAttribute("aria-label","Joined players");
+        for (const player of item.participants) {
+          const entry = document.createElement("li");
+          entry.textContent = [player.name,player.position].filter(Boolean).join(" · ");
+          roster.append(entry);
+        }
+        detail.append(roster);
+      }
+      detail.append(link);
+      return detail;
+    }
+    function pageButton(label, number) {
+      const button = document.createElement("button");
+      button.type = "button"; button.className = "dash-btn secondary"; button.textContent = label;
+      button.onclick = () => load(number); pages.append(button);
+    }
+    async function load(page) {
+      const current = ++version, mode = form.elements.mode.value;
+      panel.querySelector("[data-directory]").href = isTeam ? directory : directory+"?mode="+mode;
+      const params = new URLSearchParams({Page:page,Search:appliedSearch,[isTeam ? "Tab" : "Mode"]:mode});
+      status.textContent = "Loading…"; rows.replaceChildren(); pages.replaceChildren();
+      rows.setAttribute("aria-busy","true");
+      try {
+        const response = await fetch("/api/"+kind+"?"+params,{credentials:"same-origin",cache:"no-store"});
+        if (!response.ok || response.redirected) throw Error();
+        const data = await response.json();
+        if (!panel.isConnected || current !== version) return;
+        rows.replaceChildren(...data.items.map(row));
+        status.textContent = data.total ? data.total+" "+(data.total === 1 ? "result" : "results")+" · Page "+data.page
+          : appliedSearch ? "No results for this search." : "Nothing to show in this view yet.";
+        if (!data.total) {
+          const empty = document.createElement("div");
+          empty.className = "competition-empty";
+          const heading = document.createElement("h3");
+          heading.textContent = appliedSearch ? "Try a different search" : {
+            teams:"Your squad", games:"Game schedule", tournaments:"Tournament calendar", challenges:"Challenge inbox"
+          }[kind];
+          const hint = document.createElement("p");
+          hint.textContent = appliedSearch ? "Clear your search to see the full list." : {
+            teams:"Teams in the selected view will appear here.",
+            games:"Game dates, venues and player availability will appear here.",
+            tournaments:"Tournament entries, start dates and venues will appear here.",
+            challenges:"Select Sent or Received to review your team's challenges."
+          }[kind];
+          empty.append(heading,hint);
+          if (appliedSearch) {
+            const clear = document.createElement("button");
+            clear.type = "button"; clear.className = "dash-btn secondary"; clear.textContent = "Clear search";
+            clear.onclick = () => {form.elements.search.value = ""; appliedSearch = ""; form.elements.search.focus(); load(1);};
+            empty.append(clear);
+          }
+          rows.append(empty);
+        }
+        if (data.page > 1) pageButton("Previous",data.page-1);
+        if (data.page*data.pageSize < data.total) pageButton("Next",data.page+1);
+      } catch {
+        if (!panel.isConnected || current !== version) return;
+        status.textContent = "This list could not be loaded."; pageButton("Retry",page);
+      } finally {
+        if (panel.isConnected && current === version) rows.removeAttribute("aria-busy");
+      }
+    }
+    form.onsubmit = event => {event.preventDefault(); appliedSearch = form.elements.search.value.trim(); load(1);};
+    form.elements.mode.onchange = () => {appliedSearch = form.elements.search.value.trim(); load(1);};
+    load(1);
+    window.KicksPanelFocus?.complete(restore);
   }
   function decorateDashboardTables() {
     getElement("dashboardView").querySelectorAll("table").forEach(table => {
@@ -980,6 +1130,11 @@
     if (!settings && !profileEditing) {
       const avatar = data.avatar || KicksAuth.url("assets/images/avatar.svg");
       const roleName = role === "owner" ? "Field owner" : role;
+      if (role === "owner" && window.KicksOwnerProfile) {
+        getElement("dashboardView").innerHTML = window.KicksOwnerProfile.render(data, avatar, roleName);
+        window.KicksOwnerProfile.bind();
+        return;
+      }
       const details = [
         ["Full name", data.name],
         ["Email address", data.email],
@@ -1118,7 +1273,7 @@
   store.watchActivityClock(() => {
     // Background refresh must not replace a field, dialog opener or focused record.
     if(document.querySelector('dialog[open]') || getElement('dashboardView').contains(document.activeElement))return;
-    if (["overview", "games", "tournaments", "bookings", "memberships", "registrations"].includes(view)) renderDashboard();
+    if (["overview", "bookings"].includes(view)) renderDashboard();
   });
   // Compatibility summaries support existing activity modules without reloading the SQL overview.
   fetch('/api/tournaments/summary',{credentials:'same-origin',cache:'no-store'}).then(async r=>{if(!r.ok||r.redirected)throw Error('Unavailable');window.KicksTournamentSummary=await r.json();}).catch(()=>{});

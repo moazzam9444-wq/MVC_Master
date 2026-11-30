@@ -1,0 +1,124 @@
+/* Public-only adaptation of the current Home Page. No application behavior. */
+html[data-theme] body.kicks-public-page {
+ --pub-bg:#f4f6f8;--pub-surface:#fff;--pub-ink:#12222b;--pub-muted:#55676c;--pub-line:#dce3e7;--pub-soft:#edf3f6;
+ --pub-night:#07111f;--pub-lime:#b6ff48;--pub-body:KicksPremiumBody,Manrope,Arial,sans-serif;--pub-display:KicksPremiumDisplay,'Arial Narrow',sans-serif;
+ --kx-bg:var(--pub-bg);--kx-surface:var(--pub-surface);--kx-raised:var(--pub-soft);--kx-text:var(--pub-ink);--kx-muted:var(--pub-muted);--kx-line:var(--pub-line);
+ --theme-bg:var(--pub-bg);--theme-card:var(--pub-surface);--theme-soft:var(--pub-soft);--theme-text:var(--pub-ink);--theme-muted:var(--pub-muted);--theme-line:var(--pub-line);
+ --bg:var(--pub-bg);--white:var(--pub-surface);--text:var(--pub-ink);--ink:var(--pub-ink);--muted:var(--pub-muted);--line:var(--pub-line);--green:#245e3a;--lime:var(--pub-lime);--navy:var(--pub-night);
+ --font-body:var(--pub-body);--font-primary:var(--pub-body);--font-heading:var(--pub-display);--heading:var(--pub-display);--body:var(--pub-body);--kx-display:var(--pub-display);--kx-body:var(--pub-body);
+ margin:0;background:var(--pub-bg);color:var(--pub-ink);font:500 16px/1.75 var(--pub-body);-webkit-font-smoothing:antialiased;
+}
+html[data-theme=dark] body.kicks-public-page { --pub-bg:#0a131e;--pub-surface:#101d29;--pub-ink:#f2f5ef;--pub-muted:#bed0da;--pub-line:#365060;--pub-soft:#192a37;--green:#b6ff48; }
+body.kicks-public-page main { min-width:0; }
+body.kicks-public-page :is(main,dialog) :is(h1,h2,h3,h4) { font-family:var(--pub-display);font-weight:700;letter-spacing:-.02em;text-transform:none;overflow-wrap:break-word; }
+body.kicks-public-page main h1 { font-size:clamp(52px,6.5vw,96px);line-height:.98; }
+body.kicks-public-page main h2 { font-size:clamp(38px,4vw,58px);line-height:1.05; }
+body.kicks-public-page :is(main,dialog) h3 { font-size:30px;line-height:1.15; }
+body.kicks-public-page main p { font-family:var(--pub-body);line-height:1.75; }
+body.kicks-public-page :is(main,dialog) :is(button,input,select,textarea,label) { font-family:var(--pub-body); }
+body.kicks-public-page main :is(.shell,.container,.kx-wrap) { width:min(1248px,calc(100% - 64px));max-width:1248px;padding-inline:0;margin-inline:auto; }
+body.kicks-public-page :is(.directory,.games-section,.cups-section,.about-story,.about-audience,.contact-content) { padding-block:80px; }
+body.kicks-public-page :is(.section-heading,.act-heading,.tu-heading) { gap:24px;margin-bottom:32px; }
+body.kicks-public-page main :is(.section-copy,.section-heading>p,.hero-description,.about-story p,.contact-heading>p,.contact-details-heading>p,.form-intro) { font-size:17px;line-height:1.8;color:var(--pub-muted);max-width:65ch; }
+body.kicks-public-page main :is(.kx-finder-hero,.games-hero,.cup-hero,.community-hero .hero) { background:linear-gradient(125deg,#102633,#07111f 85%);border-radius:0;color:#f2f5ef;box-shadow:none; }
+body.kicks-public-page main :is(.kx-finder-hero,.games-hero,.cup-hero,.community-hero .hero) :is(h1,h1 span,h1 em) { color:#f2f5ef;font-style:normal; }
+body.kicks-public-page main :is(.kx-finder-hero,.games-hero,.cup-hero,.community-hero .hero) :is(.hero-description,p,.text-link) { color:#c0d1db; }
+body.kicks-public-page .community-hero .hero { margin-top:0;min-height:440px; }
+body.kicks-public-page .community-hero { border-radius:0; }
+body.kicks-public-page .community-hero .hero-copy { padding:64px 40px 64px 0; }
+body.kicks-public-page main .hero-photo { border-radius:0;clip-path:none; }
+body.kicks-public-page main .photo-caption b { color:#b6ff48; }
+body.kicks-public-page main .team-card .profile-link { display:inline-flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:10px 14px;border-radius:6px;background:#07111f;color:#f2f5ef;font:650 14px/1.5 var(--pub-body); }
+html[data-theme=dark] body.kicks-public-page main .team-card .profile-link { background:#b6ff48;color:#07111f; }
+body.kicks-public-page main :is(.hero-description,.games-description,.cup-hero-description) { font-size:18px; }
+body.kicks-public-page main :is(.button,.kx-btn,.act-btn,.tu-btn,.about-button,.submit-auth,.contact-cta a) {
+ display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:12px 20px;border:1px solid transparent;border-radius:6px;
+ background:#07111f;color:#f2f5ef;font:650 15px/1.5 var(--pub-body);letter-spacing:0;text-transform:none;text-decoration:none;box-shadow:none;
+}
+body.kicks-public-page main :is(.button.primary,.kx-btn--primary,.submit-auth,.about-button,.act-btn:not(.secondary),.tu-btn:not(.secondary)) { background:#07111f;border-color:#07111f;color:#f2f5ef; }
+html[data-theme=dark] body.kicks-public-page main :is(.button.primary,.kx-btn--primary,.submit-auth,.about-button,.act-btn:not(.secondary),.tu-btn:not(.secondary)) { background:#b6ff48;border-color:#b6ff48;color:#07111f; }
+body.kicks-public-page main :is(.hero-actions,.games-hero,.cup-hero,.kx-finder-hero) :is(.primary,.kx-btn--primary,.button:not(.secondary)) { background:#b6ff48;color:#07111f;border-color:#b6ff48; }
+body.kicks-public-page main :is(.button.secondary,.kx-btn--secondary,.act-btn.secondary,.tu-btn.secondary) { background:var(--pub-surface);color:var(--pub-ink);border-color:var(--pub-line); }
+body.kicks-public-page :is(main,dialog) :is(.icon-button,.act-close,.tu-close,.kx-dialog-close) { min-width:44px;min-height:44px;border-radius:6px; }
+body.kicks-public-page :is(main,dialog) :is(input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]),select,textarea) { min-height:48px;max-width:100%;border:1px solid var(--pub-line);border-radius:6px;padding:11px 13px;background:var(--pub-surface);color:var(--pub-ink);font-size:16px;line-height:1.5;box-shadow:none; }
+body.kicks-public-page :is(main,dialog) textarea { min-height:120px; }
+body.kicks-public-page :is(main,dialog) label { font-size:14px;font-weight:650;line-height:1.5; }
+body.kicks-public-page :is(main,dialog) input::placeholder,body.kicks-public-page textarea::placeholder { color:var(--pub-muted);opacity:1; }
+body.kicks-public-page :is(main,dialog) :is(.tag,.match-meta,.team-meta,.team-schedule,.cup-card-meta,.catalog-location,.game-meta,small) { font:500 13px/1.6 var(--pub-body); }
+body.kicks-public-page main :is(.catalog-card,.team-card,.match-card,.cup-card,.act-card,.tu-card,.kx-panel,.about-values article,.founder-card,.contact-method) { background:var(--pub-surface);color:var(--pub-ink);border:1px solid var(--pub-line);border-radius:14px;box-shadow:none;overflow:hidden; }
+body.kicks-public-page main :is(.catalog-body,.team-card-body,.match-body,.cup-card-body,.founder-copy) { padding:24px; }
+body.kicks-public-page main :is(.catalog-card,.team-card,.match-card,.cup-card,.act-card,.tu-card,.contact-method,.about-values article) :is(h2,h3,strong) { color:var(--pub-ink); }
+body.kicks-public-page main :is(.catalog-card,.team-card,.match-card,.cup-card,.act-card,.tu-card,.contact-method,.about-values article,.founder-card) p { color:var(--pub-muted);font-size:15px;line-height:1.8; }
+body.kicks-public-page main :is(.team-card .team-name,.catalog-card h3,.cup-card h3,.match-card h3,.act-card h3) { font-size:30px;line-height:1.15; }
+body.kicks-public-page main :is(.team-card .tag,.match-badge,.cup-level) { background:var(--pub-soft);color:var(--pub-ink);border-color:var(--pub-line);border-radius:5px; }
+body.kicks-public-page main :is(.filters,.game-filters,.cup-filters,.act-tools,.tu-tools) { padding:24px;background:var(--pub-surface);border:1px solid var(--pub-line);border-radius:12px;gap:16px;box-shadow:none; }
+body.kicks-public-page main :is(.team-grid,.games-grid,.cups-grid,.catalog-grid,.act-grid) { gap:24px; }
+body.kicks-public-page main :is(.empty,.empty-state,.kx-empty) { background:var(--pub-surface);border:1px solid var(--pub-line);border-radius:14px;padding:40px;color:var(--pub-muted); }
+body.kicks-public-page main :is(.directory-tabs,.detail-tabs) button { font:650 15px/1.5 var(--pub-body);min-height:48px; }
+body.kicks-public-page main :is(.directory-tabs,.detail-tabs) [aria-selected=true] { color:var(--pub-ink);border-bottom-color:var(--green); }
+body.kicks-public-page .about-hero { padding-block:96px;background:linear-gradient(135deg,var(--pub-surface),var(--pub-soft));color:var(--pub-ink); }
+body.kicks-public-page .about-hero h1 { color:var(--pub-ink);font-size:clamp(52px,5vw,72px); }
+body.kicks-public-page .about-hero p:not(.eyebrow) { color:var(--pub-muted);font-size:18px; }
+body.kicks-public-page #mainContent :is(.about-hero,.contact-intro) { border-radius:0; }
+body.kicks-public-page #mainContent #aboutDescription,body.kicks-public-page #mainContent .contact-heading>p { color:var(--pub-muted);font-size:18px;line-height:1.8; }
+body.kicks-public-page #mainContent #contactTitle em { color:var(--pub-ink);font-style:normal; }
+body.kicks-public-page #mainContent :is(.about-story,.contact-content) h2 { color:var(--pub-ink); }
+body.kicks-public-page #mainContent .contact-heading { grid-template-columns:1.35fr 1fr; }
+body.kicks-public-page #mainContent .contact-layout { grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px; }
+body.kicks-public-page #mainContent .contact-details { min-width:0; }
+body.kicks-public-page #mainContent .contact-method strong { color:var(--pub-ink); }
+body.kicks-public-page #mainContent .contact-eyebrow { color:var(--pub-muted); }
+body.kicks-public-page #mainContent .contact-method-icon { color:var(--green);background:var(--pub-soft); }
+body.kicks-public-page #mainContent .founder-copy a { color:var(--pub-ink); }
+body.kicks-public-page .about-playbook { background:#07111f;color:#f2f5ef;border-color:#365060;border-radius:14px; }
+body.kicks-public-page .about-playbook :is(strong,small,.playbook-heading) { color:#c0d1db; }
+body.kicks-public-page .about-playbook .playbook-step>span { color:#b6ff48; }
+body.kicks-public-page .about-values article { padding:28px; }
+body.kicks-public-page .contact-intro { padding-block:80px 40px;background:linear-gradient(135deg,var(--pub-surface),var(--pub-bg)); }
+body.kicks-public-page .contact-heading :is(h1,em),body.kicks-public-page .contact-details-heading h2 { color:var(--pub-ink);font-style:normal; }
+body.kicks-public-page .contact-method-icon { background:var(--pub-soft);color:var(--green); }
+body.kicks-public-page .contact-method :is(small,strong,span) { color:var(--pub-ink); }
+body.kicks-public-page .contact-method strong { font-size:17px;overflow-wrap:anywhere; }
+body.kicks-public-page .contact-method small { color:var(--pub-muted); }
+body.kicks-public-page .founder-copy :is(h2,a) { color:var(--pub-ink); }
+body.kicks-public-page .contact-cta { background:#07111f;color:#f2f5ef;border-radius:0; }
+body.kicks-public-page .contact-cta :is(h2,p) { color:#f2f5ef; }
+body.kicks-public-page .contact-cta a { background:#b6ff48;color:#07111f; }
+body.kicks-public-page.auth-page .auth-shell { width:min(1248px,calc(100% - 64px));margin:48px auto; }
+body.kicks-public-page.auth-page.login-page .auth-shell { width:min(1248px,calc(100% - 64px));margin:48px auto; }
+body.kicks-public-page #authForm .submit-auth { font:650 15px/1.5 var(--pub-body);min-height:52px;border-radius:6px; }
+body.kicks-public-page.auth-page .premium-auth-story { background:#07111f;border-radius:14px 0 0 14px; }
+body.kicks-public-page.auth-page .premium-auth-story h2 { font-size:clamp(48px,5vw,72px);color:#f2f5ef; }
+body.kicks-public-page.auth-page .premium-auth-panel { background:var(--pub-surface);color:var(--pub-ink);border:1px solid var(--pub-line);border-radius:0 14px 14px 0;box-shadow:none; }
+body.kicks-public-page.auth-page .premium-auth-panel h1 { color:var(--pub-ink);font-size:48px; }
+body.kicks-public-page.auth-page :is(.switch-copy,.form-intro) { color:var(--pub-muted);font-size:15px; }
+body.kicks-public-page.auth-page .role-option { background:var(--pub-surface);color:var(--pub-ink);border-color:var(--pub-line);border-radius:6px; }
+body.kicks-public-page dialog { background:var(--pub-surface);color:var(--pub-ink);border:1px solid var(--pub-line);border-radius:16px;max-width:calc(100vw - 32px);max-height:90dvh; }
+body.kicks-public-page :is(main,dialog) :focus-visible { outline:3px solid var(--green);outline-offset:3px; }
+body.kicks-public-page :is(main,dialog) :is(button,a)[aria-disabled=true],body.kicks-public-page :is(main,dialog) button:disabled { opacity:.55;cursor:not-allowed; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+ body.kicks-public-page main :is(.button,.kx-btn,.act-btn,.tu-btn,.about-button,.submit-auth) { transition:transform .2s ease,background .2s ease,border-color .2s ease; }
+ body.kicks-public-page main :is(.button,.kx-btn,.act-btn,.tu-btn,.about-button,.submit-auth):not(:disabled):hover { transform:translateY(-2px); }
+}
+@media(max-width:1000px) {
+ body.kicks-public-page .community-hero .hero-copy { padding:48px 24px 48px 0; }
+ body.kicks-public-page main .team-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:767px) {
+ body.kicks-public-page #mainContent :is(.contact-heading,.contact-layout) { grid-template-columns:1fr;gap:28px; }
+ body.kicks-public-page.auth-page.login-page .auth-shell { width:calc(100% - 40px);margin:28px auto; }
+ body.kicks-public-page main :is(.shell,.container,.kx-wrap),body.kicks-public-page.auth-page .auth-shell { width:calc(100% - 40px); }
+ body.kicks-public-page main h1 { font-size:clamp(44px,10vw,64px); }
+ body.kicks-public-page main h2 { font-size:38px; }
+ body.kicks-public-page main h3 { font-size:28px; }
+ body.kicks-public-page :is(.directory,.games-section,.cups-section,.about-story,.about-audience,.contact-content) { padding-block:48px; }
+ body.kicks-public-page .community-hero .hero-copy { padding:40px 24px; }
+ body.kicks-public-page .community-hero .hero { width:100%; }
+ body.kicks-public-page main .team-grid { grid-template-columns:1fr; }
+ body.kicks-public-page .about-hero { padding-block:56px; }
+ body.kicks-public-page .about-hero h1 { font-size:48px; }
+ body.kicks-public-page .contact-intro { padding-block:48px 32px; }
+ body.kicks-public-page main :is(.filters,.game-filters,.cup-filters,.act-tools,.tu-tools) { padding:18px; }
+ body.kicks-public-page.auth-page .auth-shell { margin-block:28px; }
+ body.kicks-public-page.auth-page .premium-auth-panel,body.kicks-public-page.auth-page .premium-auth-story { border-radius:14px; }
+}

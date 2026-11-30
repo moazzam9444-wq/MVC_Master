@@ -20,6 +20,11 @@ using Microsoft.AspNetCore.Mvc.Filters;
 using System.Security.Cryptography;
 
 TestDatabase.RequireIsolated();
+if(args.Contains("--assistant-recommendation")){await AssistantRecommendationTests.Run();return;}
+if(args.Contains("--assistant-guidance")){await AssistantGuidanceTests.Run();return;}
+if(args.Contains("--assistant-live-fixture")){await AssistantLiveFixture.Run(args[^2],args[^1]);return;}
+if(args.Contains("--assistant-website")){await AssistantWebsiteTests.Run();return;}
+if(args.Contains("--full-site-demo")){await FullSiteDemo.Run();return;}
 if(args.Contains("--verify-test-isolation")){Console.WriteLine("PASS: explicit restored test database identity verified.");return;}
 if(args.Contains("--phase8-inventory"))
 {
@@ -39,7 +44,16 @@ if(args.Contains("--stripe"))
     catch(Exception error){Console.Error.WriteLine(error is Stripe.StripeException?"FAIL: Official Stripe TEST API check failed; sensitive diagnostics suppressed.":Regex.Replace(error.Message,@"(?:sk|pk)_(?:test|live)_[A-Za-z0-9_]+|whsec_[A-Za-z0-9_]+","[REDACTED]"));Environment.ExitCode=1;}
     return;
 }
-if(args.Contains("--phase8"))await Phase8Tests.Run();
+if(args.Contains("--owner-profile")){await OwnerProfileTests.Run();return;}
+if(args.Contains("--assistant-reliability")){await AssistantReliabilityTests.Run();return;}
+if(args.Contains("--assistant-sql-only")){await AssistantTests.Run(false);return;}
+if(args.Contains("--assistant-local")){AssistantLocalEvaluation.Run();return;}
+if(args.Contains("--assistant-safety")){await AssistantSafetyTests.Run();return;}
+if(args.Contains("--assistant-probe8")){await AssistantModelProbe.Run();return;}
+if(args.Contains("--assistant-eval")){await AssistantEvaluation.Run(args[^3],args[^2],int.Parse(args[^1]));return;}
+if(args.Contains("--assistant"))await AssistantTests.Run();
+else if(args.Contains("--community-visibility"))await CommunityVisibilityTests.Run();
+else if(args.Contains("--phase8"))await Phase8Tests.Run();
 else if(args.Contains("--tournaments"))await TournamentTests.Run();
 else if(args.Contains("--tournament-browser-setup"))await TournamentTests.Fixture(args[^1],"setup");
 else if(args.Contains("--tournament-browser-cleanup"))await TournamentTests.Fixture(args[^1],"cleanup");
@@ -108,8 +122,7 @@ static class AuthTests
             // Public routes render; each of the three protected dashboards challenges anonymous visitors.
             foreach (var route in new[]{"/index.html","/Pages/About/about.html","/Pages/Contact/contact.html","/Pages/Fields/fields.html","/Pages/Fields/field-details.html","/Pages/OpenGames/open-games.html","/Pages/OpenGames/game-details.html","/Pages/Teams/teams.html","/Pages/Challenges/challenges.html","/Pages/Tournaments/tournaments.html","/Pages/Tournaments/tournament-details.html","/Pages/Meetings/meeting.html",Login,Register,"/Pages/Demo/catalogue.html","/Pages/Demo/demo.html","/docs/database/database.html"})
             { using var response = await visitor.GetAsync(route);
-              if(route=="/Pages/Teams/teams.html")Check(response.StatusCode==HttpStatusCode.Redirect&&response.Headers.Location!.ToString().Contains("login.html"),"Phase 4 Teams page requires an authenticated player");
-              else Check(response.StatusCode == HttpStatusCode.OK, "MVC renders " + route); }
+              Check(response.StatusCode == HttpStatusCode.OK, "MVC renders " + route); }
             foreach(var role in new[]{"player","owner","admin"})
             { using var response=await visitor.GetAsync($"/Pages/Dashboard/{role}.html"); Check(response.StatusCode==HttpStatusCode.Redirect && response.Headers.Location!.ToString().Contains("login.html"),"anonymous dashboard challenge: "+role); }
             using(var missingToken = await visitor.PostAsync(Register,new FormUrlEncodedContent(Registration(marker+"-csrf@example.test"))))
@@ -286,4 +299,7 @@ sealed class TestReviewerHandler(IOptionsMonitor<AuthenticationSchemeOptions> op
     protected override Task<AuthenticateResult> HandleAuthenticateAsync() => Task.FromResult(AuthenticateResult.Success(new AuthenticationTicket(
         new ClaimsPrincipal(new ClaimsIdentity(new[]{new Claim(ClaimTypes.NameIdentifier,factory.ReviewerId.ToString()),new Claim(ClaimTypes.Name,"Isolated test reviewer"),new Claim(ClaimTypes.Role,"admin")},Scheme.Name)),Scheme.Name)));
 }
+
+
+
 
