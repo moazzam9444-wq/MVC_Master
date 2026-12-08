@@ -1,6 +1,6 @@
 @model IReadOnlyList<WorkspaceRow>
-<section class="dash-panel">
-    <div class="panel-heading"><h2>Recent bookings</h2><a href="#bookings">View all</a></div>
+<section class="dash-panel recent-bookings">
+    <div class="panel-heading"><h2>Recent bookings</h2><a class="dash-btn secondary" href="#bookings">View all</a></div>
     @if (Model.Count == 0)
     {
         @await Html.PartialAsync("_DashboardEmpty")
@@ -20,10 +20,7 @@
                             <td data-label="Session · Amman">@row.Date.ToOffset(TimeSpan.FromHours(3)).ToString("dd MMM yyyy · HH:mm")</td>
                             <td data-label="Status">@await Html.PartialAsync("_DashboardStatus", row.Status)</td>
                             <td data-label="Actions">
-                                <details class="booking-row-menu">
-                                    <summary aria-label="Actions for @row.Title" title="Reservation actions">•••</summary>
-                                    <a href="@row.Url">View bookings</a>
-                                </details>
+                                <a class="dash-btn secondary booking-direct-link" href="@row.Url">View bookings</a>
                             </td>
                         </tr>
                     }

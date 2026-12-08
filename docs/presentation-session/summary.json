@@ -1,0 +1,53 @@
+{
+  "Database": "Kicks_BookingTest_20261205_d50f2026",
+  "PreparedAt": "2026-12-05T17:50:05.3069615+00:00",
+  "AmmanDate": "2026-12-05",
+  "Players": 140,
+  "ActiveOwners": 15,
+  "Administrators": 1,
+  "Accounts": 161,
+  "PendingAccounts": 3,
+  "InactiveAccounts": 1,
+  "RejectedAccounts": 1,
+  "Fields": 36,
+  "PublicFields": 35,
+  "Teams": 22,
+  "RosterMembers": 117,
+  "IndependentPlayers": 23,
+  "OpenGames": 36,
+  "JoinableGames": 31,
+  "GameParticipants": 176,
+  "Challenges": 26,
+  "OpenChallengePostings": 16,
+  "Tournaments": 12,
+  "Registrations": 36,
+  "Fixtures": 17,
+  "Bookings": 82,
+  "BookingStatuses": [
+    {
+      "Status": "Cancelled",
+      "Count": 18
+    },
+    {
+      "Status": "Completed",
+      "Count": 34
+    },
+    {
+      "Status": "Confirmed",
+      "Count": 28
+    },
+    {
+      "Status": "Pending",
+      "Count": 2
+    }
+  ],
+  "LegacyDemoPayments": 56,
+  "CliqSimulationRecords": 40,
+  "StripeVerifiedPayments": 0,
+  "Messages": 62,
+  "Feedback": 48,
+  "TeamRequests": 98,
+  "PublicFieldsAvailableToday": 35,
+  "ReadOnlyChecks": 30,
+  "WebsiteWorkflowTestsRun": 0
+}

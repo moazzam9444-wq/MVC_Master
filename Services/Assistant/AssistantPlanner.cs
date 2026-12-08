@@ -20,7 +20,7 @@ public sealed class AssistantPlan
 public sealed class AssistantPlanner(HttpClient http,IConfiguration config,AssistantKnowledgeService knowledge,IWebHostEnvironment environment,ILogger<AssistantPlanner> logger)
 {
     static readonly JsonSerializerOptions Json=new(){PropertyNameCaseInsensitive=true,Encoder=System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping};
-    public const string DefaultModel="qwen3:4b";
+    public const string DefaultModel="qwen3:8b";
     static readonly string[] Intents=["greeting","guide","search","nearby","private","general","clarify","refuse"];
     static readonly SemaphoreSlim Gate=new(1,1);
     public static string Redact(string text)
@@ -82,6 +82,7 @@ public sealed class AssistantPlanner(HttpClient http,IConfiguration config,Assis
     {
         var q=AssistantKnowledgeService.Normalize(input.Message).Trim();
         bool reference=Regex.IsMatch(q,@"هناك|هنالك|فيها|والتسجيل|لسه مفتوح|ارخص|cheapest|registration still|فيهم|منهم|نفس|اللي قبل|بدل|طيب|كمان|ارخص واحد|cheapest one|of (?:those|them)|same|instead|actually|make (?:it|that)|^(?:under|below|over|above|اقل|اكثر|بدون|no budget|remove|sort|رتب)");
+        reference|=Regex.IsMatch(q,@"^(?:keep|retain|use|خلي|ثبت)\b.*(?:conditions|filters|those|them|الشروط|الفلاتر|نفس)");
         reference|=input.Context.Kind!=null&&Regex.IsMatch(q,@"^(?:بكرا|اليوم|غدا|tomorrow|today|[5-7]\s*v\s*[5-7])\b");
         return reference?input.Context:new();
     }

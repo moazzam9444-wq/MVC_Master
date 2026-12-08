@@ -20,6 +20,12 @@ using Microsoft.AspNetCore.Mvc.Filters;
 using System.Security.Cryptography;
 
 TestDatabase.RequireIsolated();
+if(args.Contains("--payment-selection-core")){await PaymentSelectionTests.Run();return;}
+if(args.Contains("--payment-selection")){await PaymentSelectionTests.Run();await OpenChallengeTests.Run();await OpenGamePaymentTests.Run();return;}
+if(args.Contains("--community-regression")){await OpenChallengeTests.Run();await OpenGamePaymentTests.Run();return;}
+if(args.Contains("--open-game-payments")){await OpenGamePaymentTests.Run();return;}
+if(args.Contains("--assistant-architecture-policy")){await AssistantArchitectureTests.Run();return;}
+if(args.Contains("--assistant-routing-final")){await AssistantRoutingFinalTests.Run();return;}
 if(args.Contains("--assistant-recommendation")){await AssistantRecommendationTests.Run();return;}
 if(args.Contains("--assistant-guidance")){await AssistantGuidanceTests.Run();return;}
 if(args.Contains("--assistant-live-fixture")){await AssistantLiveFixture.Run(args[^2],args[^1]);return;}

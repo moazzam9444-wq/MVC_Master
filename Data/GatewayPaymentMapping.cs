@@ -7,11 +7,24 @@ internal static class GatewayPaymentMapping
 {
     public static void Configure(ModelBuilder model)
     {
+        model.Entity<CliqDemoPayment>(e =>
+        {
+            e.ToTable("cliq_demo_payments", "dbo", t => {
+                t.HasCheckConstraint("CK_cliq_demo_status", "[Status] IN (N'Pending',N'Failed',N'SimulatedPaid',N'Cancelled',N'Expired')");
+                t.HasCheckConstraint("CK_cliq_demo_simulated", "[IsSimulated] = 1");
+                t.HasCheckConstraint("CK_cliq_demo_attempts", "[Attempts] >= 0");
+            });
+            e.HasKey(p => p.PaymentId);
+            e.Property(p => p.MessageId).HasMaxLength(80);
+            e.HasIndex(p => p.MessageId).IsUnique();
+            e.Property(p => p.Status).HasMaxLength(16);
+            e.HasOne(p => p.Payment).WithOne().HasForeignKey<CliqDemoPayment>(p => p.PaymentId).OnDelete(DeleteBehavior.NoAction);
+        });
         model.Entity<GatewayPayment>(e =>
         {
             e.ToTable("gateway_payments", "dbo", t =>
             {
-                t.HasCheckConstraint("CK_gateway_target", "CASE WHEN [BookingId] IS NULL THEN 0 ELSE 1 END + CASE WHEN [RegistrationId] IS NULL THEN 0 ELSE 1 END = 1");
+                t.HasCheckConstraint("CK_gateway_target", "CASE WHEN [BookingId] IS NULL THEN 0 ELSE 1 END + CASE WHEN [RegistrationId] IS NULL THEN 0 ELSE 1 END + CASE WHEN [GameParticipantId] IS NULL THEN 0 ELSE 1 END = 1");
                 t.HasCheckConstraint("CK_gateway_amount", "[AmountJod]>0 AND [UsdPerJod]>0 AND [AmountUsdCents] BETWEEN 50 AND 99999999 AND [Currency]='usd'");
                 t.HasCheckConstraint("CK_gateway_status", "[Status] IN ('Pending','Paid','Expired','Cancelled')");
             });
@@ -23,6 +36,8 @@ internal static class GatewayPaymentMapping
             e.HasOne<User>().WithMany().HasForeignKey(p => p.PayerId).OnDelete(DeleteBehavior.NoAction);
             e.HasOne(p => p.Booking).WithMany().HasForeignKey(p => p.BookingId).OnDelete(DeleteBehavior.NoAction);
             e.HasOne(p => p.Registration).WithMany().HasForeignKey(p => p.RegistrationId).OnDelete(DeleteBehavior.NoAction);
+            e.HasOne(p => p.GameParticipant).WithMany().HasForeignKey(p => p.GameParticipantId).OnDelete(DeleteBehavior.NoAction);
+            e.HasIndex(p => p.GameParticipantId).IsUnique().HasFilter("[GameParticipantId] IS NOT NULL AND [Status] = 'Pending'");
             e.HasIndex(p => p.BookingId).IsUnique().HasFilter("[BookingId] IS NOT NULL");
             e.HasIndex(p => p.RegistrationId).IsUnique().HasFilter("[RegistrationId] IS NOT NULL AND [Status] = 'Pending'");
             e.HasIndex(p => new {p.Status,p.HoldExpiresAt});

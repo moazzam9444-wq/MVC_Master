@@ -124,3 +124,14 @@ body.kicks-public-page #fieldContent.venue-booking-view .kx-ground-facts dd { ma
 html[data-theme=dark] body.kicks-public-page #fieldContent.venue-booking-view .kx-ground-facts dt { color:#9bcdf0; }
 @media(max-width:850px){body.kicks-public-page #fieldContent.venue-booking-view .venue-information .kx-venue-cover { height:280px; } body.kicks-public-page #fieldContent.venue-booking-view .kx-venue-story { padding:20px; }}
 @media(max-width:500px){body.kicks-public-page #fieldContent.venue-booking-view .venue-information .kx-venue-cover { height:230px; } body.kicks-public-page #fieldContent.venue-booking-view .record-tabs { gap:3px; } body.kicks-public-page #fieldContent.venue-booking-view .record-tabs button { padding-inline:9px; } body.kicks-public-page #fieldContent.venue-booking-view .kx-ground-facts { grid-template-columns:1fr; }}
+
+/* Pitch location action: independent of the assistant presentation. */
+.ka-field-map > button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;max-width:100%;margin-block:4px 0;padding:11px 18px;border:1px solid var(--premium-night,#07111f);border-radius:8px;background:var(--premium-night,#07111f);color:#f5f7fa;font:650 14px/1.5 var(--premium-body,Arial,sans-serif);text-align:center;cursor:pointer;transition:background-color .18s ease,border-color .18s ease}
+.ka-field-map > button::before{content:"";flex:0 0 20px;width:20px;height:20px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15'/%3E%3C/svg%3E") center/contain no-repeat}
+.ka-field-map > button:hover:not(:disabled){background:#142438;border-color:#64748b}
+.ka-field-map > button:focus-visible{outline:3px solid var(--premium-lime,#b6ff48);outline-offset:3px}
+.ka-field-map > button:disabled{opacity:.65;cursor:wait}
+html[data-theme=dark] .ka-field-map > button{background:#142438;border-color:#64748b;color:#f5f7fa}
+html[data-theme=dark] .ka-field-map > button:hover:not(:disabled){border-color:#b6ff48}
+@media(max-width:560px){.ka-field-map > button{width:100%;padding-inline:12px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.ka-field-map > button{transition:none}}

@@ -1,85 +1,54 @@
-<!DOCTYPE html>
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+@await Html.PartialAsync("_PublicShellAssets")
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Meet KICKS: a football community project for players, pitch owners and organisers.">
 <title>About | KICKS</title>
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@@400;500;600;700;800&family=Oswald:wght@@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../css/style.css">
-<link rel="stylesheet" href="../../css/fields.css">
-<link rel="stylesheet" href="../../css/creative.css?v=cleanup-1">
-<link rel="stylesheet" href="../../css/about.css?v=about-redesign-1">
-
-<script src="../../js/navigation.js?v=community-nav-1" defer></script>
-<script src="../../js/dialogs.js?v=1" defer></script>
-
-
-<script src="../../js/data-store.js?v=coordinated-writes-1" defer></script>
-@await Html.PartialAsync("_AuthState")
-<script src="../../js/account.js?identity-1" defer></script>
-<script src="../../js/about.js?v=about-redesign-1" defer>
-</script>
-<link rel="stylesheet" href="../../css/account.css?v=accounts-7">
-
-
-<script src="../../js/theme.js?v=premium-1"></script>
-<link rel="stylesheet" href="../../css/footer.css?v=shared-1">
-<link rel="stylesheet" href="../../css/dialogs.css?v=1">
-
-<link rel="stylesheet" href="../../css/premium-shell.css?v=phase82-1">
-
-<script src="../../assets/opendesign-football/js/vendor/gsap.min.js" defer></script>
-<script src="../../js/visual-motion.js?v=1" defer></script>
-<link rel="stylesheet" href="../../css/kicks-system.css?v=1">
-<link rel="stylesheet" href="../../css/kicks-secondary.css?v=phase81-1">
-<script src="../../js/secondary-presentation.js?v=phase81-1" defer></script>
-<link rel="stylesheet" href="../../css/table-pagination.css?v=1"><script src="../../js/table-pagination.js?v=1" defer></script>@await Html.PartialAsync("_Phase8Head")
+<meta name="description" content="The game brings us together. Meet KICKS: connecting Jordan’s pitches, players and teams, from a first open game to the next tournament.">
+<meta name="theme-color" content="#07111F">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/account.css?v=accounts-7">
+<link rel="stylesheet" href="/css/dialogs.css?v=1">
+<link rel="stylesheet" href="/css/premium-shell.css?v=phase82-1">
 @await Html.PartialAsync("_PublicPageIdentity")
-<link rel="stylesheet" href="/css/about-editorial.css?v=text-2"></head>
-<body class="kicks-public-page kx-page kx-secondary">
-<a class="skip-link" href="#mainContent">Skip to content</a>
-<nav class="navbar navbar-expand-xl" aria-label="Main navigation">
-<div class="container">
-<a
-          class="navbar-brand d-flex align-items-center gap-2"
-          href="../../index.html"
-          >
-<img
-            src="../../assets/logo/kicks-logo.png"
-            alt=""
-            class="navbar-logo"
-          />
-<span class="navbar-brand-text">KICKS</span>
-</a
-        >
-<button
-          class="navbar-toggler"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#mainNavbar"
-          aria-controls="mainNavbar"
-          aria-expanded="false"
-          aria-label="Toggle navigation"
-        >
-<span class="navbar-toggler-icon">
-</span>
-</button>
-<div class="collapse navbar-collapse" id="mainNavbar">
-<ul class="navbar-nav mx-auto gap-xl-1"><li class="nav-item"><a class="nav-link" href="../../index.html">Home</a></li><li class="nav-item"><a class="nav-link" href="../Fields/fields.html">Fields</a></li><li class="nav-item"><a class="nav-link" href="../OpenGames/open-games.html">Open Games</a></li><li class="nav-item"><a class="nav-link" href="../Teams/teams.html">Teams</a></li><li class="nav-item"><a class="nav-link" href="../Challenges/challenges.html">Challenge Me</a></li><li class="nav-item"><a class="nav-link" href="../Tournaments/tournaments.html">Tournaments</a></li><li class="nav-item"><a class="nav-link active" aria-current="page" href="about.html">About</a></li><li class="nav-item"><a class="nav-link" href="../Contact/contact.html">Contact Us</a></li></ul>
-</div>
-</div>
-</nav>
-<main id="mainContent" class="about-kicks">
-<section class="about-introduction about-introduction-text" aria-labelledby="aboutTitle"><div class="about-shell"><div class="about-intro-copy"><h1 id="aboutTitle">More football.<br>Less organising.</h1><div class="about-intro-explanation"><p id="aboutDescription">KICKS makes it easier to find a pitch, bring players together and get the next game on.</p><div><p class="about-intro-support">From booking a local field to joining a game or building a team, it all starts with a shared love of football.</p><a class="about-action about-action-navy" href="../Fields/fields.html">Explore the fields <span aria-hidden="true">↗</span></a></div></div></div></div></section>
-<section class="about-purpose" aria-labelledby="aboutPurpose"><div class="about-shell about-purpose-grid"><div><h2 id="aboutPurpose">Football is better<br>when everyone<br>can join.</h2><p>Finding a place to play can take too much time. KICKS brings fields, bookings, open matches and tournaments into one clear place, so players can spend less time arranging and more time playing.</p><p>It is designed around the people who make local football happen: players, field owners and administrators.</p></div><div class="about-journey"><h3>Your next game, made simpler.</h3><a href="../Fields/fields.html"><div><strong>Find your pitch</strong><span>Compare locations and formats.</span></div><span aria-hidden="true">↗</span></a><a href="../OpenGames/open-games.html"><div><strong>Bring your team</strong><span>Book a slot or join an open game.</span></div><span aria-hidden="true">↗</span></a><a href="../Tournaments/tournaments.html"><div><strong>Play together</strong><span>Take part in local tournaments.</span></div><span aria-hidden="true">↗</span></a></div></div></section>
-<section class="about-people" aria-labelledby="aboutPeople"><div class="about-shell"><header class="about-people-heading"><h2 id="aboutPeople">Built around<br>the people who play.</h2><p>One place for the different roles that keep local football moving.</p></header><div class="about-role-list"><article><div class="about-role-name"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="3"/><path d="M3 21v-4a6 6 0 0 1 12 0v4M17 5a3 3 0 0 1 0 6m1 4a5 5 0 0 1 3 5"/></svg><span>For players</span></div><div><h3>Make the next match happen.</h3><p>Find a field, keep track of bookings and join games or tournaments.</p></div><a href="../OpenGames/open-games.html" class="about-role-link">Find a game <span aria-hidden="true">↗</span></a></article><article><div class="about-role-name"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M12 5v14"/><circle cx="12" cy="12" r="3"/></svg><span>For field owners</span></div><div><h3>Put your pitch on the map.</h3><p>Share field details, publish open matches and organise tournaments.</p></div><a href="../Contact/contact.html" class="about-role-link">Talk to KICKS <span aria-hidden="true">↗</span></a></article><article><div class="about-role-name"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 3v6c0 4-8 9-8 9s-8-5-8-9V6Z"/><path d="m8 12 3 3 5-6"/></svg><span>For admins</span></div><div><h3>Keep the game in order.</h3><p>Manage the platform’s fields, accounts, bookings and competitions.</p></div></article></div></div></section>
-<section class="about-conversation" aria-labelledby="aboutQuestion"><div class="about-shell about-conversation-grid"><div><h2 id="aboutQuestion">Have a question<br>about KICKS?</h2><p>Let’s talk football.</p></div><div class="about-conversation-actions"><p id="aboutCity">Jordan</p><p id="aboutContact" hidden></p><div><a class="about-action about-action-lime" href="../Contact/contact.html">Get in touch <span aria-hidden="true">↗</span></a><a class="about-action about-action-outline" href="../OpenGames/open-games.html">See open games <span aria-hidden="true">↗</span></a></div></div></div></section>
+<link rel="stylesheet" href="/css/about-campaign.css" asp-append-version="true">
+<script src="/js/dialogs.js?v=1" defer></script>
+<script src="/js/about.js?v=about-redesign-1" defer></script>
+<script src="/js/about-campaign.js" asp-append-version="true" defer></script>
+</head>
+<body class="kicks-shell kicks-public-shell ab-page" id="top">
+<a class="skip-link" href="#mainContent" data-ab-en="Skip to content" data-ab-ar="انتقل للمحتوى">Skip to content</a>
+@await Html.PartialAsync("_PublicHeader")
+<main id="mainContent" class="ab-main">
+<svg class="ab-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="ab-field" viewBox="0 0 32 32"><rect x="3" y="6" width="26" height="20" rx="1"/><path d="M16 6v20M3 12h5v8H3m26-8h-5v8h5"/><circle cx="16" cy="16" r="4"/></symbol>
+<symbol id="ab-ball" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="m16 10 6 4-2 7h-8l-2-7 6-4Zm0 0V4m6 10 5-2m-7 9 4 4m-12-4-4 4m2-11-5-2"/></symbol>
+<symbol id="ab-team" viewBox="0 0 32 32"><circle cx="12" cy="10" r="4"/><path d="M4 28v-4a8 8 0 0 1 16 0v4M23 6a4 4 0 0 1 0 8m2 5a7 7 0 0 1 4 6v3"/></symbol>
+<symbol id="ab-challenge" viewBox="0 0 32 32"><path d="m5 5 22 22M5 27 27 5M5 5v8m0-8h8m14 0h-8m8 0v8M5 27h8m-8 0v-8m22 8v-8m0 8h-8"/></symbol>
+<symbol id="ab-cup" viewBox="0 0 32 32"><path d="M10 5h12v9a6 6 0 0 1-12 0V5Zm0 2H5v4a5 5 0 0 0 5 5m12-9h5v4a5 5 0 0 1-5 5m-6 4v7m-6 0h12"/></symbol>
+<symbol id="ab-ai" viewBox="0 0 32 32"><path d="M7 5h18a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3H13l-7 5v-5a3 3 0 0 1-3-3V9a4 4 0 0 1 4-4Z"/><path d="m16 9 2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5Z"/></symbol>
+<symbol id="ab-shield" viewBox="0 0 32 32"><path d="m16 3 11 5v8c0 7-11 13-11 13S5 23 5 16V8l11-5Z"/><path d="m11 16 4 4 7-8"/></symbol>
+</defs></svg>
+<section class="ab-intro ab-wrap" aria-labelledby="aboutTitle">
+<div class="ab-intro-copy" data-ab-enter><p class="ab-eyebrow" data-ab-en="About KICKS" data-ab-ar="عن KICKS">About KICKS</p><h1 id="aboutTitle"><span  data-ab-en="More football." data-ab-ar="كرة أكثر.">More football.</span><span  data-ab-en="Less organising." data-ab-ar="تنظيم أقل.">Less organising.</span></h1><p id="aboutDescription" data-ab-en="KICKS connects local pitches, players and teams in Jordan, making it easier to find a place to play and people to play with." data-ab-ar="KICKS بجمع الملاعب واللاعبين والفرق بالأردن، عشان تلاقي مكان تلعب وناس يشاركوك اللعب بسهولة.">KICKS connects local pitches, players and teams in Jordan, making it easier to find a place to play and people to play with.</p><div class="ab-intro-actions"><a class="ab-button" href="/Pages/Fields/fields.html"><span  data-ab-en="Explore the fields" data-ab-ar="استكشف الملاعب">Explore the fields</span><span class="ab-arrow" aria-hidden="true">↗</span></a><a class="ab-text-link" href="#our-story"><span  data-ab-en="Our story" data-ab-ar="حكايتنا">Our story</span><span class="ab-arrow" aria-hidden="true">↗</span></a></div></div>
+<picture class="ab-photo" data-ab-enter><source media="(max-width:700px)" srcset="/assets/about-campaign/matchnight-1000.jpg"><img src="/assets/about-campaign/matchnight-1800.jpg" width="1800" height="900" alt="Two football players on a floodlit Jordanian pitch — KICKS campaign image" data-ab-alt-en="Two football players on a floodlit Jordanian pitch — KICKS campaign image" data-ab-alt-ar="لاعبان في ملعب أردني مضاء — صورة لحملة KICKS" fetchpriority="high"></picture>
+</section>
+<section class="ab-story ab-wrap ab-section" id="our-story" aria-labelledby="aboutStoryTitle">
+<h2 id="aboutStoryTitle" data-ab-en="Our story" data-ab-ar="حكايتنا">Our story</h2>
+<div class="ab-story-copy" data-ab-reveal><p  data-ab-en="Football brings people together. Arranging a game can take more effort than it should: finding a pitch, agreeing on a time and getting enough players." data-ab-ar="كرة القدم بتجمع الناس. بس ترتيب مباراة أحياناً بده جهد أكثر من اللازم: تلاقي ملعب، تتفقوا على وقت، وتكمّلوا عدد اللاعبين.">Football brings people together. Arranging a game can take more effort than it should: finding a pitch, agreeing on a time and getting enough players.</p><p  data-ab-en="KICKS brings these steps into one place. Book a local pitch, join an open game on your own or build a squad. Spend less time organising and more time enjoying the game." data-ab-ar="KICKS بجمع هالخطوات بمكان واحد. احجز ملعب، انضم لمباراة مفتوحة لحالك، أو كوّن فريقك. وقت أقل بالتنظيم ووقت أكثر للعبة اللي بتحبها.">KICKS brings these steps into one place. Book a local pitch, join an open game on your own or build a squad. Spend less time organising and more time enjoying the game.</p></div>
+</section>
+<section class="ab-purpose ab-wrap" aria-labelledby="aboutMission aboutVision"><article class="ab-mission" data-ab-reveal><h2 id="aboutMission" data-ab-en="Our mission" data-ab-ar="رسالتنا">Our mission</h2><p  data-ab-en="Make local football easier to organise by connecting players, pitches and opportunities to play." data-ab-ar="نسهّل تنظيم كرة القدم المحلية، ونربط اللاعبين بالملاعب وفرص اللعب.">Make local football easier to organise by connecting players, pitches and opportunities to play.</p><svg class="ab-purpose-art" viewBox="0 0 160 100" fill="none" aria-hidden="true"><path d="M18 76h25c26 0 15-52 48-52h47"/><circle cx="18" cy="76" r="7"/><circle cx="82" cy="38" r="6"/><path d="m127 13 12 11-12 11M48 66v20m-10-10h20"/></svg></article><article class="ab-vision" data-ab-reveal><h2 id="aboutVision" data-ab-en="Our vision" data-ab-ar="رؤيتنا">Our vision</h2><p  data-ab-en="A connected football community where finding a game and feeling part of it go hand in hand." data-ab-ar="مجتمع كرة قدم مترابط، تلاقي فيه مباراتك وتحس إنك جزء من اللعبة.">A connected football community where finding a game and feeling part of it go hand in hand.</p><svg class="ab-purpose-art" viewBox="0 0 160 100" fill="none" aria-hidden="true"><rect x="28" y="16" width="106" height="68" rx="2"/><path d="M81 16v68M28 35h18v30H28m106-30h-18v30h18"/><circle cx="81" cy="50" r="17"/></svg></article></section>
+<section class="ab-platform ab-wrap ab-section" aria-labelledby="aboutEcosystem"><header class="ab-section-head"><h2 id="aboutEcosystem" data-ab-en="Find your way to play." data-ab-ar="لاقِ طريقتك للعب.">Find your way to play.</h2><p  data-ab-en="From a casual match to a team competition." data-ab-ar="من مباراة ودية لمنافسة مع فريقك.">From a casual match to a team competition.</p></header><div class="ab-features" data-ab-reveal><a class="ab-feature" data-ab-kind="field" href="/Pages/Fields/fields.html"><svg class="ab-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true"><use href="#ab-field"/></svg><span class="ab-feature-copy"><strong  data-ab-en="Fields" data-ab-ar="الملاعب">Fields</strong><span  data-ab-en="Compare pitches and book an available time." data-ab-ar="قارن الملاعب واحجز وقت متاح.">Compare pitches and book an available time.</span></span><span class="ab-arrow" aria-hidden="true">↗</span><svg class="ab-feature-art" viewBox="0 0 32 32" fill="none" aria-hidden="true"><use href="#ab-field"/></svg></a>
+<a class="ab-feature" data-ab-kind="open" href="/Pages/OpenGames/open-games.html"><svg class="ab-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true"><use href="#ab-ball"/></svg><span class="ab-feature-copy"><strong  data-ab-en="Open Games" data-ab-ar="المباريات المفتوحة">Open Games</strong><span  data-ab-en="Join an existing match, even without a team." data-ab-ar="انضم لمباراة موجودة حتى لو ما عندك فريق.">Join an existing match, even without a team.</span></span><span class="ab-arrow" aria-hidden="true">↗</span><svg class="ab-feature-art" viewBox="0 0 32 32" fill="none" aria-hidden="true"><use href="#ab-team"/></svg></a>
+<a class="ab-feature" data-ab-kind="team" href="/Pages/Teams/teams.html"><svg class="ab-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true"><use href="#ab-team"/></svg><span class="ab-feature-copy"><strong  data-ab-en="Teams" data-ab-ar="الفرق">Teams</strong><span  data-ab-en="Build your squad and keep playing together." data-ab-ar="كوّن فريقك وخلي اللعب يجمعكم.">Build your squad and keep playing together.</span></span><span class="ab-arrow" aria-hidden="true">↗</span></a>
+<a class="ab-feature" data-ab-kind="challenge" href="/Pages/Challenges/challenges.html"><svg class="ab-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true"><use href="#ab-challenge"/></svg><span class="ab-feature-copy"><strong  data-ab-en="Challenges" data-ab-ar="التحديات">Challenges</strong><span  data-ab-en="Find another team to play against." data-ab-ar="لاقِ فريق تلعبوا ضده.">Find another team to play against.</span></span><span class="ab-arrow" aria-hidden="true">↗</span></a>
+<a class="ab-feature" data-ab-kind="cup" href="/Pages/Tournaments/tournaments.html"><svg class="ab-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true"><use href="#ab-cup"/></svg><span class="ab-feature-copy"><strong  data-ab-en="Tournaments" data-ab-ar="البطولات">Tournaments</strong><span  data-ab-en="Explore competitions and team entry details." data-ab-ar="استكشف البطولات وتفاصيل مشاركة الفرق.">Explore competitions and team entry details.</span></span><span class="ab-arrow" aria-hidden="true">↗</span></a>
+<button class="ab-feature" data-ab-kind="ai" type="button" data-about-assistant aria-haspopup="dialog"><svg class="ab-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true"><use href="#ab-ai"/></svg><span class="ab-feature-copy"><strong  data-ab-en="KICKS AI" data-ab-ar="مساعد KICKS">KICKS AI</strong><span  data-ab-en="Get help exploring KICKS and finding your next game." data-ab-ar="اسأل عن الموقع ولاقِ طريقة اللعب المناسبة إلك.">Get help exploring KICKS and finding your next game.</span></span><span class="ab-arrow" aria-hidden="true">↗</span></button></div></section>
+<section class="ab-community ab-wrap ab-section" aria-labelledby="aboutPeople"><header class="ab-section-head"><h2 id="aboutPeople" data-ab-en="For the people behind the game." data-ab-ar="للناس اللي ورا اللعبة.">For the people behind the game.</h2></header><div class="ab-community-body"><picture class="ab-community-photo" data-ab-reveal><source media="(max-width:700px)" srcset="/assets/about-campaign/people-of-the-game-700.jpg"><img src="/assets/about-campaign/people-of-the-game-1000.jpg" width="1000" height="1250" loading="lazy" decoding="async" alt="Players sharing a friendly moment beside a Jordanian pitch — KICKS campaign image" data-ab-alt-en="Players sharing a friendly moment beside a Jordanian pitch — KICKS campaign image" data-ab-alt-ar="لاعبان يتشاركان لحظة ودية بجانب ملعب أردني — صورة لحملة KICKS"></picture><div class="ab-roles" data-ab-reveal><article><svg class="ab-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true"><use href="#ab-ball"/></svg><div><h3  data-ab-en="Players" data-ab-ar="اللاعبين">Players</h3><p  data-ab-en="Find a pitch, manage bookings and join games or tournaments." data-ab-ar="لاقِ ملعب، تابع حجوزاتك، وانضم للمباريات والبطولات.">Find a pitch, manage bookings and join games or tournaments.</p><a class="ab-text-link" href="/Pages/OpenGames/open-games.html"><span  data-ab-en="Find a game" data-ab-ar="لاقِ مباراة">Find a game</span><span class="ab-arrow" aria-hidden="true">↗</span></a></div></article><article><svg class="ab-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true"><use href="#ab-field"/></svg><div><h3  data-ab-en="Field owners" data-ab-ar="أصحاب الملاعب">Field owners</h3><p  data-ab-en="Share field details, manage bookings and organise matches." data-ab-ar="اعرض تفاصيل ملعبك، تابع الحجوزات ونظّم المباريات.">Share field details, manage bookings and organise matches.</p><a class="ab-text-link" href="/Pages/Contact/contact.html"><span  data-ab-en="Talk to KICKS" data-ab-ar="تواصل مع KICKS">Talk to KICKS</span><span class="ab-arrow" aria-hidden="true">↗</span></a></div></article><article><svg class="ab-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true"><use href="#ab-shield"/></svg><div><h3  data-ab-en="Administrators" data-ab-ar="المشرفين">Administrators</h3><p  data-ab-en="Keep the platform’s accounts, fields and competitions organised." data-ab-ar="إدارة حسابات الموقع وملاعبه ومنافساته بشكل منظّم.">Keep the platform’s accounts, fields and competitions organised.</p></div></article></div></div></section>
+<section class="ab-next ab-wrap" aria-labelledby="aboutQuestion" data-ab-reveal><svg class="ab-next-art" viewBox="0 0 160 100" fill="none" aria-hidden="true"><path d="M10 100V18h142v82M10 40h142M36 18v82m30-82v82m30-82v82m30-82v82"/></svg><div><h2 id="aboutQuestion" data-ab-en="Your next game starts here." data-ab-ar="مباراتك الجاية بتبدأ هون.">Your next game starts here.</h2><div class="ab-next-actions"><a class="ab-button" href="/Pages/Fields/fields.html"><span  data-ab-en="Find your pitch" data-ab-ar="لاقِ ملعبك">Find your pitch</span><span class="ab-arrow" aria-hidden="true">↗</span></a><a class="ab-text-link" href="/Pages/OpenGames/open-games.html"><span  data-ab-en="See open games" data-ab-ar="شوف المباريات المفتوحة">See open games</span><span class="ab-arrow" aria-hidden="true">↗</span></a></div></div><div class="ab-contact"><a class="ab-text-link" href="/Pages/Contact/contact.html"><span  data-ab-en="Get in touch" data-ab-ar="تواصل معنا">Get in touch</span><span class="ab-arrow" aria-hidden="true">↗</span></a><p id="aboutCity">Jordan</p><p id="aboutContact" hidden></p></div></section>
 </main>
 @await Html.PartialAsync("_PublicFooter")
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@@5.3.8/dist/js/bootstrap.bundle.min.js">
-</script>
-<script src="../../js/site-polish.js?v=phase82-1" defer></script>
 </body>
 </html>

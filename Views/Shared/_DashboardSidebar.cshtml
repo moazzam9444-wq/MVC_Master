@@ -6,9 +6,9 @@
     <p class="side-label" id="roleLabel"></p>
     <nav id="dashNav" aria-label="Dashboard navigation"></nav>
     <div class="workspace-account">
-        <a class="sidebar-profile" id="sidebarProfile" href="#profile" aria-label="My account" title="My account"></a>
-        <details><summary aria-label="Account options" title="Account options">•••</summary>
-            <div class="workspace-account-menu"><a href="#profile">My profile</a><a href="/index.html">Back to website</a><button type="button" data-logout>Log out</button></div>
+        <details class="ku-account ku-account--sidebar" data-kicks-account>
+            <summary class="sidebar-profile ku-profile" id="sidebarProfile" aria-label="Account options" data-ui-label-en="Account options" data-ui-label-ar="خيارات الحساب"></summary>
+            @await Html.PartialAsync("_DashboardAccountMenu")
         </details>
     </div>
 </aside>

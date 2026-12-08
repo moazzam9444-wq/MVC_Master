@@ -1,0 +1,1612 @@
+﻿[
+  {
+    "Id": 1,
+    "Email": "admin@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0631\u0627\u0645\u064A \u0627\u0644\u0639\u0628\u062F\u0644\u064A",
+    "Role": "admin",
+    "RequestedRole": null,
+    "Status": "Active",
+    "City": "Amman"
+  },
+  {
+    "Id": 2,
+    "Email": "owner.fields@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0645\u062D\u0645\u0648\u062F \u0627\u0644\u0631\u0648\u0627\u0634\u062F\u0629",
+    "Role": "owner",
+    "RequestedRole": "owner",
+    "Status": "Active",
+    "City": "Irbid"
+  },
+  {
+    "Id": 3,
+    "Email": "owner02@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0633\u0627\u0645\u0631 \u0627\u0644\u0632\u0639\u0628\u064A",
+    "Role": "owner",
+    "RequestedRole": "owner",
+    "Status": "Active",
+    "City": "Amman"
+  },
+  {
+    "Id": 4,
+    "Email": "owner03@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0641\u0627\u062F\u064A \u0627\u0644\u062E\u0637\u064A\u0628",
+    "Role": "owner",
+    "RequestedRole": "owner",
+    "Status": "Active",
+    "City": "Zarqa"
+  },
+  {
+    "Id": 5,
+    "Email": "owner04@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u062E\u0627\u0644\u062F \u0627\u0644\u0639\u062C\u0627\u0631\u0645\u0629",
+    "Role": "owner",
+    "RequestedRole": "owner",
+    "Status": "Active",
+    "City": "Ajloun"
+  },
+  {
+    "Id": 6,
+    "Email": "owner05@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0628\u0627\u0633\u0645 \u0627\u0644\u0639\u0645\u0648\u0634",
+    "Role": "owner",
+    "RequestedRole": "owner",
+    "Status": "Active",
+    "City": "Jerash"
+  },
+  {
+    "Id": 7,
+    "Email": "owner06@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0623\u0646\u0633 \u0627\u0644\u0642\u0636\u0627\u0629",
+    "Role": "owner",
+    "RequestedRole": "owner",
+    "Status": "Active",
+    "City": "Salt"
+  },
+  {
+    "Id": 8,
+    "Email": "owner07@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0637\u0627\u0631\u0642 \u0627\u0644\u0639\u064A\u0627\u0635\u0631\u0629",
+    "Role": "owner",
+    "RequestedRole": "owner",
+    "Status": "Active",
+    "City": "Madaba"
+  },
+  {
+    "Id": 9,
+    "Email": "owner08@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0628\u0634\u0627\u0631 \u0627\u0644\u0646\u0633\u0648\u0631",
+    "Role": "owner",
+    "RequestedRole": "owner",
+    "Status": "Active",
+    "City": "Aqaba"
+  },
+  {
+    "Id": 10,
+    "Email": "owner09@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0641\u0631\u0627\u0633 \u0627\u0644\u0634\u0648\u0627\u0628\u0643\u0629",
+    "Role": "owner",
+    "RequestedRole": "owner",
+    "Status": "Active",
+    "City": "Mafraq"
+  },
+  {
+    "Id": 11,
+    "Email": "owner10@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u062D\u0633\u0627\u0645 \u0627\u0644\u0637\u0631\u0627\u0648\u0646\u0629",
+    "Role": "owner",
+    "RequestedRole": "owner",
+    "Status": "Active",
+    "City": "Karak"
+  },
+  {
+    "Id": 12,
+    "Email": "owner11@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0642\u0635\u064A \u0627\u0644\u0645\u0648\u0645\u0646\u064A",
+    "Role": "owner",
+    "RequestedRole": "owner",
+    "Status": "Active",
+    "City": "Irbid"
+  },
+  {
+    "Id": 13,
+    "Email": "owner12@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0646\u0627\u062F\u0631 \u0627\u0644\u0645\u062C\u0627\u0644\u064A",
+    "Role": "owner",
+    "RequestedRole": "owner",
+    "Status": "Active",
+    "City": "Amman"
+  },
+  {
+    "Id": 14,
+    "Email": "owner13@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0646\u0636\u0627\u0644 \u0627\u0644\u0639\u0628\u0627\u062F\u064A",
+    "Role": "owner",
+    "RequestedRole": "owner",
+    "Status": "Active",
+    "City": "Zarqa"
+  },
+  {
+    "Id": 15,
+    "Email": "owner.organizer@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0645\u0624\u064A\u062F \u0627\u0644\u0639\u0632\u0627\u0645",
+    "Role": "owner",
+    "RequestedRole": "owner",
+    "Status": "Active",
+    "City": "Ajloun"
+  },
+  {
+    "Id": 16,
+    "Email": "owner.empty@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0632\u064A\u0627\u062F \u0627\u0644\u062D\u0648\u0627\u0645\u062F\u0629",
+    "Role": "owner",
+    "RequestedRole": "owner",
+    "Status": "Active",
+    "City": "Jerash"
+  },
+  {
+    "Id": 17,
+    "Email": "captain.challenge@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0639\u0645\u0631 \u0627\u0644\u0632\u0639\u0628\u064A",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Irbid"
+  },
+  {
+    "Id": 18,
+    "Email": "member.demo@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0623\u062D\u0645\u062F \u0627\u0644\u062E\u0637\u064A\u0628",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Amman"
+  },
+  {
+    "Id": 19,
+    "Email": "player003@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u064A\u0648\u0633\u0641 \u0627\u0644\u0631\u0648\u0627\u0634\u062F\u0629",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Zarqa"
+  },
+  {
+    "Id": 20,
+    "Email": "player004@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0644\u064A\u062B \u0627\u0644\u0646\u0633\u0648\u0631",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Ajloun"
+  },
+  {
+    "Id": 21,
+    "Email": "player005@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u062D\u0645\u0632\u0629 \u0627\u0644\u0639\u0628\u0627\u062F\u064A",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Jerash"
+  },
+  {
+    "Id": 22,
+    "Email": "captain.opponent@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0632\u064A\u062F \u0627\u0644\u0637\u0631\u0627\u0648\u0646\u0629",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Salt"
+  },
+  {
+    "Id": 23,
+    "Email": "player007@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0633\u0627\u0645\u064A \u0627\u0644\u0639\u0645\u0648\u0634",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Madaba"
+  },
+  {
+    "Id": 24,
+    "Email": "player008@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0645\u0639\u062A\u0632 \u0627\u0644\u0634\u0648\u0627\u0628\u0643\u0629",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Aqaba"
+  },
+  {
+    "Id": 25,
+    "Email": "player009@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0639\u0644\u064A \u0627\u0644\u0642\u0636\u0627\u0629",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Mafraq"
+  },
+  {
+    "Id": 26,
+    "Email": "player010@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0623\u0646\u0633 \u0627\u0644\u0639\u064A\u0627\u0635\u0631\u0629",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Karak"
+  },
+  {
+    "Id": 27,
+    "Email": "captain.tournament@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u064A\u0632\u0646 \u0627\u0644\u062D\u062F\u0627\u062F",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Irbid"
+  },
+  {
+    "Id": 28,
+    "Email": "player012@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0639\u0628\u062F\u0627\u0644\u0644\u0647 \u0627\u0644\u0645\u0648\u0645\u0646\u064A",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Amman"
+  },
+  {
+    "Id": 29,
+    "Email": "player013@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0645\u0627\u0644\u0643 \u0628\u0646\u064A \u064A\u0627\u0633\u064A\u0646",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Zarqa"
+  },
+  {
+    "Id": 30,
+    "Email": "player014@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0642\u064A\u0633 \u0627\u0644\u062F\u0628\u0627\u0633",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Ajloun"
+  },
+  {
+    "Id": 31,
+    "Email": "player015@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0633\u064A\u0641 \u0627\u0644\u0645\u062C\u0627\u0644\u064A",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Jerash"
+  },
+  {
+    "Id": 32,
+    "Email": "captain.requests@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0645\u062D\u0645\u062F \u0627\u0644\u0636\u0645\u0648\u0631",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Salt"
+  },
+  {
+    "Id": 33,
+    "Email": "player017@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0641\u0627\u0631\u0633 \u0627\u0644\u0632\u0639\u0628\u064A",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Madaba"
+  },
+  {
+    "Id": 34,
+    "Email": "player018@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0645\u0631\u0648\u0627\u0646 \u0627\u0644\u062E\u0637\u064A\u0628",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Aqaba"
+  },
+  {
+    "Id": 35,
+    "Email": "player019@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0639\u062F\u064A \u0627\u0644\u0631\u0648\u0627\u0634\u062F\u0629",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Mafraq"
+  },
+  {
+    "Id": 36,
+    "Email": "player020@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0647\u0634\u0627\u0645 \u0627\u0644\u0646\u0633\u0648\u0631",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Karak"
+  },
+  {
+    "Id": 37,
+    "Email": "player021@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0631\u0627\u0626\u062F \u0627\u0644\u0639\u0628\u0627\u062F\u064A",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Irbid"
+  },
+  {
+    "Id": 38,
+    "Email": "player022@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0625\u064A\u0627\u062F \u0627\u0644\u0637\u0631\u0627\u0648\u0646\u0629",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Amman"
+  },
+  {
+    "Id": 39,
+    "Email": "player023@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0646\u0648\u0631 \u0627\u0644\u0639\u0645\u0648\u0634",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Zarqa"
+  },
+  {
+    "Id": 40,
+    "Email": "player024@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0644\u064A\u0646\u0627 \u0627\u0644\u0634\u0648\u0627\u0628\u0643\u0629",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Ajloun"
+  },
+  {
+    "Id": 41,
+    "Email": "player025@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0633\u0627\u0631\u0629 \u0627\u0644\u0642\u0636\u0627\u0629",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Jerash"
+  },
+  {
+    "Id": 42,
+    "Email": "player026@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0631\u0646\u0627 \u0627\u0644\u0639\u064A\u0627\u0635\u0631\u0629",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Salt"
+  },
+  {
+    "Id": 43,
+    "Email": "player027@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0647\u0628\u0629 \u0627\u0644\u062D\u062F\u0627\u062F",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Madaba"
+  },
+  {
+    "Id": 44,
+    "Email": "player028@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u062F\u0627\u0646\u0627 \u0627\u0644\u0645\u0648\u0645\u0646\u064A",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Aqaba"
+  },
+  {
+    "Id": 45,
+    "Email": "player029@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u064A\u0632\u064A\u062F \u0628\u0646\u064A \u064A\u0627\u0633\u064A\u0646",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Mafraq"
+  },
+  {
+    "Id": 46,
+    "Email": "player030@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0623\u0645\u062C\u062F \u0627\u0644\u062F\u0628\u0627\u0633",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Karak"
+  },
+  {
+    "Id": 47,
+    "Email": "player031@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0635\u0647\u064A\u0628 \u0627\u0644\u0645\u062C\u0627\u0644\u064A",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Irbid"
+  },
+  {
+    "Id": 48,
+    "Email": "player032@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0648\u0633\u064A\u0645 \u0627\u0644\u0636\u0645\u0648\u0631",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Amman"
+  },
+  {
+    "Id": 49,
+    "Email": "player033@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0639\u0645\u0631 \u0627\u0644\u0637\u0631\u0627\u0648\u0646\u0629",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Zarqa"
+  },
+  {
+    "Id": 50,
+    "Email": "player034@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0623\u062D\u0645\u062F \u0627\u0644\u0639\u0645\u0648\u0634",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Ajloun"
+  },
+  {
+    "Id": 51,
+    "Email": "player035@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u064A\u0648\u0633\u0641 \u0627\u0644\u0634\u0648\u0627\u0628\u0643\u0629",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Jerash"
+  },
+  {
+    "Id": 52,
+    "Email": "player036@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0644\u064A\u062B \u0627\u0644\u0642\u0636\u0627\u0629",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Salt"
+  },
+  {
+    "Id": 53,
+    "Email": "player037@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u062D\u0645\u0632\u0629 \u0627\u0644\u0639\u064A\u0627\u0635\u0631\u0629",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Madaba"
+  },
+  {
+    "Id": 54,
+    "Email": "player038@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0632\u064A\u062F \u0627\u0644\u062D\u062F\u0627\u062F",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Aqaba"
+  },
+  {
+    "Id": 55,
+    "Email": "player039@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0633\u0627\u0645\u064A \u0627\u0644\u0645\u0648\u0645\u0646\u064A",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Mafraq"
+  },
+  {
+    "Id": 56,
+    "Email": "player040@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0645\u0639\u062A\u0632 \u0628\u0646\u064A \u064A\u0627\u0633\u064A\u0646",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Karak"
+  },
+  {
+    "Id": 57,
+    "Email": "player041@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0639\u0644\u064A \u0627\u0644\u062F\u0628\u0627\u0633",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Irbid"
+  },
+  {
+    "Id": 58,
+    "Email": "player042@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0623\u0646\u0633 \u0627\u0644\u0645\u062C\u0627\u0644\u064A",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Amman"
+  },
+  {
+    "Id": 59,
+    "Email": "player043@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u064A\u0632\u0646 \u0627\u0644\u0636\u0645\u0648\u0631",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Zarqa"
+  },
+  {
+    "Id": 60,
+    "Email": "player044@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0639\u0628\u062F\u0627\u0644\u0644\u0647 \u0627\u0644\u0632\u0639\u0628\u064A",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Ajloun"
+  },
+  {
+    "Id": 61,
+    "Email": "player045@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0645\u0627\u0644\u0643 \u0627\u0644\u062E\u0637\u064A\u0628",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Jerash"
+  },
+  {
+    "Id": 62,
+    "Email": "player046@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0642\u064A\u0633 \u0627\u0644\u0631\u0648\u0627\u0634\u062F\u0629",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Salt"
+  },
+  {
+    "Id": 63,
+    "Email": "player047@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0633\u064A\u0641 \u0627\u0644\u0646\u0633\u0648\u0631",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Madaba"
+  },
+  {
+    "Id": 64,
+    "Email": "player048@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0645\u062D\u0645\u062F \u0627\u0644\u0639\u0628\u0627\u062F\u064A",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Aqaba"
+  },
+  {
+    "Id": 65,
+    "Email": "player049@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0641\u0627\u0631\u0633 \u0627\u0644\u0637\u0631\u0627\u0648\u0646\u0629",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Mafraq"
+  },
+  {
+    "Id": 66,
+    "Email": "player050@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0645\u0631\u0648\u0627\u0646 \u0627\u0644\u0639\u0645\u0648\u0634",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Karak"
+  },
+  {
+    "Id": 67,
+    "Email": "player051@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0639\u062F\u064A \u0627\u0644\u0634\u0648\u0627\u0628\u0643\u0629",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Irbid"
+  },
+  {
+    "Id": 68,
+    "Email": "player052@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0647\u0634\u0627\u0645 \u0627\u0644\u0642\u0636\u0627\u0629",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Amman"
+  },
+  {
+    "Id": 69,
+    "Email": "player053@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0631\u0627\u0626\u062F \u0627\u0644\u0639\u064A\u0627\u0635\u0631\u0629",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Zarqa"
+  },
+  {
+    "Id": 70,
+    "Email": "player054@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0625\u064A\u0627\u062F \u0627\u0644\u062D\u062F\u0627\u062F",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Ajloun"
+  },
+  {
+    "Id": 71,
+    "Email": "player055@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0646\u0648\u0631 \u0627\u0644\u0645\u0648\u0645\u0646\u064A",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Jerash"
+  },
+  {
+    "Id": 72,
+    "Email": "player056@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0644\u064A\u0646\u0627 \u0628\u0646\u064A \u064A\u0627\u0633\u064A\u0646",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Salt"
+  },
+  {
+    "Id": 73,
+    "Email": "player057@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0633\u0627\u0631\u0629 \u0627\u0644\u062F\u0628\u0627\u0633",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Madaba"
+  },
+  {
+    "Id": 74,
+    "Email": "player058@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0631\u0646\u0627 \u0627\u0644\u0645\u062C\u0627\u0644\u064A",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Aqaba"
+  },
+  {
+    "Id": 75,
+    "Email": "player059@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0647\u0628\u0629 \u0627\u0644\u0636\u0645\u0648\u0631",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Mafraq"
+  },
+  {
+    "Id": 76,
+    "Email": "player060@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u062F\u0627\u0646\u0627 \u0627\u0644\u0632\u0639\u0628\u064A",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Karak"
+  },
+  {
+    "Id": 77,
+    "Email": "player061@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u064A\u0632\u064A\u062F \u0627\u0644\u062E\u0637\u064A\u0628",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Irbid"
+  },
+  {
+    "Id": 78,
+    "Email": "player062@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0623\u0645\u062C\u062F \u0627\u0644\u0631\u0648\u0627\u0634\u062F\u0629",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Amman"
+  },
+  {
+    "Id": 79,
+    "Email": "player063@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0635\u0647\u064A\u0628 \u0627\u0644\u0646\u0633\u0648\u0631",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Zarqa"
+  },
+  {
+    "Id": 80,
+    "Email": "player064@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0648\u0633\u064A\u0645 \u0627\u0644\u0639\u0628\u0627\u062F\u064A",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Ajloun"
+  },
+  {
+    "Id": 81,
+    "Email": "player065@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0639\u0645\u0631 \u0627\u0644\u062D\u062F\u0627\u062F",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Jerash"
+  },
+  {
+    "Id": 82,
+    "Email": "player066@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0623\u062D\u0645\u062F \u0627\u0644\u0645\u0648\u0645\u0646\u064A",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Salt"
+  },
+  {
+    "Id": 83,
+    "Email": "player067@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u064A\u0648\u0633\u0641 \u0628\u0646\u064A \u064A\u0627\u0633\u064A\u0646",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Madaba"
+  },
+  {
+    "Id": 84,
+    "Email": "player068@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0644\u064A\u062B \u0627\u0644\u062F\u0628\u0627\u0633",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Aqaba"
+  },
+  {
+    "Id": 85,
+    "Email": "player069@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u062D\u0645\u0632\u0629 \u0627\u0644\u0645\u062C\u0627\u0644\u064A",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Mafraq"
+  },
+  {
+    "Id": 86,
+    "Email": "player070@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0632\u064A\u062F \u0627\u0644\u0636\u0645\u0648\u0631",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Karak"
+  },
+  {
+    "Id": 87,
+    "Email": "player071@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0633\u0627\u0645\u064A \u0627\u0644\u0632\u0639\u0628\u064A",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Irbid"
+  },
+  {
+    "Id": 88,
+    "Email": "player072@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0645\u0639\u062A\u0632 \u0627\u0644\u062E\u0637\u064A\u0628",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Amman"
+  },
+  {
+    "Id": 89,
+    "Email": "player073@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0639\u0644\u064A \u0627\u0644\u0631\u0648\u0627\u0634\u062F\u0629",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Zarqa"
+  },
+  {
+    "Id": 90,
+    "Email": "player074@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0623\u0646\u0633 \u0627\u0644\u0646\u0633\u0648\u0631",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Ajloun"
+  },
+  {
+    "Id": 91,
+    "Email": "player075@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u064A\u0632\u0646 \u0627\u0644\u0639\u0628\u0627\u062F\u064A",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Jerash"
+  },
+  {
+    "Id": 92,
+    "Email": "player076@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0639\u0628\u062F\u0627\u0644\u0644\u0647 \u0627\u0644\u0637\u0631\u0627\u0648\u0646\u0629",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Salt"
+  },
+  {
+    "Id": 93,
+    "Email": "player077@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0645\u0627\u0644\u0643 \u0627\u0644\u0639\u0645\u0648\u0634",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Madaba"
+  },
+  {
+    "Id": 94,
+    "Email": "player078@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0642\u064A\u0633 \u0627\u0644\u0634\u0648\u0627\u0628\u0643\u0629",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Aqaba"
+  },
+  {
+    "Id": 95,
+    "Email": "player079@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0633\u064A\u0641 \u0627\u0644\u0642\u0636\u0627\u0629",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Mafraq"
+  },
+  {
+    "Id": 96,
+    "Email": "player080@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0645\u062D\u0645\u062F \u0627\u0644\u0639\u064A\u0627\u0635\u0631\u0629",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Karak"
+  },
+  {
+    "Id": 97,
+    "Email": "player081@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0641\u0627\u0631\u0633 \u0627\u0644\u062D\u062F\u0627\u062F",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Irbid"
+  },
+  {
+    "Id": 98,
+    "Email": "player082@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0645\u0631\u0648\u0627\u0646 \u0627\u0644\u0645\u0648\u0645\u0646\u064A",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Amman"
+  },
+  {
+    "Id": 99,
+    "Email": "player083@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0639\u062F\u064A \u0628\u0646\u064A \u064A\u0627\u0633\u064A\u0646",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Zarqa"
+  },
+  {
+    "Id": 100,
+    "Email": "player084@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0647\u0634\u0627\u0645 \u0627\u0644\u062F\u0628\u0627\u0633",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Ajloun"
+  },
+  {
+    "Id": 101,
+    "Email": "player085@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0631\u0627\u0626\u062F \u0627\u0644\u0645\u062C\u0627\u0644\u064A",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Jerash"
+  },
+  {
+    "Id": 102,
+    "Email": "player086@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0625\u064A\u0627\u062F \u0627\u0644\u0636\u0645\u0648\u0631",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Salt"
+  },
+  {
+    "Id": 103,
+    "Email": "player087@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0646\u0648\u0631 \u0627\u0644\u0632\u0639\u0628\u064A",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Madaba"
+  },
+  {
+    "Id": 104,
+    "Email": "player088@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0644\u064A\u0646\u0627 \u0627\u0644\u062E\u0637\u064A\u0628",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Aqaba"
+  },
+  {
+    "Id": 105,
+    "Email": "player089@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0633\u0627\u0631\u0629 \u0627\u0644\u0631\u0648\u0627\u0634\u062F\u0629",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Mafraq"
+  },
+  {
+    "Id": 106,
+    "Email": "player090@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0631\u0646\u0627 \u0627\u0644\u0646\u0633\u0648\u0631",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Karak"
+  },
+  {
+    "Id": 107,
+    "Email": "player091@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0647\u0628\u0629 \u0627\u0644\u0639\u0628\u0627\u062F\u064A",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Irbid"
+  },
+  {
+    "Id": 108,
+    "Email": "player092@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u062F\u0627\u0646\u0627 \u0627\u0644\u0637\u0631\u0627\u0648\u0646\u0629",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Amman"
+  },
+  {
+    "Id": 109,
+    "Email": "player093@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u064A\u0632\u064A\u062F \u0627\u0644\u0639\u0645\u0648\u0634",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Zarqa"
+  },
+  {
+    "Id": 110,
+    "Email": "player094@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0623\u0645\u062C\u062F \u0627\u0644\u0634\u0648\u0627\u0628\u0643\u0629",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Ajloun"
+  },
+  {
+    "Id": 111,
+    "Email": "player095@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0635\u0647\u064A\u0628 \u0627\u0644\u0642\u0636\u0627\u0629",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Jerash"
+  },
+  {
+    "Id": 112,
+    "Email": "player096@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0648\u0633\u064A\u0645 \u0627\u0644\u0639\u064A\u0627\u0635\u0631\u0629",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Salt"
+  },
+  {
+    "Id": 113,
+    "Email": "player097@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0639\u0645\u0631 \u0627\u0644\u0636\u0645\u0648\u0631",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Madaba"
+  },
+  {
+    "Id": 114,
+    "Email": "player098@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0623\u062D\u0645\u062F \u0627\u0644\u0632\u0639\u0628\u064A",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Aqaba"
+  },
+  {
+    "Id": 115,
+    "Email": "player099@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u064A\u0648\u0633\u0641 \u0627\u0644\u062E\u0637\u064A\u0628",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Mafraq"
+  },
+  {
+    "Id": 116,
+    "Email": "player100@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0644\u064A\u062B \u0627\u0644\u0631\u0648\u0627\u0634\u062F\u0629",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Karak"
+  },
+  {
+    "Id": 117,
+    "Email": "player101@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u062D\u0645\u0632\u0629 \u0627\u0644\u0646\u0633\u0648\u0631",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Irbid"
+  },
+  {
+    "Id": 118,
+    "Email": "player102@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0632\u064A\u062F \u0627\u0644\u0639\u0628\u0627\u062F\u064A",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Amman"
+  },
+  {
+    "Id": 119,
+    "Email": "player103@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0633\u0627\u0645\u064A \u0627\u0644\u0637\u0631\u0627\u0648\u0646\u0629",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Zarqa"
+  },
+  {
+    "Id": 120,
+    "Email": "player104@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0645\u0639\u062A\u0632 \u0627\u0644\u0639\u0645\u0648\u0634",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Ajloun"
+  },
+  {
+    "Id": 121,
+    "Email": "player105@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0639\u0644\u064A \u0627\u0644\u0634\u0648\u0627\u0628\u0643\u0629",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Jerash"
+  },
+  {
+    "Id": 122,
+    "Email": "player106@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0623\u0646\u0633 \u0627\u0644\u0642\u0636\u0627\u0629",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Salt"
+  },
+  {
+    "Id": 123,
+    "Email": "player107@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u064A\u0632\u0646 \u0627\u0644\u0639\u064A\u0627\u0635\u0631\u0629",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Madaba"
+  },
+  {
+    "Id": 124,
+    "Email": "player108@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0639\u0628\u062F\u0627\u0644\u0644\u0647 \u0627\u0644\u062D\u062F\u0627\u062F",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Aqaba"
+  },
+  {
+    "Id": 125,
+    "Email": "player109@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0645\u0627\u0644\u0643 \u0627\u0644\u0645\u0648\u0645\u0646\u064A",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Mafraq"
+  },
+  {
+    "Id": 126,
+    "Email": "player110@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0642\u064A\u0633 \u0628\u0646\u064A \u064A\u0627\u0633\u064A\u0646",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Karak"
+  },
+  {
+    "Id": 127,
+    "Email": "player111@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0633\u064A\u0641 \u0627\u0644\u062F\u0628\u0627\u0633",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Irbid"
+  },
+  {
+    "Id": 128,
+    "Email": "player112@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0645\u062D\u0645\u062F \u0627\u0644\u0645\u062C\u0627\u0644\u064A",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Amman"
+  },
+  {
+    "Id": 129,
+    "Email": "player113@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0641\u0627\u0631\u0633 \u0627\u0644\u0636\u0645\u0648\u0631",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Zarqa"
+  },
+  {
+    "Id": 130,
+    "Email": "player114@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0645\u0631\u0648\u0627\u0646 \u0627\u0644\u0632\u0639\u0628\u064A",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Ajloun"
+  },
+  {
+    "Id": 131,
+    "Email": "player115@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0639\u062F\u064A \u0627\u0644\u062E\u0637\u064A\u0628",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Jerash"
+  },
+  {
+    "Id": 132,
+    "Email": "player116@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0647\u0634\u0627\u0645 \u0627\u0644\u0631\u0648\u0627\u0634\u062F\u0629",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Salt"
+  },
+  {
+    "Id": 133,
+    "Email": "player117@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0631\u0627\u0626\u062F \u0627\u0644\u0646\u0633\u0648\u0631",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Madaba"
+  },
+  {
+    "Id": 134,
+    "Email": "player118@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0625\u064A\u0627\u062F \u0627\u0644\u0639\u0628\u0627\u062F\u064A",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Aqaba"
+  },
+  {
+    "Id": 135,
+    "Email": "player119@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0646\u0648\u0631 \u0627\u0644\u0637\u0631\u0627\u0648\u0646\u0629",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Mafraq"
+  },
+  {
+    "Id": 136,
+    "Email": "player120@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0644\u064A\u0646\u0627 \u0627\u0644\u0639\u0645\u0648\u0634",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Karak"
+  },
+  {
+    "Id": 137,
+    "Email": "player121@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0633\u0627\u0631\u0629 \u0627\u0644\u0634\u0648\u0627\u0628\u0643\u0629",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Irbid"
+  },
+  {
+    "Id": 138,
+    "Email": "player122@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0631\u0646\u0627 \u0627\u0644\u0642\u0636\u0627\u0629",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Amman"
+  },
+  {
+    "Id": 139,
+    "Email": "player123@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0647\u0628\u0629 \u0627\u0644\u0639\u064A\u0627\u0635\u0631\u0629",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Zarqa"
+  },
+  {
+    "Id": 140,
+    "Email": "player124@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u062F\u0627\u0646\u0627 \u0627\u0644\u062D\u062F\u0627\u062F",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Ajloun"
+  },
+  {
+    "Id": 141,
+    "Email": "player125@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u064A\u0632\u064A\u062F \u0627\u0644\u0645\u0648\u0645\u0646\u064A",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Jerash"
+  },
+  {
+    "Id": 142,
+    "Email": "player126@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0623\u0645\u062C\u062F \u0628\u0646\u064A \u064A\u0627\u0633\u064A\u0646",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Salt"
+  },
+  {
+    "Id": 143,
+    "Email": "player127@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0635\u0647\u064A\u0628 \u0627\u0644\u062F\u0628\u0627\u0633",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Madaba"
+  },
+  {
+    "Id": 144,
+    "Email": "player128@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0648\u0633\u064A\u0645 \u0627\u0644\u0645\u062C\u0627\u0644\u064A",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Aqaba"
+  },
+  {
+    "Id": 145,
+    "Email": "player.independent@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0639\u0645\u0631 \u0627\u0644\u0639\u0628\u0627\u062F\u064A",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Mafraq"
+  },
+  {
+    "Id": 146,
+    "Email": "team.creator@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0623\u062D\u0645\u062F \u0627\u0644\u0637\u0631\u0627\u0648\u0646\u0629",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Karak"
+  },
+  {
+    "Id": 147,
+    "Email": "player.lastspot@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u064A\u0648\u0633\u0641 \u0627\u0644\u0639\u0645\u0648\u0634",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Irbid"
+  },
+  {
+    "Id": 148,
+    "Email": "request.keeper@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0644\u064A\u062B \u0627\u0644\u0634\u0648\u0627\u0628\u0643\u0629",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Amman"
+  },
+  {
+    "Id": 149,
+    "Email": "request.striker@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u062D\u0645\u0632\u0629 \u0627\u0644\u0642\u0636\u0627\u0629",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Zarqa"
+  },
+  {
+    "Id": 150,
+    "Email": "free.agent01@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0632\u064A\u062F \u0627\u0644\u0639\u064A\u0627\u0635\u0631\u0629",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Ajloun"
+  },
+  {
+    "Id": 151,
+    "Email": "free.agent02@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0633\u0627\u0645\u064A \u0627\u0644\u062D\u062F\u0627\u062F",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Jerash"
+  },
+  {
+    "Id": 152,
+    "Email": "free.agent03@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0645\u0639\u062A\u0632 \u0627\u0644\u0645\u0648\u0645\u0646\u064A",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Salt"
+  },
+  {
+    "Id": 153,
+    "Email": "free.agent04@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0639\u0644\u064A \u0628\u0646\u064A \u064A\u0627\u0633\u064A\u0646",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Madaba"
+  },
+  {
+    "Id": 154,
+    "Email": "free.agent05@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0623\u0646\u0633 \u0627\u0644\u062F\u0628\u0627\u0633",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Aqaba"
+  },
+  {
+    "Id": 155,
+    "Email": "booking.stripe@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u064A\u0632\u0646 \u0627\u0644\u0645\u062C\u0627\u0644\u064A",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Mafraq"
+  },
+  {
+    "Id": 156,
+    "Email": "booking.cliq@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0639\u0628\u062F\u0627\u0644\u0644\u0647 \u0627\u0644\u0636\u0645\u0648\u0631",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Active",
+    "City": "Karak"
+  },
+  {
+    "Id": 157,
+    "Email": "owner.pending01@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0645\u0631\u0627\u062F \u0627\u0644\u062D\u0648\u0627\u0645\u062F\u0629",
+    "Role": "owner",
+    "RequestedRole": "owner",
+    "Status": "Pending",
+    "City": "Irbid"
+  },
+  {
+    "Id": 158,
+    "Email": "owner.pending02@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0645\u0631\u0627\u062F \u0627\u0644\u062D\u0648\u0627\u0645\u062F\u0629",
+    "Role": "owner",
+    "RequestedRole": "owner",
+    "Status": "Pending",
+    "City": "Irbid"
+  },
+  {
+    "Id": 159,
+    "Email": "player.pending@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0628\u0627\u0633\u0644 \u0627\u0644\u0639\u0632\u0627\u0645",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Pending",
+    "City": "Irbid"
+  },
+  {
+    "Id": 160,
+    "Email": "player.rejected@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0628\u0627\u0633\u0644 \u0627\u0644\u0639\u0632\u0627\u0645",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Rejected",
+    "City": "Irbid"
+  },
+  {
+    "Id": 161,
+    "Email": "player.inactive@kicks-demo.test",
+    "Password": "KicksDemo2026!",
+    "FullName": "\u0628\u0627\u0633\u0644 \u0627\u0644\u0639\u0632\u0627\u0645",
+    "Role": "player",
+    "RequestedRole": "player",
+    "Status": "Inactive",
+    "City": "Irbid"
+  }
+]

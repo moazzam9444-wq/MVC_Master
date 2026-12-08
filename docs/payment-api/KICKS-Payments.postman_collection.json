@@ -1,0 +1,2677 @@
+{
+  "info": {
+    "name": "KICKS — Manual Stripe TEST & CliQ Local Simulation",
+    "description": "SOURCE-INSPECTED existing MVC endpoints. No transactions executed while preparing. Send one request at a time, not the full collection. Read README.md. Cookie login + form CSRF; no provider keys. Writes require allowDemoWrites=true in your local environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "noauth"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const base=pm.environment.get('baseUrl')||'';",
+          "if(!/^http:\\/\\/(127\\.0\\.0\\.1|localhost):\\d+$/.test(base)){pm.execution.skipRequest();throw Error('Use an explicit local demo host only.');}",
+          "if(pm.request.method!=='GET'&&pm.environment.get('allowDemoWrites')!=='true'){pm.execution.skipRequest();throw Error('Set allowDemoWrites=true locally when ready to send this chosen request.');}"
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Stop accidental Runner progression after the first request.",
+          "pm.execution.setNextRequest(null);"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "00 — Login and CSRF",
+      "description": "Send manually. Cookie authentication; no Bearer/API key. Logout before changing account, then obtain a fresh CSRF token after login.",
+      "item": [
+        {
+          "name": "00.1 Get CSRF and current account",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/index.html",
+            "description": ""
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const m=pm.response.text().match(/<script id=\"kicks-auth-state\" type=\"application\\/json\">([\\s\\S]*?)<\\/script>/);",
+                  "pm.test('Auth state exists',()=>pm.expect(m).not.to.equal(null));",
+                  "if(m){const s=JSON.parse(m[1]);pm.environment.set('csrfToken',s.token);pm.environment.set('currentUserId',s.profile?.id||'');pm.environment.set('currentRole',s.profile?.role||'');}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "00.2 Login (fill credentials locally)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/Pages/Auth/login.html",
+            "description": "302 workspace redirect means success. Invalid credentials return 200 HTML; do not repeatedly retry wrong passwords.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "Email",
+                  "value": "{{email}}",
+                  "type": "text"
+                },
+                {
+                  "key": "Password",
+                  "value": "{{password}}",
+                  "type": "text"
+                },
+                {
+                  "key": "__RequestVerificationToken",
+                  "value": "{{csrfToken}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(!pm.environment.get('email')){pm.execution.skipRequest();throw Error('Set email first.');}",
+                  "if(!pm.environment.get('password')){pm.execution.skipRequest();throw Error('Set password first.');}",
+                  "if(!pm.environment.get('csrfToken')){pm.execution.skipRequest();throw Error('Set csrfToken first.');}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 302',()=>pm.response.to.have.status(302));"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "00.3 Refresh CSRF AFTER login",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/index.html",
+            "description": ""
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const m=pm.response.text().match(/<script id=\"kicks-auth-state\" type=\"application\\/json\">([\\s\\S]*?)<\\/script>/);",
+                  "pm.test('Auth state exists',()=>pm.expect(m).not.to.equal(null));",
+                  "if(m){const s=JSON.parse(m[1]);pm.environment.set('csrfToken',s.token);pm.environment.set('currentUserId',s.profile?.id||'');pm.environment.set('currentRole',s.profile?.role||'');}",
+                  "pm.test('Signed-in active profile',()=>pm.expect(pm.environment.get('currentUserId')).not.to.equal(''));"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "00.4 Logout Postman session",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/Pages/Auth/logout",
+            "description": "Use before switching accounts. Browser cookies are separate.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "__RequestVerificationToken",
+                  "value": "{{csrfToken}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(!pm.environment.get('csrfToken')){pm.execution.skipRequest();throw Error('Set csrfToken first.');}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 302',()=>pm.response.to.have.status(302));"
+                ]
+              }
+            }
+          ],
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "01 — Quote and create ONE booking hold",
+      "description": "Select your own test field, future Amman date and available hour. A quote does not reserve. Creating a hold writes persistent records only when YOU send it.",
+      "item": [
+        {
+          "name": "01.1 Browse fields",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/fields?Page=1",
+            "description": ""
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "01.2 Availability and actual price",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/fields/{{fieldId}}/availability?date={{date}}&durationMinutes={{durationMinutes}}",
+            "description": "Choose an available slots[].hour yourself. Date YYYY-MM-DD, duration 60 or 120."
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(!pm.environment.get('fieldId')){pm.execution.skipRequest();throw Error('Set fieldId first.');}",
+                  "if(!pm.environment.get('date')){pm.execution.skipRequest();throw Error('Set date first.');}",
+                  "if(!pm.environment.get('durationMinutes')){pm.execution.skipRequest();throw Error('Set durationMinutes first.');}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "01.3 Obtain signed quote",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/bookings/quote?FieldId={{fieldId}}&Date={{date}}&Hour={{hour}}&DurationMinutes={{durationMinutes}}",
+            "description": "Quote valid for 15 minutes. No client amount or payer accepted."
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(!pm.environment.get('fieldId')){pm.execution.skipRequest();throw Error('Set fieldId first.');}",
+                  "if(!pm.environment.get('date')){pm.execution.skipRequest();throw Error('Set date first.');}",
+                  "if(!pm.environment.get('hour')){pm.execution.skipRequest();throw Error('Set hour first.');}",
+                  "if(!pm.environment.get('durationMinutes')){pm.execution.skipRequest();throw Error('Set durationMinutes first.');}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const p=pm.response.json();pm.test('Signed JOD quote',()=>{pm.expect(p.currency).to.equal('JOD');pm.expect(p.price).to.be.a('number');pm.expect(p.quoteToken).to.be.a('string');});",
+                  "pm.environment.set('quoteToken',p.quoteToken);pm.environment.set('expectedAmountJod',String(p.price));pm.environment.set('quoteExpiresAt',p.expiresAt);"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "01.4 Create hold from signed quote",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/bookings",
+            "description": "201 first creation / 200 replay. Paid: Pending and paymentUrl; free: Confirmed and paymentUrl=null. Clears previous payment variables.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "QuoteToken",
+                  "value": "{{quoteToken}}",
+                  "type": "text"
+                },
+                {
+                  "key": "__RequestVerificationToken",
+                  "value": "{{csrfToken}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(!pm.environment.get('quoteToken')){pm.execution.skipRequest();throw Error('Set quoteToken first.');}",
+                  "if(!pm.environment.get('csrfToken')){pm.execution.skipRequest();throw Error('Set csrfToken first.');}",
+                  "if(!pm.environment.get('expectedAmountJod')){pm.execution.skipRequest();throw Error('Set expectedAmountJod first.');}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP success',()=>pm.expect(pm.response.code).to.be.oneOf([200,201]));",
+                  "const p=pm.response.json();pm.environment.set('paymentUrl',p.paymentUrl||'');",
+                  "for(const key of ['paymentId','cliqAttempt','lastOutcomeAttempt','lastOutcome','checkoutUrl','firstStripeUrl','firstStripePaymentId','cliqMessageId'])pm.environment.unset(key);",
+                  "if(p.paymentUrl&&/^\\/payments\\/[a-f0-9-]{36}$/i.test(p.paymentUrl))pm.environment.set('paymentId',p.paymentUrl.split('/').pop());",
+                  "pm.test('Price equals signed quote',()=>pm.expect(p.booking.price).to.equal(Number(pm.environment.get('expectedAmountJod'))));pm.environment.set('bookingId',String(p.booking.id));pm.environment.set('payerUserId',pm.environment.get('currentUserId'));"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "01.5 Repeat EXACT same quote",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/bookings",
+            "description": "Run after 01.4 WITHOUT obtaining a new quote. A cancelled replay must not create a new booking.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "QuoteToken",
+                  "value": "{{quoteToken}}",
+                  "type": "text"
+                },
+                {
+                  "key": "__RequestVerificationToken",
+                  "value": "{{csrfToken}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(!pm.environment.get('quoteToken')){pm.execution.skipRequest();throw Error('Set quoteToken first.');}",
+                  "if(!pm.environment.get('bookingId')){pm.execution.skipRequest();throw Error('Set bookingId first.');}",
+                  "if(!pm.environment.get('csrfToken')){pm.execution.skipRequest();throw Error('Set csrfToken first.');}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const p=pm.response.json();pm.test('Durable replay, same booking',()=>{pm.expect(p.replay).to.equal(true);pm.expect(p.booking.id).to.equal(Number(pm.environment.get('bookingId')));});"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "01.6 Resolve payment by booking",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/payments/selection?BookingId={{bookingId}}",
+            "description": "Captures paymentId. Paid booking only; free booking correctly has no payment (404)."
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(!pm.environment.get('bookingId')){pm.execution.skipRequest();throw Error('Set bookingId first.');}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const p=pm.response.json();pm.test('SQL payment summary',()=>{pm.expect(p.id).to.be.a('string');pm.expect(p.amountJod).to.be.a('number');pm.expect(p.amountUsdCents).to.be.a('number');pm.expect(p.active).to.be.a('boolean');pm.expect(p.cliqAvailable).to.be.a('boolean');});",
+                  "if(pm.environment.get('expectedAmountJod')!=='')pm.test('Expected JOD amount unchanged',()=>pm.expect(p.amountJod).to.equal(Number(pm.environment.get('expectedAmountJod'))));",
+                  "pm.environment.set('paymentId',p.id);pm.environment.set('serverAmountJod',String(p.amountJod));pm.environment.set('serverAmountUsdCents',String(p.amountUsdCents));pm.environment.set('holdExpiresAt',p.holdExpiresAt);"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "01.7 Inspect booking confirmation",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/bookings/{{bookingId}}",
+            "description": "Inspect price, status, paymentStatus, financialReview, canCancel and paymentUrl after every outcome."
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(!pm.environment.get('bookingId')){pm.execution.skipRequest();throw Error('Set bookingId first.');}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const p=pm.response.json();pm.environment.set('bookingVersion',p.version);pm.test('Correct booking',()=>pm.expect(p.id).to.equal(Number(pm.environment.get('bookingId'))));"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "01.8 My bookings",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/bookings/data?Page=1&Period=all",
+            "description": ""
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02 — Inspect payment (read-only)",
+      "description": "The player API returns merchant payment ID, amounts and state; Stripe session/intent IDs are available through the read-only SQL guide or Stripe TEST Dashboard, not these JSON responses.",
+      "item": [
+        {
+          "name": "02.1 Server payment summary",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/payments/selection?PaymentId={{paymentId}}",
+            "description": "Use EXACTLY one PaymentId, BookingId or TournamentId."
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(!pm.environment.get('paymentId')){pm.execution.skipRequest();throw Error('Set paymentId first.');}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const p=pm.response.json();pm.test('SQL payment summary',()=>{pm.expect(p.id).to.be.a('string');pm.expect(p.amountJod).to.be.a('number');pm.expect(p.amountUsdCents).to.be.a('number');pm.expect(p.active).to.be.a('boolean');pm.expect(p.cliqAvailable).to.be.a('boolean');});",
+                  "if(pm.environment.get('expectedAmountJod')!=='')pm.test('Expected JOD amount unchanged',()=>pm.expect(p.amountJod).to.equal(Number(pm.environment.get('expectedAmountJod'))));",
+                  "pm.environment.set('paymentId',p.id);pm.environment.set('serverAmountJod',String(p.amountJod));pm.environment.set('serverAmountUsdCents',String(p.amountUsdCents));pm.environment.set('holdExpiresAt',p.holdExpiresAt);"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "02.2 Gateway status",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/payments/{{paymentId}}",
+            "description": "Contains no amount or Stripe session ID; use 02.1 for amount."
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(!pm.environment.get('paymentId')){pm.execution.skipRequest();throw Error('Set paymentId first.');}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const p=pm.response.json();pm.test('Ledger status shape',()=>{pm.expect(p.id).to.equal(pm.environment.get('paymentId'));pm.expect(p.status).to.be.oneOf(['Pending','Paid','Cancelled','Expired']);pm.expect(p.financialReview).to.be.a('boolean');pm.expect(p.holdActive).to.be.a('boolean');});"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "02.3 Review HTML page",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/payments/{{paymentId}}",
+            "description": "HTML, or 302 to /payments/cliq/{id} if simulation exists."
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(!pm.environment.get('paymentId')){pm.execution.skipRequest();throw Error('Set paymentId first.');}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTML or CliQ redirect',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "02.4 Booking payment redirect",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/payments/booking/{{bookingId}}",
+            "description": "Location: /payments/{paymentId}. 01.6 is the JSON alternative."
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(!pm.environment.get('bookingId')){pm.execution.skipRequest();throw Error('Set bookingId first.');}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 302',()=>pm.response.to.have.status(302));"
+                ]
+              }
+            }
+          ],
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "03 — Stripe TEST branch",
+      "description": "Fresh paid hold with no CliQ simulation. Open captured checkoutUrl in the browser to complete/decline a TEST payment. No Stripe key is required in Postman.",
+      "item": [
+        {
+          "name": "03.1 Start or resume Stripe TEST",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/payments/continue",
+            "description": "200 {redirectUrl}. Stores checkoutUrl locally. Do not share this temporary session URL.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "PaymentId",
+                  "value": "{{paymentId}}",
+                  "type": "text"
+                },
+                {
+                  "key": "Method",
+                  "value": "stripe",
+                  "type": "text"
+                },
+                {
+                  "key": "__RequestVerificationToken",
+                  "value": "{{csrfToken}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(!pm.environment.get('paymentId')){pm.execution.skipRequest();throw Error('Set paymentId first.');}",
+                  "if(!pm.environment.get('csrfToken')){pm.execution.skipRequest();throw Error('Set csrfToken first.');}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const p=pm.response.json();pm.test('Official hosted Stripe checkout',()=>pm.expect(p.redirectUrl).to.match(/^https:\\/\\/checkout\\.stripe\\.com\\//));",
+                  "if(pm.environment.get('firstStripePaymentId')===pm.environment.get('paymentId'))pm.test('Same pending attempt reused',()=>pm.expect(p.redirectUrl).to.equal(pm.environment.get('firstStripeUrl')));",
+                  "else{pm.environment.set('firstStripeUrl',p.redirectUrl);pm.environment.set('firstStripePaymentId',pm.environment.get('paymentId'));}",
+                  "pm.environment.set('checkoutUrl',p.redirectUrl);"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "03.2 Duplicate Stripe start — same attempt",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/payments/continue",
+            "description": "Pending open attempt must reuse same URL. Not after terminal outcome.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "PaymentId",
+                  "value": "{{paymentId}}",
+                  "type": "text"
+                },
+                {
+                  "key": "Method",
+                  "value": "stripe",
+                  "type": "text"
+                },
+                {
+                  "key": "__RequestVerificationToken",
+                  "value": "{{csrfToken}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(!pm.environment.get('paymentId')){pm.execution.skipRequest();throw Error('Set paymentId first.');}",
+                  "if(!pm.environment.get('csrfToken')){pm.execution.skipRequest();throw Error('Set csrfToken first.');}",
+                  "if(!pm.environment.get('firstStripeUrl')){pm.execution.skipRequest();throw Error('Set firstStripeUrl first.');}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const p=pm.response.json();pm.test('Official hosted Stripe checkout',()=>pm.expect(p.redirectUrl).to.match(/^https:\\/\\/checkout\\.stripe\\.com\\//));",
+                  "if(pm.environment.get('firstStripePaymentId')===pm.environment.get('paymentId'))pm.test('Same pending attempt reused',()=>pm.expect(p.redirectUrl).to.equal(pm.environment.get('firstStripeUrl')));",
+                  "else{pm.environment.set('firstStripeUrl',p.redirectUrl);pm.environment.set('firstStripePaymentId',pm.environment.get('paymentId'));}",
+                  "pm.environment.set('checkoutUrl',p.redirectUrl);"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "03.3 Poll after TEST Checkout",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/payments/{{paymentId}}",
+            "description": "Successful signed webhook -> Paid. Decline or browser Back/Cancel keeps Pending until cancellation/expiry."
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(!pm.environment.get('paymentId')){pm.execution.skipRequest();throw Error('Set paymentId first.');}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const p=pm.response.json();pm.test('Ledger status shape',()=>{pm.expect(p.id).to.equal(pm.environment.get('paymentId'));pm.expect(p.status).to.be.oneOf(['Pending','Paid','Cancelled','Expired']);pm.expect(p.financialReview).to.be.a('boolean');pm.expect(p.holdActive).to.be.a('boolean');});"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "03.4 Cancel unpaid hold — terminal",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/payments/{{paymentId}}/cancel",
+            "description": "Releases booking/entry/seat. Unlike returning from hosted Checkout. Paid cancellation uses the business workflow, not this endpoint.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "__RequestVerificationToken",
+                  "value": "{{csrfToken}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(!pm.environment.get('paymentId')){pm.execution.skipRequest();throw Error('Set paymentId first.');}",
+                  "if(!pm.environment.get('csrfToken')){pm.execution.skipRequest();throw Error('Set csrfToken first.');}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 302',()=>pm.response.to.have.status(302));"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "03.5 Legacy checkout (alternative)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/payments/{{paymentId}}/checkout",
+            "description": "Equivalent to 03.1 but 302 Location instead of JSON.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "__RequestVerificationToken",
+                  "value": "{{csrfToken}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(!pm.environment.get('paymentId')){pm.execution.skipRequest();throw Error('Set paymentId first.');}",
+                  "if(!pm.environment.get('csrfToken')){pm.execution.skipRequest();throw Error('Set csrfToken first.');}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 302',()=>pm.response.to.have.status(302));",
+                  "pm.test('Stripe Location',()=>pm.expect(pm.response.headers.get('Location').startsWith('https://checkout.stripe.com/')).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "03.6 Fake success return is NOT payment",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/payments/{{paymentId}}?return=success",
+            "description": "Run on pending Stripe hold BEFORE actually paying, then read 02.2/01.7: still Pending. Returns HTML, not fulfilment."
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(!pm.environment.get('paymentId')){pm.execution.skipRequest();throw Error('Set paymentId first.');}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "03.7 Unsigned webhook must fail",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/payments/stripe/webhook",
+            "description": "Raw {} without Stripe-Signature: 400 Invalid Stripe webhook. No login/CSRF. Missing server signing configuration instead returns 503.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400',()=>pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "04 — CliQ LOCAL SIMULATION branch",
+      "description": "Fresh paid hold, no Stripe attempt. GET 04.2 before each NEW outcome to obtain ExpectedAttempt. Alternative terminal outcomes require separate holds; do not run this entire folder.",
+      "item": [
+        {
+          "name": "04.1 Start or resume CliQ locally",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/payments/continue",
+            "description": "No bank credentials. No real bank transaction.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "PaymentId",
+                  "value": "{{paymentId}}",
+                  "type": "text"
+                },
+                {
+                  "key": "Method",
+                  "value": "cliq",
+                  "type": "text"
+                },
+                {
+                  "key": "__RequestVerificationToken",
+                  "value": "{{csrfToken}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(!pm.environment.get('paymentId')){pm.execution.skipRequest();throw Error('Set paymentId first.');}",
+                  "if(!pm.environment.get('csrfToken')){pm.execution.skipRequest();throw Error('Set csrfToken first.');}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const p=pm.response.json();pm.test('Local simulation URL',()=>pm.expect(p.redirectUrl).to.equal('/payments/cliq/'+pm.environment.get('paymentId')));pm.environment.set('cliqPageUrl',pm.environment.get('baseUrl')+p.redirectUrl);"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "04.2 Read status and capture current attempt",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/payments/cliq/{{paymentId}}",
+            "description": "Capture attempts and messageId before sending a new outcome."
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(!pm.environment.get('paymentId')){pm.execution.skipRequest();throw Error('Set paymentId first.');}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const p=pm.response.json();pm.test('Explicit local simulation',()=>{pm.expect(p.isSimulated).to.equal(true);pm.expect(p.settlementVerified).to.equal(false);pm.expect(p.messageId).to.match(/^KICKS-CLIQ-DEMO-/);pm.expect(p.status).to.be.oneOf(['Pending','Failed','SimulatedPaid','Cancelled','Expired']);});",
+                  "pm.environment.set('cliqAttempt',String(p.attempts));pm.environment.set('cliqMessageId',p.messageId);"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "04.3 Simulate failure",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/payments/cliq/{{paymentId}}/outcome",
+            "description": "Failed; hold remains Pending; increment attempts. GET 04.2 before retrying.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "Outcome",
+                  "value": "failure",
+                  "type": "text"
+                },
+                {
+                  "key": "ExpectedAttempt",
+                  "value": "{{cliqAttempt}}",
+                  "type": "text"
+                },
+                {
+                  "key": "__RequestVerificationToken",
+                  "value": "{{csrfToken}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(!pm.environment.get('paymentId')){pm.execution.skipRequest();throw Error('Set paymentId first.');}",
+                  "if(!pm.environment.get('csrfToken')){pm.execution.skipRequest();throw Error('Set csrfToken first.');}",
+                  "if(!pm.environment.get('cliqAttempt')){pm.execution.skipRequest();throw Error('Set cliqAttempt first.');}",
+                  "pm.environment.set('lastOutcome','failure');pm.environment.set('lastOutcomeAttempt',pm.environment.get('cliqAttempt'));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 302',()=>pm.response.to.have.status(302));"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "04.4 Simulate success",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/payments/cliq/{{paymentId}}/outcome",
+            "description": "SimulatedPaid, reservation confirmed, gateway Cancelled (NOT Paid), settlementVerified=false.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "Outcome",
+                  "value": "success",
+                  "type": "text"
+                },
+                {
+                  "key": "ExpectedAttempt",
+                  "value": "{{cliqAttempt}}",
+                  "type": "text"
+                },
+                {
+                  "key": "__RequestVerificationToken",
+                  "value": "{{csrfToken}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(!pm.environment.get('paymentId')){pm.execution.skipRequest();throw Error('Set paymentId first.');}",
+                  "if(!pm.environment.get('csrfToken')){pm.execution.skipRequest();throw Error('Set csrfToken first.');}",
+                  "if(!pm.environment.get('cliqAttempt')){pm.execution.skipRequest();throw Error('Set cliqAttempt first.');}",
+                  "pm.environment.set('lastOutcome','success');pm.environment.set('lastOutcomeAttempt',pm.environment.get('cliqAttempt'));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 302',()=>pm.response.to.have.status(302));"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "04.5 Simulate cancel",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/payments/cliq/{{paymentId}}/outcome",
+            "description": "Terminal outcome releases its unpaid booking/entry/seat.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "Outcome",
+                  "value": "cancel",
+                  "type": "text"
+                },
+                {
+                  "key": "ExpectedAttempt",
+                  "value": "{{cliqAttempt}}",
+                  "type": "text"
+                },
+                {
+                  "key": "__RequestVerificationToken",
+                  "value": "{{csrfToken}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(!pm.environment.get('paymentId')){pm.execution.skipRequest();throw Error('Set paymentId first.');}",
+                  "if(!pm.environment.get('csrfToken')){pm.execution.skipRequest();throw Error('Set csrfToken first.');}",
+                  "if(!pm.environment.get('cliqAttempt')){pm.execution.skipRequest();throw Error('Set cliqAttempt first.');}",
+                  "pm.environment.set('lastOutcome','cancel');pm.environment.set('lastOutcomeAttempt',pm.environment.get('cliqAttempt'));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 302',()=>pm.response.to.have.status(302));"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "04.6 Simulate expire",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/payments/cliq/{{paymentId}}/outcome",
+            "description": "Terminal outcome releases its unpaid booking/entry/seat.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "Outcome",
+                  "value": "expire",
+                  "type": "text"
+                },
+                {
+                  "key": "ExpectedAttempt",
+                  "value": "{{cliqAttempt}}",
+                  "type": "text"
+                },
+                {
+                  "key": "__RequestVerificationToken",
+                  "value": "{{csrfToken}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(!pm.environment.get('paymentId')){pm.execution.skipRequest();throw Error('Set paymentId first.');}",
+                  "if(!pm.environment.get('csrfToken')){pm.execution.skipRequest();throw Error('Set csrfToken first.');}",
+                  "if(!pm.environment.get('cliqAttempt')){pm.execution.skipRequest();throw Error('Set cliqAttempt first.');}",
+                  "pm.environment.set('lastOutcome','expire');pm.environment.set('lastOutcomeAttempt',pm.environment.get('cliqAttempt'));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 302',()=>pm.response.to.have.status(302));"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "04.7 Replay OLD outcome/attempt",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/payments/cliq/{{paymentId}}/outcome",
+            "description": "Stale attempt/terminal simulation = no-op. Compare 04.2 before/after; attempts unchanged.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "Outcome",
+                  "value": "{{lastOutcome}}",
+                  "type": "text"
+                },
+                {
+                  "key": "ExpectedAttempt",
+                  "value": "{{lastOutcomeAttempt}}",
+                  "type": "text"
+                },
+                {
+                  "key": "__RequestVerificationToken",
+                  "value": "{{csrfToken}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(!pm.environment.get('paymentId')){pm.execution.skipRequest();throw Error('Set paymentId first.');}",
+                  "if(!pm.environment.get('csrfToken')){pm.execution.skipRequest();throw Error('Set csrfToken first.');}",
+                  "if(!pm.environment.get('lastOutcome')){pm.execution.skipRequest();throw Error('Set lastOutcome first.');}",
+                  "if(!pm.environment.get('lastOutcomeAttempt')){pm.execution.skipRequest();throw Error('Set lastOutcomeAttempt first.');}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 302',()=>pm.response.to.have.status(302));"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "04.8 Legacy CliQ start (alternative)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/payments/{{paymentId}}/cliq",
+            "description": "Same local start; 302 /payments/cliq/{id} instead of JSON.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "__RequestVerificationToken",
+                  "value": "{{csrfToken}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(!pm.environment.get('paymentId')){pm.execution.skipRequest();throw Error('Set paymentId first.');}",
+                  "if(!pm.environment.get('csrfToken')){pm.execution.skipRequest();throw Error('Set csrfToken first.');}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 302',()=>pm.response.to.have.status(302));"
+                ]
+              }
+            }
+          ],
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "05 — Tampering, authorization and replay",
+      "description": "For OTHER PLAYER requests: logout, login another active player, refresh CSRF, but retain original bookingId/paymentId/quoteToken. Restore payer afterward. Read the guide before writes.",
+      "item": [
+        {
+          "name": "05.1 Forged price/payer on booking — ignored",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/bookings",
+            "description": "Send AFTER 01.4. Only QuoteToken binds. No mutation to stored amount/payer.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "QuoteToken",
+                  "value": "{{quoteToken}}",
+                  "type": "text"
+                },
+                {
+                  "key": "Price",
+                  "value": "0.01",
+                  "type": "text"
+                },
+                {
+                  "key": "AmountJod",
+                  "value": "0.01",
+                  "type": "text"
+                },
+                {
+                  "key": "PayerId",
+                  "value": "999999",
+                  "type": "text"
+                },
+                {
+                  "key": "UserId",
+                  "value": "999999",
+                  "type": "text"
+                },
+                {
+                  "key": "Status",
+                  "value": "Confirmed",
+                  "type": "text"
+                },
+                {
+                  "key": "__RequestVerificationToken",
+                  "value": "{{csrfToken}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(!pm.environment.get('quoteToken')){pm.execution.skipRequest();throw Error('Set quoteToken first.');}",
+                  "if(!pm.environment.get('bookingId')){pm.execution.skipRequest();throw Error('Set bookingId first.');}",
+                  "if(!pm.environment.get('expectedAmountJod')){pm.execution.skipRequest();throw Error('Set expectedAmountJod first.');}",
+                  "if(!pm.environment.get('csrfToken')){pm.execution.skipRequest();throw Error('Set csrfToken first.');}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const p=pm.response.json();pm.test('Signed quote replay ignores forged fields',()=>{pm.expect(p.replay).to.equal(true);pm.expect(p.booking.id).to.equal(Number(pm.environment.get('bookingId')));pm.expect(p.booking.price).to.equal(Number(pm.environment.get('expectedAmountJod')));});"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "05.2 Alter protected quote — reject",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/bookings",
+            "description": "Invalid protected quote does not create booking.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "QuoteToken",
+                  "value": "{{quoteToken}}-tampered",
+                  "type": "text"
+                },
+                {
+                  "key": "__RequestVerificationToken",
+                  "value": "{{csrfToken}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(!pm.environment.get('quoteToken')){pm.execution.skipRequest();throw Error('Set quoteToken first.');}",
+                  "if(!pm.environment.get('csrfToken')){pm.execution.skipRequest();throw Error('Set csrfToken first.');}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400',()=>pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "05.3 Forged amount on continue — STARTS provider",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/payments/continue",
+            "description": "Fresh compatible pending hold only. Actually starts selected DEMO provider at SERVER amount. Inspect 02.1 and SQL; 0.01 must be ignored.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "PaymentId",
+                  "value": "{{paymentId}}",
+                  "type": "text"
+                },
+                {
+                  "key": "Method",
+                  "value": "{{tamperMethod}}",
+                  "type": "text"
+                },
+                {
+                  "key": "AmountJod",
+                  "value": "0.01",
+                  "type": "text"
+                },
+                {
+                  "key": "AmountUsdCents",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "Currency",
+                  "value": "jod",
+                  "type": "text"
+                },
+                {
+                  "key": "PayerId",
+                  "value": "999999",
+                  "type": "text"
+                },
+                {
+                  "key": "Status",
+                  "value": "Paid",
+                  "type": "text"
+                },
+                {
+                  "key": "__RequestVerificationToken",
+                  "value": "{{csrfToken}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(!pm.environment.get('paymentId')){pm.execution.skipRequest();throw Error('Set paymentId first.');}",
+                  "if(!pm.environment.get('csrfToken')){pm.execution.skipRequest();throw Error('Set csrfToken first.');}",
+                  "if(!pm.environment.get('tamperMethod')){pm.execution.skipRequest();throw Error('Set tamperMethod first.');}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "05.4 Unsupported method — reject",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/payments/continue",
+            "description": "PaymentSelectionService only accepts stripe/cliq.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "PaymentId",
+                  "value": "{{paymentId}}",
+                  "type": "text"
+                },
+                {
+                  "key": "Method",
+                  "value": "cash",
+                  "type": "text"
+                },
+                {
+                  "key": "__RequestVerificationToken",
+                  "value": "{{csrfToken}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(!pm.environment.get('paymentId')){pm.execution.skipRequest();throw Error('Set paymentId first.');}",
+                  "if(!pm.environment.get('csrfToken')){pm.execution.skipRequest();throw Error('Set csrfToken first.');}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400',()=>pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "05.5 Multiple references — reject",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/payments/selection?PaymentId={{paymentId}}&BookingId={{bookingId}}",
+            "description": "Exactly one reference is allowed."
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(!pm.environment.get('paymentId')){pm.execution.skipRequest();throw Error('Set paymentId first.');}",
+                  "if(!pm.environment.get('bookingId')){pm.execution.skipRequest();throw Error('Set bookingId first.');}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400',()=>pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "05.6 Missing CSRF — reject",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/payments/continue",
+            "description": "Must already be logged in. No CSRF body/header.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "PaymentId",
+                  "value": "{{paymentId}}",
+                  "type": "text"
+                },
+                {
+                  "key": "Method",
+                  "value": "cliq",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(!pm.environment.get('paymentId')){pm.execution.skipRequest();throw Error('Set paymentId first.');}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400',()=>pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "05.7 OTHER player reads original payment",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/payments/{{paymentId}}",
+            "description": "Run only after switching account."
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(!pm.environment.get('paymentId')){pm.execution.skipRequest();throw Error('Set paymentId first.');}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404',()=>pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "05.8 OTHER player starts original payment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/payments/continue",
+            "description": "Ownership checked before dispatch.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "PaymentId",
+                  "value": "{{paymentId}}",
+                  "type": "text"
+                },
+                {
+                  "key": "Method",
+                  "value": "cliq",
+                  "type": "text"
+                },
+                {
+                  "key": "__RequestVerificationToken",
+                  "value": "{{csrfToken}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(!pm.environment.get('paymentId')){pm.execution.skipRequest();throw Error('Set paymentId first.');}",
+                  "if(!pm.environment.get('csrfToken')){pm.execution.skipRequest();throw Error('Set csrfToken first.');}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404',()=>pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "05.9 OTHER player reads original booking",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/bookings/{{bookingId}}",
+            "description": "Unrelated player cannot read it."
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(!pm.environment.get('bookingId')){pm.execution.skipRequest();throw Error('Set bookingId first.');}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404',()=>pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "05.10 Switch provider after attempt — reject",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/payments/continue",
+            "description": "Set blockedMethod to the OTHER provider on an already-started pending hold. Terminal holds also reject with 409.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "PaymentId",
+                  "value": "{{paymentId}}",
+                  "type": "text"
+                },
+                {
+                  "key": "Method",
+                  "value": "{{blockedMethod}}",
+                  "type": "text"
+                },
+                {
+                  "key": "__RequestVerificationToken",
+                  "value": "{{csrfToken}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(!pm.environment.get('paymentId')){pm.execution.skipRequest();throw Error('Set paymentId first.');}",
+                  "if(!pm.environment.get('csrfToken')){pm.execution.skipRequest();throw Error('Set csrfToken first.');}",
+                  "if(!pm.environment.get('blockedMethod')){pm.execution.skipRequest();throw Error('Set blockedMethod first.');}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409',()=>pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "05.11 Logged-out status read",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/payments/{{paymentId}}",
+            "description": "After logout: MVC cookie challenge redirects to login. Disable automatic redirects."
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(!pm.environment.get('paymentId')){pm.execution.skipRequest();throw Error('Set paymentId first.');}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 302',()=>pm.response.to.have.status(302));"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "05.12 Invalid CliQ outcome — reject",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/payments/cliq/{{paymentId}}/outcome",
+            "description": "Only success/failure/cancel/expire.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "Outcome",
+                  "value": "paid",
+                  "type": "text"
+                },
+                {
+                  "key": "ExpectedAttempt",
+                  "value": "{{cliqAttempt}}",
+                  "type": "text"
+                },
+                {
+                  "key": "__RequestVerificationToken",
+                  "value": "{{csrfToken}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(!pm.environment.get('paymentId')){pm.execution.skipRequest();throw Error('Set paymentId first.');}",
+                  "if(!pm.environment.get('csrfToken')){pm.execution.skipRequest();throw Error('Set csrfToken first.');}",
+                  "if(!pm.environment.get('cliqAttempt')){pm.execution.skipRequest();throw Error('Set cliqAttempt first.');}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400',()=>pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "06 — Existing game, tournament and challenge payments (optional)",
+      "description": "Use existing eligible records. These actions create obligations only when YOU send them. Once paymentId is captured, reuse folders 02–05. No fees are added to free features.",
+      "item": [
+        {
+          "name": "06.1 Inspect Open Game",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/games/{{gameId}}",
+            "description": "Check playerFee, availablePlaces, canJoin, paymentPending."
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(!pm.environment.get('gameId')){pm.execution.skipRequest();throw Error('Set gameId first.');}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "06.2 Join / hold one game seat",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/games/{{gameId}}/join",
+            "description": "201 new / 200 replay. Paid seat Pending with /payments/{guid}; free joins have null paymentUrl.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "Position",
+                  "value": "Midfielder",
+                  "type": "text"
+                },
+                {
+                  "key": "__RequestVerificationToken",
+                  "value": "{{csrfToken}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(!pm.environment.get('gameId')){pm.execution.skipRequest();throw Error('Set gameId first.');}",
+                  "if(!pm.environment.get('csrfToken')){pm.execution.skipRequest();throw Error('Set csrfToken first.');}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP success',()=>pm.expect(pm.response.code).to.be.oneOf([200,201]));",
+                  "const p=pm.response.json();pm.environment.set('paymentUrl',p.paymentUrl||'');",
+                  "for(const key of ['paymentId','cliqAttempt','lastOutcomeAttempt','lastOutcome','checkoutUrl','firstStripeUrl','firstStripePaymentId','cliqMessageId'])pm.environment.unset(key);",
+                  "if(p.paymentUrl&&/^\\/payments\\/[a-f0-9-]{36}$/i.test(p.paymentUrl))pm.environment.set('paymentId',p.paymentUrl.split('/').pop());",
+                  "pm.environment.set('expectedAmountJod','');"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "06.3 Inspect tournament",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/tournaments/{{tournamentId}}",
+            "description": "Check entryFee, canRegister and ownRegistration."
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(!pm.environment.get('tournamentId')){pm.execution.skipRequest();throw Error('Set tournamentId first.');}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "06.4 Captain registers team / holds entry",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tournaments/{{tournamentId}}/register",
+            "description": "201 new / 200 replay. Captain, matching active roster and open registration required.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "__RequestVerificationToken",
+                  "value": "{{csrfToken}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(!pm.environment.get('tournamentId')){pm.execution.skipRequest();throw Error('Set tournamentId first.');}",
+                  "if(!pm.environment.get('csrfToken')){pm.execution.skipRequest();throw Error('Set csrfToken first.');}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP success',()=>pm.expect(pm.response.code).to.be.oneOf([200,201]));",
+                  "const p=pm.response.json();pm.environment.set('paymentUrl',p.paymentUrl||'');",
+                  "for(const key of ['paymentId','cliqAttempt','lastOutcomeAttempt','lastOutcome','checkoutUrl','firstStripeUrl','firstStripePaymentId','cliqMessageId'])pm.environment.unset(key);",
+                  "if(p.paymentUrl&&/^\\/payments\\/[a-f0-9-]{36}$/i.test(p.paymentUrl))pm.environment.set('paymentId',p.paymentUrl.split('/').pop());",
+                  "pm.environment.set('expectedAmountJod','');"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "06.5 Resolve tournament payment",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/payments/selection?TournamentId={{tournamentId}}",
+            "description": "Paid entries only."
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(!pm.environment.get('tournamentId')){pm.execution.skipRequest();throw Error('Set tournamentId first.');}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const p=pm.response.json();pm.test('SQL payment summary',()=>{pm.expect(p.id).to.be.a('string');pm.expect(p.amountJod).to.be.a('number');pm.expect(p.amountUsdCents).to.be.a('number');pm.expect(p.active).to.be.a('boolean');pm.expect(p.cliqAvailable).to.be.a('boolean');});",
+                  "if(pm.environment.get('expectedAmountJod')!=='')pm.test('Expected JOD amount unchanged',()=>pm.expect(p.amountJod).to.equal(Number(pm.environment.get('expectedAmountJod'))));",
+                  "pm.environment.set('paymentId',p.id);pm.environment.set('serverAmountJod',String(p.amountJod));pm.environment.set('serverAmountUsdCents',String(p.amountUsdCents));pm.environment.set('holdExpiresAt',p.holdExpiresAt);"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "06.6 Inspect challenge and capture version",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/challenges/{{challengeId}}",
+            "description": "Host reads requests[].id and quotedPrice. Host remains payer. After acceptance, clear expectedAmountJod and resolve booking via 01.6."
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(!pm.environment.get('challengeId')){pm.execution.skipRequest();throw Error('Set challengeId first.');}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const p=pm.response.json();if(p.version)pm.environment.set('challengeVersion',p.version);if(p.reservation?.id)pm.environment.set('bookingId',String(p.reservation.id));if(p.paymentUrl)pm.environment.set('paymentUrl',p.paymentUrl);"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "06.7 HOST chooses applicant — may create pitch hold",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/challenges/{{challengeId}}/requests/{{challengeRequestId}}/accept",
+            "description": "Host captain only; mutates challenge. Priced pitch -> Awaiting payment; host pays. Repeating stale version is 409. No-field agreement is free.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "Version",
+                  "value": "{{challengeVersion}}",
+                  "type": "text"
+                },
+                {
+                  "key": "__RequestVerificationToken",
+                  "value": "{{csrfToken}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(!pm.environment.get('challengeId')){pm.execution.skipRequest();throw Error('Set challengeId first.');}",
+                  "if(!pm.environment.get('challengeRequestId')){pm.execution.skipRequest();throw Error('Set challengeRequestId first.');}",
+                  "if(!pm.environment.get('challengeVersion')){pm.execution.skipRequest();throw Error('Set challengeVersion first.');}",
+                  "if(!pm.environment.get('csrfToken')){pm.execution.skipRequest();throw Error('Set csrfToken first.');}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "06.8 Legacy addressed invitation acceptance",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/challenges/{{challengeId}}/accept",
+            "description": "Opponent captain accepts EXISTING invitation. Switch to HOST to pay, refresh CSRF, then 06.6/01.6.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "Version",
+                  "value": "{{challengeVersion}}",
+                  "type": "text"
+                },
+                {
+                  "key": "__RequestVerificationToken",
+                  "value": "{{csrfToken}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(!pm.environment.get('challengeId')){pm.execution.skipRequest();throw Error('Set challengeId first.');}",
+                  "if(!pm.environment.get('challengeVersion')){pm.execution.skipRequest();throw Error('Set challengeVersion first.');}",
+                  "if(!pm.environment.get('csrfToken')){pm.execution.skipRequest();throw Error('Set csrfToken first.');}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "07 — Administrator read-only audit",
+      "description": "Admin only. Simulations are excluded from Stripe history when CliQ demo is enabled. SQL file supplies the selected payment/session references.",
+      "item": [
+        {
+          "name": "07.1 Stripe gateway history JSON",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/payments/history?page=1&review=false",
+            "description": "items,total,page,pageSize,paidUsdCents,reviewCount,reviewOnly. No Stripe session/intent ID in this JSON."
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "07.2 Manual review queue JSON",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/payments/history?page=1&review=true",
+            "description": ""
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "07.3 CliQ history HTML",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/payments/cliq/history",
+            "description": "HTML, up to 100 simulations. No CliQ-history JSON endpoint exists."
+          },
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "response": []
+        }
+      ]
+    }
+  ]
+}

@@ -41,6 +41,7 @@ public class KicksDbContext(DbContextOptions<KicksDbContext> options) : Identity
     public DbSet<BookingShare> BookingShares => Set<BookingShare>();
     public DbSet<Payment> Payments => Set<Payment>();
     public DbSet<GatewayPayment> GatewayPayments => Set<GatewayPayment>();
+    public DbSet<CliqDemoPayment> CliqDemoPayments => Set<CliqDemoPayment>();
     public DbSet<StripeCheckoutAttempt> StripeCheckoutAttempts => Set<StripeCheckoutAttempt>();
     public DbSet<StripeWebhookEvent> StripeWebhookEvents => Set<StripeWebhookEvent>();
     public DbSet<Message> Messages => Set<Message>();
@@ -452,7 +453,7 @@ public class KicksDbContext(DbContextOptions<KicksDbContext> options) : Identity
             e.ToTable("game_participants", "dbo", table =>
             {
                 table.HasCheckConstraint("CK_game_participants_position_enum", "[position] IN (N'Goalkeeper', N'Defender', N'Midfielder', N'Forward')");
-                table.HasCheckConstraint("CK_game_participants_status_enum", "[status] IN (N'Joined', N'Left')");
+                table.HasCheckConstraint("CK_game_participants_status_enum", "[status] IN (N'Joined', N'Left', N'Pending')");
             });
             e.HasKey("Id").HasName("PK_game_participants");
             e.Property(x => x.Id).HasColumnName("id").HasColumnType("int").IsRequired().UseIdentityColumn();

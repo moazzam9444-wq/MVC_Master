@@ -34,7 +34,7 @@ public sealed class AssistantKnowledgeService
         var tokens=Tokens(query);
         return Entries.Select(entry=>{
             var tags=tagsById[entry.Id];var text=textById[entry.Id];double score=0;
-            foreach(var token in tokens){var forms=new[]{token}.Concat(new[]{"وال","بال","لل","ال","و"}.Where(prefix=>token.StartsWith(prefix)&&token.Length-prefix.Length>=3).Select(prefix=>token[prefix.Length..]));
+            foreach(var token in tokens){var forms=new[]{token}.Concat(new[]{"وال","بال","لل","ال","و","ل","ب","ف"}.Where(prefix=>token.StartsWith(prefix)&&token.Length-prefix.Length>=3).Select(prefix=>token[prefix.Length..]));
                 var matches=tags.Count(t=>forms.Contains(t)||token==t+"s");
                 var frequency=documentFrequency.GetValueOrDefault(token);score+=matches*Math.Log(1+(Entries.Count+1d)/(frequency+1))*3;if(text.Contains(token))score+=0.4;}
             return(Entry:entry,Score:score);
@@ -64,9 +64,15 @@ public sealed class AssistantKnowledgeService
         foreach(var part in parts)
         {
             var normalizedPart=Normalize(part);
-            var named=Entries.Where(e=>new[]{Title(e.Id,true),Title(e.Id,false)}.Any(label=>normalizedPart.Contains(Normalize(label),StringComparison.Ordinal))).OrderByDescending(e=>Math.Max(Title(e.Id,true).Length,Title(e.Id,false).Length)).FirstOrDefault();
+            // The leading feature noun wins over a relational modifier (e.g. challenges of teams).
+            var named=Entries.SelectMany(e=>new[]{Title(e.Id,true),Title(e.Id,false)}.Select(label=>
+            {
+                var name=Normalize(label);if(name.StartsWith("ال"))name=name[2..];
+                var match=Regex.Match(normalizedPart,@"(?<!\p{L})(?:ال)?"+Regex.Escape(name)+@"(?!\p{L})");
+                return new{Entry=e,Match=match,Length=name.Length};
+            })).Where(x=>x.Match.Success).OrderBy(x=>x.Match.Index).ThenByDescending(x=>x.Length).Select(x=>x.Entry).FirstOrDefault();
             if(IsComparison(query)&&named!=null)Add(named.Id);
-            else{var hit=Retrieve(part,1).FirstOrDefault();if(hit.Score>=3)Add(hit.Entry.Id);}
+            else{var hit=Retrieve(part,1).FirstOrDefault();var scoped=IsComparison(query)?AssistantIntentPolicy.Topic(normalizedPart):null;if(scoped!=null&&Find(scoped)!=null&&hit.Score>0)Add(scoped);else if(hit.Score>=3)Add(hit.Entry.Id);}
         }
         // Proposed topics must have support in the current question; previous context is not evidence.
         var relevant=Retrieve(subject,Entries.Count).Where(h=>h.Score>=3).Select(h=>h.Entry.Id).ToHashSet();

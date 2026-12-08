@@ -138,6 +138,10 @@
     getElement("accountName").textContent = u.name;
     getElement("accountRole").textContent =
       role === "owner" ? "Field owner" : role;
+    const uiRole = role === 'owner' ? ['Field owner','صاحب ملعب'] : role === 'admin' ? ['Administrator','مدير النظام'] : ['Player account','حساب لاعب'];
+    getElement('accountRole').dataset.uiEn = uiRole[0];
+    getElement('accountRole').dataset.uiAr = uiRole[1];
+    getElement('accountRole').textContent = document.documentElement.lang.startsWith('ar') ? uiRole[1] : uiRole[0];
     getElement("avatarLetters").textContent = u.name
       .split(" ")
       .map((n) => n[0])
@@ -161,7 +165,7 @@
     const sidebarProfile = getElement('sidebarProfile');
     if (sidebarProfile) {
       const photo = u.avatar ? '<img src="'+escapeHtml(u.avatar)+'" alt="">' : '<span class="sidebar-initial" aria-hidden="true">'+escapeHtml(u.name.charAt(0).toUpperCase())+'</span>';
-      sidebarProfile.innerHTML = photo + '<span><strong>'+escapeHtml(u.name)+'</strong><small>'+escapeHtml(role === 'owner' ? 'Field owner' : role)+' account</small></span><b aria-hidden="true">↗</b>';
+      sidebarProfile.innerHTML = photo + '<span class="ku-identity"><strong dir="auto">'+escapeHtml(u.name)+'</strong><small data-ui-en="'+uiRole[0]+'" data-ui-ar="'+uiRole[1]+'">'+(document.documentElement.lang.startsWith('ar')?uiRole[1]:uiRole[0])+'</small></span><svg class="ku-icon ku-chevron" aria-hidden="true"><use href="/assets/icons/kicks-ui.svg#chevron"></use></svg>';
     }
     getElement("storageWarning").hidden = store.persistent();
     if (["games","memberships","tournaments","registrations","teams","challenges"].includes(view)) {
@@ -235,14 +239,14 @@
       teams: "/Pages/Teams/teams.html", challenges: "/Pages/Challenges/challenges.html"
     }[kind];
     const modes = isTeam ? [["my","My team"],["requests","My requests"],["discover","All teams"]]
-      : isChallenge ? [["sent","Sent"],["received","Received"]]
+      : isChallenge ? [["browse","Challenge board"],["sent","My challenges"],["received","My applications / invitations"]]
       : [...(role === "owner" ? [["mine","Organised by me"]] : role === "player"
           ? [[kind === "games" ? "joined" : "registered","My entries"]] : []), ["browse","Browse all"]];
     const panel = document.createElement("section");
-    panel.className = "dash-panel competition-desk";
+    panel.className = "dash-panel competition-desk";panel.dataset.kind=kind;
     const action = {games:"Open game directory", tournaments:"Open tournament directory", teams:"Manage teams", challenges:"Manage challenges"}[kind];
     const listTitle = {games:"Game schedule",tournaments:"Tournament calendar",teams:"Team directory",challenges:"Challenge history"}[kind];
-    panel.innerHTML = '<header class="competition-head"><h2>'+listTitle+'</h2><a class="dash-btn secondary" data-directory>'+action+' ↗</a></header>'
+    panel.innerHTML = '<header class="competition-head"><h2>'+listTitle+'</h2><div class="workspace-actions">'+(kind === "games" && role === "owner" ? '<a class="dash-btn" href="'+directory+'?create=1">Create Open Game</a>' : '')+'<a class="dash-btn secondary" data-directory>'+action+' ↗</a></div></header>'
       + '<form class="competition-tools"><label>Show<select name="mode"></select></label><label>Search<input type="search" name="search" maxlength="100" placeholder="Search '+kind+'"></label><button class="dash-btn">Search</button></form>'
       + '<p role="status" class="competition-result"></p><div class="competition-rows"></div><nav class="competition-pages" aria-label="Result pages"></nav>';
     const host = getElement("dashboardView");
@@ -250,34 +254,45 @@
     host.replaceChildren(panel);
     const form = panel.querySelector("form"), rows = panel.querySelector(".competition-rows");
     const status = panel.querySelector('[role="status"]'), pages = panel.querySelector("nav");
+    status.dir = 'auto';
     for (const [value,label] of modes) form.elements.mode.add(new Option(label,value));
     let version = 0, appliedSearch = "";
     const date = new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Amman",dateStyle:"medium",timeStyle:"short"});
     function row(item) {
-      const detail = document.createElement("details");
+      const detail = document.createElement("details");if(kind==="games")detail.className="competition-match";
       const summary = document.createElement("summary");
       const title = document.createElement("strong"), meta = document.createElement("span"), badge = document.createElement("span");
-      title.textContent = isChallenge ? item.host+" vs "+item.target : item.title || item.name;
-      meta.textContent = isTeam ? [item.city,item.area,item.format].filter(Boolean).join(" · ") : [item.field,date.format(new Date(item.startsAt))+" Amman"].filter(Boolean).join(" · ");
+      title.textContent = isChallenge ? item.host+(item.target?" vs "+item.target:" · Open challenge") : item.title || item.name;title.dir="auto";
+      meta.className = 'competition-meta';
+      const parts = isTeam ? [item.city,item.area,item.format] : [item.field,date.format(new Date(item.startsAt))+" Amman"];
+      parts.forEach((part,index) => {
+        if (!part) return;
+        if (meta.childNodes.length) { const separator = document.createElement('span'); separator.textContent = '·'; separator.setAttribute('aria-hidden','true'); meta.append(separator); }
+        const fragment = document.createElement(!isTeam && index === 1 ? 'time' : 'bdi');
+        fragment.textContent = part; fragment.dir = !isTeam && index === 1 ? 'ltr' : 'auto';
+        if (fragment.tagName === 'TIME') fragment.dateTime = item.startsAt;
+        meta.append(fragment);
+      });
       badge.className = "kx-status";
       badge.textContent = isTeam ? (item.isCaptain ? "Captain" : item.isMember ? "Member" : item.open ? "Recruiting" : "Closed") : item.status;
       badge.dataset.status = badge.textContent;
       summary.append(title,meta,badge);
       const info = document.createElement("p");
+      info.dir = 'auto';
       info.textContent = isTeam ? item.count+" / "+item.capacity+" players · Captain: "+item.captain
         : isChallenge ? item.durationMinutes+" minutes · "+(item.reserved ? "Reserved" : "No field reservation")
         : item.count+" / "+item.capacity+(kind === "games" ? " players · "+item.durationMinutes+" minutes" : " teams · "+item.entryFee+" JOD per team");
       const link = document.createElement("a");
       link.href = isTeam ? directory+"?team="+item.id : isChallenge ? directory+"?mode="+form.elements.mode.value
         : kind === "games" ? "/Pages/OpenGames/game-details.html?id="+item.id : "/Pages/Tournaments/tournament-details.html?id="+item.id;
-      link.textContent = isChallenge ? "Manage challenges ↗" : "Open full details ↗";
+      link.textContent = isChallenge ? "Manage challenges ↗" : "Open full details ↗";if(kind==="games"){link.className="dash-btn secondary competition-match-link";info.className="competition-match-info";}
       detail.append(summary,info);
       if (Array.isArray(item.participants) && item.participants.length) {
         const roster = document.createElement("ul");
-        roster.setAttribute("aria-label","Joined players");
+        roster.setAttribute("aria-label","Joined players");roster.className="competition-roster";
         for (const player of item.participants) {
           const entry = document.createElement("li");
-          entry.textContent = [player.name,player.position].filter(Boolean).join(" · ");
+          const mark=document.createElement("span"),body=document.createElement("div"),name=document.createElement("strong"),position=document.createElement("span");mark.className="competition-player-mark";mark.setAttribute("aria-hidden","true");mark.textContent=String(player.name||"").trim().split(/\s+/).slice(0,2).map(part=>Array.from(part)[0]).join("");name.textContent=player.name;name.dir="auto";position.textContent=player.position;body.append(name,position);entry.append(mark,body);
           roster.append(entry);
         }
         detail.append(roster);
@@ -327,8 +342,8 @@
           }
           rows.append(empty);
         }
-        if (data.page > 1) pageButton("Previous",data.page-1);
-        if (data.page*data.pageSize < data.total) pageButton("Next",data.page+1);
+        const count=Math.max(1,Math.ceil(data.total/data.pageSize));let last=0;for(let n=1;n<=count;n++){if(count>7&&n!==1&&n!==count&&Math.abs(n-data.page)>2)continue;if(last&&n>last+1){const gap=document.createElement("span");gap.textContent="…";pages.append(gap);}pageButton(String(n),n);const current=pages.lastElementChild;current.setAttribute("aria-label","Page "+n);if(n===data.page)current.setAttribute("aria-current","page");last=n;}
+
       } catch {
         if (!panel.isConnected || current !== version) return;
         status.textContent = "This list could not be loaded."; pageButton("Retry",page);

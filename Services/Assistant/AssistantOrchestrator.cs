@@ -6,7 +6,7 @@ using KicksMvc.Services.Teams;
 using KicksMvc.ViewModels;
 namespace KicksMvc.Services.Assistant;
 public sealed record AssistantLink(string Title,string Url);
-public sealed record AssistantReply(string Message,AssistantFilters Filters,AssistantResults Results,string Mode,bool RequiresLocation,string Topic,IReadOnlyList<AssistantLink> Sources,string Intent,AssistantDiagnostics? Diagnostics=null,string? ResultsToken=null,string? ConversationToken=null,AssistantTurnTrace? Trace=null);
+public sealed record AssistantReply(string Message,AssistantFilters Filters,AssistantResults Results,string Mode,bool RequiresLocation,string Topic,IReadOnlyList<AssistantLink> Sources,string Intent,AssistantDiagnostics? Diagnostics=null,string? ResultsToken=null,string? ConversationToken=null,AssistantTurnTrace? Trace=null,AssistantExecutionTrace? Execution=null);
 public sealed record AssistantDiagnostics(string Source,string Intent,AssistantFilters Filters,string? FallbackReason,long LatencyMs);
 public sealed class AssistantOrchestrator(AssistantPlanner planner,AssistantTurnPlanner writer,AssistantKnowledgeService knowledge,AssistantDiscoveryService discovery,AssistantWebsiteReadService website,AssistantReferenceService references,KicksMvc.Services.Fields.FieldService ownerFields,BookingService bookings,TeamService teams,KicksMvc.Services.Payments.StripePaymentService payments,ILogger<AssistantOrchestrator> logger)
 {
@@ -44,7 +44,7 @@ public sealed class AssistantOrchestrator(AssistantPlanner planner,AssistantTurn
                 case "greeting": message=Regex.IsMatch(input.Message,"thank|شكرا|شكراً",RegexOptions.IgnoreCase)?T("You're welcome! What else would you like to know?","العفو! شو كمان بتحب تعرف؟"):T("Hi! I can help you find a game or explain how KICKS works. What would you like to do?","أهلاً! بقدر أساعدك تلاقي لعبتك أو أشرحلك كيف تستخدم KICKS. شو حاب تعمل؟");f=new();break;
                 case "guide":
                     if(entry is null){message=Clarify(ar,input,f);break;}
-                    var guidanceEntries=plan.RecommendFeatures?plan.Topics.Concat(new[]{"game","teams","join-team","challenge","tournament","field-catalogue"}).Select(knowledge.Find).Where(e=>e!=null).Select(e=>e!).DistinctBy(e=>e.Id).ToArray():knowledge.GuidanceTopics(input.Message,plan.Topics,entry.Id);
+                    var guidanceEntries=plan.RecommendFeatures?new[]{"game","join-team","teams","challenge","tournament","field-catalogue"}.Concat(plan.Topics).Select(knowledge.Find).Where(e=>e!=null).Select(e=>e!).DistinctBy(e=>e.Id).ToArray():knowledge.GuidanceTopics(input.Message,plan.Topics,entry.Id);
                     var comparisonGuide=AssistantKnowledgeService.IsComparison(input.Message);
                     var written=await writer.ComposeGuidance(input.Message,guidanceEntries,ct,plan.RecommendFeatures?input.Context:null,plan.Goal,plan.RecommendFeatures);
                     if(written is null){plan.Mode="fallback";plan.FallbackReason=writer.GuidanceFailure;}

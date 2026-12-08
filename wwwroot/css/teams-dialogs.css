@@ -1,4 +1,46 @@
 /* Shared team dialogs: profile, editor, join request and confirmation. */
+body.kicks-public-page .team-directory-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-block:20px}
+body.kicks-public-page .team-directory-toolbar .directory-tabs{margin:0}
+body.kicks-public-page #result-count{scroll-margin-block-start:120px}
+body.kicks-public-page #team-results .team-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+body.kicks-public-page #team-results .team-card{border:1px solid var(--pub-line);border-radius:14px;overflow:hidden;box-shadow:none}
+body.kicks-public-page.teams-page #team-results .kx-club-identity{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-height:0;padding:22px;background:var(--premium-night,#07111f)}
+body.kicks-public-page #team-results .team-card-top{min-height:0;padding:0;background:transparent}
+body.kicks-public-page #team-results .kx-club-identity .team-name{margin:0}
+body.kicks-public-page #team-results .team-card-top .badge{width:62px;height:62px}
+body.kicks-public-page #team-results .team-card-top .badge img{width:100%;height:100%;object-fit:contain}
+body.kicks-public-page #team-results .team-card-body{padding:20px 22px}
+body.kicks-public-page #team-results .team-name{font-size:27px;line-height:1.2}
+body.kicks-public-page #team-results .team-meta{font-size:14px;line-height:1.6}
+body.kicks-public-page #team-results .team-tags{margin-block:12px;gap:8px}
+body.kicks-public-page #team-results .team-capacity-bar{display:block;width:100%;height:5px;margin-block:18px 12px;appearance:none;border:0;border-radius:9px;overflow:hidden;background:var(--pub-soft);color:var(--premium-lime,#b6ff48)}
+body.kicks-public-page #team-results .team-capacity-bar::-webkit-progress-bar{background:var(--pub-soft)}
+body.kicks-public-page #team-results .team-capacity-bar::-webkit-progress-value{background:var(--kx-accent,#245e3a);border-radius:9px}
+body.kicks-public-page #team-results .team-capacity-bar::-moz-progress-bar{background:var(--kx-accent,#245e3a)}
+body.kicks-public-page #team-results .squad-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-block-start:0}
+body.kicks-public-page #team-results .profile-link{min-height:44px;padding:10px 14px;font-size:13px;text-decoration:none}
+body.kicks-public-page .sql-team-pages{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-block:24px 0;color:var(--pub-muted);font:500 13px/1.5 var(--pub-body)}
+body.kicks-public-page .team-page-numbers{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+body.kicks-public-page .sql-team-pages .button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin:0;padding:8px 12px;border-radius:8px}
+body.kicks-public-page .sql-team-pages .button[aria-current="page"]{background:var(--premium-night,#07111f);color:#f5f7fa;border-color:var(--premium-night,#07111f)}
+html[data-theme="dark"] body.kicks-public-page .sql-team-pages .button[aria-current="page"]{background:#b6ff48;color:#07111f;border-color:#b6ff48}
+body.kicks-public-page #join-dialog{width:min(600px,calc(100% - 28px));padding:28px}
+body.kicks-public-page #join-dialog #join-title{font:750 28px/1.3 var(--pub-body);letter-spacing:-.02em}
+body.kicks-public-page #join-dialog .modal-heading{padding-block-end:0;border:0;margin-block-end:22px}
+body.kicks-public-page #join-dialog .join-team-context{display:flex;align-items:center;gap:14px;padding:16px;margin-block-end:24px;border:1px solid var(--pub-line);border-radius:10px;background:var(--pub-soft)}
+body.kicks-public-page #join-dialog .join-team-mark{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;border-radius:9px;background:#07111f;color:#b6ff48;font:750 16px var(--pub-body);overflow:hidden}
+body.kicks-public-page #join-dialog .join-team-mark img{width:100%;height:100%;object-fit:contain}
+body.kicks-public-page #join-dialog .join-team-context strong{font:750 17px/1.4 var(--pub-body);color:var(--pub-ink)}
+body.kicks-public-page #join-dialog #join-description{margin:4px 0 0;color:var(--pub-muted);font:500 13px/1.6 var(--pub-body)}
+body.kicks-public-page #join-dialog :is(select,textarea){font:500 16px/1.7 var(--pub-body);border:1px solid var(--pub-line);border-radius:8px;background:var(--pub-surface);color:var(--pub-ink)}
+body.kicks-public-page #join-dialog textarea{min-height:120px;resize:vertical}
+body.kicks-public-page #join-dialog :is(select,textarea):focus-visible{outline:2px solid var(--kx-accent,#245e3a);outline-offset:2px;box-shadow:none}
+body.kicks-public-page #join-dialog .join-message-help{display:flex;justify-content:space-between;gap:12px;color:var(--pub-muted);font:500 12px/1.5 var(--pub-body)}
+body.kicks-public-page #join-dialog .join-review-note{padding:12px 14px;margin:20px 0 0;border-radius:8px;background:var(--pub-soft);color:var(--pub-muted);font:500 13px/1.7 var(--pub-body)}
+body.kicks-public-page #join-dialog .modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-block-start:24px;padding-block-start:0;border:0}
+body.kicks-public-page #join-dialog .modal-actions .button{min-height:46px;padding:11px 18px;font-size:14px}
+@media(max-width:1200px){body.kicks-public-page #team-results .team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){body.kicks-public-page #team-results .team-grid{grid-template-columns:minmax(0,1fr)}body.kicks-public-page .team-directory-toolbar{align-items:stretch;flex-direction:column}body.kicks-public-page .team-directory-toolbar>[data-create]{align-self:flex-start}body.kicks-public-page #join-dialog{padding:22px}body.kicks-public-page #join-dialog #join-title{font-size:25px}body.kicks-public-page #join-dialog .modal-actions .button{flex:1}body.kicks-public-page .sql-team-pages{align-items:flex-start;flex-direction:column}}
 body.kicks-public-page:has(.squad-intro) dialog{width:min(820px,calc(100% - 32px));max-height:calc(100dvh - 40px);padding:30px;border:1px solid var(--pub-line);border-radius:18px;background:var(--pub-surface);color:var(--pub-ink);box-shadow:0 28px 90px #0005;overflow:auto;font:500 15px/1.7 var(--pub-body)}
 body.kicks-public-page:has(.squad-intro) dialog::backdrop{background:#07111fb3;backdrop-filter:blur(5px)}
 body.kicks-public-page:has(.squad-intro) :is(#join-dialog,#confirm-dialog){width:min(600px,calc(100% - 32px))}

@@ -9,18 +9,21 @@
 <!doctype html>
 <html lang="en">
 <head>
- <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta charset="utf-8">
+@await Html.PartialAsync("_PublicShellAssets")<meta name="viewport" content="width=device-width,initial-scale=1">
  <title>@title | KICKS</title>
  <link rel="stylesheet" href="/css/style.css"><link rel="stylesheet" href="/css/account.css">
  <link rel="stylesheet" href="/css/premium-shell.css?v=phase82-1"><link rel="stylesheet" href="/css/kicks-system.css">
- <script src="/js/theme.js"></script><script src="/js/navigation.js?v=community-nav-1" defer></script>
- <script src="/js/data-store.js?v=coordinated-writes-1" defer></script>
- @await Html.PartialAsync("_AuthState")
- <script src="/js/account.js?identity-1" defer></script>
+ 
+ 
+ 
+ 
  @await Html.PartialAsync("_Phase8Head")
 @await Html.PartialAsync("_PublicPageIdentity")
 </head>
-<body class="kicks-public-page kx-page">
+<body class="kicks-shell kicks-public-shell kicks-public-page kx-page">
+@await Html.PartialAsync("_PublicHeader")
+
  <main class="kx-wrap" style="padding-block:clamp(48px,8vw,100px)">
   <h1 class="kx-display">@(teams ? "Your people. Your team." : "Find your next rival.")</h1>
   <p class="kx-copy">@(teams ? "Build a squad, find teammates and make matchday happen together." : "Challenge another team, agree a match and organise your next game on a local pitch.")</p>
@@ -43,5 +46,6 @@
    }
   </section>
  </main>
+@await Html.PartialAsync("_PublicFooter")
 </body>
 </html>

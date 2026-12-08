@@ -2324,7 +2324,7 @@ html[data-theme=dark] .kx-secondary :is(.story-grid p,.feedback-actions small){c
   border-radius:3px;
   min-width:0
 }
-html[dir=rtl] .kx-secondary main {
+html[dir=rtl] .kx-secondary:not([data-dashboard]) main {
   max-width:1320px;
   margin:auto;
   padding:48px 32px
@@ -2402,7 +2402,7 @@ html[dir=rtl] .kx-secondary :is(.toolbar,.steps) {
   html[dir=rtl] .kx-secondary .accounts {
     grid-template-columns:minmax(0,1fr)
   }
-  html[dir=rtl] .kx-secondary main {
+  html[dir=rtl] .kx-secondary:not([data-dashboard]) main {
     padding:28px 16px
   }
 }

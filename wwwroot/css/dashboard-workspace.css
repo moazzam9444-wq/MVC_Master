@@ -78,13 +78,18 @@ body[data-dashboard] .message-contact[aria-pressed=true]{background:var(--kx-rai
 #serverAccounts :is(th,td){padding:16px 18px;vertical-align:middle}
 #serverAccounts .account-review-cell{max-width:none}
 #serverAccounts .account-review-controls{display:grid;gap:12px;min-width:0}
-#serverAccounts .account-review-controls p{margin:0}
 #serverAccounts .account-review-controls .dash-btn{max-width:100%;margin:0;overflow-wrap:anywhere}
-#serverAccounts .account-review-form{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:0;min-width:0}
-#serverAccounts .account-review-form label{display:flex;align-items:center;gap:12px;margin:0;min-width:0;font-weight:600}
-#serverAccounts .account-review-form label span{white-space:nowrap}
-#serverAccounts .account-review-form select{width:132px;max-width:100%;min-width:0;height:40px;min-height:40px;box-sizing:border-box;padding:8px 12px;font:inherit}
-#serverAccounts .account-review-form .dash-btn{height:40px;min-height:40px;box-sizing:border-box;padding:8px 14px;white-space:nowrap}
+#serverAccounts .account-document{display:grid;grid-template-columns:20px minmax(0,1fr) auto;align-items:center;gap:10px;min-width:0;max-width:100%;padding:12px;border:1px solid var(--desk-rule);border-radius:8px;background:var(--desk-soft);color:var(--desk-ink);text-decoration:none;font:600 14px/1.5 var(--desk-font);transition:border-color .18s ease,background-color .18s ease}
+#serverAccounts .account-document-name{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:start}
+#serverAccounts .account-document-icon{color:var(--desk-muted)}
+#serverAccounts .account-document-action{display:inline-flex;align-items:center;gap:7px;padding-inline-start:12px;border-inline-start:1px solid var(--desk-rule);font-size:13px;white-space:nowrap}
+#serverAccounts .account-document:hover{border-color:var(--desk-accent);background:var(--desk-paper)}
+#serverAccounts .account-document:focus-visible{outline:2px solid var(--desk-accent);outline-offset:3px}
+#serverAccounts .account-review-form{display:grid;grid-template-columns:minmax(120px,1fr) auto auto;align-items:end;gap:10px;margin:0;min-width:0}
+#serverAccounts .account-review-form label{display:grid;align-items:start;gap:6px;margin:0;min-width:0;font-weight:600}
+#serverAccounts .account-review-form label span{color:var(--desk-muted);font-size:13px;line-height:1.4}
+#serverAccounts .account-review-form select{width:100%;max-width:100%;min-width:0;height:44px;min-height:44px;box-sizing:border-box;padding:8px 12px;font:inherit}
+.kx-dashboard #serverAccounts .account-review-form .dash-btn{height:44px;min-height:44px;box-sizing:border-box;padding:8px 14px;white-space:nowrap;font-size:14px;border-radius:7px}
 @media(max-width:1100px){
   #serverAccounts .dashboard-table,#serverAccounts tbody{display:block;width:100%}
   #serverAccounts thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%)}
@@ -98,10 +103,11 @@ body[data-dashboard] .message-contact[aria-pressed=true]{background:var(--kx-rai
 @media(max-width:560px){
   #serverAccounts tbody tr{grid-template-columns:repeat(2,minmax(0,1fr))}
   #serverAccounts td:first-child{grid-column:1/-1}
-  #serverAccounts .account-review-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-  #serverAccounts .account-review-form label{display:grid;grid-column:1/-1;gap:10px}
+  #serverAccounts .account-review-form{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #serverAccounts .account-review-form label{grid-column:1/-1}
   #serverAccounts .account-review-form select,#serverAccounts .account-review-form .dash-btn{width:100%}
 }
+@media(prefers-reduced-motion:reduce){#serverAccounts .account-document{transition:none}}
 
 /* Role-specific hierarchy; all metrics retain their server values and destinations. */
 body[data-dashboard] .workspace-quiet .stat-card{min-height:118px;padding:18px}

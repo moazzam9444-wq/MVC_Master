@@ -24,31 +24,33 @@
   if(b.dataset.bookingAction){const action=b.dataset.bookingAction;const node=dialog(`<header class="dialog-header"><h2>${action==='cancel'?'Cancel reservation?':'Complete reservation?'}</h2><button data-booking-close aria-label="Close">×</button></header><p>${action==='cancel'?'This releases the time slot and retains the booking history. Paid cancellations require manual financial review; no automatic refund.':'Confirm that this session has ended. The server checks its end time.'}</p><p role="alert" class="editor-error"></p><button class="dash-btn" id="sqlBookingConfirm">Confirm ${action}</button>`);node.querySelector('#sqlBookingConfirm').onclick=async()=>{const confirm=node.querySelector('#sqlBookingConfirm');confirm.disabled=true;const body=new FormData();body.set('__RequestVerificationToken',token());body.set('Version',b.dataset.version);try{await request(`/bookings/${b.dataset.id}/${action}`,{method:'POST',body});node.close();refreshSummary();render();}catch(error){node.querySelector('[role=alert]').textContent=error.message;}finally{confirm.disabled=false;}};}
  });
  function mount(field){
-  const get=id=>document.getElementById(id),form=get('bookingForm'),date=get('bookingDate'),duration=get('bookingDuration'),button=get('bookButton'),slots=get('timeSlots'),notice=get('slotStatus');let selected=null,quote=null,busy=false,generation=0,availablePrice=null;
-  const today=()=>{const parts=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Amman',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(p=>[p.type,p.value]));return `${parts.year}-${parts.month}-${parts.day}`;};
+  const get=id=>document.getElementById(id),form=get('bookingForm'),date=get('bookingDate'),duration=get('bookingDuration'),slots=get('timeSlots'),notice=get('slotStatus'),paymentHost=get('bookingPaymentSelection');let selected=null,quote=null,generation=0,availablePrice=null,paymentView=null;
+  const today=()=>{const parts=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Amman',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(p=>[p.type,p.value]));return parts.year+'-'+parts.month+'-'+parts.day;};
   const player=()=>KicksAuth.current()?.role==='player';
-  date.disabled=false;date.min=today();date.value=today();button.textContent=KicksAuth.current()?'Reserve this session':'Log in to reserve';
-  document.querySelector('.kx-payment-caption').textContent='Priced sessions: 30-minute hold, then Stripe TEST checkout. Free sessions confirm immediately.';
+  date.disabled=false;date.min=today();date.value=today();
+  function renderPayment(){
+   if(availablePrice===null){paymentHost.replaceChildren();return;}
+   const key='booking:'+field.id+':'+date.value+':'+duration.value+':'+selected;
+   paymentView=KicksPayments.inline(paymentHost,{key,amount:availablePrice,showSummary:false,confirmLabel:'Confirm free reservation',enabled:()=>selected!==null&&(!KicksAuth.current()||player()),onBusy:value=>{date.disabled=value;duration.disabled=value;slots.closest('fieldset').disabled=value;},prepare:async()=>{
+    if(!KicksAuth.current()){location.assign(KicksAuth.loginUrl());throw Error('Sign in to continue.');}
+    if(!form.reportValidity()||selected===null)throw Error('Choose an available session.');
+    const version=generation;quote=await request('/bookings/quote?'+new URLSearchParams({FieldId:field.id,Date:date.value,Hour:selected,DurationMinutes:duration.value}));if(version!==generation)throw Error('The session changed. Review your selection.');
+    availablePrice=quote.price;get('bookingTotal').textContent=Number(quote.price).toFixed(2)+' JOD';return {amount:quote.price};
+   },create:()=>{const body=new FormData();body.set('QuoteToken',quote.quoteToken);body.set('__RequestVerificationToken',token());return request('/bookings',{method:'POST',body});}},async result=>{
+    get('bookingDialogTitle').textContent='Reservation '+result.booking.status.toLowerCase();get('bookingPreview').textContent='Reservation #'+result.booking.id+' · '+field.name+' · '+local(result.booking.startsAt)+' · '+result.booking.durationMinutes+' minutes · '+Number(result.booking.price).toFixed(2)+' JOD. '+result.booking.status+'.';KicksDialogs.open(get('bookingDialog'));await refresh();
+   });
+  }
   async function refresh(message=''){
-   const version=++generation;selected=null;quote=null;availablePrice=null;if(get('paymentDialog').open)get('paymentDialog').close();button.disabled=!!KicksAuth.current();get('selectedTime').textContent='—';get('selectedDuration').textContent=Number(duration.value)/60+(duration.value==='60'?' hour':' hours');get('bookingTotal').textContent='—';notice.textContent='Checking live availability…';slots.replaceChildren();
+   const version=++generation;selected=null;quote=null;availablePrice=null;paymentView=null;paymentHost.replaceChildren();get('selectedTime').textContent='—';get('selectedDuration').textContent=Number(duration.value)/60+(duration.value==='60'?' hour':' hours');get('bookingTotal').textContent='—';notice.textContent='Checking live availability…';slots.replaceChildren();
    if(!date.value||!date.validity.valid){notice.textContent='Choose today or a future date.';return;}
-   try{const result=await request(`/api/fields/${field.id}/availability?date=${encodeURIComponent(date.value)}&durationMinutes=${encodeURIComponent(duration.value)}`);if(version!==generation)return;availablePrice=result.price;
+   try{const result=await request('/api/fields/'+field.id+'/availability?date='+encodeURIComponent(date.value)+'&durationMinutes='+encodeURIComponent(duration.value));if(version!==generation)return;availablePrice=result.price;
     for(const slot of result.slots){const label=document.createElement('label'),input=document.createElement('input'),text=document.createElement('span');input.type='radio';input.name='slot';input.value=slot.hour;input.disabled=!slot.available;text.textContent=slot.time;input.setAttribute('aria-label',slot.time+(slot.available?'':', unavailable'));label.append(input,text);slots.append(label);}
-    notice.textContent=message||(KicksAuth.current()&&!player()?'Use a player account to reserve.':`${result.slots.filter(s=>s.available).length} available starts · ${result.durationMinutes/60}-hour sessions · 13:00–23:00 Amman.`);
+    notice.textContent=message||(KicksAuth.current()&&!player()?'Use a player account to reserve.':result.slots.filter(s=>s.available).length+' available starts · '+result.durationMinutes/60+'-hour sessions · 13:00–23:00 Amman.');renderPayment();
    }catch(error){notice.textContent=error.message;}
   }
-  slots.onchange=event=>{selected=Number(event.target.value);get('selectedTime').textContent=`${selected}:00–${selected+Number(duration.value)/60}:00`;get('bookingTotal').textContent=Number(availablePrice).toFixed(2)+' JOD';button.disabled=!!KicksAuth.current()&&!player();};
+  slots.onchange=event=>{selected=Number(event.target.value);quote=null;get('selectedTime').textContent=selected+':00–'+(selected+Number(duration.value)/60)+':00';get('bookingTotal').textContent=Number(availablePrice).toFixed(2)+' JOD';renderPayment();};
   date.onchange=()=>refresh();date.oninput=()=>refresh();duration.onchange=()=>refresh();
-  form.onsubmit=async event=>{event.preventDefault();if(!KicksAuth.current()){location.assign(KicksAuth.loginUrl());return;}if(!player()||selected===null||busy)return;busy=true;button.disabled=true;
-   const version=generation;
-   try{const received=await request('/bookings/quote?'+new URLSearchParams({FieldId:field.id,Date:date.value,Hour:selected,DurationMinutes:duration.value}));if(version!==generation)return;quote=received;get('bookingCardDuration').textContent=(quote.durationMinutes===60?'1 HOUR':'2 HOURS')+' · AMMAN';get('paymentAmount').textContent=Number(quote.price).toFixed(2)+' JOD';get('paymentDialogTitle').textContent='Confirm reservation';get('completeDemoPayment').textContent=quote.price>0?'Hold & review payment':'Confirm free reservation';get('bookingTotal').textContent=Number(quote.price).toFixed(2)+' JOD';get('bookingQuoteSummary').textContent=`${quote.fieldName} · ${local(quote.startsAt)}–${localTime(quote.endsAt)} · ${quote.durationMinutes} minutes · ${quote.price>0?"30-minute hold, then review USD sandbox payment":"Free reservation"}.`;KicksDialogs.open(get('paymentDialog'));}
-   catch(error){await refresh(error.message);}finally{busy=false;button.disabled=selected===null;}
-  };
-  get('completeDemoPayment').onclick=async()=>{if(busy||!quote)return;busy=true;const confirm=get('completeDemoPayment');confirm.disabled=true;const body=new FormData();body.set('QuoteToken',quote.quoteToken);body.set('__RequestVerificationToken',token());
-   try{const result=await request('/bookings',{method:'POST',body});if(result.paymentUrl){location.assign(result.paymentUrl);return;}get('paymentDialog').close();get('bookingDialogTitle').textContent='Reservation '+result.booking.status.toLowerCase();get('bookingPreview').textContent=`Reservation #${result.booking.id} · ${field.name} · ${local(result.booking.startsAt)}–${localTime(result.booking.endsAt)} · ${result.booking.durationMinutes} minutes · ${Number(result.booking.price).toFixed(2)} JOD. ${result.booking.status}; ${result.booking.paymentStatus}${result.booking.financialReview?" · Manual financial review required":""}.`;KicksDialogs.open(get('bookingDialog'));await refresh();}
-   catch(error){get('paymentDialog').close();await refresh(error.message);}finally{busy=false;confirm.disabled=false;}
-  };
-  refresh();
+  form.onsubmit=event=>{event.preventDefault();paymentView?.submit();};refresh();
  }
  window.KicksBookings={mount,render,summary,refreshSummary};
  if(['owner','player'].includes(KicksAuth.current()?.role))refreshSummary();

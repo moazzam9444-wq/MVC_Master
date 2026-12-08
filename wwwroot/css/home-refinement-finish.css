@@ -1,0 +1,25 @@
+/* Homepage visual refinements. Shared pages and backend behavior are unchanged. */
+body.hp-refined .kx-cinema #homeCities { font-size: 12px; letter-spacing: .035em; }
+body.hp-refined .kx-cinema-eyebrow { font-size: 11px; }
+body.hp-refined .kx-cinema-light { opacity: .85; }
+body.hp-home.hp-refined #main > #home-about.home-about-editorial { padding-block: 64px 72px; }
+body.hp-home.hp-refined #main > #how.how-bento { padding-block: 76px; }
+body.hp-refined #teams .club-card { min-height: 450px; }
+body.hp-refined #teams .club-crest-stage { height: 163px; }
+body.hp-refined #teams .ed-club-shield.has-logo { width: 126px; height: 140px; }
+body.hp-refined #teams .team-profile-name { min-height: 62px; }
+body.hp-refined #teams .team-profile-name h3 { font-size: 30px; }
+body.hp-refined #teams :is(.team-profile-facts dt,.club-schedule) { font-size: 12px; }
+body.hp-refined .venue-desc { font-size: 13px; line-height: 1.7; }
+body.hp-refined .glory-draw-heading { margin-block: 28px 18px; }
+body.hp-refined .glory-draw-status { font-size: 12px; line-height: 1.7; }
+body.hp-refined :is(.venue h3,.game-ticket h3,.team-profile-name h3,.glory-tournament h3) { unicode-bidi: plaintext; }
+body.hp-refined [dir="auto"]:lang(ar) { font-family: Tahoma,Arial,sans-serif; }
+@media(max-width:700px) {
+  body.hp-refined .kx-cinema #homeCities { font-size: 11px; }
+  body.hp-refined .kx-cinema-eyebrow { font-size: 9px; }
+  body.hp-refined #teams .club-card { min-height: 440px; }
+  body.hp-refined #teams .club-crest-stage { height: 155px; }
+  body.hp-home.hp-refined #main > #home-about.home-about-editorial { padding-block: 44px 54px; }
+  body.hp-home.hp-refined #main > #how.how-bento { padding-block: 52px; }
+}

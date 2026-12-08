@@ -1,0 +1,30 @@
+@model string
+@{
+    var links = new[] {
+        ("Home", "الرئيسية", "/index.html", "", true),
+        ("Fields", "الملاعب", "/Pages/Fields/fields.html", "play", true),
+        ("Open games", "المباريات المفتوحة", "/Pages/OpenGames/open-games.html", "play", true),
+        ("Teams", "الفرق", "/Pages/Teams/teams.html", "play", true),
+        ("Challenges", "التحديات", "/Pages/Challenges/challenges.html", "club", true),
+        ("Tournaments", "البطولات", "/Pages/Tournaments/tournaments.html", "play", true),
+        ("About", "عن KICKS", "/Pages/About/about.html", "club", true),
+        ("Contact", "تواصل معنا", "/Pages/Contact/contact.html", "club", true),
+        ("FAQ", "الأسئلة الشائعة", "/index.html#faq", "club", false),
+        ("Log in", "تسجيل الدخول", "/Pages/Auth/login.html", "club", false),
+        ("Register", "إنشاء حساب", "/Pages/Auth/register.html", "club", false)
+    };
+    var primary = Model == "primary";
+    var current = Context.Request.Path.Value?.ToLowerInvariant() ?? "/";
+}
+@foreach (var (en, ar, href, group, inPrimary) in links.Where(x => primary ? x.Item5 : x.Item4 == Model))
+{
+    var active = href == "/index.html" ? current == "/" || current == "/index.html" : current.StartsWith(string.Join('/', href.Split('/').Take(3)).ToLowerInvariant() + "/");
+    if (primary)
+    {
+        <li><a class="nav-link@(active ? " active" : "")" href="@href" aria-current="@(active ? "page" : null)" data-shell-en="@en" data-shell-ar="@ar">@en</a></li>
+    }
+    else
+    {
+        <a href="@href" data-shell-en="@en" data-shell-ar="@ar">@en</a>
+    }
+}

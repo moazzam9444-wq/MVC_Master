@@ -1,6 +1,7 @@
 /* Presentation only: Fields and Player Dashboard. No store or storage writes. */
 (() => {
   'use strict';
+  if (document.body.hasAttribute('data-dashboard')) return; // Shared workspace owns dashboard motion.
   if (!document.body.classList.contains('kx-focused')) return;
 
   const gsap = window.gsap, ST = window.ScrollTrigger;

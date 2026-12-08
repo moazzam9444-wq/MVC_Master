@@ -11,7 +11,7 @@ using Microsoft.AspNetCore.DataProtection;
 using Microsoft.EntityFrameworkCore;
 namespace KicksMvc.Services.Tournaments;
 
-public sealed partial class TournamentService(KicksDbContext db,FieldService fields,ActivityRules rules,IDataProtectionProvider protection,KicksMvc.Services.Payments.PaymentReservations payments)
+public sealed partial class TournamentService(KicksDbContext db,FieldService fields,ActivityRules rules,IDataProtectionProvider protection,KicksMvc.Services.Payments.PaymentReservations payments,KicksMvc.Services.Payments.CliqDemoSettings? cliqSettings=null)
 {
     readonly IDataProtector quotes=protection.CreateProtector("Kicks.Tournaments.Creation.v1");
     sealed record Quote(int Actor,Guid Key,TournamentInput Input,DateTimeOffset Expiry);

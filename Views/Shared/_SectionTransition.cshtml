@@ -1,0 +1,20 @@
+@model string
+<div class="kx-section-transition" data-section-transition aria-hidden="true">
+  <svg viewBox="0 0 1440 260" preserveAspectRatio="none" focusable="false">
+    <defs>
+      <filter id="@(Model)-edge" x="-2%" y="-5%" width="104%" height="110%" color-interpolation-filters="sRGB">
+        <feGaussianBlur stdDeviation="2" />
+      </filter>
+      <radialGradient id="@(Model)-light">
+        <stop class="kx-transition-light" offset="0" stop-opacity=".12" />
+        <stop class="kx-transition-light" offset=".55" stop-opacity=".035" />
+        <stop class="kx-transition-light" offset="1" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+    <path class="kx-transition-ground" d="M-20 38C200 82 415 28 710 62S1190 97 1460 40V270H-20Z" filter="url(#@(Model)-edge)" />
+    <g class="kx-transition-atmosphere">
+      <ellipse cx="1040" cy="146" rx="490" ry="67" transform="rotate(-5 1040 146)" fill="url(#@(Model)-light)" />
+      <ellipse cx="300" cy="179" rx="355" ry="51" transform="rotate(7 300 179)" fill="url(#@(Model)-light)" opacity=".48" />
+    </g>
+  </svg>
+</div>

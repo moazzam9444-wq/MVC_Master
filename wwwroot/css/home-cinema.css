@@ -1,110 +1,51 @@
-/* KICKS campaign stage. Only the hero and its transition to About are owned here. */
-body.kx-home-polish.kx-matchday #main > .kx-cinema {
-  position: relative; isolation: isolate; display: block; overflow: clip;
-  width: 100%; max-width: none; height: max(720px, calc(100svh - 123px));
-  min-height: 0; margin: 0; padding: 0;
-  border: 0; border-radius: 0; background: #07111f; color: #f2f5ef;
-}
-.kx-cinema :is(p,h1) { margin: 0; }
-.kx-cinema-stage { position: relative; width: min(1600px,100%); height: 100%; margin-inline: auto; isolation: isolate; }
-.kx-cinema-stadium { position: absolute; inset: -5% 0 0; z-index: -4; overflow: hidden; }
-.kx-cinema-stadium img { width: 100%; height: 100%; object-fit: cover; object-position: center 58%; opacity: .88; filter: saturate(.72) contrast(1.12); }
-.kx-cinema-stadium::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg,#07111f26,transparent 25%,#07111f12 50%,#07111f 96%),linear-gradient(90deg,#07111f75,transparent 35%,transparent 78%,#07111f30); }
-.kx-cinema-light { position: absolute; inset: 0; z-index: -2; pointer-events: none; opacity: .72; background: radial-gradient(ellipse at 78% 32%,#d9f0ff16,transparent 40%),radial-gradient(ellipse at 24% 65%,#b6ff4813,transparent 43%); }
-.kx-cinema-atmosphere { position: absolute; inset: 4% 0 10%; z-index: 5; pointer-events: none; opacity: .55; background: radial-gradient(ellipse at 67% 35%,#e7f7ff09,transparent 32%),radial-gradient(ellipse at 22% 77%,#b6ff4809,transparent 43%); }
-.kx-cinema-bridge { position: absolute; inset: auto 0 -1px; height: 26%; z-index: 5; pointer-events: none; background: linear-gradient(0deg,#07111f 5%,#07111fd9 38%,transparent); }
-.kx-cinema-eyebrow { position: absolute; left: 8%; top: 6%; z-index: 6; display: flex; align-items: center; gap: 12px; color: #dce6e8; font: 650 11px/1.5 var(--premium-body); letter-spacing: .18em; }
-.kx-cinema-eyebrow::before { content: ''; width: 26px; height: 2px; background: #b6ff48; }
-.kx-cinema-title { position: absolute; inset: 0; z-index: auto; font: 700 clamp(150px,min(19vw,27svh),300px)/.86 var(--premium-display); letter-spacing: -.018em; text-transform: uppercase; pointer-events: none; }
-.kx-cinema-word { display: block; position: absolute; white-space: nowrap; }
-.kx-cinema-word--back { top: 21%; left: 8%; z-index: 1; color: #f2f5ef; }
-.kx-cinema-word--front { top: 45%; left: 20%; z-index: 4; color: #b6ff48; font-size: 1.02em; text-shadow: 0 4px 20px #07111f40; }
-.kx-cinema-player { position: absolute; top: 6%; right: 8%; width: 61%; z-index: 3; pointer-events: none; }
-.kx-cinema-player img { display: block; width: 100%; height: auto; }
-.kx-cinema-player-shadow { position: absolute; top: 70%; left: 39%; width: 48%; height: 6%; z-index: 0; pointer-events: none; background: radial-gradient(ellipse,#02080fe6,transparent 68%); opacity: .6; transform: rotate(-5deg); }
-.kx-cinema-energy { position: absolute; top: 36%; left: 4%; width: 89%; z-index: 2; pointer-events: none; opacity: .43; mix-blend-mode: screen; }
-.kx-cinema-energy img { display: block; width: 100%; height: auto; }
-.kx-cinema-trails { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; fill: none; stroke: #b6ff48; stroke-width: 1.25; opacity: 0; }
-.kx-cinema-trails path:last-child { stroke: #efffd2; stroke-width: .65; }
-.kx-cinema-ball { position: absolute; top: 47%; left: 8%; width: 15%; z-index: 6; pointer-events: none; }
-.kx-cinema-ball-depth { position: relative; width: 100%; isolation: isolate; }
-.kx-cinema-ball-face { display: block; width: 100%; height: auto; }
-.kx-cinema-ball-smear { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; filter: blur(7px); transform-origin: 30% 50%; z-index: -1; }
-.kx-cinema-ball-light { position: absolute; inset: 1%; border-radius: 50%; background: radial-gradient(circle at 72% 22%,#effbff24,transparent 36%),radial-gradient(circle at 6% 78%,#b6ff4824,transparent 51%),linear-gradient(130deg,transparent 52%,#07111f35); mix-blend-mode: screen; }
-.kx-cinema-motes { position: absolute; inset: 0; z-index: 5; pointer-events: none; opacity: .7; }
-.kx-cinema-motes i { position: absolute; top: var(--y); left: var(--x); width: 2px; height: 2px; border-radius: 50%; background: #e4f3da; opacity: .32; }
-.kx-cinema-motes i:nth-child(3n) { width: 1px; height: 3px; background: #b6ff48; opacity: .6; }
-.restored-organic-flow { position:absolute; inset:0; width:100%; height:100%; z-index:2; pointer-events:none; mix-blend-mode:screen; }
-.kx-cinema-bottom { position: absolute; top: 72%; left: 24%; right: 24%; z-index: 7; text-align: center; }
-.kx-cinema-copy { font: 500 16px/1.8 var(--premium-body); color: #d5e0e5; text-wrap: balance; }
-.kx-cinema-actions { display: flex; justify-content: center; gap: 10px; margin-top: 24px; }
-body.kx-home-polish .kx-cinema-actions .btn { gap: 18px; min-height: 52px; padding: 13px 22px; border-radius: 7px; border: 1px solid #7c909c; background: #07111f66; color: #f2f5ef; font: 700 14px/1.5 var(--premium-body); }
-body.kx-home-polish .kx-cinema-actions .btn:first-child { border-color: #b6ff48; background: #b6ff48; color: #07111f; }
-body.kx-home-polish .kx-cinema-actions .btn:hover { background: #203744; border-color: #c6d4db; transform: translateY(-3px); }
-body.kx-home-polish .kx-cinema-actions .btn:first-child:hover { background: #ccff7e; border-color: #ccff7e; }
-.kx-cinema #homeCities { margin-top: 20px; color: #b4c5cc; font: 550 11px/1.6 var(--premium-body); letter-spacing: .08em; }
-.kx-cinema-discover { position: absolute; bottom: 3%; left: 8%; z-index: 7; display: inline-flex; align-items: center; gap: 14px; min-height: 44px; color: #dae5e8; font: 600 12px/1.5 var(--premium-body); }
-.kx-cinema-discover span { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid #647b89; border-radius: 50%; color: #b6ff48; font-size: 19px; }
-.kx-cinema :is(a,button):focus-visible { outline: 3px solid #b6ff48; outline-offset: 5px; }
-.kx-cinema-note { position: absolute; right: 8%; bottom: 5%; z-index: 5; color: #aebfc8; font: 550 10px/1.6 var(--premium-body); letter-spacing: .1em; text-transform: uppercase; }
-html.kx-cinema-loading .kx-cinema :is(.kx-cinema-word,.kx-cinema-player,.kx-cinema-ball,.kx-cinema-bottom,.kx-cinema-discover,.kx-cinema-note,.kx-cinema-eyebrow,.kx-cinema-energy,.kx-cinema-motes) { opacity: 0; }
-/* The same navy and directional light continue through About; no overlay seam. */
-html[data-theme] body.opendesign-home.kx-home-polish.kx-matchday #main > #home-about {
-  position: relative; isolation: isolate; overflow: clip; padding-block: 64px 112px;
-  background: linear-gradient(180deg,#07111f 0%,#081522 42%,#102633 100%);
-  color: #f2f5ef; border: 0; margin: 0;
-  --md-ink: #f2f5ef; --md-muted: #bacbd4;
-}
-body.kx-home-polish.kx-matchday #home-about .home-about-inner { align-items: start; gap: 80px; }
-body.kx-home-polish.kx-matchday #home-about .home-about-label { color: #b6ff48; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
-body.kx-home-polish.kx-matchday #home-about #home-about-title { color: #f2f5ef; font-size: clamp(48px,5.3vw,76px); }
-body.kx-home-polish.kx-matchday #home-about .home-about-intro { color: #bacbd4; }
-body.kx-home-polish.kx-matchday #home-about .home-about-copy p { color: #bacbd4; font-size: 16px; line-height: 1.9; }
-body.kx-home-polish.kx-matchday #home-about .home-about-copy .home-about-lead { color: #eef3ef; font-size: 21px; line-height: 1.7; }
-html[data-theme] body.kx-home-polish.kx-matchday #home-about .btn { background: transparent; border: 1px solid #6c8796; color: #f2f5ef; }
-html[data-theme] body.kx-home-polish.kx-matchday #home-about .btn:hover { background: #b6ff48; border-color: #b6ff48; color: #07111f; }
-@media (min-width: 1600px) {
-  .kx-cinema-title { font-size: clamp(255px,17vw,300px); }
-  .kx-cinema-word--back { left: 9%; }
-  .kx-cinema-word--front { left: 20%; }
-}
-@media (max-width: 1050px) and (min-width: 701px) {
-  body.kx-home-polish.kx-matchday #main > .kx-cinema { height: 850px; min-height: 0; }
-  .kx-cinema-title { font-size: 22vw; }
-  .kx-cinema-word--back { top: 25%; left: 7%; }
-  .kx-cinema-word--front { top: 46%; left: 19%; font-size: .9em; }
-  .kx-cinema-player { width: 78%; top: 11%; right: 1%; }
-  .kx-cinema-ball { top: 46%; left: 3%; width: 19%; }
-  .kx-cinema-energy { top: 38%; left: -2%; width: 103%; }
-  .kx-cinema-bottom { top: 69%; left: 12%; right: 12%; }
-}
-@media (max-width: 700px) {
-  body.kx-home-polish.kx-matchday #main > .kx-cinema { height: 790px; min-height: 0; }
-  .kx-cinema-stadium { inset: 0 -65% 14%; }
-  .kx-cinema-stadium img { opacity: .8; }
-  .kx-cinema-eyebrow { left: 6%; top: 5%; font-size: 9px; letter-spacing: .12em; }
-  .kx-cinema-title { font-size: 28vw; letter-spacing: -.015em; }
-  .kx-cinema-word--back { top: 20%; left: 6%; }
-  .kx-cinema-word--front { top: 39%; left: 22.5%; font-size: .68em; }
-  .kx-cinema-player { top: 14%; right: 1%; width: 94%; }
-  .kx-cinema-player-shadow { top: 49%; left: 21%; width: 66%; height: 4%; }
-  .kx-cinema-ball { top: 37%; left: 0; width: 24%; }
-  .kx-cinema-energy { top: 31%; left: -8%; width: 123%; opacity: .4; }
-  .kx-cinema-bottom { top: 57%; left: 6%; right: 6%; }
-  .kx-cinema-copy { font-size: 15px; line-height: 1.85; }
-  .kx-cinema-copy br { display: none; }
-  .kx-cinema-actions { flex-wrap: wrap; gap: 9px; margin-top: 22px; }
-  body.kx-home-polish .kx-cinema-actions .btn { min-height: 48px; padding: 12px 14px; font-size: 12px; gap: 10px; }
-  body.kx-home-polish .kx-cinema-actions .btn:first-child { flex-basis: 100%; }
-  .kx-cinema #homeCities { font-size: 10px; margin-top: 18px; }
-  .kx-cinema-discover { left: 6%; bottom: 4%; font-size: 11px; }
-  .kx-cinema-note { right: 6%; bottom: 6%; font-size: 8px; letter-spacing: .05em; }
-  html[data-theme] body.opendesign-home.kx-home-polish.kx-matchday #main > #home-about { padding-block: 44px 76px; }
-  body.kx-home-polish.kx-matchday #home-about .home-about-inner { grid-template-columns: 1fr; gap: 32px; }
-  body.kx-home-polish.kx-matchday #home-about .home-about-copy .home-about-lead { font-size: 19px; }
-  body.kx-home-polish.kx-matchday #home-about .home-about-copy p { font-size: 15px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .kx-cinema-trails,.kx-cinema-ball-smear { display: none; }
-  .kx-cinema *, #home-about * { animation: none !important; transition: none !important; }
-}
+/* Approved cinematic hero. Navbar styles live in the shared public shell. */
+/* The stadium now runs to the top edge: no white page padding around the navigation. */
+body.hp-home.kx-home-polish.kx-matchday #main>.kx-cinema{position:relative;isolation:isolate;display:block;overflow:clip;width:100%;max-width:none;height:max(680px,100svh);min-height:0;margin:0;padding:0;border:0;border-radius:0;background:#07111f;color:#f5f7fa}
+.kx-cinema :is(p,h1){margin:0}
+.kx-cinema-stage{position:absolute;isolation:isolate;inset:88px 0 0;width:min(1600px,100%);margin-inline:auto}
+.kx-cinema-stadium{position:absolute;inset:-3% 0 0;z-index:-4;overflow:hidden;pointer-events:none}
+.kx-cinema-stadium picture{display:block;width:100%;height:100%}
+.kx-cinema-stadium img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 58%;opacity:.88;filter:saturate(.72) contrast(1.1)}
+.kx-cinema-stadium::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#07111ff0 0%,#07111f8c 12%,transparent 35%,#07111f12 57%,#07111f 99%),linear-gradient(90deg,#07111f55,transparent 36%,transparent 78%,#07111f30)}
+.kx-cinema-light{position:absolute;inset:0;z-index:-2;pointer-events:none;opacity:.7;background:radial-gradient(ellipse at 78% 32%,#d9f0ff17,transparent 40%),radial-gradient(ellipse at 24% 76%,#b6ff4826,transparent 48%),radial-gradient(ellipse at 78% 86%,#b6ff4815,transparent 42%)}
+.kx-cinema-atmosphere{position:absolute;inset:4% 0 10%;z-index:5;pointer-events:none;opacity:.42;background:radial-gradient(ellipse at 67% 35%,#e7f7ff09,transparent 32%),radial-gradient(ellipse at 22% 77%,#b6ff4809,transparent 43%)}
+.kx-cinema-bridge{position:absolute;inset:auto 0 -1px;height:29%;z-index:5;pointer-events:none;background:linear-gradient(0deg,#07111f 5%,#07111fd9 38%,transparent)}
+.kx-cinema-eyebrow{position:absolute;left:8%;top:6%;z-index:6;display:flex;align-items:center;gap:12px;color:#d0dce6;font:600 10px/1.5 var(--premium-body);letter-spacing:.14em}
+.kx-cinema-eyebrow::before{content:'';width:24px;height:2px;background:#b6ff48}
+.kx-cinema-title{position:absolute;inset:0;z-index:auto;pointer-events:none;font:700 clamp(150px,min(19vw,27svh),300px)/.86 var(--premium-display);letter-spacing:-.018em;text-transform:uppercase}
+.kx-cinema-word{position:absolute;display:block;white-space:nowrap}
+.kx-cinema-word--back{top:22%;left:8%;z-index:1;color:#f5f7fa}
+.kx-cinema-word--front{top:44%;left:20%;z-index:4;color:#b6ff48;font-size:1.02em;text-shadow:0 4px 20px #07111f30}
+.kx-cinema-player{position:absolute;top:6%;right:8%;width:61%;z-index:3;pointer-events:none}
+.kx-cinema-player img{display:block;width:100%;height:auto}
+.kx-cinema-player-shadow{position:absolute;top:70%;left:39%;width:48%;height:6%;z-index:0;pointer-events:none;background:radial-gradient(ellipse,#02080fe6,transparent 68%);opacity:.55;transform:rotate(-5deg)}
+.kx-cinema-energy{position:absolute;top:38%;left:4%;width:89%;z-index:2;pointer-events:none;opacity:.26;mix-blend-mode:screen}
+.kx-cinema-energy img{display:block;width:100%;height:auto}
+.kx-cinema-flow{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;mix-blend-mode:screen}
+.kx-cinema-ball{position:absolute;top:49%;left:3.5%;width:13%;z-index:6;pointer-events:none}
+.kx-cinema-ball-depth{position:relative;width:100%;isolation:isolate}
+.kx-cinema-ball-face{display:block;width:100%;height:auto}
+.kx-cinema-ball-light{position:absolute;inset:1%;border-radius:50%;background:radial-gradient(circle at 72% 22%,#effbff24,transparent 36%),radial-gradient(circle at 6% 78%,#b6ff4824,transparent 51%),linear-gradient(130deg,transparent 52%,#07111f35);mix-blend-mode:screen}
+.kx-cinema-bottom{position:absolute;top:74%;left:22%;right:22%;z-index:7;text-align:center}
+.kx-cinema-copy{max-width:640px;margin-inline:auto!important;font:500 17px/1.65 var(--premium-body);color:#edf2f7;text-wrap:balance;text-shadow:0 2px 12px #07111f}
+.kx-cinema-actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:20px}
+body.hp-home .kx-cinema-actions .btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:20px;min-height:54px;padding:14px 25px;border-radius:5px;border:1px solid #91a4b76b;background:#14243870;color:#f5f7fa;font:700 14px/1.5 var(--premium-body);transition:transform 220ms cubic-bezier(.22,1,.36,1),background-color 180ms,border-color 180ms,box-shadow 180ms}
+body.hp-home .kx-cinema-actions .btn:first-child{background:#b6ff48;border-color:#b6ff48;color:#07111f;box-shadow:0 4px 18px #02081020}
+.kx-cinema-actions .btn::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(120px circle at var(--spot-x,50%) var(--spot-y,50%),#ffffff30,transparent 75%);opacity:0;transition:opacity 200ms}
+.kx-cinema-actions .btn span{transition:transform 220ms cubic-bezier(.22,1,.36,1)}
+.kx-cinema #homeCities{margin-top:14px;color:#adbfce;font:500 10px/1.5 var(--premium-body);letter-spacing:.05em}
+.kx-cinema-discover{position:absolute;bottom:3%;left:8%;z-index:7;display:inline-flex;align-items:center;gap:14px;min-height:44px;color:#c8d7e2;font:600 11px/1.5 var(--premium-body)}
+.kx-cinema-discover span{display:grid;place-items:center;width:32px;height:32px;border:1px solid #8294a955;border-radius:50%;color:#b6ff48;font-size:17px}
+.kx-cinema-note{position:absolute;right:8%;bottom:5%;z-index:5;color:#9cafc0;font:500 9px/1.6 var(--premium-body);letter-spacing:.08em;text-transform:uppercase}
+.kx-cinema :is(a,button):focus-visible{outline:2px solid #f5f7fa;outline-offset:5px}
+@media(hover:hover) and (pointer:fine){body.hp-home .kx-cinema-actions .btn:hover{transform:translateY(-2px);background:#243a50;border-color:#c0d0df}body.hp-home .kx-cinema-actions .btn:first-child:hover{background:#caff77;border-color:#caff77}.kx-cinema-actions .btn:hover::before{opacity:1}.kx-cinema-actions .btn:hover span{transform:translate(2px,-2px)}}
+body.hp-home .kx-cinema-actions .btn:active{transform:translateY(1px);transition-duration:0ms}
+@media(min-width:701px) and (max-width:1050px){.kx-cinema-title{font-size:clamp(150px,min(21vw,25svh),220px)}.kx-cinema-word--back{top:25%;left:7%}.kx-cinema-word--front{top:44%;left:19%;font-size:.92em}.kx-cinema-player{width:78%;top:10%;right:1%}.kx-cinema-ball{top:48%;left:1%;width:16%}.kx-cinema-energy{top:38%;left:-2%;width:103%}.kx-cinema-bottom{top:71%;left:12%;right:12%}}
+@media(max-width:700px){.kx-cinema-stage{top:78px}body.hp-home.kx-home-polish.kx-matchday #main>.kx-cinema{height:max(780px,100svh)}.kx-cinema-stadium{inset:0 -65% 12%}.kx-cinema-stadium img{opacity:.84}.kx-cinema-eyebrow{left:6%;top:5%;font-size:9px;letter-spacing:.1em}.kx-cinema-title{font-size:28vw;letter-spacing:-.015em}.kx-cinema-word--back{top:20%;left:6%}.kx-cinema-word--front{top:39%;left:22.5%;font-size:.68em}.kx-cinema-player{top:14%;right:1%;width:94%}.kx-cinema-player-shadow{top:49%;left:21%;width:66%;height:4%}.kx-cinema-ball{top:39%;left:1%;width:19%}.kx-cinema-energy{top:31%;left:-8%;width:123%;opacity:.25}.kx-cinema-bottom{top:57%;left:6%;right:6%}.kx-cinema-copy{font-size:15px;line-height:1.75}.kx-cinema-copy br{display:none}.kx-cinema-actions{gap:9px;margin-top:18px}body.hp-home .kx-cinema-actions .btn{min-height:52px;padding:13px 19px;font-size:13px;gap:16px}body.hp-home .kx-cinema-actions .btn:first-child{flex-basis:100%}.kx-cinema #homeCities{margin-top:14px;font-size:10px}.kx-cinema-discover{left:6%;bottom:4%;font-size:10px}.kx-cinema-note{display:none}}
+@media(max-width:700px) and (max-height:700px){body.hp-home.kx-home-polish.kx-matchday #main>.kx-cinema{height:700px}.kx-cinema-word--back{top:18%}.kx-cinema-word--front{top:37%}.kx-cinema-ball{top:37%}.kx-cinema-player{top:13%}.kx-cinema-bottom{top:50%}.kx-cinema-note{display:none}}
+[dir=rtl] .kx-cinema :is(.kx-cinema-bottom,.kx-cinema-eyebrow){direction:rtl}
+[dir=rtl] .kx-cinema :is(.kx-cinema-copy,.kx-cinema-actions .btn){font-family:Tahoma,Arial,sans-serif;line-height:1.85}
+[dir=rtl] .kx-cinema-title{font-family:Tahoma,Arial,sans-serif;font-size:clamp(80px,10vw,155px);line-height:1.25;letter-spacing:0;text-transform:none}
+[dir=rtl] .kx-cinema-word{max-width:90%;white-space:normal}[dir=rtl] .kx-cinema-word--front{left:15%}
+@media(max-width:700px){[dir=rtl] .kx-cinema-title{font-size:16vw}[dir=rtl] .kx-cinema-word--front{font-size:1em;left:10%}}
+@media(prefers-reduced-motion:reduce){.kx-cinema *, .kx-cinema *::before{animation:none!important;transition:none!important}.kx-cinema-actions .btn{transform:none!important}}

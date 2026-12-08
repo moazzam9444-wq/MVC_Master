@@ -16,7 +16,7 @@ public sealed class BookingRuleException(string message, bool conflict = false) 
     public bool Conflict { get; } = conflict;
 }
 
-public sealed class BookingService(KicksDbContext db, FieldService fields, IDataProtectionProvider protection, TimeProvider clock, PaymentReservations payments)
+public sealed class BookingService(KicksDbContext db, FieldService fields, IDataProtectionProvider protection, TimeProvider clock, PaymentReservations payments, CliqDemoSettings? demo = null)
 {
     private readonly IDataProtector quotes = protection.CreateProtector("Kicks.BookingQuote.v2");
     private readonly IDataProtector versions = protection.CreateProtector("Kicks.BookingVersion.v1");
@@ -113,7 +113,8 @@ public sealed class BookingService(KicksDbContext db, FieldService fields, IData
         var booking = await Scoped(userId, owner).AsNoTracking().Include(b => b.Field).Include(b => b.Player).Include(b => b.Teams).Include(b => b.Shares).AsSplitQuery().SingleOrDefaultAsync(b => b.Id == id);
         if(booking is null)return null;
         var payment=await db.GatewayPayments.AsNoTracking().SingleOrDefaultAsync(p=>p.BookingId==id);
-        return WithPayment(Display(booking,owner),payment,owner);
+        var cliq=demo?.Enabled==true&&payment!=null?await db.CliqDemoPayments.AsNoTracking().SingleOrDefaultAsync(c=>c.PaymentId==payment.Id):null;
+        return WithPayment(Display(booking,owner),payment,owner,cliq);
     }
     public async Task<BookingPage> ListAsync(int userId, bool owner, BookingListInput input)
     {
@@ -124,14 +125,19 @@ public sealed class BookingService(KicksDbContext db, FieldService fields, IData
         var total = await query.CountAsync(); const int size = 12; var page = Math.Min(input.Page, Math.Max(1, (int)Math.Ceiling(total / (double)size)));
         var bookings = await query.AsNoTracking().Include(b => b.Field).Include(b => b.Player).Include(b => b.Teams).Include(b => b.Shares).AsSplitQuery().OrderByDescending(b => b.StartsAt).ThenByDescending(b => b.Id).Skip((page - 1) * size).Take(size).ToListAsync();
         var ids=bookings.Select(b=>b.Id).ToArray();var ledger=await db.GatewayPayments.AsNoTracking().Where(p=>p.BookingId!=null&&ids.Contains(p.BookingId.Value)).ToDictionaryAsync(p=>p.BookingId!.Value);
-        return new(bookings.Select(b => WithPayment(Display(b,owner),ledger.GetValueOrDefault(b.Id),owner)).ToArray(), total, page, size, input.Period);
+        var paymentIds=ledger.Values.Select(p=>p.Id).ToArray();
+        var cliq=demo?.Enabled==true?await db.CliqDemoPayments.AsNoTracking().Where(c=>paymentIds.Contains(c.PaymentId)).ToDictionaryAsync(c=>c.PaymentId):new Dictionary<Guid,CliqDemoPayment>();
+        return new(bookings.Select(b => {var p=ledger.GetValueOrDefault(b.Id);return WithPayment(Display(b,owner),p,owner,p==null?null:cliq.GetValueOrDefault(p.Id));}).ToArray(), total, page, size, input.Period);
     }
-    private BookingDisplay WithPayment(BookingDisplay b,GatewayPayment? p,bool owner)=>b with
+    private BookingDisplay WithPayment(BookingDisplay b,GatewayPayment? p,bool owner,CliqDemoPayment? cliq=null)
     {
-        PaymentStatus=p is null?(b.Price==0?"Free":"Legacy / deferred"):p.Status=="Pending"&&p.HoldExpiresAt<=Now?"Expired":p.Status,
+        if(cliq!=null)cliq.Payment=p!;
+        return b with {
+        PaymentStatus=cliq!=null?CliqDemoPayment.Label(CliqDemoPaymentService.EffectiveStatus(cliq,Now)):p is null?(b.Price==0?"Free":"Legacy / deferred"):p.Status=="Pending"&&p.HoldExpiresAt<=Now?"Expired":p.Status,
         FinancialReview=p?.FinancialReview==true,
-        PaymentUrl=!owner&&p?.Status=="Pending"&&p.HoldExpiresAt>Now?"/payments/"+p.Id:null
-    };
+        PaymentUrl=!owner&&cliq!=null?"/payments/cliq/"+cliq.PaymentId:!owner&&p?.Status=="Pending"&&p.HoldExpiresAt>Now?"/payments/"+p.Id:null
+        };
+    }
     public async Task<bool> ChangeStatusAsync(int id, int actorId, bool owner, string version, bool complete)
     {
         var fieldId = await Scoped(actorId, owner).Where(b => b.Id == id).Select(b => (int?)b.FieldId).SingleOrDefaultAsync();

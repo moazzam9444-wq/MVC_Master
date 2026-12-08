@@ -14,7 +14,13 @@
                 @if (account.ReviewedAt is not null) { <small class="table-secondary">Reviewed @account.ReviewedAt.Value.ToOffset(TimeSpan.FromHours(3)).ToString("dd MMM yyyy HH:mm") Amman by #@account.ReviewedBy</small> }
             </td><td>@(account.Role ?? "Unassigned")<br /><small>Requested: @account.RequestedRole</small></td><td>@await Html.PartialAsync("_DashboardStatus", account.Status)</td><td class="account-review-cell"><div class="account-review-controls">
                 @foreach (var document in account.Documents)
-                { <p><a class="dash-btn secondary" href="/Pages/Auth/accounts/documents/@document.Id" download>Download @document.FileName</a></p> }
+                {
+                    <a class="account-document" href="/Pages/Auth/accounts/documents/@document.Id" download title="@document.FileName" aria-label="Download @document.FileName">
+                        <svg class="account-document-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+                        <bdi class="account-document-name">@document.FileName</bdi>
+                        <span class="account-document-action">Download <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg></span>
+                    </a>
+                }
                 @if (account.Status == "Pending")
                 {
                     <form method="post" action="/Pages/Auth/accounts/review" class="account-review-form">
@@ -39,5 +45,20 @@
         }
         </tbody>
     </table></div>
-    <nav class="kicks-table-pagination" aria-label="Account pages">@if(page>1){<button data-account-page="@(page-1)">Previous</button>}<span>Page @(page) of @Math.Max(1,(total+19)/20) · @total @(total==1?"account":"accounts")</span>@if(page*20<total){<button data-account-page="@(page+1)">Next</button>}</nav>
+    @{
+        var pageCount = Math.Max(1, (total + 19) / 20);
+        var pageNumbers = Enumerable.Range(Math.Max(1, page - 2), Math.Min(pageCount, page + 2) - Math.Max(1, page - 2) + 1).Append(1).Append(pageCount).Distinct().OrderBy(number => number);
+        var previousNumber = 0;
+    }
+    <nav class="kicks-table-pagination" aria-label="Account pages">
+        <span class="table-page-summary">Page @(page) of @pageCount · @total @(total == 1 ? "account" : "accounts")</span>
+        <div class="table-page-buttons">
+            @foreach (var number in pageNumbers)
+            {
+                if (previousNumber > 0 && number > previousNumber + 1) { <span class="table-page-gap" aria-hidden="true">…</span> }
+                <button type="button" data-account-page="@number" aria-label="Page @number" aria-current="@(number == page ? "page" : null)">@number</button>
+                previousNumber = number;
+            }
+        </div>
+    </nav>
 </section>

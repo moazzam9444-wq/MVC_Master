@@ -11,7 +11,7 @@
   try{
    const response=await fetch('/api/teams?Tab=discover&Page=1',{credentials:'same-origin',cache:'no-store'});
    if(!response.ok||response.redirected)throw Error();
-   const data=await response.json(),teams=data.items.slice(0,3);
+   const data=await response.json(),teams=data.items.slice(0,6);
    window.KicksHomeTeamTotal=data.total;
    host.innerHTML=teams.length?teams.map(team=>window.KicksHomeCards.team(team)).join(''):emptyTeam();
    document.dispatchEvent(new CustomEvent('kicks:home-teams',{detail:{total:data.total}}));

@@ -1,0 +1,23 @@
+/* The final campaign continues directly into the shared midnight footer. */
+body.hp-home #main>section.closing-campaign{position:relative;isolation:isolate;min-height:650px;padding:0;background:#07111f;overflow:clip;border:0}
+body.hp-home .closing-campaign::before{content:none}
+.closing-campaign .closing-seam{position:absolute;inset:-1px 0 auto;width:100%;height:58px;fill:var(--hp-paper);z-index:3;pointer-events:none}
+.closing-campaign .closing-campaign-media{display:block;position:absolute;inset:-16px 0;background:#07111f;z-index:-1;overflow:hidden}
+.closing-campaign .closing-campaign-media::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#07111f8c,transparent 64%),linear-gradient(0deg,#07111f,transparent 22%)}
+.closing-campaign .closing-campaign-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 62%}
+body.hp-home .closing-campaign .closing-campaign-copy{position:relative;z-index:2;padding-block:106px 76px;min-height:650px;display:flex;flex-direction:column;align-items:start;justify-content:center}
+body.hp-home .closing-campaign .closing-eyebrow{font:650 12px/1.5 var(--hp-font);color:#c6d5e3;margin:0 0 23px}
+body.hp-home .closing-campaign #closing-title{font:700 clamp(76px,7.6vw,108px)/.94 var(--hp-display);max-width:10.5ch;letter-spacing:-.025em;color:#f5f7fa;margin:0}
+body.hp-home .closing-campaign .closing-actions{display:flex;align-items:center;gap:12px;margin-top:32px}
+body.hp-home .closing-campaign .closing-actions .btn{display:inline-flex;align-items:center;justify-content:space-between;gap:24px;min-height:56px;padding:15px 22px;border:1px solid #8494a6;border-radius:7px;font:700 13px/1.5 var(--hp-font);text-decoration:none;transition:background .2s,border-color .2s,transform .25s var(--hp-ease)}
+body.hp-home .closing-campaign .closing-actions .btn:first-child{background:#b6ff48;border-color:#b6ff48;color:#07111f}
+body.hp-home .closing-campaign .closing-actions .btn:last-child{background:#07111f70;color:#f5f7fa}
+.closing-campaign .closing-actions .btn svg{flex-shrink:0;transition:transform .25s var(--hp-ease)}
+.closing-campaign .closing-actions .btn:focus-visible{outline:2px solid #b6ff48;outline-offset:5px}
+@media(hover:hover) and (pointer:fine){body.hp-home .closing-campaign .closing-actions .btn:hover{transform:translateY(-2px);border-color:#c8ff88}body.hp-home .closing-campaign .closing-actions .btn:first-child:hover{background:#ccff80}.closing-campaign .closing-actions .btn:hover svg{transform:translateX(3px)}}
+@media(max-width:1000px){body.hp-home .closing-campaign #closing-title{font-size:88px}body.hp-home .closing-campaign .closing-campaign-copy{min-height:620px}.closing-campaign .closing-campaign-media img{object-position:60% 62%}}
+@media(max-width:700px){body.hp-home #main>.closing-campaign{display:flex;flex-direction:column;min-height:0}body.hp-home .closing-campaign .closing-campaign-copy{order:1;min-height:0;padding-block:74px 34px}body.hp-home .closing-campaign #closing-title{font-size:64px;max-width:10ch}body.hp-home .closing-campaign .closing-eyebrow{font-size:11px;margin-bottom:18px}body.hp-home .closing-campaign .closing-actions{width:100%;gap:10px;margin-top:26px;align-items:stretch;flex-direction:column}body.hp-home .closing-campaign .closing-actions .btn{width:100%;max-width:none;min-height:54px;font-size:13px}.closing-campaign .closing-campaign-media{position:relative;order:2;inset:auto;width:100%;height:310px;z-index:1}.closing-campaign .closing-campaign-media::after{background:linear-gradient(180deg,#07111f,transparent 16%,transparent 75%,#07111f)}.closing-campaign .closing-campaign-media img{object-position:77% 65%}.closing-campaign .closing-seam{height:45px}}
+@media(max-width:370px){body.hp-home .closing-campaign #closing-title{font-size:58px}.closing-campaign .closing-campaign-media{height:270px}}
+[dir=rtl] body.hp-home .closing-campaign #closing-title{font-family:var(--hp-display);line-height:1.25;letter-spacing:0;font-size:clamp(48px,6vw,82px)}
+[dir=rtl] .closing-campaign .closing-actions .btn svg{transform:scaleX(-1)}
+@media(prefers-reduced-motion:reduce){.closing-campaign *,.closing-campaign *::after{animation:none!important;transition:none!important}.closing-campaign .closing-actions .btn:hover{transform:none!important}}

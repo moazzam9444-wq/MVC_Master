@@ -5,7 +5,7 @@ using KicksMvc.Services.Fields;
 using KicksMvc.ViewModels;
 using Microsoft.EntityFrameworkCore;
 namespace KicksMvc.Services.Activities;
-public sealed class ChallengeService(KicksDbContext db,FieldService fields,ActivityRules rules,KicksMvc.Services.Payments.PaymentReservations payments)
+public sealed class ChallengeService(KicksDbContext db,FieldService fields,ActivityRules rules,KicksMvc.Services.Payments.PaymentReservations payments,KicksMvc.Services.Payments.CliqDemoSettings? cliqSettings=null)
 {
     async Task<List<Team>> LockTeams(int first,int? second){var result=new List<Team>();foreach(var id in new[]{first,second??first}.Distinct().Order()){result.Add(await db.Teams.FromSqlInterpolated($"SELECT * FROM dbo.teams WITH(UPDLOCK,HOLDLOCK) WHERE id={id}").SingleOrDefaultAsync()??throw new ActivityException("Team not found.",404));}return result;}
     async Task ValidCaptain(Team t){if(!await db.TeamMembers.AnyAsync(m=>m.TeamId==t.Id&&m.UserId==t.CaptainId)||!await db.Users.AnyAsync(u=>u.Id==t.CaptainId&&u.Status=="Active")||!await db.UserRoles.AnyAsync(ur=>ur.UserId==t.CaptainId&&db.Roles.Any(r=>r.Id==ur.RoleId&&r.Name=="player")))throw new ActivityException("Both teams must have an Active player captain and valid roster.");}
@@ -14,20 +14,48 @@ public sealed class ChallengeService(KicksDbContext db,FieldService fields,Activ
     {
         var start=rules.Start(input);var hostId=await db.Teams.Where(t=>t.CaptainId==actor).Select(t=>(int?)t.Id).SingleOrDefaultAsync()??throw new ActivityException("Only a current team captain may send a challenge.",403);
         if(hostId==input.TargetTeamId)throw new ActivityException("A team cannot challenge itself.",400);
-        await using var tx=await db.Database.BeginTransactionAsync();var locked=await LockTeams(hostId,input.TargetTeamId);var host=locked.Single(t=>t.Id==hostId);var target=locked.Single(t=>t.Id==input.TargetTeamId);if(host.CaptainId!=actor)throw new ActivityException("Your captaincy changed. Refresh.",403);await ValidCaptain(host);await ValidCaptain(target);if(target.Format!=host.Format)throw new ActivityException("Choose a team with the same match format.",400);
-        if(await db.Challenges.AnyAsync(c=>c.StartsAt==start&&(c.Status=="Open"||c.Status=="Agreed"||c.Status=="Booked"||c.Status=="Awaiting payment"&&c.Booking!=null&&c.Booking.PaymentDeadline>rules.Now)&&((c.HostTeamId==host.Id&&c.OpponentTeamId==target.Id)||(c.HostTeamId==target.Id&&c.OpponentTeamId==host.Id))))throw new ActivityException("An active challenge already exists for these teams and start time.");
+        await using var tx=await db.Database.BeginTransactionAsync();var locked=await LockTeams(hostId,input.TargetTeamId);var host=locked.Single(t=>t.Id==hostId);var target=locked.SingleOrDefault(t=>t.Id==input.TargetTeamId);if(host.CaptainId!=actor)throw new ActivityException("Your captaincy changed. Refresh.",403);await ValidCaptain(host);if(target is not null){await ValidCaptain(target);if(target.Format!=host.Format)throw new ActivityException("Choose a team with the same match format.",400);}
+        var targetId=target?.Id;
+        if(await db.Challenges.AnyAsync(c=>c.StartsAt==start&&(c.Status=="Open"||c.Status=="Agreed"||c.Status=="Booked"||c.Status=="Awaiting payment"&&c.Booking!=null&&c.Booking.PaymentDeadline>rules.Now)&&((c.HostTeamId==host.Id&&c.OpponentTeamId==targetId)||(targetId!=null&&c.HostTeamId==targetId&&c.OpponentTeamId==host.Id))))throw new ActivityException("An active challenge already exists for this team and start time.");
         Field? field=null;decimal? price=null;if(input.FieldId is int fieldId){await FieldOccupancy.Lock(db,fieldId);field=await fields.PublicFields.AsNoTracking().SingleOrDefaultAsync(f=>f.Id==fieldId)??throw new ActivityException("Field unavailable.",404);if(field.Format!=host.Format)throw new ActivityException("Choose a field matching the team format.",400);if(await FieldOccupancy.Occupied(db,fieldId,start,start.AddMinutes(input.DurationMinutes)))throw new ActivityException("The proposed field interval is unavailable.");price=ActivityRules.Price(field.HourlyPrice,input.DurationMinutes);}
-        var challenge=new Challenge{HostTeamId=host.Id,OpponentTeamId=target.Id,PostedBy=actor,FieldId=field?.Id,StartsAt=start,DurationMinutes=input.DurationMinutes,City=field?.City??host.City,Format=host.Format,Level=host.Level,PaymentMode="Legacy full",QuotedPrice=price,Note=input.Note?.Trim()};db.Challenges.Add(challenge);await db.SaveChangesAsync();db.ChallengeRequests.Add(new(){ChallengeId=challenge.Id,TeamId=target.Id,Note=input.Note?.Trim()});await db.SaveChangesAsync();await tx.CommitAsync();return challenge.Id;
+        var challenge=new Challenge{HostTeamId=host.Id,OpponentTeamId=target?.Id,PostedBy=actor,FieldId=field?.Id,StartsAt=start,DurationMinutes=input.DurationMinutes,City=field?.City??host.City,Format=host.Format,Level=host.Level,PaymentMode="Legacy full",QuotedPrice=price,Note=input.Note?.Trim()};db.Challenges.Add(challenge);await db.SaveChangesAsync();if(target is not null){db.ChallengeRequests.Add(new(){ChallengeId=challenge.Id,TeamId=target.Id,Note=input.Note?.Trim()});await db.SaveChangesAsync();}await tx.CommitAsync();return challenge.Id;
     }
-    public async Task Respond(int actor,int id,string decision,string version)
+    public async Task Apply(int actor,int id,string? note)
     {
+        var hostId=await db.Challenges.Where(c=>c.Id==id).Select(c=>(int?)c.HostTeamId).SingleOrDefaultAsync()??throw new ActivityException("Challenge not found.",404);
+        var teamId=await db.Teams.Where(t=>t.CaptainId==actor).Select(t=>(int?)t.Id).SingleOrDefaultAsync()??throw new ActivityException("Only a current team captain may apply.",403);
+        if(hostId==teamId)throw new ActivityException("Your team already hosts this challenge.",400);
+        if(note?.Length>300)throw new ActivityException("Keep the application note within 300 characters.",400);
+        await using var tx=await db.Database.BeginTransactionAsync();var teams=await LockTeams(hostId,teamId);var host=teams.Single(t=>t.Id==hostId);var team=teams.Single(t=>t.Id==teamId);
+        if(team.CaptainId!=actor)throw new ActivityException("Your captaincy changed. Refresh.",403);await ValidCaptain(host);await ValidCaptain(team);
+        var challenge=await db.Challenges.SingleAsync(c=>c.Id==id);
+        if(challenge.OpponentTeamId!=null||challenge.Status!="Open"||challenge.StartsAt<=rules.Now||!rules.Valid(challenge.StartsAt,challenge.DurationMinutes))throw new ActivityException("This challenge is no longer accepting applications.");
+        if(team.Format!=challenge.Format||host.Format!=challenge.Format)throw new ActivityException("The teams must use the same match format.",400);
+        if(!await db.ChallengeRequests.AnyAsync(r=>r.ChallengeId==id&&r.TeamId==teamId&&r.Status=="Pending")){
+            db.ChallengeRequests.Add(new(){ChallengeId=id,TeamId=teamId,Note=note?.Trim()});await db.SaveChangesAsync();
+        }
+        await tx.CommitAsync();
+    }
+    public async Task WithdrawApplication(int actor,int id)
+    {
+        var hostId=await db.Challenges.Where(c=>c.Id==id).Select(c=>(int?)c.HostTeamId).SingleOrDefaultAsync()??throw new ActivityException("Challenge not found.",404);
+        var teamId=await db.Teams.Where(t=>t.CaptainId==actor).Select(t=>(int?)t.Id).SingleOrDefaultAsync()??throw new ActivityException("Only a current team captain may withdraw an application.",403);
+        await using var tx=await db.Database.BeginTransactionAsync();var teams=await LockTeams(hostId,teamId);var team=teams.Single(t=>t.Id==teamId);if(team.CaptainId!=actor)throw new ActivityException("Your captaincy changed. Refresh.",403);await ValidCaptain(team);
+        var challenge=await db.Challenges.SingleAsync(c=>c.Id==id);if(challenge.Status!="Open"||challenge.OpponentTeamId!=null||challenge.StartsAt<=rules.Now)throw new ActivityException("This challenge is already resolved.");
+        var request=await db.ChallengeRequests.SingleOrDefaultAsync(r=>r.ChallengeId==id&&r.TeamId==teamId&&r.Status=="Pending")??throw new ActivityException("Pending application not found.",404);
+        request.Status="Withdrawn";await db.SaveChangesAsync();await tx.CommitAsync();
+    }
+    public async Task Respond(int actor,int id,string decision,string version,int? requestId=null)
+    {
+        if(decision is not("accept" or "reject" or "withdraw"))throw new ActivityException("Choose a supported challenge action.",400);
         var identity=await db.Challenges.AsNoTracking().Where(c=>c.Id==id).Select(c=>new{c.HostTeamId,c.OpponentTeamId}).SingleOrDefaultAsync()??throw new ActivityException("Challenge not found.",404);
-        await using var tx=await db.Database.BeginTransactionAsync();var locked=await LockTeams(identity.HostTeamId,identity.OpponentTeamId);var host=locked.Single(t=>t.Id==identity.HostTeamId);var target=locked.SingleOrDefault(t=>t.Id==identity.OpponentTeamId);
-        if(decision=="withdraw"?host.CaptainId!=actor:target?.CaptainId!=actor)throw new ActivityException("Only the authorized current captain may respond.",403);
+        var targetId=requestId is int requestKey?await db.ChallengeRequests.Where(r=>r.Id==requestKey&&r.ChallengeId==id).Select(r=>(int?)r.TeamId).SingleOrDefaultAsync()??throw new ActivityException("Application not found.",404):identity.OpponentTeamId;
+        await using var tx=await db.Database.BeginTransactionAsync();var locked=await LockTeams(identity.HostTeamId,targetId);var host=locked.Single(t=>t.Id==identity.HostTeamId);var target=locked.SingleOrDefault(t=>t.Id==targetId);
+        if(requestId!=null?(host.CaptainId!=actor||identity.OpponentTeamId!=null||decision=="withdraw"):decision=="withdraw"?host.CaptainId!=actor:target?.CaptainId!=actor)throw new ActivityException("Only the authorized current captain may respond.",403);
         var c=await db.Challenges.SingleAsync(c=>c.Id==id);rules.Check(version,Version(c));if(c.Status!="Open"||c.StartsAt<=rules.Now||!rules.Valid(c.StartsAt,c.DurationMinutes))throw new ActivityException("This proposal is resolved or expired.");
-        var request=await db.ChallengeRequests.SingleOrDefaultAsync(r=>r.ChallengeId==id&&r.TeamId==c.OpponentTeamId&&r.Status=="Pending");
-        if(decision=="withdraw"){c.Status="Cancelled";if(request is not null)request.Status="Withdrawn";}
-        else if(decision=="reject"){c.Status="Cancelled";if(request is null)throw new ActivityException("Target proposal unavailable.");request.Status="Declined";}
+        var request=await db.ChallengeRequests.SingleOrDefaultAsync(r=>r.ChallengeId==id&&r.TeamId==targetId&&r.Status=="Pending"&&(requestId==null||r.Id==requestId));
+        if(decision=="withdraw"){c.Status="Cancelled";foreach(var pending in await db.ChallengeRequests.Where(r=>r.ChallengeId==id&&r.Status=="Pending").ToListAsync())pending.Status="Withdrawn";}
+        else if(decision=="reject"){if(requestId==null)c.Status="Cancelled";if(request is null)throw new ActivityException("Pending application unavailable.");request.Status="Declined";}
         else
         {
             if(target is null||request is null)throw new ActivityException("Target team unavailable.");await ValidCaptain(host);await ValidCaptain(target);if(host.Format!=c.Format||target.Format!=c.Format)throw new ActivityException("Team format changed. Send a new proposal.");
@@ -36,24 +64,32 @@ public sealed class ChallengeService(KicksDbContext db,FieldService fields,Activ
                 await FieldOccupancy.Lock(db,fieldId);var field=await fields.PublicFields.AsNoTracking().SingleOrDefaultAsync(f=>f.Id==fieldId)??throw new ActivityException("The field or its owner is unavailable.");
                 if(field.Format!=c.Format)throw new ActivityException("Field format changed. Send a new proposal.");var price=ActivityRules.Price(field.HourlyPrice,c.DurationMinutes);if(c.QuotedPrice!=price)throw new ActivityException("Field price changed. Send a new proposal with the current price.");
                 if(await FieldOccupancy.Occupied(db,fieldId,c.StartsAt,c.StartsAt.AddMinutes(c.DurationMinutes)))throw new ActivityException("The field interval was reserved. The challenge was not accepted or booked.");
-                var booking=new Booking{ChallengeId=c.Id,UserId=host.CaptainId,OwnerId=field.OwnerId,FieldId=field.Id,StartsAt=c.StartsAt,DurationMinutes=c.DurationMinutes,Price=price,OwnerNet=price,CommissionRate=0,Commission=0,IsSplit=false,Status=price>0?"Pending":"Confirmed",PaymentDeadline=price>0?payments.Deadline(c.StartsAt,price):null};db.Bookings.Add(booking);await db.SaveChangesAsync();await payments.Add(booking);db.BookingTeams.AddRange(new BookingTeam{BookingId=booking.Id,TeamId=host.Id,CaptainId=host.CaptainId,TeamNameSnapshot=host.Name},new BookingTeam{BookingId=booking.Id,TeamId=target.Id,CaptainId=target.CaptainId,TeamNameSnapshot=target.Name});c.Status=price>0?"Awaiting payment":"Booked";c.CostAgreement="Host team pays";
-            }else c.Status="Agreed";
+                var booking=new Booking{ChallengeId=c.Id,UserId=host.CaptainId,OwnerId=field.OwnerId,FieldId=field.Id,StartsAt=c.StartsAt,DurationMinutes=c.DurationMinutes,Price=price,OwnerNet=price,CommissionRate=0,Commission=0,IsSplit=false,Status=price>0?"Pending":"Confirmed",PaymentDeadline=price>0?payments.Deadline(c.StartsAt,price):null};c.OpponentTeamId=target.Id;db.Bookings.Add(booking);await db.SaveChangesAsync();await payments.Add(booking);db.BookingTeams.AddRange(new BookingTeam{BookingId=booking.Id,TeamId=host.Id,CaptainId=host.CaptainId,TeamNameSnapshot=host.Name},new BookingTeam{BookingId=booking.Id,TeamId=target.Id,CaptainId=target.CaptainId,TeamNameSnapshot=target.Name});c.Status=price>0?"Awaiting payment":"Booked";c.CostAgreement="Host team pays";
+            }else {c.OpponentTeamId=target.Id;c.Status="Agreed";}
             request.Status="Accepted";
+            foreach(var other in await db.ChallengeRequests.Where(r=>r.ChallengeId==id&&r.Id!=request.Id&&r.Status=="Pending").ToListAsync())other.Status="Declined";
         }
         await db.SaveChangesAsync();await tx.CommitAsync();
     }
     public async Task<object> Detail(int actor,int id)
     {
         var c=await db.Challenges.AsNoTracking().Include(c=>c.HostTeam).Include(c=>c.OpponentTeam).Include(c=>c.Field).Include(c=>c.Booking).Include(c=>c.Requests).AsSplitQuery().SingleOrDefaultAsync(c=>c.Id==id)??throw new ActivityException("Challenge not found.",404);
-        var host=c.HostTeam.CaptainId==actor;var target=c.OpponentTeam?.CaptainId==actor;if(!host&&!target)throw new ActivityException("Challenge not found.",404);var req=c.Requests.FirstOrDefault(r=>r.TeamId==c.OpponentTeamId);
-        var status=c.Status=="Open"?(c.StartsAt<=rules.Now?"Expired":"Pending"):c.Status is "Agreed" or "Booked"?"Accepted":req?.Status=="Declined"?"Rejected":c.Status=="Cancelled"?"Cancelled":c.Status;
-        var payment=c.Booking is null?null:await db.GatewayPayments.AsNoTracking().Where(p=>p.BookingId==c.Booking.Id).Select(p=>new{p.Status,p.FinancialReview,p.AmountUsdCents}).SingleOrDefaultAsync();
-        return new{c.Id,Host=c.HostTeam.Name,Target=c.OpponentTeam?.Name,c.HostTeamId,c.OpponentTeamId,c.StartsAt,EndsAt=c.StartsAt.AddMinutes(c.DurationMinutes),c.DurationMinutes,c.FieldId,Field=c.Field?.Name,c.QuotedPrice,c.Note,Status=status,IsHost=host,CanRespond=target&&status=="Pending",CanWithdraw=host&&status=="Pending",Version=Version(c),Reservation=c.Booking is null?null:new{c.Booking.Id,c.Booking.Status,c.Booking.Price},Reserved=c.Booking?.Status=="Confirmed"||c.Booking?.Status=="Pending"&&c.Booking.PaymentDeadline>rules.Now,PaymentUrl=c.Booking?.Status=="Pending"&&await db.GatewayPayments.AnyAsync(p=>p.BookingId==c.Booking.Id&&p.PayerId==actor&&p.Status=="Pending"&&p.HoldExpiresAt>rules.Now)?"/payments/booking/"+c.Booking.Id:null,Payment=payment,NoPayment=payment is null};
+        var host=c.HostTeam.CaptainId==actor;var target=c.OpponentTeam?.CaptainId==actor;
+        var ownTeam=await db.Teams.AsNoTracking().Where(t=>t.CaptainId==actor).Select(t=>new{t.Id,t.Format}).SingleOrDefaultAsync();
+        var ownRequest=ownTeam is null?null:c.Requests.Where(r=>r.TeamId==ownTeam.Id).OrderByDescending(r=>r.Id).FirstOrDefault();
+        var openPosting=c.OpponentTeamId==null&&c.Status=="Open"&&c.StartsAt>rules.Now&&rules.Valid(c.StartsAt,c.DurationMinutes);
+        if(!host&&!target&&!openPosting&&ownRequest is null)throw new ActivityException("Challenge not found.",404);var req=c.Requests.FirstOrDefault(r=>r.TeamId==c.OpponentTeamId);
+        var status=c.Status=="Open"?(c.StartsAt<=rules.Now?"Expired":c.OpponentTeamId==null?"Open":"Pending"):c.Status is "Agreed" or "Booked"?"Accepted":req?.Status=="Declined"?"Rejected":c.Status=="Cancelled"?"Cancelled":c.Status;
+        var requests=host?await db.ChallengeRequests.AsNoTracking().Where(r=>r.ChallengeId==id).OrderBy(r=>r.Status=="Pending"?0:1).ThenByDescending(r=>r.Id).Take(50).Select(r=>new{r.Id,r.TeamId,Team=r.Team.Name,r.Team.City,r.Team.Format,r.Team.Level,Players=r.Team.Members.Count,r.Note,r.Status}).ToListAsync():null;
+        var payment=c.Booking is null||(!host&&!target)?null:await db.GatewayPayments.AsNoTracking().Where(p=>p.BookingId==c.Booking.Id).Select(p=>new{p.Status,p.FinancialReview,p.AmountUsdCents}).SingleOrDefaultAsync();
+        var simulation=cliqSettings?.Enabled==true&&c.Booking!=null?await db.CliqDemoPayments.AsNoTracking().SingleOrDefaultAsync(d=>d.Payment.BookingId==c.Booking.Id):null;
+        if(simulation!=null&&payment!=null)payment=new{Status=CliqDemoPayment.Label(simulation.Status),payment.FinancialReview,AmountUsdCents=0L};
+        return new{c.Id,Host=c.HostTeam.Name,Target=c.OpponentTeam?.Name,c.HostTeamId,c.OpponentTeamId,c.StartsAt,EndsAt=c.StartsAt.AddMinutes(c.DurationMinutes),c.DurationMinutes,c.FieldId,Field=c.Field?.Name,c.City,c.Format,c.Level,c.QuotedPrice,c.Note,Status=status,IsHost=host,IsTarget=target,OpenPosting=openPosting,CanApply=openPosting&&ownTeam!=null&&ownTeam.Id!=c.HostTeamId&&ownTeam.Format==c.Format&&ownRequest?.Status!="Pending",CanWithdrawApplication=openPosting&&ownRequest?.Status=="Pending",Requests=requests,OwnRequest=ownRequest is null?null:new{ownRequest.Id,ownRequest.Status},CanRespond=target&&status=="Pending",CanWithdraw=host&&(status=="Pending"||status=="Open"),Version=host||target?Version(c):null,Reservation=c.Booking is null||(!host&&!target)?null:new{c.Booking.Id,c.Booking.Status,c.Booking.Price},Reserved=c.Booking?.Status=="Confirmed"||c.Booking?.Status=="Pending"&&c.Booking.PaymentDeadline>rules.Now,PaymentUrl=c.Booking?.Status=="Pending"&&await db.GatewayPayments.AnyAsync(p=>p.BookingId==c.Booking.Id&&p.PayerId==actor&&p.Status=="Pending"&&p.HoldExpiresAt>rules.Now)?"/payments/booking/"+c.Booking.Id:null,Payment=payment,NoPayment=payment is null};
     }
     public async Task<object> List(int actor,ActivityListInput input)
     {
-        var q=db.Challenges.AsNoTracking().Where(c=>c.HostTeam.CaptainId==actor||c.OpponentTeam!=null&&c.OpponentTeam.CaptainId==actor);
-        if(input.Mode=="sent")q=q.Where(c=>c.HostTeam.CaptainId==actor);if(input.Mode=="received")q=q.Where(c=>c.OpponentTeam!=null&&c.OpponentTeam.CaptainId==actor);
+        var q=db.Challenges.AsNoTracking().Where(c=>c.OpponentTeamId==null&&c.Status=="Open"&&c.StartsAt>rules.Now||c.HostTeam.CaptainId==actor||c.OpponentTeam!=null&&c.OpponentTeam.CaptainId==actor||c.Requests.Any(r=>r.Team.CaptainId==actor));
+        if(input.Mode=="sent")q=q.Where(c=>c.HostTeam.CaptainId==actor);if(input.Mode=="received")q=q.Where(c=>c.OpponentTeam!=null&&c.OpponentTeam.CaptainId==actor||c.Requests.Any(r=>r.Team.CaptainId==actor));
         if(!string.IsNullOrWhiteSpace(input.Search)){var s=input.Search.Trim();q=q.Where(c=>c.HostTeam.Name.Contains(s)||c.OpponentTeam!=null&&c.OpponentTeam.Name.Contains(s));}
         var total=await q.CountAsync();var page=Math.Min(input.Page,Math.Max(1,(int)Math.Ceiling(total/12d)));var ids=await q.OrderByDescending(c=>c.Id).Skip((page-1)*12).Take(12).Select(c=>c.Id).ToListAsync();var items=new List<object>();foreach(var id in ids)items.Add(await Detail(actor,id));return new{Items=items,Total=total,Page=page,PageSize=12,OwnTeam=await db.Teams.Where(t=>t.CaptainId==actor).Select(t=>new{t.Id,t.Name,t.Format}).SingleOrDefaultAsync()};
     }
@@ -62,8 +98,8 @@ public sealed class ChallengeService(KicksDbContext db,FieldService fields,Activ
     object Observation(Challenge c)
     {
         var request=c.Requests.FirstOrDefault(r=>r.TeamId==c.OpponentTeamId);
-        var status=c.Status=="Open"?(c.StartsAt<=rules.Now?"Expired":"Pending"):c.Status is "Agreed" or "Booked"?"Accepted":request?.Status=="Declined"?"Rejected":c.Status=="Cancelled"?"Cancelled":c.Status;
-        return new{c.Id,Host=c.HostTeam.Name,Target=c.OpponentTeam?.Name,c.StartsAt,EndsAt=c.StartsAt.AddMinutes(c.DurationMinutes),c.DurationMinutes,c.FieldId,Field=c.Field?.Name,c.City,c.Format,Status=status,Reserved=c.Booking?.Status=="Confirmed"||c.Booking?.Status=="Pending"&&c.Booking.PaymentDeadline>rules.Now,ReadOnly=true,CanRespond=false,CanWithdraw=false};
+        var status=c.Status=="Open"?(c.StartsAt<=rules.Now?"Expired":c.OpponentTeamId==null?"Open":"Pending"):c.Status is "Agreed" or "Booked"?"Accepted":request?.Status=="Declined"?"Rejected":c.Status=="Cancelled"?"Cancelled":c.Status;
+        return new{c.Id,Host=c.HostTeam.Name,Target=c.OpponentTeam?.Name,c.StartsAt,EndsAt=c.StartsAt.AddMinutes(c.DurationMinutes),c.DurationMinutes,c.FieldId,Field=c.Field?.Name,c.City,c.Format,Status=status,OpenPosting=c.OpponentTeamId==null&&c.Status=="Open"&&c.StartsAt>rules.Now,Reserved=c.Booking?.Status=="Confirmed"||c.Booking?.Status=="Pending"&&c.Booking.PaymentDeadline>rules.Now,ReadOnly=true,CanRespond=false,CanWithdraw=false};
     }
     public async Task<object> Observe(ActivityListInput input)
     {

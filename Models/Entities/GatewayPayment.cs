@@ -7,6 +7,7 @@ public sealed class GatewayPayment
     public int PayerId { get; set; }
     public int? BookingId { get; set; }
     public int? RegistrationId { get; set; }
+    public int? GameParticipantId { get; set; }
     public decimal AmountJod { get; set; }
     public decimal UsdPerJod { get; set; }
     public long AmountUsdCents { get; set; }
@@ -18,6 +19,7 @@ public sealed class GatewayPayment
     public bool FinancialReview { get; set; }
     public Booking? Booking { get; set; }
     public TournamentRegistration? Registration { get; set; }
+    public GameParticipant? GameParticipant { get; set; }
     public ICollection<StripeCheckoutAttempt> Attempts { get; set; } = new List<StripeCheckoutAttempt>();
 }
 

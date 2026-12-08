@@ -1,0 +1,45 @@
+/* How It Works only. Three football actions, three distinct visual compositions. */
+body.hp-home #main>#how.how-bento{padding-block:88px 96px;background:var(--hp-paper);color:var(--hp-ink)}
+#how.how-bento .how-heading{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:40px}
+#how.how-bento .how-heading .hp-kicker{margin-bottom:16px}
+#how.how-bento .how-grid{display:grid;grid-template-columns:7fr 5fr;grid-template-rows:252px 252px;gap:20px;list-style:none;margin:0;padding:0}
+#how.how-bento .how-step{position:relative;isolation:isolate;overflow:clip;min-width:0;padding:28px 30px;border:1px solid var(--hp-line);border-radius:16px;background:var(--hp-surface);color:var(--hp-ink);transition:border-color 220ms,box-shadow 220ms}
+#how.how-bento .how-book{grid-row:1/3;display:flex;flex-direction:column;justify-content:space-between;background:#102238;border-color:#2d4258;color:#f5f7fa;padding:32px 36px}
+#how.how-bento .how-play{background:#b6ff48;border-color:#a1e33d;color:#07111f}
+#how.how-bento .how-connect{background:var(--hp-soft)}
+#how.how-bento .how-number{position:relative;z-index:2;display:flex;align-items:center;gap:13px;font:650 12px/1.5 var(--hp-font);color:inherit}
+#how.how-bento .how-number b{font:700 38px/.9 var(--hp-display);letter-spacing:-.02em}
+#how.how-bento .how-book .how-number b{color:#b6ff48}
+#how.how-bento .how-copy{position:relative;z-index:2;max-width:68%;margin-top:20px}
+#how.how-bento .how-book .how-copy{max-width:100%;margin-top:265px}
+#how.how-bento h3{font:700 36px/1.05 var(--hp-display);letter-spacing:-.01em;color:inherit;text-wrap:balance}
+#how.how-bento .how-book h3{font-size:54px;max-width:none}
+#how.how-bento .how-copy p{font:500 13px/1.75 var(--hp-font);margin:10px 0 9px;color:inherit;max-width:39ch}
+#how.how-bento .how-book .how-copy p{color:#c2d0dd;font-size:14px;margin:12px 0}
+#how.how-bento .how-copy a{display:inline-flex;align-items:center;gap:22px;min-height:44px;font:700 12px/1.5 var(--hp-font);color:inherit;text-decoration:none}
+#how.how-bento .how-copy a span{display:grid;place-items:center;width:27px;height:27px;border:1px solid currentColor;border-radius:50%;font-size:15px;transition:transform 200ms}
+#how.how-bento .how-book .how-copy a{color:#b6ff48}
+#how.how-bento .how-step:focus-within{outline:2px solid var(--hp-ink);outline-offset:4px}
+#how.how-bento .how-copy a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+#how.how-bento .how-art{position:absolute;pointer-events:none;overflow:visible}
+#how.how-bento .how-pitch{width:93%;height:286px;inset:63px -2% auto auto}
+#how.how-bento .how-ball{width:42%;height:185px;inset:43px -3% auto auto}
+#how.how-bento .how-squad{width:41%;height:185px;inset:46px -1% auto auto;color:var(--hp-ink)}
+#how.how-bento .how-ball-shadow{fill:#07111f18}
+#how.how-bento .how-link-line{fill:none;stroke:#64748b;stroke-width:1.5;stroke-dasharray:5 6}
+#how.how-bento .how-avatar-disc{fill:var(--hp-surface);stroke:var(--hp-line);stroke-width:1.5}
+#how.how-bento .how-avatar-player{fill:currentColor}
+#how.how-bento .how-avatar-main .how-avatar-disc{fill:#142438;stroke:#b6ff48;stroke-width:2}
+#how.how-bento .how-avatar-main .how-avatar-player{fill:#b6ff48}
+@media(hover:hover){#how.how-bento .how-step:hover{border-color:#80a74e;box-shadow:0 8px 24px #07111f0c}#how.how-bento .how-copy a:hover span{transform:translate(2px,-2px)}}
+@media(max-width:1100px){#how.how-bento .how-grid{grid-template-columns:1.1fr 1fr;grid-template-rows:270px 270px;gap:16px}#how.how-bento .how-step{padding:25px}#how.how-bento .how-book{padding:28px}#how.how-bento .how-copy{max-width:73%}#how.how-bento .how-book .how-copy{max-width:100%;margin-top:268px}#how.how-bento .how-book h3{font-size:46px}#how.how-bento h3{font-size:32px}#how.how-bento .how-ball,#how.how-bento .how-squad{width:38%;inset-inline-end:-5%;opacity:.85}#how.how-bento .how-pitch{width:112%;inset-inline-end:-10%}}
+@media(max-width:760px){body.hp-home #main>#how.how-bento{padding-block:64px 72px}#how.how-bento .how-heading{display:block;margin-bottom:30px}#how.how-bento .how-heading .section-copy{margin-top:22px}#how.how-bento .how-grid{grid-template-columns:1fr;grid-template-rows:auto;gap:16px}#how.how-bento .how-book{grid-row:auto;min-height:470px}#how.how-bento .how-step{padding:26px;min-height:248px}#how.how-bento .how-number b{font-size:34px}#how.how-bento .how-pitch{top:60px;width:100%;height:250px;inset-inline-end:-4%}#how.how-bento .how-book .how-copy{margin-top:240px}#how.how-bento .how-book h3{font-size:42px}#how.how-bento .how-copy{max-width:69%}#how.how-bento .how-book .how-copy{max-width:100%}#how.how-bento .how-copy p{font-size:13px}#how.how-bento .how-ball,#how.how-bento .how-squad{width:40%;inset-inline-end:-2%;opacity:1}}
+@media(max-width:380px){#how.how-bento .how-step{padding:22px}#how.how-bento .how-book h3{font-size:36px}#how.how-bento h3{font-size:29px}#how.how-bento .how-copy{max-width:76%}#how.how-bento .how-ball,#how.how-bento .how-squad{width:34%;inset-inline-end:-7%;opacity:.7}}
+[dir=rtl] #how.how-bento .how-copy{font-family:var(--hp-font)}
+[dir=rtl] #how.how-bento h3{font-family:var(--hp-font);font-size:26px;line-height:1.45;letter-spacing:0}
+[dir=rtl] #how.how-bento .how-book h3{font-size:36px}
+[dir=rtl] #how.how-bento .how-pitch{right:auto;left:-2%}
+[dir=rtl] #how.how-bento .how-ball{right:auto;left:-3%}
+[dir=rtl] #how.how-bento .how-squad{right:auto;left:-1%}
+@media(max-width:760px){[dir=rtl] #how.how-bento h3{font-size:23px}[dir=rtl] #how.how-bento .how-book h3{font-size:30px}}
+@media(prefers-reduced-motion:reduce){#how.how-bento *,#how.how-bento *::before{transition:none!important;animation:none!important}}

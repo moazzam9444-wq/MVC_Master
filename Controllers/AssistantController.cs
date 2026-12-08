@@ -11,7 +11,7 @@ public sealed class AssistantController(AssistantConversationService conversatio
     {
         if(request.History?.Any(x=>x==null||x.Length>500)==true)return BadRequest(new{message="Invalid conversation context."});
         try{return Ok(await conversation.Reply(request,User,ct));}
-        catch(Exception error)when(error is Microsoft.Data.SqlClient.SqlException or KicksMvc.Services.Activities.ActivityException or KicksMvc.Services.Bookings.BookingRuleException)
+        catch(Exception error)when(error is OperationCanceledException&&!HttpContext.RequestAborted.IsCancellationRequested||error is Microsoft.Data.SqlClient.SqlException or KicksMvc.Services.Activities.ActivityException or KicksMvc.Services.Bookings.BookingRuleException)
         {
             // No database diagnostics, private data or fabricated results reach the browser.
             return StatusCode(503,new{message="تعذّر قراءة البيانات الحية الآن. جرّب مجددًا؛ طلبك السابق ما زال محفوظًا. Live data is temporarily unavailable. Please retry."});

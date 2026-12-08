@@ -21,13 +21,16 @@
   const arrow='<svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 10h12M10.5 4.5 16 10l-5.5 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function fieldCard(field,index){
     const image=window.KicksAuth.fieldImage(field),lead=index===0;
-    return `<a class="venue ${lead?'venue--lead':'venue--sm'} fl-field-card pitch-editorial ${lead?'pitch-editorial--featured':'pitch-editorial--secondary'}" href="Pages/Fields/field-details.html?id=${encodeURIComponent(field.id)}"><div class="venue-media"><img src="${esc(image)}" alt="Football pitch at ${esc(field.name)}" width="1200" height="842" loading="lazy"><span class="venue-tag">${esc(field.type)}</span></div><div class="pitch-copy"><div class="pitch-identity"><p class="venue-meta">${esc([field.city,field.area].filter(Boolean).join(' / '))}</p><h3>${esc(field.name)}</h3><p class="venue-desc">${esc(field.description||field.amenities||field.type)}</p></div><div class="pitch-foot"><p class="venue-price"><strong>${esc(field.price)} JD</strong><span>/ hour</span></p><span class="venue-link">View pitch ${arrow}</span></div></div></a>`;
+    const rating=Number(field.rating)>0?`<span class="venue-rating" aria-label="Rating ${esc(field.rating)} out of 5">★ ${esc(field.rating)}</span>`:'';
+    return `<a class="venue ${lead?'venue--lead':'venue--sm'} fl-field-card pitch-editorial ${lead?'pitch-editorial--featured':'pitch-editorial--secondary'}" href="Pages/Fields/field-details.html?id=${encodeURIComponent(field.id)}">${rating}<div class="venue-media"><img src="${esc(image)}" alt="Football pitch at ${esc(field.name)}" width="1200" height="842" loading="${index<3?'eager':'lazy'}" decoding="async"><span class="venue-tag">${esc(field.type)}</span></div><div class="pitch-copy"><div class="pitch-identity"><p class="venue-meta">${esc([field.city,field.area].filter(Boolean).join(' / '))}</p><h3>${esc(field.name)}</h3><p class="venue-desc">${esc(field.amenities||field.type)}</p></div><div class="pitch-foot"><p class="venue-price"><strong>${esc(field.price)} JOD</strong><span>/ hour</span></p><span class="venue-link">View pitch ${arrow}</span></div></div></a>`;
   }
   function emptyFields(){return `<div class="empty-fields-copy"><p class="kicker">Your next game is out there</p><h3>${filters?'Try another search.':'Great games start here.'}</h3><p>${filters?'No fields match this search. Try another location, date, or time.':'No fields published yet. Explore KICKS, or register as a field owner to bring your pitch to the community.'}</p><a class="text-link" href="${filters?'Pages/Fields/fields.html':'Pages/Auth/register.html?role=owner'}">${filters?'Explore all fields':'List your field'} ${arrow}</a></div>`;}
   const gameCard = game => window.KicksHomeCards.game(game);
   const cupCard = cup => window.KicksHomeCards.tournament(cup);
   function renderHighlights(){
     const fields=sqlFields,selected=city?.value||'';
+    const rank={'In Progress':0,'Registration Open':1,'Scheduled':2,'Registration Full':3,'Registration Not Open':4,'Registration Closed':5};
+    const featuredTournaments=sqlTournaments.filter(t=>!['Completed','Cancelled'].includes(t.status)).sort((a,b)=>(rank[a.status]??6)-(rank[b.status]??6)||Date.parse(a.startsAt)-Date.parse(b.startsAt));
     const cities=[...new Set([...(city?.options||[])].map(o=>o.value).filter(Boolean).concat(fields.map(f=>f.city)))].sort();
     if(selected&&!cities.includes(selected))cities.push(selected);
     if(city&&city.dataset.cities!==cities.join('|')){city.dataset.cities=cities.join('|');city.replaceChildren(new Option('All locations',''),...cities.map(c=>new Option(c,c)));city.value=selected;}
@@ -38,15 +41,16 @@
     const byStart=(a,b)=>(a.date+a.time).localeCompare(b.date+b.time);
     gamesGrid.setAttribute('aria-busy',String(gamesLoading));
     cupsGrid.setAttribute('aria-busy',String(tournamentsLoading));
-    if(!window.KicksHomePhaseB)gamesGrid.innerHTML=gamesLoading?'<p class="home-empty home-loading" role="status">Loading Open Games…</p>':gamesError?'<p class="home-empty">Game information is temporarily unavailable.</p>':sqlGames.filter(g=>Date.parse(g.startsAt)>Date.now()).slice(0,3).map(gameCard).join('')||'<p class="home-empty">No upcoming games yet. Check back for your next kick-off.</p>';
-    cupsGrid.innerHTML=tournamentsLoading?'<p class="home-empty home-loading" role="status">Loading tournaments…</p>':tournamentsError?'<p class="home-empty">Tournament information is temporarily unavailable.</p>':sqlTournaments.filter(t=>t.status!=='Completed').slice(0,1).map(cupCard).join('')||'<p class="home-empty">No active or upcoming tournaments yet. Get your team ready for the next one.</p>';
-    document.getElementById('homeCities').textContent=cities.length?cities.join(' · '):'Jordan / Everyone’s game';
+    if(!window.KicksHomePhaseB)gamesGrid.innerHTML=gamesLoading?'<p class="home-empty home-loading" role="status">Loading Open Games…</p>':gamesError?'<p class="home-empty">Game information is temporarily unavailable.</p>':sqlGames.filter(g=>Date.parse(g.startsAt)>Date.now()&&g.status==='Open'&&Number(g.playerFee)>0&&Number(g.availablePlaces)>0).slice(0,3).map(gameCard).join('')||'<p class="home-empty">No upcoming games yet. Check back for your next kick-off.</p>';
+    cupsGrid.innerHTML=tournamentsLoading?'<p class="home-empty home-loading" role="status">Loading tournaments…</p>':tournamentsError?'<p class="home-empty">Tournament information is temporarily unavailable.</p>':featuredTournaments.slice(0,3).map(cupCard).join('')||'<p class="home-empty">No active or upcoming tournaments yet. Get your team ready for the next one.</p>';
+    const cityCount=(window.KicksHomeCities||cities).length;
+    document.getElementById('homeCities').textContent=cityCount?`Football across Jordan · ${cityCount} cities`:'Jordan / Everyone’s game';
 
     const settings=sitePresentation,aboutTitle=document.getElementById('homeAboutTitle'),aboutDescription=document.getElementById('homeAboutDescription'),contact=document.getElementById('homeContact');
     if(aboutTitle&&settings.title?.trim())aboutTitle.textContent=settings.title;
     if(aboutDescription&&settings.description?.trim())aboutDescription.textContent=settings.description;
     if(contact&&settings.contact){contact.textContent=settings.contact;contact.hidden=false;}
-    const presentation={tournaments:sqlTournaments,tournamentsLoading,tournamentsError,fields:sqlFields,fieldsTotal:sqlTotal,games:sqlGames,gamesTotal:sqlGamesTotal,fieldsLoading,gamesLoading,fieldsError,gamesError,filtered:!!filters};
+    const presentation={tournaments:featuredTournaments,tournamentsLoading,tournamentsError,fields:sqlFields,fieldsTotal:sqlTotal,games:sqlGames,gamesTotal:sqlGamesTotal,fieldsLoading,gamesLoading,fieldsError,gamesError,filtered:!!filters};
     window.KicksHomeHighlights=presentation;
     document.dispatchEvent(new CustomEvent('kicks:home-rendered',{detail:presentation}));
   }
@@ -83,9 +87,9 @@
 
 function retryHighlights(){
 fetch('/api/tournaments',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{tournamentsLoading=false;sqlTournaments=data.items;renderHighlights();}).catch(()=>{tournamentsLoading=false;tournamentsError=true;renderHighlights();});
-fetch('/api/games',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{gamesLoading=false;sqlGames=data.items;sqlGamesTotal=data.total;renderHighlights();}).catch(()=>{gamesLoading=false;gamesError=true;renderHighlights();});
+fetch('/api/games?PaidOnly=true',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{gamesLoading=false;sqlGames=data.items;sqlGamesTotal=data.total;renderHighlights();}).catch(()=>{gamesLoading=false;gamesError=true;renderHighlights();});
 fetch('/api/fields?Sort=newest',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{fieldsLoading=false;sqlTotal=data.total;sqlFields=data.items.map(f=>({...f,amenities:f.amenities.map(a=>a.name).join(', ')}));renderHighlights();}).catch(()=>{fieldsLoading=false;fieldsError=true;renderHighlights();});
-fetch('/api/field-cities',{cache:'no-store'}).then(r=>r.json()).then(cities=>{if(!city)return;for(const name of cities)if(![...(city?.options||[])].some(o=>o.value===name))city.add(new Option(name,name));}).catch(()=>{});
+fetch('/api/field-cities',{cache:'no-store'}).then(r=>r.json()).then(cities=>{window.KicksHomeCities=cities;document.dispatchEvent(new CustomEvent('kicks:home-cities',{detail:cities}));renderHighlights();if(!city)return;for(const name of cities)if(![...(city?.options||[])].some(o=>o.value===name))city.add(new Option(name,name));}).catch(()=>{});
 fetch('/api/site-presentation',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{sitePresentation=data||{};renderHighlights();}).catch(()=>{});
  }
  document.addEventListener('kicks:home-retry',()=>{

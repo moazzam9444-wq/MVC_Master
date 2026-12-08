@@ -1,40 +1,19 @@
-/* Shared presentation shell; authentication stays in account.js. */
-(() => {
-  'use strict';
-  const root = new URL('../', document.currentScript.src), url = path => new URL(path, root).href;
-  let profileRole;
-  try { profileRole=JSON.parse(document.getElementById('kicks-auth-state')?.textContent||'{}').profile?.role; } catch {}
-  const routes = [['Home','index.html'],['Fields','Pages/Fields/fields.html'],['Open games','Pages/OpenGames/open-games.html'],['Teams','Pages/Teams/teams.html'],['Challenges','Pages/Challenges/challenges.html'],['Tournaments','Pages/Tournaments/tournaments.html'],['About','Pages/About/about.html'],['Contact','Pages/Contact/contact.html']];
-  const current = location.pathname.toLowerCase();
-  const active = path => path === 'index.html' ? current === root.pathname.toLowerCase() || current.endsWith('/index.html') : current.includes('/' + path.split('/')[1].toLowerCase() + '/');
-  const previous = document.querySelector('#site-header, nav.navbar');
-  const extra = previous ? [...previous.querySelectorAll('a[href]')].filter(a => !/\/Pages\/Teams\//i.test(a.href) && !routes.some(([,p])=>new URL(a.href).pathname===new URL(url(p)).pathname) && !/Auth\/login|football\.html/i.test(a.href) && !a.matches('.brand,.navbar-brand')) : [];
-  const header = document.createElement('header'); header.id='site-header'; header.className='premium-nav';
-  header.innerHTML=`<div class="premium-nav-inner"><a class="premium-brand" href="${url('index.html')}" aria-label="KICKS Football home"><span class="premium-brand-slash" aria-hidden="true">/</span><span>KICKS<small>FOOTBALL</small></span></a><div class="premium-menu" id="mobile-menu"><nav class="premium-panel" id="mainNavbar" aria-label="Main navigation"><ul class="premium-links">${routes.map(([name,p])=>`<li><a class="nav-link${active(p)?' active':''}" ${active(p)?'aria-current="page"':''} href="${url(p)}">${name}</a></li>`).join('')}</ul><div id="navbarAccount" class="navbar-account"><a class="account-login" href="${url('Pages/Auth/login.html')}">Log in <span aria-hidden="true">→</span></a></div></nav></div><div class="premium-tools"><div data-theme-control></div><button class="navbar-toggler premium-menu-toggle" id="menu-toggle" type="button" aria-controls="mainNavbar" aria-expanded="false" aria-label="Open navigation"><span>Menu</span><span class="premium-menu-lines" aria-hidden="true"><i></i><i></i></span></button></div></div>`;
-  const list=header.querySelector('.premium-links');
-  for(const link of extra){if([...list.querySelectorAll('a')].some(a=>a.href===link.href))continue;if(['owner','admin'].includes(profileRole)&&/\/Pages\/(Teams|Challenges)\//i.test(link.href))continue;const li=document.createElement('li'),a=document.createElement('a');a.href=link.href;a.textContent=link.textContent.trim();a.className='nav-link';li.append(a);list.append(li);}
-  document.getElementById('mobile-menu')?.remove();
-  if(previous)previous.replaceWith(header);else document.body.prepend(header);
-  document.body.classList.add('kicks-shell');
-  if(/\/Pages\/Demo\//i.test(location.pathname))document.body.classList.add('kicks-guide');
-  if(document.body.dataset.dashboard)document.body.classList.add('kicks-workspace');
-  const menu=header.querySelector('#mobile-menu'),button=header.querySelector('#menu-toggle'),narrow=matchMedia('(max-width:1279px)'),reduced=matchMedia('(prefers-reduced-motion:reduce)');let open=false;
-  function setMenu(value,restore=false){open=value&&narrow.matches;header.classList.toggle('menu-is-open',open);document.body.classList.toggle('premium-menu-open',open);menu.hidden=narrow.matches&&!open;button.setAttribute('aria-expanded',String(open));button.setAttribute('aria-label',open?'Close navigation':'Open navigation');dispatchEvent(new CustomEvent('kicks-navigation-change',{detail:{open}}));if(open)requestAnimationFrame(()=>menu.querySelector('a,button')?.focus());if(restore)button.focus();}
-  button.addEventListener('click',()=>setMenu(!open));
-  menu.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false);});
-  document.addEventListener('click',e=>{if(open&&!header.contains(e.target))setMenu(false);});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open){if(document.querySelector('#avatarMenu:not([hidden])'))return;setMenu(false,true);return;}if(e.key!=='Tab'||!open)return;const items=[...header.querySelectorAll('a[href],button:not(:disabled)')].filter(el=>el.getClientRects().length&&!el.closest('[hidden]')),first=items[0],last=items.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}});
-  narrow.addEventListener('change',()=>setMenu(false));setMenu(false);
-  let pending=false;const scrollState=()=>{header.classList.toggle('is-scrolled',scrollY>24);pending=false;};
-  addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(scrollState);}},{passive:true});scrollState();
-  function ready(){
-    window.KicksAuth?.refreshNavigation();
-    const theme=document.querySelector('.theme-toggle');if(theme)document.querySelector('[data-theme-control]')?.append(theme);
-    const form=document.getElementById('authForm'),submit=document.getElementById('submitAuth');
-    if(form&&submit){const update=()=>form.setAttribute('aria-busy',String(submit.disabled));new MutationObserver(update).observe(submit,{attributes:true,attributeFilter:['disabled']});update();
-      if(window.gsap){const motion=gsap.matchMedia();motion.add('(prefers-reduced-motion:no-preference)',()=>{gsap.from('.premium-auth-story > *, .premium-auth-panel .form-wrap',{y:22,opacity:0,duration:.7,stagger:.09,ease:'power3.out',clearProps:'transform,opacity'});});}
-    }
-    if(!reduced.matches)header.classList.add('nav-ready');
-  }
-  if(document.readyState!=='complete')document.addEventListener('DOMContentLoaded',ready,{once:true});else ready();
+/* Shared public chrome. Routes/branding are rendered once by the public partials. */
+(()=>{'use strict';if(window.KicksNavigationMounted)return;window.KicksNavigationMounted=true;
+ if(document.body.dataset.dashboard){document.body.classList.add('kicks-shell','kicks-workspace');const top=document.querySelector('.dash-top');if(top&&!top.querySelector('[data-theme-control]')){const control=document.createElement('div');control.dataset.themeControl='';top.append(control)}return}
+ const header=document.querySelector('[data-public-header]');if(!header)return;document.body.classList.add('kicks-shell','kicks-public-shell');if(/\/Pages\/Demo\//i.test(location.pathname))document.body.classList.add('kicks-guide');
+ const menu=header.querySelector('#mobile-menu'),button=header.querySelector('#menu-toggle'),narrow=matchMedia('(max-width:1279px)'),reduced=matchMedia('(prefers-reduced-motion:reduce)'),hero=document.querySelector('.kx-cinema,.field-discovery-hero,.games-intro,.squad-intro,.rival-intro,.tournament-intro');let open=false,previousY=scrollY,travel=0,frame=0;
+ const account=header.querySelector('#navbarAccount');
+ const arabic=()=>document.documentElement.lang.startsWith('ar');
+ function language(){const ar=arabic();document.querySelectorAll('[data-public-header] [data-shell-en],#kicks-site-footer [data-shell-en]').forEach(node=>{const value=ar?node.dataset.shellAr:node.dataset.shellEn;if(value&&node.textContent!==value)node.textContent=value});button.setAttribute('aria-label',ar?(open?'إغلاق القائمة':'فتح القائمة'):(open?'Close navigation':'Open navigation'));header.querySelector('#mainNavbar').setAttribute('aria-label',ar?'التنقل الرئيسي':'Main navigation');const login=header.querySelector('.account-login');if(login){const value=ar?'تسجيل الدخول ↗':'Log in ↗';if(login.textContent!==value)login.textContent=value}}
+ function setMenu(value,restore=false){open=value&&narrow.matches;if(open){const profile=header.querySelector('#avatarMenu');if(profile)profile.hidden=true;header.querySelector('#avatarMenuButton')?.setAttribute('aria-expanded','false')}header.classList.toggle('menu-is-open',open);document.body.classList.toggle('premium-menu-open',open);menu.hidden=narrow.matches&&!open;button.setAttribute('aria-expanded',String(open));language();document.dispatchEvent(new CustomEvent('kicks-navigation-change',{detail:{open}}));header.classList.remove('hp-nav-away');if(open)requestAnimationFrame(()=>menu.querySelector('a,button')?.focus());if(restore)button.focus()}
+ account?.addEventListener('click',event=>{if(event.target.closest('#avatarMenuButton')&&open)setMenu(false)});
+ button.addEventListener('click',()=>setMenu(!open));menu.addEventListener('click',event=>{if(event.target.closest('a'))setMenu(false)});document.addEventListener('click',event=>{if(open&&!header.contains(event.target))setMenu(false)});
+ document.addEventListener('keydown',event=>{if(event.defaultPrevented)return;if(event.key==='Escape'&&open){if(header.querySelector('#avatarMenu:not([hidden])'))return;setMenu(false,true);return}if(event.key!=='Tab'||!open)return;const items=[...header.querySelectorAll('a[href],button:not(:disabled)')].filter(el=>el.getClientRects().length&&!el.closest('[hidden]')),first=items[0],last=items.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}});
+ narrow.addEventListener('change',()=>setMenu(false));setMenu(false);
+ function scrollState(){frame=0;const y=scrollY,delta=y-previousY;previousY=y;if(delta&&Math.sign(delta)!==Math.sign(travel))travel=0;travel+=delta;header.classList.toggle('is-scrolled',y>24);header.classList.toggle('is-floating',y>48||!hero);const protect=header.contains(document.activeElement)||open||!!header.querySelector('#avatarMenu:not([hidden])');if(y<48||protect||reduced.matches||travel<-10)header.classList.remove('hp-nav-away');else if(travel>24&&y>(hero?hero.offsetHeight*.4:180))header.classList.add('hp-nav-away')}
+ addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(scrollState)},{passive:true});header.addEventListener('focusin',()=>header.classList.remove('hp-nav-away'));reduced.addEventListener('change',scrollState);scrollState();
+ new MutationObserver(language).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});new MutationObserver(language).observe(header.querySelector('#navbarAccount'),{childList:true});
+ function ready(){window.KicksAuth?.refreshNavigation();const theme=document.querySelector('.theme-toggle');if(theme)header.querySelector('[data-theme-control]')?.append(theme);language();if(!reduced.matches)header.classList.add('nav-ready');const form=document.getElementById('authForm'),submit=document.getElementById('submitAuth');if(form&&submit){const update=()=>form.setAttribute('aria-busy',String(submit.disabled));new MutationObserver(update).observe(submit,{attributes:true,attributeFilter:['disabled']});update();if(window.gsap){const media=gsap.matchMedia();media.add('(prefers-reduced-motion:no-preference)',()=>{gsap.from('.premium-auth-story > *, .premium-auth-panel .form-wrap',{y:22,opacity:0,duration:.7,stagger:.09,ease:'power3.out',clearProps:'transform,opacity'})})}}}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});else ready();
 })();

@@ -1,0 +1,7 @@
+(()=>{'use strict';const root=document.querySelector('[data-cliq-payment]');if(!root)return;
+ const translate=()=>{const ar=document.documentElement.lang.startsWith('ar');for(const el of root.querySelectorAll('[data-demo-en]'))el.textContent=ar?el.dataset.demoAr:el.dataset.demoEn;};translate();new MutationObserver(translate).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ let expired=false,busy=false;const countdown=document.getElementById('cliqCountdown');const tick=()=>{if(!countdown)return;const seconds=Math.max(0,Math.ceil((Date.parse(root.dataset.expires)-Date.now())/1000));countdown.textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');if(seconds===0&&!expired){expired=true;location.reload();}};tick();if(countdown)setInterval(tick,1000);
+ const form=root.querySelector('form');if(form)form.addEventListener('submit',e=>{if(busy){e.preventDefault();return;}busy=true;form.setAttribute('aria-busy','true');});
+ addEventListener('pageshow',e=>{busy=false;if(e.persisted)location.reload();});
+ const timer=setInterval(async()=>{if(document.hidden||busy)return;try{const r=await fetch('/api/payments/cliq/'+root.dataset.cliqPayment,{credentials:'same-origin',cache:'no-store'});if(r.status===401||r.status===403||r.redirected){clearInterval(timer);return;}if(!r.ok)return;const p=await r.json();if(p.status!==root.dataset.status||p.attempts!==Number(root.dataset.attempt)||p.reservationStatus!==root.dataset.reservation){clearInterval(timer);location.reload();}}catch{}},5000);
+})();

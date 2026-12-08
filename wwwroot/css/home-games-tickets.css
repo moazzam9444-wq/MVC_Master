@@ -1,0 +1,63 @@
+/* Open Games only: match tickets with readable facts and bounded motion. */
+body.hp-home #main>#games.games-tickets{--ticket-bg:#142438;--ticket-stub:#102033;--ticket-edge:#3b5067;--ticket-muted:#b9c9d9;background:#07111f;color:#f5f7fa;padding-block:84px 88px}
+#games.games-tickets .people-content{display:grid;grid-template-columns:minmax(0,1fr) 300px;column-gap:36px;align-items:end}
+#games.games-tickets #people-title{grid-column:1;max-width:none;font-size:clamp(48px,5.6vw,80px)}
+#games.games-tickets .section-copy{grid-column:2;max-width:30ch;margin:0 0 4px;font-size:15px;text-align:end;justify-self:end}
+body.hp-home #games.games-tickets #home-open-games-grid{grid-column:1/-1;display:grid;grid-template-columns:1fr;gap:18px;margin-top:36px;width:100%}
+body.hp-home #games.games-tickets .game-ticket{display:grid;grid-template-columns:170px minmax(0,1fr) 292px;gap:0;min-height:184px;padding:0;border:1px solid var(--ticket-edge);border-radius:14px;background:var(--ticket-bg);color:#f5f7fa;overflow:clip;isolation:isolate;position:relative;transition:transform 260ms var(--hp-ease),border-color 220ms,box-shadow 260ms}
+#games.games-tickets .game-ticket-glow{position:absolute;z-index:1;inset:-150px auto auto -150px;width:300px;height:300px;pointer-events:none;background:radial-gradient(circle,#b6ff4817,transparent 70%);opacity:0;transition:opacity 220ms}
+body.hp-home #games.games-tickets .game-date{grid-column:1;display:flex;flex-direction:column;align-items:start;justify-content:space-between;gap:22px;width:auto;min-height:0;padding:20px 23px;position:relative;border:0;border-inline-end:1px dashed #607087;background:var(--ticket-stub);color:#f5f7fa}
+body.hp-home #games.games-tickets .game-ticket:first-child .game-date{background:#b6ff48;color:#07111f;border-inline-end-color:#50752b}
+#games.games-tickets .game-day{display:grid;gap:8px;color:#f5f7fa}
+#games.games-tickets .game-ticket:first-child .game-day{color:#07111f}
+body.hp-home #games.games-tickets .game-weekday{color:inherit;font:650 12px/1.5 var(--hp-font);text-transform:none}
+body.hp-home #games.games-tickets .game-calendar-date{color:inherit;font:700 28px/1.1 var(--hp-display);max-width:none;letter-spacing:0;text-transform:none}
+body.hp-home #games.games-tickets .game-start{display:grid;gap:4px;text-align:start;color:inherit}
+body.hp-home #games.games-tickets .game-start>span{color:inherit;font:600 11px/1.5 var(--hp-font);opacity:.95;letter-spacing:0}
+body.hp-home #games.games-tickets .game-start strong{font:700 36px/1 var(--hp-display);color:inherit;direction:ltr;unicode-bidi:isolate}
+body.hp-home #games.games-tickets .game-date::before,body.hp-home #games.games-tickets .game-date::after{content:'';position:absolute;z-index:3;inset-inline-end:-10px;width:19px;height:19px;border:1px solid var(--ticket-edge);border-radius:50%;background:#07111f;pointer-events:none}
+#games.games-tickets .game-date::before{top:-11px}#games.games-tickets .game-date::after{bottom:-11px}
+body.hp-home #games.games-tickets .game-info{grid-column:2;align-self:center;min-width:0;padding:20px 26px;position:relative;z-index:2}
+body.hp-home #games.games-tickets .game-info h3{font:700 clamp(26px,2.5vw,34px)/1.1 var(--hp-display);margin:0 0 10px;color:#f5f7fa;letter-spacing:-.01em;text-wrap:balance}
+body.hp-home #games.games-tickets .game-venue{color:var(--ticket-muted);font:500 14px/1.65 var(--hp-font);margin:0;max-width:62ch}
+#games.games-tickets .game-details-row{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-top:14px}
+body.hp-home #games.games-tickets .game-specs{display:flex;flex-wrap:wrap;gap:6px;margin:0;color:#dce6ef;font:650 12px/1.4 var(--hp-font)}
+body.hp-home #games.games-tickets .game-specs span{padding:5px 8px;border:1px solid #7891a344;border-radius:4px;background:#07111f28;color:inherit}
+#games.games-tickets .game-entry{display:grid;gap:4px;flex:none;text-align:end}
+#games.games-tickets .game-entry strong{font:700 28px/1 var(--hp-display);color:#b6ff48}
+#games.games-tickets .game-entry small{font:500 11px/1.5 var(--hp-font);color:var(--ticket-muted)}
+body.hp-home #games.games-tickets .game-footer{grid-column:3;position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;gap:17px;padding:22px;min-width:0;border:0;border-inline-start:1px dashed #607087;background:var(--ticket-stub)}
+body.hp-home #games.games-tickets .game-footer::before,body.hp-home #games.games-tickets .game-footer::after{content:'';position:absolute;z-index:3;left:auto;right:auto;inset-inline-start:-10px;width:19px;height:19px;border:1px solid var(--ticket-edge);border-radius:50%;background:#07111f;pointer-events:none}
+body.hp-home #games.games-tickets .game-footer::before{top:-11px}body.hp-home #games.games-tickets .game-footer::after{top:auto;bottom:-11px}
+body.hp-home #games.games-tickets .game-capacity{display:grid;gap:12px;color:#f5f7fa;font:700 14px/1.5 var(--hp-font)}
+body.hp-home #games.games-tickets .game-capacity-label{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#games.games-tickets .game-capacity-label>span{color:#d9f6b4}
+body.hp-home #games.games-tickets .game-capacity-label small{font:500 12px/1.5 var(--hp-font);color:var(--ticket-muted);white-space:nowrap}
+#games.games-tickets .game-capacity progress{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#games.games-tickets .game-meter-track{display:block;height:9px;overflow:hidden;border-radius:2px;background:#344b61;mask-image:repeating-linear-gradient(to right,#000 0 calc(100% / var(--game-slots) - 3px),transparent calc(100% / var(--game-slots) - 3px) calc(100% / var(--game-slots)))}
+#games.games-tickets .game-meter-fill{display:block;width:100%;height:100%;background:#b6ff48;transform:scaleX(var(--game-fill));transform-origin:left center}
+body.hp-home #games.games-tickets .game-ticket .game-action{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:11px 16px;min-height:46px;border:1px solid #b6ff48;border-radius:7px;background:#b6ff48;color:#07111f;font:750 14px/1.5 var(--hp-font);transition:background-color 200ms,box-shadow 200ms}
+#games.games-tickets .game-action-arrow{display:inline-block;font:500 22px/1 var(--hp-font);transition:transform 240ms var(--hp-ease)}
+body.hp-home #games.games-tickets .game-ticket[data-game-full=true] .game-action{background:transparent;border-color:#74899f;color:#f5f7fa}
+#games.games-tickets .game-ticket[data-game-full=true] .game-capacity-label>span{color:var(--ticket-muted)}
+#games.games-tickets .game-ticket:focus-visible{outline:3px solid #b6ff48;outline-offset:4px}
+#games.games-tickets .game-ticket:focus-visible .game-action-arrow{transform:translate(3px,-3px)}
+#games.games-tickets .people-actions{grid-column:1/-1;margin-top:30px}
+@media(hover:hover) and (pointer:fine){body.hp-home #games.games-tickets .game-ticket:hover{transform:translateY(-3px);border-color:#91bb62;box-shadow:0 12px 28px #02081030}#games.games-tickets .game-ticket:hover .game-ticket-glow{opacity:1}#games.games-tickets .game-ticket:hover .game-action{background:#c8ff78;box-shadow:0 3px 14px #02081020}#games.games-tickets .game-ticket:hover .game-action-arrow{transform:translate(3px,-3px)}}
+@media(max-width:1100px){body.hp-home #games.games-tickets .game-ticket{grid-template-columns:128px minmax(0,1fr) 235px}body.hp-home #games.games-tickets .game-date{padding:23px 18px}body.hp-home #games.games-tickets .game-info{padding:23px}body.hp-home #games.games-tickets .game-footer{padding:23px 20px}#games.games-tickets .game-details-row{display:block;margin-top:14px}#games.games-tickets .game-entry{display:flex;align-items:baseline;gap:10px;margin-top:14px;text-align:start}}
+@media(max-width:760px){#games.games-tickets .people-content{display:block}#games.games-tickets .section-copy{text-align:start;justify-self:start;margin-top:18px}body.hp-home #main>#games.games-tickets{padding-block:64px 72px}#games.games-tickets #people-title{font-size:52px}#games.games-tickets .section-copy{font-size:15px;max-width:34ch}body.hp-home #games.games-tickets #home-open-games-grid{gap:22px;margin-top:30px}body.hp-home #games.games-tickets .game-ticket{grid-template-columns:100px minmax(0,1fr);border-radius:12px}body.hp-home #games.games-tickets .game-date{grid-column:1;grid-row:1;padding:22px 16px;gap:24px}body.hp-home #games.games-tickets .game-calendar-date{font-size:25px}body.hp-home #games.games-tickets .game-start strong{font-size:32px}body.hp-home #games.games-tickets .game-info{grid-column:2;grid-row:1;padding:24px 20px}body.hp-home #games.games-tickets .game-info h3{font-size:28px}body.hp-home #games.games-tickets .game-venue{font-size:13px}#games.games-tickets .game-entry{flex-wrap:wrap;gap:5px 9px}#games.games-tickets .game-entry strong{font-size:27px}body.hp-home #games.games-tickets .game-footer{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px;padding:22px;border:0;border-top:1px dashed #607087}body.hp-home #games.games-tickets .game-footer::before,body.hp-home #games.games-tickets .game-footer::after{top:-10px;bottom:auto}body.hp-home #games.games-tickets .game-footer::before{inset-inline-start:-11px}body.hp-home #games.games-tickets .game-footer::after{inset-inline-start:auto;inset-inline-end:-11px}#games.games-tickets .game-date::before,#games.games-tickets .game-date::after{display:none}body.hp-home #games.games-tickets .game-ticket .game-action{min-width:128px;gap:20px}body.hp-home #games.games-tickets .game-capacity-label{gap:3px 10px}}
+@media(max-width:390px){body.hp-home #games.games-tickets .game-ticket{grid-template-columns:86px minmax(0,1fr)}body.hp-home #games.games-tickets .game-date{padding-inline:13px}body.hp-home #games.games-tickets .game-info{padding:22px 16px}body.hp-home #games.games-tickets .game-info h3{font-size:26px}body.hp-home #games.games-tickets .game-footer{grid-template-columns:1fr;gap:17px}body.hp-home #games.games-tickets .game-ticket .game-action{min-width:0}}
+[dir=rtl] #games.games-tickets .game-meter-fill{transform-origin:right center}
+[dir=rtl] body.hp-home #games.games-tickets .game-info h3{font-family:var(--hp-font);font-size:23px;line-height:1.4;letter-spacing:0}
+[dir=rtl] #games.games-tickets #people-title{font-size:clamp(35px,4.2vw,62px);line-height:1.3}
+[dir=rtl] #games.games-tickets .game-action-arrow{transform:scaleX(-1)}
+[dir=rtl] #games.games-tickets .game-ticket:hover .game-action-arrow{transform:translate(-3px,-3px) scaleX(-1)}
+@media(prefers-reduced-motion:reduce){body.hp-home #games.games-tickets .game-ticket,body.hp-home #games.games-tickets .game-ticket *{transition:none!important;animation:none!important}body.hp-home #games.games-tickets .game-ticket:hover{transform:none!important}#games.games-tickets .game-ticket-glow{display:none}}
+
+#games.games-tickets .game-fact-icon{width:16px;height:16px;flex:none;opacity:.9}
+body.hp-home #games.games-tickets .game-venue{display:flex;align-items:start;gap:7px}
+#games.games-tickets .game-venue .game-fact-icon{margin-top:3px;color:#d2e1ec}
+body.hp-home #games.games-tickets .game-specs span{display:inline-flex;align-items:center;gap:6px;padding:4px 8px}
+#games.games-tickets .game-calendar-date,#games.games-tickets .game-capacity-label small{direction:ltr;unicode-bidi:isolate}
+
+body.hp-home #games.games-tickets .game-calendar-date,body.hp-home #games.games-tickets .game-start strong{font-family:var(--premium-display,var(--hp-display))}

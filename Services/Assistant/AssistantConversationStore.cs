@@ -7,6 +7,8 @@ public sealed class AssistantConversationState
 {
     public string Actor {get;set;}="guest";
     public string Intent {get;set;}="search";
+    public long Turn {get;set;}
+    public Dictionary<string,AssistantPreference> Provenance {get;set;}=new();
     public string? Goal {get;set;}
     public string Topic {get;set;}="none";
     public AssistantFilters Filters {get;set;}=new();

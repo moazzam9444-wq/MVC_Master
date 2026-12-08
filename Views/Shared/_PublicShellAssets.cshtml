@@ -1,4 +1,19 @@
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@if (!Context.Items.ContainsKey("KicksPublicAssets"))
+{
+    Context.Items["KicksPublicAssets"] = true;
 <link rel="stylesheet" href="/css/public-shell.css" asp-append-version="true">
+@await Html.PartialAsync("_InteractionAssets")
+@await Html.PartialAsync("_PaymentAssets")
+@if (!string.Equals(ViewContext.RouteData.Values["controller"]?.ToString(), "Dashboard", StringComparison.OrdinalIgnoreCase))
+{
+<link rel="stylesheet" href="/css/public-navbar.css" asp-append-version="true">
+<script src="/js/theme.js?v=interactions-1" asp-append-version="true"></script>
+@await Html.PartialAsync("_AuthState")
+<script src="/js/data-store.js" asp-append-version="true" defer></script>
+<script src="/js/account.js?v=interactions-1" asp-append-version="true" defer></script>
+<script src="/js/navigation.js" asp-append-version="true" defer></script>
+}
 <script src="/js/assistant-location.js" asp-append-version="true" defer></script>
 <script src="/js/discovery-ui.js" asp-append-version="true" defer></script>
+}

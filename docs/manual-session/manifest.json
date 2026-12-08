@@ -1,0 +1,401 @@
+{
+  "Database": "Kicks_BookingTest_20261204_b28f2026",
+  "PreparedAt": "2026-12-04T09:58:23.6747793+00:00",
+  "Timezone": "Asia/Amman UTC\u002B03:00",
+  "Fields": [
+    {
+      "Id": 1,
+      "Name": "\u0627\u0644\u064A\u0631\u0645\u0648\u0643 | Yarmouk Arena",
+      "City": "Irbid",
+      "Format": "5v5",
+      "HourlyPrice": 18,
+      "OwnerId": 2,
+      "IsArchived": false
+    },
+    {
+      "Id": 2,
+      "Name": "\u0627\u0644\u062D\u0635\u0646 | Al Husn Pitch",
+      "City": "Irbid",
+      "Format": "6v6",
+      "HourlyPrice": 22,
+      "OwnerId": 2,
+      "IsArchived": false
+    },
+    {
+      "Id": 3,
+      "Name": "\u0634\u0645\u0627\u0644 \u0625\u0631\u0628\u062F | Northern Stars",
+      "City": "Irbid",
+      "Format": "7v7",
+      "HourlyPrice": 28,
+      "OwnerId": 3,
+      "IsArchived": false
+    },
+    {
+      "Id": 4,
+      "Name": "\u062D\u062F\u0627\u0626\u0642 \u0625\u0631\u0628\u062F | Community Pitch",
+      "City": "Irbid",
+      "Format": "5v5",
+      "HourlyPrice": 0,
+      "OwnerId": 3,
+      "IsArchived": false
+    },
+    {
+      "Id": 5,
+      "Name": "\u0627\u0644\u0639\u0627\u0635\u0645\u0629 | Capital Arena",
+      "City": "Amman",
+      "Format": "5v5",
+      "HourlyPrice": 25,
+      "OwnerId": 4,
+      "IsArchived": false
+    },
+    {
+      "Id": 6,
+      "Name": "\u0627\u0644\u062C\u0628\u064A\u0647\u0629 | Jubeiha Sports",
+      "City": "Amman",
+      "Format": "6v6",
+      "HourlyPrice": 30,
+      "OwnerId": 4,
+      "IsArchived": false
+    },
+    {
+      "Id": 7,
+      "Name": "\u0627\u0644\u064A\u0627\u0633\u0645\u064A\u0646 | Yasmeen Ground",
+      "City": "Amman",
+      "Format": "7v7",
+      "HourlyPrice": 38,
+      "OwnerId": 5,
+      "IsArchived": false
+    },
+    {
+      "Id": 8,
+      "Name": "\u0627\u0644\u0645\u062F\u064A\u0646\u0629 | City Football",
+      "City": "Amman",
+      "Format": "5v5",
+      "HourlyPrice": 42,
+      "OwnerId": 5,
+      "IsArchived": false
+    },
+    {
+      "Id": 9,
+      "Name": "\u0627\u0644\u0632\u0631\u0642\u0627\u0621 | Zarqa Falcons",
+      "City": "Zarqa",
+      "Format": "5v5",
+      "HourlyPrice": 16,
+      "OwnerId": 6,
+      "IsArchived": false
+    },
+    {
+      "Id": 10,
+      "Name": "\u0627\u0644\u0631\u0635\u064A\u0641\u0629 | Russeifa Arena",
+      "City": "Zarqa",
+      "Format": "6v6",
+      "HourlyPrice": 20,
+      "OwnerId": 6,
+      "IsArchived": false
+    },
+    {
+      "Id": 11,
+      "Name": "\u0627\u0644\u0647\u0627\u0634\u0645\u064A\u0629 | Hashemiyah Pitch",
+      "City": "Zarqa",
+      "Format": "7v7",
+      "HourlyPrice": 26,
+      "OwnerId": 6,
+      "IsArchived": false
+    },
+    {
+      "Id": 12,
+      "Name": "\u0639\u062C\u0644\u0648\u0646 | Community Ground",
+      "City": "Ajloun",
+      "Format": "5v5",
+      "HourlyPrice": 0,
+      "OwnerId": 7,
+      "IsArchived": false
+    },
+    {
+      "Id": 13,
+      "Name": "\u0627\u0644\u0642\u0644\u0639\u0629 | Castle Pitch",
+      "City": "Ajloun",
+      "Format": "6v6",
+      "HourlyPrice": 18,
+      "OwnerId": 7,
+      "IsArchived": false
+    },
+    {
+      "Id": 14,
+      "Name": "\u063A\u0627\u0628\u0627\u062A \u0639\u062C\u0644\u0648\u0646 | Green Hills",
+      "City": "Ajloun",
+      "Format": "7v7",
+      "HourlyPrice": 24,
+      "OwnerId": 7,
+      "IsArchived": false
+    },
+    {
+      "Id": 15,
+      "Name": "\u062C\u0631\u0634 | Jerash Arena",
+      "City": "Jerash",
+      "Format": "5v5",
+      "HourlyPrice": 15,
+      "OwnerId": 8,
+      "IsArchived": false
+    },
+    {
+      "Id": 16,
+      "Name": "\u0633\u0648\u0641 | Souf Sports",
+      "City": "Jerash",
+      "Format": "6v6",
+      "HourlyPrice": 23,
+      "OwnerId": 8,
+      "IsArchived": false
+    },
+    {
+      "Id": 17,
+      "Name": "\u0627\u0644\u0645\u062F\u064A\u0646\u0629 \u0627\u0644\u0623\u062B\u0631\u064A\u0629 | Northern Cup",
+      "City": "Jerash",
+      "Format": "7v7",
+      "HourlyPrice": 30,
+      "OwnerId": 8,
+      "IsArchived": false
+    },
+    {
+      "Id": 18,
+      "Name": "\u0627\u0644\u0633\u0644\u0637 | Salt Heights",
+      "City": "Salt",
+      "Format": "5v5",
+      "HourlyPrice": 20,
+      "OwnerId": 9,
+      "IsArchived": false
+    },
+    {
+      "Id": 19,
+      "Name": "\u0627\u0644\u0628\u0642\u0639\u0629 | Baqaa Football",
+      "City": "Salt",
+      "Format": "6v6",
+      "HourlyPrice": 28,
+      "OwnerId": 9,
+      "IsArchived": false
+    },
+    {
+      "Id": 20,
+      "Name": "\u0627\u0644\u0633\u0631\u0648 | Saru Pitch",
+      "City": "Salt",
+      "Format": "7v7",
+      "HourlyPrice": 36,
+      "OwnerId": 9,
+      "IsArchived": false
+    },
+    {
+      "Id": 21,
+      "Name": "\u0645\u0627\u062F\u0628\u0627 | Mosaic Ground",
+      "City": "Madaba",
+      "Format": "5v5",
+      "HourlyPrice": 22,
+      "OwnerId": 10,
+      "IsArchived": false
+    },
+    {
+      "Id": 22,
+      "Name": "\u0627\u0644\u0641\u064A\u0635\u0644\u064A\u0629 | Faisaliyah Arena",
+      "City": "Madaba",
+      "Format": "6v6",
+      "HourlyPrice": 32,
+      "OwnerId": 10,
+      "IsArchived": false
+    },
+    {
+      "Id": 23,
+      "Name": "\u0627\u0644\u0639\u0642\u0628\u0629 | Coastal Football",
+      "City": "Aqaba",
+      "Format": "5v5",
+      "HourlyPrice": 28,
+      "OwnerId": 11,
+      "IsArchived": false
+    },
+    {
+      "Id": 24,
+      "Name": "\u0627\u0644\u0634\u0627\u0637\u0626 | Red Sea Arena",
+      "City": "Aqaba",
+      "Format": "7v7",
+      "HourlyPrice": 40,
+      "OwnerId": 11,
+      "IsArchived": false
+    },
+    {
+      "Id": 25,
+      "Name": "\u0627\u0644\u0645\u0641\u0631\u0642 | Eastern Pitch",
+      "City": "Mafraq",
+      "Format": "5v5",
+      "HourlyPrice": 14,
+      "OwnerId": 2,
+      "IsArchived": false
+    },
+    {
+      "Id": 26,
+      "Name": "\u0627\u0644\u0631\u062D\u0627\u0628 | Rehab Ground",
+      "City": "Mafraq",
+      "Format": "6v6",
+      "HourlyPrice": 19,
+      "OwnerId": 3,
+      "IsArchived": false
+    },
+    {
+      "Id": 27,
+      "Name": "\u0627\u0644\u0643\u0631\u0643 | Castle Football",
+      "City": "Karak",
+      "Format": "5v5",
+      "HourlyPrice": 18,
+      "OwnerId": 4,
+      "IsArchived": false
+    },
+    {
+      "Id": 28,
+      "Name": "\u0645\u0624\u062A\u0629 | Mutah Arena",
+      "City": "Karak",
+      "Format": "7v7",
+      "HourlyPrice": 26,
+      "OwnerId": 5,
+      "IsArchived": false
+    },
+    {
+      "Id": 29,
+      "Name": "\u0627\u0644\u0631\u0645\u062B\u0627 | Ramtha Sports",
+      "City": "Irbid",
+      "Format": "5v5",
+      "HourlyPrice": 16,
+      "OwnerId": 2,
+      "IsArchived": false
+    },
+    {
+      "Id": 30,
+      "Name": "\u0627\u0644\u062A\u062F\u0631\u064A\u0628 | Archived Training",
+      "City": "Irbid",
+      "Format": "5v5",
+      "HourlyPrice": 12,
+      "OwnerId": 2,
+      "IsArchived": true
+    }
+  ],
+  "Teams": [
+    {
+      "Id": 1,
+      "Name": "Yarmouk Falcons",
+      "CaptainId": 14,
+      "Format": "5v5"
+    },
+    {
+      "Id": 2,
+      "Name": "Irbid United",
+      "CaptainId": 19,
+      "Format": "5v5"
+    },
+    {
+      "Id": 3,
+      "Name": "Amman Rovers",
+      "CaptainId": 24,
+      "Format": "5v5"
+    },
+    {
+      "Id": 4,
+      "Name": "Capital Strikers",
+      "CaptainId": 29,
+      "Format": "5v5"
+    },
+    {
+      "Id": 5,
+      "Name": "Zarqa Lions",
+      "CaptainId": 34,
+      "Format": "5v5"
+    },
+    {
+      "Id": 6,
+      "Name": "Jerash Rangers",
+      "CaptainId": 39,
+      "Format": "5v5"
+    },
+    {
+      "Id": 7,
+      "Name": "Ajloun Oaks",
+      "CaptainId": 44,
+      "Format": "5v5"
+    },
+    {
+      "Id": 8,
+      "Name": "Salt Knights",
+      "CaptainId": 49,
+      "Format": "5v5"
+    },
+    {
+      "Id": 9,
+      "Name": "Mosaic Football",
+      "CaptainId": 54,
+      "Format": "5v5"
+    },
+    {
+      "Id": 10,
+      "Name": "Desert Athletic",
+      "CaptainId": 57,
+      "Format": "5v5"
+    },
+    {
+      "Id": 11,
+      "Name": "Coastal United",
+      "CaptainId": 60,
+      "Format": "5v5"
+    },
+    {
+      "Id": 12,
+      "Name": "Northern Stars",
+      "CaptainId": 63,
+      "Format": "5v5"
+    },
+    {
+      "Id": 13,
+      "Name": "Jubeiha Six",
+      "CaptainId": 66,
+      "Format": "6v6"
+    },
+    {
+      "Id": 14,
+      "Name": "Russeifa Six",
+      "CaptainId": 72,
+      "Format": "6v6"
+    },
+    {
+      "Id": 15,
+      "Name": "Madaba Six",
+      "CaptainId": 78,
+      "Format": "6v6"
+    },
+    {
+      "Id": 16,
+      "Name": "Salt Six",
+      "CaptainId": 82,
+      "Format": "6v6"
+    },
+    {
+      "Id": 17,
+      "Name": "Aqaba Seven",
+      "CaptainId": 86,
+      "Format": "7v7"
+    },
+    {
+      "Id": 18,
+      "Name": "Northern Seven",
+      "CaptainId": 93,
+      "Format": "7v7"
+    }
+  ],
+  "UntouchedExistingPlayers": [
+    "player89@kicks-demo.test",
+    "player90@kicks-demo.test",
+    "player91@kicks-demo.test",
+    "player92@kicks-demo.test",
+    "player93@kicks-demo.test",
+    "player94@kicks-demo.test",
+    "player95@kicks-demo.test",
+    "player96@kicks-demo.test"
+  ],
+  "EmptyFieldOwners": [
+    "owner11@kicks-demo.test",
+    "owner12@kicks-demo.test"
+  ]
+}

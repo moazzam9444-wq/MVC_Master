@@ -1,0 +1,9 @@
+/* Legacy shared foundations are isolated; homepage components own the unlayered cascade. */
+@import url("/assets/home-candidate-a/assets/opendesign-football/css/styles.css") layer(foundation);
+@import url("/assets/home-candidate-a/css/account.css") layer(foundation);
+@import url("/assets/home-candidate-a/css/discovery.css") layer(foundation);
+@import url("/assets/home-candidate-a/css/dialogs.css") layer(foundation);
+@import url("/assets/home-candidate-a/css/premium-shell.css") layer(foundation);
+@import url("/assets/home-candidate-a/css/table-pagination.css") layer(foundation);
+@import url("/assets/home-candidate-a/css/phase8-polish.css") layer(foundation);
+@import url("/assets/home-candidate-a/css/premium-design.css") layer(foundation);

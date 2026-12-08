@@ -11,6 +11,7 @@ public sealed class GameInput:ActivitySlotInput
     [Range(1,int.MaxValue)] public int FieldId {get;set;}
     [StringLength(120)] public string? Title {get;set;}
     [Range(2,30)] public int Capacity {get;set;}=10;
+    [Range(typeof(decimal),"0","99999")] public decimal PlayerFee {get;set;}
     [StringLength(40)] public string? Level {get;set;}="All levels";
 }
 public sealed class GameEditInput
@@ -25,12 +26,17 @@ public sealed class ActivityVersionInput {[Required,StringLength(4000)] public s
 public sealed class GameJoinInput {[RegularExpression("^(Goalkeeper|Defender|Midfielder|Forward)$")] public string Position {get;set;}="Midfielder";}
 public sealed class ChallengeInput:ActivitySlotInput
 {
-    [Range(1,int.MaxValue)] public int TargetTeamId {get;set;}
+    [Range(1,int.MaxValue)] public int? TargetTeamId {get;set;}
     [Range(1,int.MaxValue)] public int? FieldId {get;set;}
+    [StringLength(300)] public string? Note {get;set;}
+}
+public sealed class ChallengeApplicationInput
+{
     [StringLength(300)] public string? Note {get;set;}
 }
 public sealed class ActivityListInput
 {
+    public bool PaidOnly {get;set;}
     [Range(1,100000)] public int Page {get;set;}=1;
     [StringLength(120)] public string? Search {get;set;}
     [RegularExpression("^(browse|mine|joined|sent|received)$")] public string Mode {get;set;}="browse";

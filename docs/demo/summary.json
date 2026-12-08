@@ -1,0 +1,69 @@
+{
+  "Database": "Kicks_BookingTest_20261203_a17e2026",
+  "VerifiedAt": "2026-12-03T09:02:14.997554+00:00",
+  "Users": 93,
+  "Players": 78,
+  "Owners": 10,
+  "Fields": 25,
+  "Teams": 12,
+  "Members": 66,
+  "Requests": 65,
+  "Bookings": 73,
+  "BookingStatuses": [
+    {
+      "Status": "Cancelled",
+      "Count": 17
+    },
+    {
+      "Status": "Completed",
+      "Count": 24
+    },
+    {
+      "Status": "Confirmed",
+      "Count": 27
+    },
+    {
+      "Status": "Pending",
+      "Count": 5
+    }
+  ],
+  "OpenGames": 35,
+  "Participants": 218,
+  "Tournaments": 9,
+  "Registrations": 27,
+  "Matches": 14,
+  "MatchStatuses": [
+    {
+      "Status": "Completed",
+      "Count": 6
+    },
+    {
+      "Status": "Draft",
+      "Count": 3
+    },
+    {
+      "Status": "Scheduled",
+      "Count": 5
+    }
+  ],
+  "Challenges": 10,
+  "ChallengeRequests": 10,
+  "Feedback": 24,
+  "Messages": 46,
+  "LegacyDemoPayments": 36,
+  "GatewayPaymentStatuses": [
+    {
+      "Status": "Cancelled",
+      "Count": 1
+    },
+    {
+      "Status": "Expired",
+      "Count": 1
+    },
+    {
+      "Status": "Pending",
+      "Count": 7
+    }
+  ],
+  "FieldsWithAvailableSlotsTomorrow": 24
+}

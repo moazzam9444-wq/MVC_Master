@@ -4,12 +4,15 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
+@await Html.PartialAsync("_PublicShellAssets")
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>@(Model.LinkExisting ? "Link your Google account" : "Complete your registration") | KICKS</title>
-    @await Html.PartialAsync("_PublicShellAssets")
+    
     <link rel="stylesheet" href="/css/google-auth.css?v=1">
 </head>
-<body class="google-completion">
+<body class="kicks-shell kicks-public-shell google-completion">
+@await Html.PartialAsync("_PublicHeader")
+
 <main class="google-completion-card">
     <a class="google-home" href="/index.html">KICKS</a>
     <h1>@(Model.LinkExisting ? "Link your Google account" : "Complete your registration")</h1>
@@ -48,5 +51,6 @@
     <a class="google-back" href="/Pages/Auth/login.html">Back to log in</a>
 </main>
 <script src="/js/google-auth.js?v=1" defer></script>
+@await Html.PartialAsync("_PublicFooter")
 </body>
 </html>

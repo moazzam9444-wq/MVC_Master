@@ -1,0 +1,29 @@
+{
+  "kind": "Original AI-generated KICKS campaign imagery; illustrative, not actual venue or customer records",
+  "assets": [
+    {
+      "files": [
+        "matchnight-1800.jpg",
+        "matchnight-1000.jpg"
+      ],
+      "source": "exec-80171f35-79bb-46cd-aed8-09e473e2cbb2.png",
+      "usage": "About hero"
+    },
+    {
+      "files": [
+        "before-kickoff-1200.jpg",
+        "before-kickoff-800.jpg"
+      ],
+      "source": "exec-cf156fc6-3968-4cc6-8aeb-0097e74a8582.png",
+      "usage": "Our story"
+    },
+    {
+      "files": [
+        "people-of-the-game-1000.jpg",
+        "people-of-the-game-700.jpg"
+      ],
+      "source": "exec-f882adea-3001-47a3-9d97-0cc274e07464.png",
+      "usage": "Our community"
+    }
+  ]
+}

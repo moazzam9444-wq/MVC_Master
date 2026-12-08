@@ -13,7 +13,7 @@ using KicksMvc.ViewModels;
 
 namespace KicksMvc.Services.Payments;
 
-public sealed class StripePaymentService(KicksDbContext db, SandboxSettings settings, FieldService fields, TimeProvider clock)
+public sealed class StripePaymentService(KicksDbContext db, SandboxSettings settings, FieldService fields, TimeProvider clock, CliqDemoSettings? demo = null)
 {
     DateTimeOffset Now=>clock.GetUtcNow();
     string Scope=>Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(db.Database.GetDbConnection().DataSource+"/"+db.Database.GetDbConnection().Database)));
@@ -21,20 +21,27 @@ public sealed class StripePaymentService(KicksDbContext db, SandboxSettings sett
     public async Task<Guid?> ForBooking(int actor,int id)=>await db.GatewayPayments.Where(p=>p.BookingId==id&&p.PayerId==actor).Select(p=>(Guid?)p.Id).SingleOrDefaultAsync();
     public async Task<Guid?> ForTournament(int actor,int id)=>await db.GatewayPayments.Where(p=>p.Registration!=null&&p.Registration.TournamentId==id&&p.PayerId==actor).OrderByDescending(p=>p.CreatedAt).Select(p=>(Guid?)p.Id).FirstOrDefaultAsync();
     // Minimal payer-scoped assistant projection. Never expose account/card/session data.
-    public Task<List<AssistantPaymentStatus>> AssistantStatuses(int actor)=>db.GatewayPayments.AsNoTracking().Where(p=>p.PayerId==actor).OrderByDescending(p=>p.CreatedAt).ThenBy(p=>p.Id).Take(12).Select(p=>new AssistantPaymentStatus(p.Id,p.Booking!=null?p.Booking.Field.Name:p.Registration!.Tournament.Name,p.AmountJod,p.Status=="Pending"&&p.HoldExpiresAt<=Now?"Expired":p.Status,p.FinancialReview,p.CreatedAt)).ToListAsync();
+    public async Task<List<AssistantPaymentStatus>> AssistantStatuses(int actor)
+    {
+        var rows=await db.GatewayPayments.AsNoTracking().Where(p=>p.PayerId==actor).OrderByDescending(p=>p.CreatedAt).ThenBy(p=>p.Id).Take(12).Select(p=>new AssistantPaymentStatus(p.Id,p.Booking!=null?p.Booking.Field.Name:p.GameParticipant!=null?p.GameParticipant.Game.Title:p.Registration!.Tournament.Name,p.AmountJod,p.Status=="Pending"&&p.HoldExpiresAt<=Now?"Expired":p.Status,p.FinancialReview,p.CreatedAt)).ToListAsync();
+        if(demo?.Enabled==true){var ids=rows.Select(p=>p.Id).ToArray();var simulations=await db.CliqDemoPayments.AsNoTracking().Include(c=>c.Payment).Where(c=>ids.Contains(c.PaymentId)).ToDictionaryAsync(c=>c.PaymentId);rows=rows.Select(p=>simulations.TryGetValue(p.Id,out var c)?p with{Status=CliqDemoPayment.Label(CliqDemoPaymentService.EffectiveStatus(c,Now))}:p).ToList();}
+        return rows;
+    }
     public async Task<PaymentHistoryPage> History(int page,bool review)
     {
-        var all=db.GatewayPayments.AsNoTracking();var query=review?all.Where(p=>p.FinancialReview):all;
+        var all=db.GatewayPayments.AsNoTracking();
+        if(demo?.Enabled==true)all=all.Where(p=>!db.CliqDemoPayments.Any(c=>c.PaymentId==p.Id));
+        var query=review?all.Where(p=>p.FinancialReview):all;
         var total=await query.CountAsync();page=Math.Min(page,Math.Max(1,(int)Math.Ceiling(total/20d)));
         var rows=await query.OrderByDescending(p=>p.CreatedAt).ThenBy(p=>p.Id).Skip((page-1)*20).Take(20)
-            .Select(p=>new PaymentHistoryItem(p.Id,p.BookingId,p.RegistrationId,p.Booking!=null?p.Booking.Field.Name:p.Registration!.Tournament.Name,
+            .Select(p=>new PaymentHistoryItem(p.Id,p.BookingId,p.RegistrationId,p.Booking!=null?p.Booking.Field.Name:p.GameParticipant!=null?p.GameParticipant.Game.Title:p.Registration!.Tournament.Name,
                 db.Users.Where(u=>u.Id==p.PayerId).Select(u=>u.FullName).First(),p.AmountJod,p.AmountUsdCents,p.UsdPerJod,p.Status,p.FinancialReview,p.CreatedAt)).ToListAsync();
         return new(rows,total,page,20,await all.Where(p=>p.Status=="Paid").SumAsync(p=>(long?)p.AmountUsdCents)??0,await all.CountAsync(p=>p.FinancialReview),review);
     }
 
-    async Task<GatewayPayment> Gate(Guid id)
+    internal async Task<GatewayPayment> Gate(Guid id)
     {
-        var target=await db.GatewayPayments.AsNoTracking().Where(p=>p.Id==id).Select(p=>new{p.BookingId,p.RegistrationId,Field=p.Booking!=null?p.Booking.FieldId:p.Registration!.Tournament.FieldId,Tournament=p.Registration!=null?(int?)p.Registration.TournamentId:null,Team=p.Registration!=null?(int?)p.Registration.TeamId:p.Booking!=null&&p.Booking.Challenge!=null?p.Booking.Challenge.HostTeamId:null,Other=p.Booking!=null&&p.Booking.Challenge!=null?p.Booking.Challenge.OpponentTeamId:null}).SingleOrDefaultAsync()??throw new ActivityException("Payment not found.",404);
+        var target=await db.GatewayPayments.AsNoTracking().Where(p=>p.Id==id).Select(p=>new{p.BookingId,p.RegistrationId,Field=p.Booking!=null?p.Booking.FieldId:p.GameParticipant!=null?p.GameParticipant.Game.FieldId:p.Registration!.Tournament.FieldId,Tournament=p.Registration!=null?(int?)p.Registration.TournamentId:null,Team=p.Registration!=null?(int?)p.Registration.TeamId:p.Booking!=null&&p.Booking.Challenge!=null?p.Booking.Challenge.HostTeamId:null,Other=p.Booking!=null&&p.Booking.Challenge!=null?p.Booking.Challenge.OpponentTeamId:null}).SingleOrDefaultAsync()??throw new ActivityException("Payment not found.",404);
         // Match registration, challenge and captain-transfer lock ordering: teams -> field -> tournament -> payment.
         foreach(var team in new[]{target.Team,target.Other}.Where(x=>x!=null).Select(x=>x!.Value).Distinct().Order())
             await db.Teams.FromSqlInterpolated($"SELECT * FROM dbo.teams WITH(UPDLOCK,HOLDLOCK) WHERE id={team}").SingleAsync();
@@ -43,16 +50,29 @@ public sealed class StripePaymentService(KicksDbContext db, SandboxSettings sett
         var p=await db.GatewayPayments.FromSqlInterpolated($"SELECT * FROM dbo.gateway_payments WITH(UPDLOCK,HOLDLOCK) WHERE Id={id}").SingleAsync();
         return p;
     }
-    async Task<bool> CanFulfil(GatewayPayment p)
+    internal async Task<bool> CanFulfil(GatewayPayment p)
     {
         if(p.Status!="Pending"||p.HoldExpiresAt<=Now||!await db.Users.AnyAsync(u=>u.Id==p.PayerId&&u.Status=="Active")||!await db.UserRoles.AnyAsync(ur=>ur.UserId==p.PayerId&&db.Roles.Any(r=>r.Id==ur.RoleId&&r.Name=="player")))return false;
         if(p.BookingId is int bid)return await db.Bookings.AnyAsync(b=>b.Id==bid&&b.UserId==p.PayerId&&b.Status=="Pending"&&b.PaymentDeadline>Now&&b.StartsAt>Now&&b.Price==p.AmountJod&&fields.PublicFields.Any(f=>f.Id==b.FieldId)&&
             (b.Challenge==null||b.Challenge.Status=="Awaiting payment"&&b.Challenge.HostTeam.CaptainId==p.PayerId&&b.Challenge.HostTeam.Format==b.Field.Format&&b.Challenge.OpponentTeam!=null&&b.Challenge.OpponentTeam.Format==b.Field.Format&&b.Challenge.OpponentTeam.Captain.Status=="Active"));
+        if(p.GameParticipantId is int gid)return await IsCurrentGamePayment(p)&&await db.GameParticipants.AnyAsync(g=>g.Id==gid&&g.UserId==p.PayerId&&g.Status=="Pending"&&g.Game.Status=="Scheduled"&&g.Game.StartsAt>Now&&g.Game.PlayerFee==p.AmountJod&&fields.PublicFields.Any(f=>f.Id==g.Game.FieldId)&&g.Game.Participants.Count(x=>x.Status=="Joined"||x.Status=="Pending"&&db.GatewayPayments.Any(payment=>payment.GameParticipantId==x.Id&&payment.Status=="Pending"&&payment.HoldExpiresAt>Now))<=g.Game.Capacity);
         return await db.TournamentRegistrations.AnyAsync(r=>r.Id==p.RegistrationId&&r.Team.CaptainId==p.PayerId&&r.Team.Format==r.Tournament.Field.Format&&r.Status=="Pending"&&r.PaymentDeadline>Now&&r.Tournament.EntryFee==p.AmountJod&&r.Tournament.Status=="Scheduled"&&r.Tournament.DrawStartedAt==null&&r.Tournament.RegistrationClosesAt>Now&&fields.PublicFields.Any(f=>f.Id==r.Tournament.FieldId)&&
             !r.Players.Any(member=>!db.Users.Any(u=>u.Id==member.UserId&&u.Status=="Active"&&db.UserRoles.Any(ur=>ur.UserId==u.Id&&db.Roles.Any(role=>role.Id==ur.RoleId&&role.Name=="player")))));
     }
-    async Task Release(GatewayPayment p,bool expired)
+    // The filtered unique index permits one Pending payment per seat. Read stored state:
+    // callers may already have marked the tracked payment Cancelled before releasing it.
+    internal async Task<bool> IsCurrentGamePayment(GatewayPayment p)=>p.GameParticipantId!=null&&await db.GatewayPayments.AnyAsync(x=>x.GameParticipantId==p.GameParticipantId&&x.Id==p.Id&&x.Status=="Pending");
+    internal async Task ConfirmGameSeat(GatewayPayment p)
     {
+        if(p.GameParticipantId is int id)(await db.GameParticipants.SingleAsync(x=>x.Id==id)).Status="Joined";
+    }
+    internal async Task Release(GatewayPayment p,bool expired)
+    {
+        if(p.GameParticipantId is int gid&&await IsCurrentGamePayment(p))
+        {
+            var participant=await db.GameParticipants.SingleAsync(x=>x.Id==gid);
+            if(participant.Status=="Pending")participant.Status="Left";
+        }
         if(p.BookingId is int bid)
         {
             var b=await db.Bookings.SingleAsync(b=>b.Id==bid);
@@ -83,6 +103,7 @@ public sealed class StripePaymentService(KicksDbContext db, SandboxSettings sett
         await using(var tx=await db.Database.BeginTransactionAsync())
         {
             var p=await Gate(id);if(p.PayerId!=actor)throw new ActivityException("Payment not found.",404);
+            if(demo?.Enabled==true&&await db.CliqDemoPayments.AnyAsync(c=>c.PaymentId==id))throw new ActivityException("This hold uses CliQ local simulation. Open its demo payment page.",409);
             if(!await CanFulfil(p))throw new ActivityException("This checkout hold is no longer available. Refresh its status.");
             var attempt=await db.StripeCheckoutAttempts.Where(a=>a.PaymentId==id&&(a.Status=="Creating"||a.Status=="Open")).OrderByDescending(a=>a.CreatedAt).FirstOrDefaultAsync();
             if(attempt is null){attempt=new(){PaymentId=id,CreatedAt=Now};db.StripeCheckoutAttempts.Add(attempt);await db.SaveChangesAsync();}
@@ -158,6 +179,7 @@ public sealed class StripePaymentService(KicksDbContext db, SandboxSettings sett
                     if(p.BookingId is int bid){var b=await db.Bookings.SingleAsync(b=>b.Id==bid);b.Status="Confirmed";
                         if(b.ChallengeId is int cid){var c=await db.Challenges.SingleAsync(c=>c.Id==cid);c.Status="Booked";}}
                     if(p.RegistrationId is int rid){var r=await db.TournamentRegistrations.SingleAsync(r=>r.Id==rid);r.Status="Registered";}
+                    await ConfirmGameSeat(p);
                 }
                 else {await Release(p,true);p.FinancialReview=true;}
                 p.Status="Paid";p.PaidAt=Now;a.Status="Paid";a.PaymentIntentId=latest.PaymentIntentId;outcome=valid?"Fulfilled":"PaidNeedsManualReview";

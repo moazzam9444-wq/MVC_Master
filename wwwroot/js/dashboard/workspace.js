@@ -41,6 +41,7 @@
         }
     });
     document.addEventListener('keydown', event => {
+        if (event.defaultPrevented) return;
         if (!body.classList.contains('drawer-open')) return;
         if (event.key === 'Escape') closeDrawer();
         if (event.key === 'Tab') {
@@ -105,6 +106,41 @@
     new MutationObserver(moveIndicator).observe(nav, {childList:true});
     moveIndicator();
     const seen = new Set();
+    const presented = new WeakSet(), animations = new Set();
+    function animate(node, frames, options = {}) {
+        if (reduced.matches || !node.animate || !node.getClientRects().length || node.contains(document.activeElement)) return;
+        const animation = node.animate(frames, {duration:360, easing:'cubic-bezier(.22,1,.36,1)', ...options});
+        animations.add(animation);
+        animation.finished.catch(() => {}).finally(() => { animations.delete(animation); animation.cancel(); });
+    }
+    function introduce() {
+        // One restrained entrance per content root; no nested or table-row cascades.
+        [...view.children].filter(node => !node.matches('template,script')).forEach((node, i) => {
+            if (presented.has(node)) return;
+            presented.add(node);
+            animate(node, [{opacity:.65, transform:'translateY(8px)'}, {opacity:1, transform:'none'}], {delay:Math.min(i * 45, 135)});
+        });
+    }
+    const counters = new Map();
+    function finishCounters() {
+        for (const [node, state] of counters) {
+            cancelAnimationFrame(state.frame);state.layer.remove();node.style.removeProperty('color');
+        }
+        counters.clear();
+    }
+    reduced.addEventListener('change', () => {
+        if (reduced.matches) { animations.forEach(animation => animation.cancel());finishCounters(); }
+        drawChart();
+    });
+    document.addEventListener('toggle', event => {
+        const node = event.target;
+        if (!node.closest?.('body[data-dashboard]')) return;
+        if (node.matches('dialog[open]')) animate(node, [{opacity:.7, transform:'translateY(10px) scale(.99)'}, {opacity:1, transform:'none'}], {duration:240});
+        if (node.matches('#dashboardView details[open],.workspace-account details[open]')) {
+            [...node.children].filter(child => child.tagName !== 'SUMMARY').forEach(child => animate(child, [{opacity:.6, transform:'translateY(-4px)'}, {opacity:1, transform:'none'}], {duration:220}));
+        }
+    }, true);
+    window.addEventListener('pagehide', () => { animations.forEach(animation => animation.cancel());finishCounters(); });
     function labelTables() {
         for (const table of view.querySelectorAll('table')) {
             const headers = [...(table.tHead?.rows[0]?.cells || [])];
@@ -119,6 +155,7 @@
         }
     }
     function present() {
+        introduce();
         labelTables();
         drawChart();
         const time = view.querySelector('.booking-countdown');
@@ -132,15 +169,21 @@
             const count = Number(original.replaceAll(',', ''));
             if (seen.has(key) || reduced.matches || !Number.isInteger(count) || count < 1) return;
             seen.add(key);
-            node.setAttribute('aria-label', original);
+            // Overlay is decorative: server text, selection, and accessible value stay exact.
+            const layer = document.createElement('span');
+            layer.className = 'desk-count';layer.setAttribute('aria-hidden','true');
+            node.append(layer);
+            node.style.color = 'transparent';
+            const state = {layer, frame:0};counters.set(node,state);
             const start = performance.now();
             function frame(now) {
-                if (!node.isConnected) return;
-                const ratio = Math.min(1, (now - start) / 220);
-                node.textContent = ratio === 1 ? original : Math.round(count * ratio).toLocaleString('en-US');
-                if (ratio < 1) requestAnimationFrame(frame);
+                if (!node.isConnected || reduced.matches) { layer.remove();node.style.removeProperty('color');counters.delete(node);return; }
+                const ratio = Math.min(1, (now - start) / 650);
+                layer.textContent = Math.round(count * (1 - Math.pow(1 - ratio, 3))).toLocaleString('en-US');
+                if (ratio < 1) state.frame = requestAnimationFrame(frame);
+                else {layer.remove();node.style.removeProperty('color');counters.delete(node);}
             }
-            requestAnimationFrame(frame);
+            state.frame = requestAnimationFrame(frame);
         });
     }
     new MutationObserver(present).observe(view, {childList:true});

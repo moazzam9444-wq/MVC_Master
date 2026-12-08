@@ -94,6 +94,9 @@ builder.Services.AddScoped<KicksMvc.Services.Workspace.WorkspaceService>();
 builder.Services.AddScoped<KicksMvc.Services.Payments.SandboxSettings>();
 builder.Services.AddScoped<KicksMvc.Services.Payments.PaymentReservations>();
 builder.Services.AddScoped<KicksMvc.Services.Payments.StripePaymentService>();
+builder.Services.AddSingleton<KicksMvc.Services.Payments.CliqDemoSettings>();
+builder.Services.AddScoped<KicksMvc.Services.Payments.CliqDemoPaymentService>();
+builder.Services.AddScoped<KicksMvc.Services.Payments.PaymentSelectionService>();
 builder.Services.AddHostedService<KicksMvc.Services.Payments.PaymentExpiryWorker>();
 // Explicit reference-data initialization only; no account or schema changes.
 if(args.Contains("--initialize-field-amenities"))
@@ -154,9 +157,13 @@ if (args.Contains("--provision-admin"))
 }
 builder.Services.AddHttpClient<KicksMvc.Services.Assistant.AssistantAiService>(client => { client.BaseAddress=new Uri(builder.Configuration["Assistant:OllamaUrl"] ?? "http://127.0.0.1:11434/"); client.Timeout=TimeSpan.FromSeconds(30); }).ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { UseProxy=false, ConnectTimeout=TimeSpan.FromSeconds(3) });
 builder.Services.AddSingleton<KicksMvc.Services.Assistant.AssistantKnowledgeService>();
+builder.Services.AddHttpClient("AssistantLocal",c=>{c.BaseAddress=new Uri(builder.Configuration["Assistant:OllamaUrl"]??"http://127.0.0.1:11434/");c.Timeout=TimeSpan.FromSeconds(55);}).ConfigurePrimaryHttpMessageHandler(()=>new SocketsHttpHandler{UseProxy=false,ConnectTimeout=TimeSpan.FromSeconds(3)});
+builder.Services.AddSingleton<KicksMvc.Services.Assistant.AssistantHybridRetrieval>();
 builder.Services.AddHttpClient<KicksMvc.Services.Assistant.AssistantPlanner>(client => { client.BaseAddress=new Uri(builder.Configuration["Assistant:OllamaUrl"] ?? "http://127.0.0.1:11434/");client.Timeout=TimeSpan.FromSeconds(35); }).ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { UseProxy=false, ConnectTimeout=TimeSpan.FromSeconds(3) });
 builder.Services.AddScoped<KicksMvc.Services.Assistant.AssistantOrchestrator>();
 builder.Services.AddScoped<KicksMvc.Services.Assistant.AssistantConversationService>();
+builder.Services.AddSingleton<KicksMvc.Services.Assistant.AssistantDecisionPolicy>();
+builder.Services.AddHttpClient<KicksMvc.Services.Assistant.AssistantGroundedWriter>(c=>{c.BaseAddress=new Uri(builder.Configuration["Assistant:OllamaUrl"]??"http://127.0.0.1:11434/");c.Timeout=TimeSpan.FromSeconds(45);}).ConfigurePrimaryHttpMessageHandler(()=>new SocketsHttpHandler{UseProxy=false,ConnectTimeout=TimeSpan.FromSeconds(3)});
 builder.Services.AddSingleton<KicksMvc.Services.Assistant.AssistantConversationStore>();
 builder.Services.AddHttpClient<KicksMvc.Services.Assistant.AssistantTurnPlanner>(client=>{client.BaseAddress=new Uri(builder.Configuration["Assistant:OllamaUrl"]??"http://127.0.0.1:11434/");client.Timeout=TimeSpan.FromSeconds(50);}).ConfigurePrimaryHttpMessageHandler(()=>new SocketsHttpHandler{UseProxy=false,ConnectTimeout=TimeSpan.FromSeconds(3)});
 builder.Services.AddScoped<KicksMvc.Services.Assistant.AssistantWebsiteReadService>();

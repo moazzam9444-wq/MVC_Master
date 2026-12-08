@@ -1,267 +1,97 @@
-/* Phase 1 pilot. Loaded only by Owner.cshtml; other dashboard panes stay intact.
-   Ledger primitives reuse KICKS tokens, native controls and existing event hooks. */
-body[data-dashboard="owner"]:has(#sqlBookings.kx-ledger) {
-    --ledger-paper: var(--desk-paper);
-    --ledger-soft: var(--desk-soft);
-    --ledger-ink: var(--desk-ink);
-    --ledger-muted: var(--desk-muted);
-    --ledger-line: var(--desk-rule);
-    --ledger-focus: var(--desk-accent);
-    --ledger-table-head: #eaf0f2;
-    --ledger-table-head-ink: #33464e;
-    --ledger-danger: var(--kx-danger, #af2b3a);
+/* Owner reservations: one readable ledger, real records and existing action hooks. */
+body[data-dashboard="owner"]:has(#sqlBookings.kx-ledger){
+ --ledger-paper:var(--desk-paper);--ledger-soft:var(--desk-soft);--ledger-ink:var(--desk-ink);--ledger-muted:var(--desk-muted);--ledger-line:var(--desk-rule);--ledger-danger:var(--kx-danger,#af2b3a)
 }
-html[data-theme="dark"] body[data-dashboard="owner"]:has(#sqlBookings.kx-ledger) {
-    --ledger-table-head: #1b2c39;
-    --ledger-table-head-ink: #d9e5eb;
+body[data-dashboard="owner"]:has(#sqlBookings.kx-ledger) #sectionMasthead{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:0;margin:0;padding:8px 0 24px;border:0;background:transparent;box-shadow:none}
+body[data-dashboard="owner"]:has(#sqlBookings.kx-ledger) #sectionMasthead::before,body[data-dashboard="owner"]:has(#sqlBookings.kx-ledger) #sectionMasthead::after{display:none}
+body[data-dashboard="owner"]:has(#sqlBookings.kx-ledger) #sectionMasthead h2{margin:0 0 8px;color:var(--ledger-ink);font:700 clamp(30px,3vw,40px)/1.12 var(--desk-display);letter-spacing:-.02em}
+body[data-dashboard="owner"]:has(#sqlBookings.kx-ledger) #sectionMasthead p{margin:0;color:var(--ledger-muted);font:500 15px/1.6 var(--desk-font)}
+body[data-dashboard="owner"]:has(#sqlBookings.kx-ledger) #sectionMasthead .workspace-actions{display:flex;flex-wrap:wrap;gap:10px}
+body[data-dashboard="owner"]:has(#sqlBookings.kx-ledger) #sectionMasthead .dash-btn{min-height:44px;padding:10px 16px;font-size:14px}
+body.kx-dashboard #dashboardView #sqlBookings.kx-ledger{padding:0;overflow:hidden;border:1px solid var(--ledger-line);border-radius:14px;background:var(--ledger-paper);color:var(--ledger-ink);font-family:var(--desk-font);box-shadow:0 4px 18px rgb(7 17 31 / 3%)}
+body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .reservations-heading{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:26px 28px;margin:0;border-block-end:1px solid var(--ledger-line)}
+body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .reservations-heading h2{margin:0 0 7px;font:750 23px/1.35 var(--desk-font);letter-spacing:-.02em;color:var(--ledger-ink)}
+body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .reservations-heading p{margin:0;max-width:70ch;color:var(--ledger-muted);font:500 14px/1.65 var(--desk-font)}
+body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .dash-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;width:auto;margin:0;padding:10px 16px;border:1px solid var(--desk-lime);border-radius:8px;background:var(--desk-lime);color:var(--desk-rail);font:700 14px/1.4 var(--desk-font);text-decoration:none;white-space:nowrap;box-shadow:none;transform:none}
+body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .dash-btn.secondary{background:var(--ledger-paper);color:var(--ledger-ink);border-color:var(--ledger-line)}
+body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .dash-btn:hover{filter:brightness(.96)}
+body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .dash-btn:disabled{opacity:.55;cursor:not-allowed}
+body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .ledger-icon{display:block;width:18px;height:18px;flex:0 0 18px}
+body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .reservations-tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,240px) auto;align-items:end;gap:16px;padding:22px 28px;margin:0;border:0;border-radius:0;background:var(--ledger-soft)}
+body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .reservations-tools label{display:grid;gap:7px;min-width:0;width:auto;margin:0;color:var(--ledger-ink);font:650 14px/1.5 var(--desk-font)}
+body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .ledger-input{display:block;position:relative;min-width:0}
+body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .ledger-input .ledger-icon{position:absolute;inset-inline-start:14px;top:15px;pointer-events:none;color:var(--ledger-muted)}
+body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .reservations-tools :is(input,select){width:100%;min-width:0;min-height:48px;height:48px;padding:11px 14px;border:1px solid var(--ledger-line)!important;border-radius:8px;background:var(--ledger-paper)!important;color:var(--ledger-ink);font:500 15px/1.5 var(--desk-font);box-shadow:none}
+body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .ledger-input input{padding-inline-start:42px}
+body.kx-dashboard #dashboardView #sqlBookings.kx-ledger input::placeholder{color:var(--ledger-muted);opacity:1}
+body.kx-dashboard #dashboardView #sqlBookings.kx-ledger #sqlBookingFilters>button{min-height:48px;padding-inline:20px;background:var(--desk-rail);border-color:var(--desk-rail);color:#f5f7fa}
+body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .sql-booking-notice{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:16px 28px;margin:0;color:var(--ledger-muted);font:500 13px/1.5 var(--desk-font)}
+body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .sql-booking-notice strong{color:var(--ledger-ink);font-size:14px;font-weight:700}
+body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .table-wrap{margin:0;padding:0;width:100%;border:0;border-radius:0;overflow:auto;background:transparent}
+body.kx-dashboard #dashboardView #sqlBookings.kx-ledger table{width:100%;min-width:0;table-layout:fixed;border-spacing:0;border-collapse:separate;font-variant-numeric:tabular-nums}
+body.kx-dashboard #dashboardView #sqlBookings.kx-ledger table th{padding:14px 16px;border:0;background:var(--desk-rail);color:#f5f7fa;text-align:start;font:650 13px/1.45 var(--desk-font);letter-spacing:0;text-transform:none}
+body.kx-dashboard #dashboardView #sqlBookings.kx-ledger th:nth-child(1){width:24%}
+body.kx-dashboard #dashboardView #sqlBookings.kx-ledger th:nth-child(2){width:15%}
+body.kx-dashboard #dashboardView #sqlBookings.kx-ledger th:nth-child(3){width:19%}
+body.kx-dashboard #dashboardView #sqlBookings.kx-ledger th:nth-child(4){width:14%;text-align:end}
+body.kx-dashboard #dashboardView #sqlBookings.kx-ledger th:nth-child(5){width:12%}
+body.kx-dashboard #dashboardView #sqlBookings.kx-ledger th:nth-child(6){width:16%;text-align:end}
+body.kx-dashboard #dashboardView #sqlBookings.kx-ledger table td{padding:22px 16px;vertical-align:middle;border:0;border-block-end:1px solid var(--ledger-line);color:var(--ledger-ink);background:transparent;font:500 15px/1.5 var(--desk-font);text-align:start;overflow-wrap:anywhere}
+body.kx-dashboard #dashboardView #sqlBookings.kx-ledger table tr:last-child td{border-block-end:0}
+body.kx-dashboard #dashboardView #sqlBookings.kx-ledger :is(th,td):first-child{padding-inline-start:28px}
+body.kx-dashboard #dashboardView #sqlBookings.kx-ledger :is(th,td):last-child{padding-inline-end:28px}
+body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .table-primary{display:inline-flex;align-items:center;gap:6px;max-width:100%;color:var(--ledger-ink);font:750 16px/1.5 var(--desk-font);text-decoration:none}
+body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .table-primary .ledger-icon{width:14px;height:14px;flex-basis:14px}
+body.kx-dashboard #dashboardView #sqlBookings.kx-ledger td small{display:block;margin-block-start:5px;color:var(--ledger-muted);font:500 13px/1.55 var(--desk-font)}
+body.kx-dashboard #dashboardView #sqlBookings.kx-ledger td .booking-reference{margin:0 0 5px;font-size:12px}
+body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .booking-time{display:block;margin-block-start:5px;font:650 15px/1.5 var(--desk-font);white-space:nowrap}
+body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .booking-amount{display:block;font:750 18px/1.4 var(--desk-font);white-space:nowrap}
+body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .booking-amount>span{font-size:12px;font-weight:650}
+body.kx-dashboard #dashboardView #sqlBookings.kx-ledger td[data-label="Price"]{text-align:end}
+body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .booking-payment-note{max-width:23ch;margin-inline-start:auto}
+body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .kx-status{padding:6px 10px;font:650 12px/1.4 var(--desk-font);white-space:nowrap}
+body.kx-dashboard #dashboardView #sqlBookings.kx-ledger td:has(.row-actions){min-width:0}
+body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .row-actions{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px}
+body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .row-actions .dash-btn{padding:9px 12px;font:650 13px/1.4 var(--desk-font)}
+body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .dash-btn[data-booking-action="cancel"]{color:var(--ledger-danger);background:color-mix(in srgb,var(--ledger-danger) 5%,var(--ledger-paper));border-color:color-mix(in srgb,var(--ledger-danger) 25%,var(--ledger-line))}
+body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .kicks-table-pagination{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:0;padding:18px 28px;border-block-start:1px solid var(--ledger-line);font:500 13px/1.5 var(--desk-font)}
+body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .kicks-table-pagination button{min-width:42px;min-height:42px;border:1px solid var(--ledger-line);background:var(--ledger-paper);color:var(--ledger-ink)}
+body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .kicks-table-pagination button[aria-current="page"]{background:var(--desk-lime);border-color:var(--desk-lime);color:var(--desk-rail);font-weight:750}
+body.kx-dashboard #dashboardView #sqlBookings.kx-ledger :is(button,input,select,a):focus-visible{outline:2px solid var(--desk-accent);outline-offset:3px}
+body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .reservations-empty{padding:36px 28px;text-align:center}
+body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .reservations-empty h3{margin:0 0 8px;font:700 22px/1.3 var(--desk-font)}
+body[data-dashboard="owner"] #sqlBookingDialog{width:min(540px,calc(100% - 28px));max-height:85dvh;overflow:auto;padding:28px;border:1px solid var(--desk-rule);border-radius:14px;background:var(--desk-paper);color:var(--desk-ink);font:500 15px/1.7 var(--desk-font)}
+body[data-dashboard="owner"] #sqlBookingDialog::backdrop{background:rgb(7 17 31 / 55%)}
+body[data-dashboard="owner"] #sqlBookingDialog .dialog-header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-block-end:24px}
+body[data-dashboard="owner"] #sqlBookingDialog h2{font:750 24px/1.3 var(--desk-font)}
+body[data-dashboard="owner"] #sqlBookingDialog [data-booking-close]{min-width:44px;min-height:44px;border:1px solid var(--desk-rule);border-radius:8px;background:var(--desk-soft);color:var(--desk-ink);font-size:24px}
+@media(max-width:1250px){
+ body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .table-wrap{overflow:visible}
+ body.kx-dashboard #dashboardView #sqlBookings.kx-ledger table,body.kx-dashboard #dashboardView #sqlBookings.kx-ledger tbody{display:block;min-width:0;padding:0}
+ body.kx-dashboard #dashboardView #sqlBookings.kx-ledger thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ body.kx-dashboard #dashboardView #sqlBookings.kx-ledger tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:0;padding:22px 28px;border:0;border-block-end:1px solid var(--ledger-line);border-radius:0;background:transparent}
+ body.kx-dashboard #dashboardView #sqlBookings.kx-ledger table td{display:block;width:auto;min-width:0;padding:0;border:0;text-align:start}
+ body.kx-dashboard #dashboardView #sqlBookings.kx-ledger :is(td:first-child,td:last-child){padding-inline:0}
+ body.kx-dashboard #dashboardView #sqlBookings.kx-ledger td[data-label="Price"]{text-align:start}
+ body.kx-dashboard #dashboardView #sqlBookings.kx-ledger td::before{content:attr(data-label);display:block;margin-block-end:7px;color:var(--ledger-muted);font:650 12px/1.4 var(--desk-font);text-transform:none;letter-spacing:0}
+ body.kx-dashboard #dashboardView #sqlBookings.kx-ledger td:first-child{grid-column:1/-1}
+ body.kx-dashboard #dashboardView #sqlBookings.kx-ledger td:first-child::before{display:none}
+ body.kx-dashboard #dashboardView #sqlBookings.kx-ledger td[data-label="Actions"]{grid-column:1/-1}
+ body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .row-actions{justify-content:flex-start}
+ body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .booking-payment-note{margin-inline:0}
 }
-
-/* A task heading, with the football identity carried by type and the navy rail. */
-body[data-dashboard="owner"]:has(#sqlBookings.kx-ledger) #sectionMasthead {
-    display:flex; flex-direction:row; align-items:center; justify-content:space-between;
-    min-height:0; gap:24px; padding:8px 0 28px; margin:0;
-    background:transparent; border:0; border-radius:0; box-shadow:none;
+@media(max-width:760px){
+ body[data-dashboard="owner"]:has(#sqlBookings.kx-ledger) #sectionMasthead{align-items:flex-start;flex-direction:column;gap:16px}
+ body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .reservations-heading{align-items:flex-start;flex-direction:column;gap:16px;padding:22px 20px}
+ body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .reservations-tools{grid-template-columns:minmax(0,1fr) auto;padding:20px;gap:14px}
+ body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .reservation-search{grid-column:1/-1}
+ body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .sql-booking-notice{padding:14px 20px}
+ body.kx-dashboard #dashboardView #sqlBookings.kx-ledger tbody tr{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:22px 20px}
+ body.kx-dashboard #dashboardView #sqlBookings.kx-ledger td[data-label="Session"]{grid-column:1/-1}
+ body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .kicks-table-pagination{padding:16px 20px}
 }
-body[data-dashboard="owner"]:has(#sqlBookings.kx-ledger) #sectionMasthead::before,
-body[data-dashboard="owner"]:has(#sqlBookings.kx-ledger) #sectionMasthead::after { display:none; }
-body[data-dashboard="owner"]:has(#sqlBookings.kx-ledger) #sectionMasthead h2 {
-    color:var(--ledger-ink); font:700 38px/1.1 var(--desk-display); margin:0 0 8px;
-    letter-spacing:-.02em; text-transform:none;
-}
-body[data-dashboard="owner"]:has(#sqlBookings.kx-ledger) #sectionMasthead p {
-    color:var(--ledger-muted); font:500 14px/1.6 var(--desk-font); margin:0;
-}
-body[data-dashboard="owner"]:has(#sqlBookings.kx-ledger) #sectionMasthead .workspace-actions { display:flex; gap:10px; }
-body[data-dashboard="owner"]:has(#sqlBookings.kx-ledger) #sectionMasthead .dash-btn {
-    padding:11px 16px; min-height:44px; border-radius:8px; font:650 14px/1.4 var(--desk-font);
-}
-body[data-dashboard="owner"]:has(#sqlBookings.kx-ledger) #sectionMasthead .dash-btn.secondary {
-    background:var(--ledger-paper); color:var(--ledger-ink); border:1px solid var(--ledger-line);
-}
-
-body.kx-dashboard #dashboardView #sqlBookings.kx-ledger {
-    padding:0; overflow:hidden; border:1px solid var(--ledger-line); border-radius:14px;
-    background:var(--ledger-paper); box-shadow:none; animation:none;
-    font-family:var(--desk-font); color:var(--ledger-ink);
-}
-body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .ledger-icon { display:block; flex:0 0 18px; }
-body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .reservations-heading {
-    display:flex; align-items:center; justify-content:space-between; gap:24px;
-    padding:24px 28px; margin:0; border-block-end:1px solid var(--ledger-line);
-}
-body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .reservations-heading > div { min-width:0; }
-body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .reservations-heading h2 {
-    margin:0 0 6px; color:var(--ledger-ink); font:750 20px/1.4 var(--desk-font); letter-spacing:-.015em;
-}
-body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .reservations-heading p {
-    max-width:80ch; margin:0; font:500 13px/1.6 var(--desk-font); color:var(--ledger-muted);
-}
-body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .dash-btn {
-    display:inline-flex; align-items:center; justify-content:center; gap:8px; flex-shrink:0;
-    width:auto; min-height:44px; height:auto; margin:0; padding:10px 16px;
-    border:1px solid var(--desk-lime); border-radius:8px;
-    background:var(--desk-lime); color:var(--desk-rail); font:700 13px/1.4 var(--desk-font);
-    text-decoration:none; box-shadow:none; transform:none;
-}
-body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .dash-btn.secondary {
-    background:var(--ledger-paper); color:var(--ledger-ink); border-color:var(--ledger-line);
-}
-body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .reservations-heading > .dash-btn {
-    background:var(--desk-lime); color:var(--desk-rail); border-color:var(--desk-lime);
-}
-body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .reservations-tools {
-    display:grid; grid-template-columns:minmax(0,1fr) minmax(180px,240px) auto;
-    align-items:end; gap:16px; padding:20px 28px 16px; margin:0;
-    border:0; border-radius:0; background:transparent;
-}
-body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .reservations-tools label {
-    display:grid; gap:8px; width:auto; min-width:0; margin:0;
-    font:650 13px/1.5 var(--desk-font); color:var(--ledger-ink);
-}
-body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .ledger-input { display:block; position:relative; min-width:0; }
-body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .ledger-input .ledger-icon {
-    position:absolute; inset-inline-start:14px; top:15px; color:var(--ledger-muted); pointer-events:none;
-}
-body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .reservations-tools :is(input,select) {
-    display:block; width:100%; min-width:0; height:48px; min-height:48px; padding:11px 14px;
-    /* Legacy server-bookings.css marks these two properties important. */
-    border:1px solid var(--ledger-line)!important; background-color:var(--ledger-paper)!important;
-    border-radius:8px; color:var(--ledger-ink); font:500 15px/1.5 var(--desk-font); box-shadow:none;
-    caret-color:var(--ledger-focus);
-}
-body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .ledger-input input { padding-inline-start:42px; }
-body.kx-dashboard #dashboardView #sqlBookings.kx-ledger input::placeholder { color:var(--ledger-muted); opacity:1; }
-body.kx-dashboard #dashboardView #sqlBookings.kx-ledger #sqlBookingFilters > button {
-    min-height:48px; padding-inline:20px; background:var(--desk-rail); color:#f4f7f2; border-color:var(--desk-rail);
-}
-body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .sql-booking-notice {
-    padding:0 28px 16px; margin:0; font:550 13px/1.5 var(--desk-font); color:var(--ledger-muted);
-}
-body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .table-wrap {
-    width:100%; margin:0; padding:0; border:0; border-radius:0; overflow:auto; background:transparent;
-    scrollbar-color:var(--ledger-muted) var(--ledger-soft);
-}
-body.kx-dashboard #dashboardView #sqlBookings.kx-ledger table { table-layout:fixed; width:100%; min-width:0; border-collapse:separate; border-spacing:0; font-variant-numeric:tabular-nums; }
-body.kx-dashboard #dashboardView #sqlBookings.kx-ledger table thead th {
-    padding:14px 14px; background:var(--ledger-table-head); color:var(--ledger-table-head-ink); text-align:start;
-    border:0; border-block:1px solid var(--ledger-line); font:750 13px/1.4 var(--desk-font); letter-spacing:0; text-transform:none;
-}
-body.kx-dashboard #dashboardView #sqlBookings.kx-ledger th:nth-child(1) { width:23%; }
-body.kx-dashboard #dashboardView #sqlBookings.kx-ledger th:nth-child(2) { width:15%; }
-body.kx-dashboard #dashboardView #sqlBookings.kx-ledger th:nth-child(3) { width:20%; }
-body.kx-dashboard #dashboardView #sqlBookings.kx-ledger th:nth-child(4) { width:10%; text-align:end; }
-body.kx-dashboard #dashboardView #sqlBookings.kx-ledger th:nth-child(5) { width:12%; }
-body.kx-dashboard #dashboardView #sqlBookings.kx-ledger th:nth-child(6) { width:20%; text-align:end; }
-body.kx-dashboard #dashboardView #sqlBookings.kx-ledger table thead th:first-child { padding-inline-start:28px; }
-body.kx-dashboard #dashboardView #sqlBookings.kx-ledger table thead th:last-child { padding-inline-end:28px; }
-body.kx-dashboard #dashboardView #sqlBookings.kx-ledger table tbody tr { background:transparent; }
-body.kx-dashboard #dashboardView #sqlBookings.kx-ledger table tbody td {
-    padding:16px 14px; border:0; border-block-end:1px solid var(--ledger-line);
-    vertical-align:middle; background:transparent; color:var(--ledger-ink); font:500 14px/1.5 var(--desk-font);
-    overflow-wrap:anywhere; text-align:start;
-}
-body.kx-dashboard #dashboardView #sqlBookings.kx-ledger table tbody td:first-child { padding-inline-start:28px; }
-body.kx-dashboard #dashboardView #sqlBookings.kx-ledger table tbody td:last-child { padding-inline-end:28px; }
-body.kx-dashboard #dashboardView #sqlBookings.kx-ledger table tbody td .table-primary { display:inline-flex; align-items:flex-start; gap:6px; color:var(--ledger-ink); font:700 14px/1.5 var(--desk-font); text-decoration:none; }
-body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .table-primary .ledger-icon { width:14px; height:14px; flex-basis:14px; margin-block-start:4px; }
-body.kx-dashboard #dashboardView #sqlBookings.kx-ledger table tbody td small { display:block; margin-block-start:4px; font:500 12px/1.5 var(--desk-font); color:var(--ledger-muted); }
-body.kx-dashboard #dashboardView #sqlBookings.kx-ledger td[data-label="Session"] > strong { font:650 14px/1.5 var(--desk-font); }
-body.kx-dashboard #dashboardView #sqlBookings.kx-ledger td[data-label="Price"] { min-width:0; text-align:end; font-weight:750; white-space:nowrap; }
-body.kx-dashboard #dashboardView #sqlBookings.kx-ledger td[data-label="Status"] { min-width:100px; }
-body.kx-dashboard #dashboardView #sqlBookings.kx-ledger td[data-label="Actions"] { min-width:0; }
-body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .kx-status { font:650 12px/1.4 var(--desk-font); padding:5px 9px; white-space:nowrap; }
-body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .row-actions { display:flex; flex-direction:row; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:8px; }
-body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .row-actions .dash-btn { min-height:44px; padding:9px 12px; border-radius:8px; font:650 13px/1.4 var(--desk-font); white-space:nowrap; }
-body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .row-actions .ledger-icon { width:16px; height:16px; flex-basis:16px; }
-body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .dash-btn[data-booking-action="cancel"] {
-    color:var(--ledger-danger); background:color-mix(in srgb,var(--ledger-danger) 5%,var(--ledger-paper));
-    border-color:color-mix(in srgb,var(--ledger-danger) 18%,var(--ledger-line));
-}
-body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .dash-btn:disabled { opacity:.55; cursor:not-allowed; }
-body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .reservations-empty {
-    display:grid; justify-items:center; gap:8px; min-height:210px; align-content:center;
-    margin:0; padding:40px 24px; text-align:center;
-}
-body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .reservations-empty h3 { margin:0; font:750 18px/1.4 var(--desk-font); color:var(--ledger-ink); }
-body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .reservations-empty p { margin:0; max-width:45ch; font:500 14px/1.6 var(--desk-font); color:var(--ledger-muted); }
-body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .kicks-table-pagination {
-    display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:12px;
-    margin:0; padding:18px 28px; border-block-start:1px solid var(--ledger-line); color:var(--ledger-muted); font:550 12px/1.5 var(--desk-font);
-}
-body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .kicks-table-pagination button {
-    min-height:44px; padding:9px 14px; border:1px solid var(--ledger-line); border-radius:8px;
-    color:var(--ledger-ink); background:var(--ledger-paper); font:650 13px/1.5 var(--desk-font);
-}
-body.kx-dashboard #dashboardView #sqlBookings.kx-ledger :is(a,button,input,select):focus-visible {
-    outline:3px solid var(--ledger-focus); outline-offset:3px;
-}
-body.kx-dashboard #dashboardView #sqlBookings.kx-ledger ::selection { background:var(--desk-lime); color:var(--desk-rail); }
-
-/* Keep the existing booking dialog and all action handlers; style its structure only. */
-body[data-dashboard="owner"]:has(#sqlBookings.kx-ledger) #sqlBookingDialog {
-    width:min(600px,calc(100vw - 32px)); max-height:calc(100dvh - 40px); margin:auto; padding:0 0 28px;
-    border:1px solid var(--ledger-line); border-radius:16px; background:var(--ledger-paper); color:var(--ledger-ink);
-    box-shadow:0 24px 80px #07111f38; font:500 15px/1.7 var(--desk-font); overflow:auto; scrollbar-gutter:auto;
-}
-body[data-dashboard="owner"]:has(#sqlBookings.kx-ledger) #sqlBookingDialog::backdrop { background:#07111f99; backdrop-filter:blur(3px); }
-body[data-dashboard="owner"]:has(#sqlBookings.kx-ledger) #sqlBookingDialog .dialog-header {
-    position:sticky; top:0; z-index:1; display:flex; align-items:center; justify-content:space-between; gap:16px;
-    margin:0 0 24px; padding:18px 28px; border:0; background:var(--desk-rail); color:#f4f7f2;
-}
-body[data-dashboard="owner"]:has(#sqlBookings.kx-ledger) #sqlBookingDialog .dialog-header h2 {
-    margin:0; color:inherit; font:700 18px/1.4 var(--desk-font); text-transform:none;
-}
-body[data-dashboard="owner"]:has(#sqlBookings.kx-ledger) #sqlBookingDialog [data-booking-close] {
-    flex:0 0 44px; width:44px; height:44px; border:1px solid #536472; border-radius:8px; background:transparent; color:#f4f7f2; font-size:26px;
-}
-body[data-dashboard="owner"]:has(#sqlBookings.kx-ledger) #sqlBookingDialog > :is(h3,p,.dash-btn) { margin-inline:28px; }
-body[data-dashboard="owner"]:has(#sqlBookings.kx-ledger) #sqlBookingDialog > h3 { margin-block:0 5px; font:700 28px/1.25 var(--desk-display); color:var(--ledger-ink); }
-body[data-dashboard="owner"]:has(#sqlBookings.kx-ledger) #sqlBookingDialog > p { margin-block:12px; color:var(--ledger-muted); overflow-wrap:anywhere; }
-body[data-dashboard="owner"]:has(#sqlBookings.kx-ledger) #sqlBookingDialog > h3 ~ p:nth-of-type(2) {
-    padding:16px 18px; margin-block:20px; border-radius:10px; background:var(--ledger-soft); color:var(--ledger-ink); font:550 14px/1.7 var(--desk-font); font-variant-numeric:tabular-nums;
-}
-body[data-dashboard="owner"]:has(#sqlBookings.kx-ledger) #sqlBookingDialog > h3 ~ p:nth-of-type(3) { color:var(--ledger-ink); font-weight:750; }
-body[data-dashboard="owner"]:has(#sqlBookings.kx-ledger) #sqlBookingDialog :is(button,a):focus-visible { outline:3px solid var(--desk-lime); outline-offset:3px; }
-
-@media(hover:hover) {
-    body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .dash-btn:hover { background:#cdff7f; color:var(--desk-rail); border-color:#cdff7f; }
-    body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .dash-btn.secondary:hover { background:var(--ledger-soft); color:var(--ledger-ink); border-color:var(--ledger-focus); }
-    body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .dash-btn[data-booking-action="cancel"]:hover {
-        background:color-mix(in srgb,var(--ledger-danger) 10%,var(--ledger-paper)); color:var(--ledger-danger);
-        border-color:color-mix(in srgb,var(--ledger-danger) 40%,var(--ledger-line));
-    }
-    body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .reservations-tools > button:hover { background:#192a37; color:#f4f7f2; border-color:#192a37; }
-    body.kx-dashboard #dashboardView #sqlBookings.kx-ledger table tbody tr:is(:hover,:focus-within) { background:var(--ledger-soft); }
-    body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .table-primary:hover { text-decoration:underline; text-underline-offset:3px; }
-}
-@media(prefers-reduced-motion:no-preference) {
-    body.kx-dashboard #dashboardView #sqlBookings.kx-ledger :is(button,a,input,select) { transition:background-color 140ms ease,border-color 140ms ease,color 140ms ease; }
-}
-@media(max-width:1100px) {
-    body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .reservations-heading { align-items:flex-start; }
-    body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .reservations-heading p { max-width:48ch; }
-}
-@media(max-width:900px) {
-    body[data-dashboard="owner"]:has(#sqlBookings.kx-ledger) #sectionMasthead { padding-block:8px 24px; }
-    body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .reservations-heading { padding:24px; }
-    body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .reservations-tools { padding-inline:24px; grid-template-columns:minmax(0,1fr) minmax(150px,210px) auto; gap:12px; }
-}
-@media(max-width:700px) {
-    body[data-dashboard="owner"]:has(#sqlBookings.kx-ledger) #sectionMasthead { flex-direction:column; align-items:flex-start; gap:18px; }
-    body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .reservations-heading { flex-direction:column; gap:18px; padding:22px 20px; }
-    body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .reservations-heading h2 { font-size:20px; }
-    body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .reservations-tools { grid-template-columns:minmax(0,1fr) auto; padding:22px 20px 18px; gap:14px 12px; }
-    body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .reservations-tools .reservation-search { grid-column:1/-1; }
-    body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .reservations-tools > button { justify-self:stretch; }
-    body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .sql-booking-notice { padding-inline:20px; }
-    body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .table-wrap { overflow:visible; }
-    body.kx-dashboard #dashboardView #sqlBookings.kx-ledger table, body.kx-dashboard #dashboardView #sqlBookings.kx-ledger table tbody { display:block; width:100%; min-width:0; }
-    body.kx-dashboard #dashboardView #sqlBookings.kx-ledger table thead { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip-path:inset(50%); }
-    body.kx-dashboard #dashboardView #sqlBookings.kx-ledger table tbody tr {
-        display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 16px; margin:0; padding:20px;
-        border:0; border-block-start:1px solid var(--ledger-line); border-radius:0; background:transparent;
-    }
-    body.kx-dashboard #dashboardView #sqlBookings.kx-ledger table tbody td,
-    body.kx-dashboard #dashboardView #sqlBookings.kx-ledger table tbody td:first-child,
-    body.kx-dashboard #dashboardView #sqlBookings.kx-ledger table tbody td:last-child { display:block; width:auto; min-width:0; padding:0; border:0; text-align:start; }
-    body.kx-dashboard #dashboardView #sqlBookings.kx-ledger table tbody td[data-label]::before {
-        content:attr(data-label); display:block; position:static; width:auto; margin:0 0 5px;
-        color:var(--ledger-muted); font:550 12px/1.4 var(--desk-font); text-transform:none;
-    }
-    body.kx-dashboard #dashboardView #sqlBookings.kx-ledger td:is([data-label="Field"],[data-label="Actions"]) { grid-column:1/-1; }
-    body.kx-dashboard #dashboardView #sqlBookings.kx-ledger table tbody td[data-label="Field"]::before { display:none; }
-    body.kx-dashboard #dashboardView #sqlBookings.kx-ledger table tbody td .table-primary { font-size:15px; }
-    body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .row-actions { justify-content:flex-start; gap:10px; }
-    body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .row-actions .dash-btn { min-height:44px; padding-inline:14px; }
-    body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .kicks-table-pagination { padding:16px 20px; }
-}
-/* The six-column ledger becomes labelled records before its data gets cramped. */
-@media(min-width:701px) and (max-width:1000px) {
-    body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .table-wrap { overflow:visible; }
-    body.kx-dashboard #dashboardView #sqlBookings.kx-ledger table,
-    body.kx-dashboard #dashboardView #sqlBookings.kx-ledger tbody { display:block; width:100%; }
-    body.kx-dashboard #dashboardView #sqlBookings.kx-ledger thead { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip-path:inset(50%); }
-    body.kx-dashboard #dashboardView #sqlBookings.kx-ledger tbody tr {
-        display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 24px;
-        padding:20px 24px; border-block-start:1px solid var(--ledger-line);
-    }
-    body.kx-dashboard #dashboardView #sqlBookings.kx-ledger tbody td,
-    body.kx-dashboard #dashboardView #sqlBookings.kx-ledger tbody td:first-child,
-    body.kx-dashboard #dashboardView #sqlBookings.kx-ledger tbody td:last-child { display:block; width:auto; min-width:0; padding:0; border:0; text-align:start; }
-    body.kx-dashboard #dashboardView #sqlBookings.kx-ledger td[data-label]::before {
-        content:attr(data-label); display:block; margin:0 0 5px; color:var(--ledger-muted); font:550 12px/1.4 var(--desk-font);
-    }
-    body.kx-dashboard #dashboardView #sqlBookings.kx-ledger td:is([data-label="Field"],[data-label="Actions"]) { grid-column:1/-1; }
-    body.kx-dashboard #dashboardView #sqlBookings.kx-ledger td[data-label="Field"]::before { display:none; }
-    body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .row-actions { justify-content:flex-start; }
-}
-@media(max-width:359px) {
-    body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .reservations-tools { grid-template-columns:minmax(0,1fr); }
-    body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .reservations-heading,
-    body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .reservations-tools,
-    body.kx-dashboard #dashboardView #sqlBookings.kx-ledger table tbody tr { padding-inline:16px; }
-    body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .reservations-tools > button { width:100%; }
-}
-@media(max-width:1000px) {
-    body.kx-dashboard #dashboardView #sqlBookings.kx-ledger td[data-label="Price"] { text-align:start; }
+@media(max-width:359px){
+ body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .reservations-tools{grid-template-columns:minmax(0,1fr)}
+ body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .reservation-search{grid-column:auto}
+ body.kx-dashboard #dashboardView #sqlBookings.kx-ledger .row-actions .dash-btn{flex:1}
 }

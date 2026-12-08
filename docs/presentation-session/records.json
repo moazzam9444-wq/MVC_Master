@@ -1,0 +1,2600 @@
+﻿{
+  "Fields": [
+    {
+      "Id": 1,
+      "Name": "\u0627\u0644\u064A\u0631\u0645\u0648\u0643 | Yarmouk Arena",
+      "City": "Irbid",
+      "Format": "5v5",
+      "HourlyPrice": 18.00,
+      "Owner": "owner.fields@kicks-demo.test",
+      "IsArchived": false
+    },
+    {
+      "Id": 2,
+      "Name": "\u0627\u0644\u062D\u0635\u0646 | Al Husn Pitch",
+      "City": "Irbid",
+      "Format": "6v6",
+      "HourlyPrice": 22.00,
+      "Owner": "owner.fields@kicks-demo.test",
+      "IsArchived": false
+    },
+    {
+      "Id": 3,
+      "Name": "\u0634\u0645\u0627\u0644 \u0625\u0631\u0628\u062F | Northern Stars",
+      "City": "Irbid",
+      "Format": "7v7",
+      "HourlyPrice": 28.00,
+      "Owner": "owner02@kicks-demo.test",
+      "IsArchived": false
+    },
+    {
+      "Id": 4,
+      "Name": "\u062D\u062F\u0627\u0626\u0642 \u0625\u0631\u0628\u062F | Community Pitch",
+      "City": "Irbid",
+      "Format": "5v5",
+      "HourlyPrice": 0.00,
+      "Owner": "owner02@kicks-demo.test",
+      "IsArchived": false
+    },
+    {
+      "Id": 5,
+      "Name": "\u0627\u0644\u0639\u0627\u0635\u0645\u0629 | Capital Arena",
+      "City": "Amman",
+      "Format": "5v5",
+      "HourlyPrice": 25.00,
+      "Owner": "owner03@kicks-demo.test",
+      "IsArchived": false
+    },
+    {
+      "Id": 6,
+      "Name": "\u0627\u0644\u062C\u0628\u064A\u0647\u0629 | Jubeiha Sports",
+      "City": "Amman",
+      "Format": "6v6",
+      "HourlyPrice": 30.00,
+      "Owner": "owner03@kicks-demo.test",
+      "IsArchived": false
+    },
+    {
+      "Id": 7,
+      "Name": "\u0627\u0644\u064A\u0627\u0633\u0645\u064A\u0646 | Yasmeen Ground",
+      "City": "Amman",
+      "Format": "7v7",
+      "HourlyPrice": 38.00,
+      "Owner": "owner04@kicks-demo.test",
+      "IsArchived": false
+    },
+    {
+      "Id": 8,
+      "Name": "\u0627\u0644\u0645\u062F\u064A\u0646\u0629 | City Football",
+      "City": "Amman",
+      "Format": "5v5",
+      "HourlyPrice": 42.00,
+      "Owner": "owner04@kicks-demo.test",
+      "IsArchived": false
+    },
+    {
+      "Id": 9,
+      "Name": "\u0627\u0644\u0632\u0631\u0642\u0627\u0621 | Zarqa Falcons",
+      "City": "Zarqa",
+      "Format": "5v5",
+      "HourlyPrice": 16.00,
+      "Owner": "owner05@kicks-demo.test",
+      "IsArchived": false
+    },
+    {
+      "Id": 10,
+      "Name": "\u0627\u0644\u0631\u0635\u064A\u0641\u0629 | Russeifa Arena",
+      "City": "Zarqa",
+      "Format": "6v6",
+      "HourlyPrice": 20.00,
+      "Owner": "owner05@kicks-demo.test",
+      "IsArchived": false
+    },
+    {
+      "Id": 11,
+      "Name": "\u0627\u0644\u0647\u0627\u0634\u0645\u064A\u0629 | Hashemiyah Pitch",
+      "City": "Zarqa",
+      "Format": "7v7",
+      "HourlyPrice": 26.00,
+      "Owner": "owner05@kicks-demo.test",
+      "IsArchived": false
+    },
+    {
+      "Id": 12,
+      "Name": "\u0639\u062C\u0644\u0648\u0646 | Community Ground",
+      "City": "Ajloun",
+      "Format": "5v5",
+      "HourlyPrice": 0.00,
+      "Owner": "owner06@kicks-demo.test",
+      "IsArchived": false
+    },
+    {
+      "Id": 13,
+      "Name": "\u0627\u0644\u0642\u0644\u0639\u0629 | Castle Pitch",
+      "City": "Ajloun",
+      "Format": "6v6",
+      "HourlyPrice": 18.00,
+      "Owner": "owner06@kicks-demo.test",
+      "IsArchived": false
+    },
+    {
+      "Id": 14,
+      "Name": "\u063A\u0627\u0628\u0627\u062A \u0639\u062C\u0644\u0648\u0646 | Green Hills",
+      "City": "Ajloun",
+      "Format": "7v7",
+      "HourlyPrice": 24.00,
+      "Owner": "owner06@kicks-demo.test",
+      "IsArchived": false
+    },
+    {
+      "Id": 15,
+      "Name": "\u062C\u0631\u0634 | Jerash Arena",
+      "City": "Jerash",
+      "Format": "5v5",
+      "HourlyPrice": 15.00,
+      "Owner": "owner07@kicks-demo.test",
+      "IsArchived": false
+    },
+    {
+      "Id": 16,
+      "Name": "\u0633\u0648\u0641 | Souf Sports",
+      "City": "Jerash",
+      "Format": "6v6",
+      "HourlyPrice": 23.00,
+      "Owner": "owner07@kicks-demo.test",
+      "IsArchived": false
+    },
+    {
+      "Id": 17,
+      "Name": "\u0627\u0644\u0645\u062F\u064A\u0646\u0629 \u0627\u0644\u0623\u062B\u0631\u064A\u0629 | Northern Cup",
+      "City": "Jerash",
+      "Format": "7v7",
+      "HourlyPrice": 30.00,
+      "Owner": "owner07@kicks-demo.test",
+      "IsArchived": false
+    },
+    {
+      "Id": 18,
+      "Name": "\u0627\u0644\u0633\u0644\u0637 | Salt Heights",
+      "City": "Salt",
+      "Format": "5v5",
+      "HourlyPrice": 20.00,
+      "Owner": "owner08@kicks-demo.test",
+      "IsArchived": false
+    },
+    {
+      "Id": 19,
+      "Name": "\u0627\u0644\u0628\u0642\u0639\u0629 | Baqaa Football",
+      "City": "Salt",
+      "Format": "6v6",
+      "HourlyPrice": 28.00,
+      "Owner": "owner08@kicks-demo.test",
+      "IsArchived": false
+    },
+    {
+      "Id": 20,
+      "Name": "\u0627\u0644\u0633\u0631\u0648 | Saru Pitch",
+      "City": "Salt",
+      "Format": "7v7",
+      "HourlyPrice": 36.00,
+      "Owner": "owner08@kicks-demo.test",
+      "IsArchived": false
+    },
+    {
+      "Id": 21,
+      "Name": "\u0645\u0627\u062F\u0628\u0627 | Mosaic Ground",
+      "City": "Madaba",
+      "Format": "5v5",
+      "HourlyPrice": 22.00,
+      "Owner": "owner09@kicks-demo.test",
+      "IsArchived": false
+    },
+    {
+      "Id": 22,
+      "Name": "\u0627\u0644\u0641\u064A\u0635\u0644\u064A\u0629 | Faisaliyah Arena",
+      "City": "Madaba",
+      "Format": "6v6",
+      "HourlyPrice": 32.00,
+      "Owner": "owner09@kicks-demo.test",
+      "IsArchived": false
+    },
+    {
+      "Id": 23,
+      "Name": "\u0627\u0644\u0639\u0642\u0628\u0629 | Coastal Football",
+      "City": "Aqaba",
+      "Format": "5v5",
+      "HourlyPrice": 28.00,
+      "Owner": "owner10@kicks-demo.test",
+      "IsArchived": false
+    },
+    {
+      "Id": 24,
+      "Name": "\u0627\u0644\u0634\u0627\u0637\u0626 | Red Sea Arena",
+      "City": "Aqaba",
+      "Format": "7v7",
+      "HourlyPrice": 40.00,
+      "Owner": "owner10@kicks-demo.test",
+      "IsArchived": false
+    },
+    {
+      "Id": 25,
+      "Name": "\u0627\u0644\u0645\u0641\u0631\u0642 | Eastern Pitch",
+      "City": "Mafraq",
+      "Format": "5v5",
+      "HourlyPrice": 14.00,
+      "Owner": "owner.fields@kicks-demo.test",
+      "IsArchived": false
+    },
+    {
+      "Id": 26,
+      "Name": "\u0627\u0644\u0631\u062D\u0627\u0628 | Rehab Ground",
+      "City": "Mafraq",
+      "Format": "6v6",
+      "HourlyPrice": 19.00,
+      "Owner": "owner02@kicks-demo.test",
+      "IsArchived": false
+    },
+    {
+      "Id": 27,
+      "Name": "\u0627\u0644\u0643\u0631\u0643 | Castle Football",
+      "City": "Karak",
+      "Format": "5v5",
+      "HourlyPrice": 18.00,
+      "Owner": "owner03@kicks-demo.test",
+      "IsArchived": false
+    },
+    {
+      "Id": 28,
+      "Name": "\u0645\u0624\u062A\u0629 | Mutah Arena",
+      "City": "Karak",
+      "Format": "7v7",
+      "HourlyPrice": 26.00,
+      "Owner": "owner04@kicks-demo.test",
+      "IsArchived": false
+    },
+    {
+      "Id": 29,
+      "Name": "\u0627\u0644\u0631\u0645\u062B\u0627 | Ramtha Sports",
+      "City": "Irbid",
+      "Format": "5v5",
+      "HourlyPrice": 16.00,
+      "Owner": "owner.fields@kicks-demo.test",
+      "IsArchived": false
+    },
+    {
+      "Id": 30,
+      "Name": "\u0627\u0644\u062A\u062F\u0631\u064A\u0628 | Archived Training",
+      "City": "Irbid",
+      "Format": "5v5",
+      "HourlyPrice": 12.00,
+      "Owner": "owner.fields@kicks-demo.test",
+      "IsArchived": true
+    },
+    {
+      "Id": 31,
+      "Name": "\u0627\u0644\u0646\u062E\u064A\u0644 | Palm Sports",
+      "City": "Amman",
+      "Format": "5v5",
+      "HourlyPrice": 21.00,
+      "Owner": "owner11@kicks-demo.test",
+      "IsArchived": false
+    },
+    {
+      "Id": 32,
+      "Name": "\u0627\u0644\u0631\u0648\u0627\u0628\u064A | Rawabi Arena",
+      "City": "Zarqa",
+      "Format": "6v6",
+      "HourlyPrice": 27.00,
+      "Owner": "owner11@kicks-demo.test",
+      "IsArchived": false
+    },
+    {
+      "Id": 33,
+      "Name": "\u0627\u0644\u0643\u0631\u0627\u0645\u0629 | Karameh Ground",
+      "City": "Jerash",
+      "Format": "7v7",
+      "HourlyPrice": 34.00,
+      "Owner": "owner12@kicks-demo.test",
+      "IsArchived": false
+    },
+    {
+      "Id": 34,
+      "Name": "\u063A\u0645\u062F\u0627\u0646 | Ghamdan Pitch",
+      "City": "Salt",
+      "Format": "5v5",
+      "HourlyPrice": 19.00,
+      "Owner": "owner13@kicks-demo.test",
+      "IsArchived": false
+    },
+    {
+      "Id": 35,
+      "Name": "\u0627\u0644\u0646\u0647\u0636\u0629 | Nahda Arena",
+      "City": "Irbid",
+      "Format": "5v5",
+      "HourlyPrice": 24.00,
+      "Owner": "owner.organizer@kicks-demo.test",
+      "IsArchived": false
+    },
+    {
+      "Id": 36,
+      "Name": "\u0627\u0644\u0628\u062A\u0631\u0627\u0621 | Petra Football",
+      "City": "Madaba",
+      "Format": "6v6",
+      "HourlyPrice": 29.00,
+      "Owner": "owner.organizer@kicks-demo.test",
+      "IsArchived": false
+    }
+  ],
+  "Teams": [
+    {
+      "Id": 1,
+      "Name": "Yarmouk Falcons",
+      "City": "Irbid",
+      "Format": "5v5",
+      "Capacity": 12,
+      "Count": 5,
+      "Captain": "captain.challenge@kicks-demo.test"
+    },
+    {
+      "Id": 2,
+      "Name": "Irbid United",
+      "City": "Irbid",
+      "Format": "5v5",
+      "Capacity": 12,
+      "Count": 5,
+      "Captain": "captain.opponent@kicks-demo.test"
+    },
+    {
+      "Id": 3,
+      "Name": "Amman Rovers",
+      "City": "Amman",
+      "Format": "5v5",
+      "Capacity": 12,
+      "Count": 5,
+      "Captain": "captain.tournament@kicks-demo.test"
+    },
+    {
+      "Id": 4,
+      "Name": "Capital Strikers",
+      "City": "Amman",
+      "Format": "5v5",
+      "Capacity": 5,
+      "Count": 4,
+      "Captain": "captain.requests@kicks-demo.test"
+    },
+    {
+      "Id": 5,
+      "Name": "Zarqa Lions",
+      "City": "Zarqa",
+      "Format": "5v5",
+      "Capacity": 12,
+      "Count": 5,
+      "Captain": "player020@kicks-demo.test"
+    },
+    {
+      "Id": 6,
+      "Name": "Jerash Rangers",
+      "City": "Jerash",
+      "Format": "5v5",
+      "Capacity": 12,
+      "Count": 5,
+      "Captain": "player025@kicks-demo.test"
+    },
+    {
+      "Id": 7,
+      "Name": "Ajloun Oaks",
+      "City": "Ajloun",
+      "Format": "5v5",
+      "Capacity": 12,
+      "Count": 5,
+      "Captain": "player030@kicks-demo.test"
+    },
+    {
+      "Id": 8,
+      "Name": "Salt Knights",
+      "City": "Salt",
+      "Format": "5v5",
+      "Capacity": 5,
+      "Count": 5,
+      "Captain": "player035@kicks-demo.test"
+    },
+    {
+      "Id": 9,
+      "Name": "Mosaic Football",
+      "City": "Madaba",
+      "Format": "5v5",
+      "Capacity": 12,
+      "Count": 5,
+      "Captain": "player040@kicks-demo.test"
+    },
+    {
+      "Id": 10,
+      "Name": "Desert Athletic",
+      "City": "Mafraq",
+      "Format": "5v5",
+      "Capacity": 12,
+      "Count": 5,
+      "Captain": "player045@kicks-demo.test"
+    },
+    {
+      "Id": 11,
+      "Name": "Coastal United",
+      "City": "Aqaba",
+      "Format": "5v5",
+      "Capacity": 12,
+      "Count": 5,
+      "Captain": "player050@kicks-demo.test"
+    },
+    {
+      "Id": 12,
+      "Name": "Northern Stars",
+      "City": "Irbid",
+      "Format": "5v5",
+      "Capacity": 12,
+      "Count": 5,
+      "Captain": "player055@kicks-demo.test"
+    },
+    {
+      "Id": 13,
+      "Name": "Jubeiha Six",
+      "City": "Amman",
+      "Format": "6v6",
+      "Capacity": 12,
+      "Count": 6,
+      "Captain": "player060@kicks-demo.test"
+    },
+    {
+      "Id": 14,
+      "Name": "Russeifa Six",
+      "City": "Zarqa",
+      "Format": "6v6",
+      "Capacity": 12,
+      "Count": 6,
+      "Captain": "player066@kicks-demo.test"
+    },
+    {
+      "Id": 15,
+      "Name": "Madaba Six",
+      "City": "Madaba",
+      "Format": "6v6",
+      "Capacity": 12,
+      "Count": 6,
+      "Captain": "player072@kicks-demo.test"
+    },
+    {
+      "Id": 16,
+      "Name": "Salt Six",
+      "City": "Salt",
+      "Format": "6v6",
+      "Capacity": 12,
+      "Count": 6,
+      "Captain": "player078@kicks-demo.test"
+    },
+    {
+      "Id": 17,
+      "Name": "Aqaba Seven",
+      "City": "Aqaba",
+      "Format": "7v7",
+      "Capacity": 12,
+      "Count": 7,
+      "Captain": "player084@kicks-demo.test"
+    },
+    {
+      "Id": 18,
+      "Name": "Northern Seven",
+      "City": "Irbid",
+      "Format": "7v7",
+      "Capacity": 12,
+      "Count": 7,
+      "Captain": "player091@kicks-demo.test"
+    },
+    {
+      "Id": 19,
+      "Name": "Petra Rovers",
+      "City": "Madaba",
+      "Format": "5v5",
+      "Capacity": 12,
+      "Count": 5,
+      "Captain": "player098@kicks-demo.test"
+    },
+    {
+      "Id": 20,
+      "Name": "Amman Athletic",
+      "City": "Amman",
+      "Format": "5v5",
+      "Capacity": 12,
+      "Count": 5,
+      "Captain": "player103@kicks-demo.test"
+    },
+    {
+      "Id": 21,
+      "Name": "Jerash Eagles",
+      "City": "Jerash",
+      "Format": "5v5",
+      "Capacity": 12,
+      "Count": 5,
+      "Captain": "player108@kicks-demo.test"
+    },
+    {
+      "Id": 22,
+      "Name": "Zarqa United",
+      "City": "Zarqa",
+      "Format": "5v5",
+      "Capacity": 12,
+      "Count": 5,
+      "Captain": "player113@kicks-demo.test"
+    }
+  ],
+  "Games": [
+    {
+      "Id": 1,
+      "Title": "\u0644\u064A\u0644\u0629 \u0627\u0644\u064A\u0631\u0645\u0648\u0643 \u2014 \u0645\u0642\u0639\u062F \u0623\u062E\u064A\u0631",
+      "FieldId": 1,
+      "StartsAt": "2026-12-08T18:00:00+03:00",
+      "DurationMinutes": 120,
+      "Capacity": 10,
+      "PlayerFee": 0.00,
+      "Count": 9,
+      "Status": "Scheduled"
+    },
+    {
+      "Id": 2,
+      "Title": "\u062F\u064A\u0631\u0628\u064A \u0627\u0644\u062D\u0635\u0646 \u2014 \u0645\u0643\u062A\u0645\u0644\u0629",
+      "FieldId": 2,
+      "StartsAt": "2026-12-08T18:00:00+03:00",
+      "DurationMinutes": 60,
+      "Capacity": 12,
+      "PlayerFee": 0.00,
+      "Count": 12,
+      "Status": "Scheduled"
+    },
+    {
+      "Id": 3,
+      "Title": "\u0633\u0647\u0631\u0629 \u0625\u0631\u0628\u062F \u2014 \u0644\u0642\u0627\u0621 \u0645\u062F\u0641\u0648\u0639",
+      "FieldId": 3,
+      "StartsAt": "2026-12-08T18:00:00+03:00",
+      "DurationMinutes": 60,
+      "Capacity": 14,
+      "PlayerFee": 4.00,
+      "Count": 5,
+      "Status": "Scheduled"
+    },
+    {
+      "Id": 4,
+      "Title": "\u0644\u0642\u0627\u0621 \u0627\u0644\u0623\u0635\u062F\u0642\u0627\u0621 \u2014 \u0644\u0642\u0627\u0621 \u0645\u062F\u0641\u0648\u0639",
+      "FieldId": 4,
+      "StartsAt": "2026-12-09T18:00:00+03:00",
+      "DurationMinutes": 60,
+      "Capacity": 10,
+      "PlayerFee": 4.00,
+      "Count": 6,
+      "Status": "Scheduled"
+    },
+    {
+      "Id": 5,
+      "Title": "\u0643\u0631\u0629 \u0628\u0639\u062F \u0627\u0644\u062F\u0648\u0627\u0645 \u2014 Amman 5",
+      "FieldId": 5,
+      "StartsAt": "2026-12-09T18:00:00+03:00",
+      "DurationMinutes": 120,
+      "Capacity": 10,
+      "PlayerFee": 0.00,
+      "Count": 3,
+      "Status": "Scheduled"
+    },
+    {
+      "Id": 6,
+      "Title": "\u0645\u0628\u0627\u0631\u0627\u0629 \u0627\u0644\u062C\u064A\u0631\u0627\u0646 \u2014 Amman 6",
+      "FieldId": 6,
+      "StartsAt": "2026-12-09T18:00:00+03:00",
+      "DurationMinutes": 60,
+      "Capacity": 12,
+      "PlayerFee": 0.00,
+      "Count": 4,
+      "Status": "Scheduled"
+    },
+    {
+      "Id": 7,
+      "Title": "\u062F\u0648\u0631\u064A \u0627\u0644\u0623\u0635\u062F\u0642\u0627\u0621 \u2014 Amman 7",
+      "FieldId": 7,
+      "StartsAt": "2026-12-10T18:00:00+03:00",
+      "DurationMinutes": 60,
+      "Capacity": 14,
+      "PlayerFee": 3.00,
+      "Count": 5,
+      "Status": "Scheduled"
+    },
+    {
+      "Id": 8,
+      "Title": "\u0646\u062C\u0648\u0645 \u0627\u0644\u062D\u064A \u2014 Amman 8",
+      "FieldId": 8,
+      "StartsAt": "2026-12-10T18:00:00+03:00",
+      "DurationMinutes": 60,
+      "Capacity": 10,
+      "PlayerFee": 0.00,
+      "Count": 6,
+      "Status": "Scheduled"
+    },
+    {
+      "Id": 9,
+      "Title": "\u0644\u064A\u0644\u0629 \u0627\u0644\u064A\u0631\u0645\u0648\u0643 \u2014 \u0645\u0642\u0639\u062F \u0623\u062E\u064A\u0631 \u2014 Zarqa 9",
+      "FieldId": 9,
+      "StartsAt": "2026-12-10T18:00:00+03:00",
+      "DurationMinutes": 120,
+      "Capacity": 10,
+      "PlayerFee": 0.00,
+      "Count": 3,
+      "Status": "Scheduled"
+    },
+    {
+      "Id": 10,
+      "Title": "\u062F\u064A\u0631\u0628\u064A \u0627\u0644\u062D\u0635\u0646 \u2014 \u0645\u0643\u062A\u0645\u0644\u0629 \u2014 Zarqa 10",
+      "FieldId": 10,
+      "StartsAt": "2026-12-11T18:00:00+03:00",
+      "DurationMinutes": 60,
+      "Capacity": 12,
+      "PlayerFee": 0.00,
+      "Count": 4,
+      "Status": "Scheduled"
+    },
+    {
+      "Id": 11,
+      "Title": "\u0633\u0647\u0631\u0629 \u0625\u0631\u0628\u062F \u2014 \u0644\u0642\u0627\u0621 \u0645\u062F\u0641\u0648\u0639 \u2014 Zarqa 11",
+      "FieldId": 11,
+      "StartsAt": "2026-12-11T18:00:00+03:00",
+      "DurationMinutes": 60,
+      "Capacity": 14,
+      "PlayerFee": 0.00,
+      "Count": 5,
+      "Status": "Scheduled"
+    },
+    {
+      "Id": 12,
+      "Title": "\u0644\u0642\u0627\u0621 \u0627\u0644\u0623\u0635\u062F\u0642\u0627\u0621 \u2014 \u0644\u0642\u0627\u0621 \u0645\u062F\u0641\u0648\u0639 \u2014 Ajloun 12",
+      "FieldId": 12,
+      "StartsAt": "2026-12-11T18:00:00+03:00",
+      "DurationMinutes": 60,
+      "Capacity": 10,
+      "PlayerFee": 0.00,
+      "Count": 6,
+      "Status": "Scheduled"
+    },
+    {
+      "Id": 13,
+      "Title": "\u0643\u0631\u0629 \u0628\u0639\u062F \u0627\u0644\u062F\u0648\u0627\u0645 \u2014 Ajloun 13",
+      "FieldId": 13,
+      "StartsAt": "2026-12-12T18:00:00+03:00",
+      "DurationMinutes": 120,
+      "Capacity": 12,
+      "PlayerFee": 0.00,
+      "Count": 3,
+      "Status": "Scheduled"
+    },
+    {
+      "Id": 14,
+      "Title": "\u0645\u0628\u0627\u0631\u0627\u0629 \u0627\u0644\u062C\u064A\u0631\u0627\u0646 \u2014 Ajloun 14",
+      "FieldId": 14,
+      "StartsAt": "2026-12-12T18:00:00+03:00",
+      "DurationMinutes": 60,
+      "Capacity": 14,
+      "PlayerFee": 3.00,
+      "Count": 4,
+      "Status": "Scheduled"
+    },
+    {
+      "Id": 15,
+      "Title": "\u062F\u0648\u0631\u064A \u0627\u0644\u0623\u0635\u062F\u0642\u0627\u0621 \u2014 Jerash 15",
+      "FieldId": 15,
+      "StartsAt": "2026-12-12T18:00:00+03:00",
+      "DurationMinutes": 60,
+      "Capacity": 10,
+      "PlayerFee": 0.00,
+      "Count": 5,
+      "Status": "Scheduled"
+    },
+    {
+      "Id": 16,
+      "Title": "\u0646\u062C\u0648\u0645 \u0627\u0644\u062D\u064A \u2014 Jerash 16",
+      "FieldId": 16,
+      "StartsAt": "2026-12-13T18:00:00+03:00",
+      "DurationMinutes": 60,
+      "Capacity": 12,
+      "PlayerFee": 0.00,
+      "Count": 6,
+      "Status": "Scheduled"
+    },
+    {
+      "Id": 17,
+      "Title": "\u0644\u064A\u0644\u0629 \u0627\u0644\u064A\u0631\u0645\u0648\u0643 \u2014 \u0645\u0642\u0639\u062F \u0623\u062E\u064A\u0631 \u2014 Jerash 17",
+      "FieldId": 17,
+      "StartsAt": "2026-12-13T18:00:00+03:00",
+      "DurationMinutes": 120,
+      "Capacity": 14,
+      "PlayerFee": 0.00,
+      "Count": 3,
+      "Status": "Scheduled"
+    },
+    {
+      "Id": 18,
+      "Title": "\u062F\u064A\u0631\u0628\u064A \u0627\u0644\u062D\u0635\u0646 \u2014 \u0645\u0643\u062A\u0645\u0644\u0629 \u2014 Salt 18",
+      "FieldId": 18,
+      "StartsAt": "2026-12-13T18:00:00+03:00",
+      "DurationMinutes": 60,
+      "Capacity": 10,
+      "PlayerFee": 0.00,
+      "Count": 4,
+      "Status": "Scheduled"
+    },
+    {
+      "Id": 19,
+      "Title": "\u0633\u0647\u0631\u0629 \u0625\u0631\u0628\u062F \u2014 \u0644\u0642\u0627\u0621 \u0645\u062F\u0641\u0648\u0639 \u2014 Salt 19",
+      "FieldId": 19,
+      "StartsAt": "2026-12-14T18:00:00+03:00",
+      "DurationMinutes": 60,
+      "Capacity": 12,
+      "PlayerFee": 0.00,
+      "Count": 5,
+      "Status": "Scheduled"
+    },
+    {
+      "Id": 20,
+      "Title": "\u0644\u0642\u0627\u0621 \u0627\u0644\u0623\u0635\u062F\u0642\u0627\u0621 \u2014 \u0644\u0642\u0627\u0621 \u0645\u062F\u0641\u0648\u0639 \u2014 Salt 20",
+      "FieldId": 20,
+      "StartsAt": "2026-12-14T18:00:00+03:00",
+      "DurationMinutes": 60,
+      "Capacity": 14,
+      "PlayerFee": 0.00,
+      "Count": 6,
+      "Status": "Scheduled"
+    },
+    {
+      "Id": 21,
+      "Title": "\u0643\u0631\u0629 \u0628\u0639\u062F \u0627\u0644\u062F\u0648\u0627\u0645 \u2014 Madaba 21",
+      "FieldId": 21,
+      "StartsAt": "2026-12-14T18:00:00+03:00",
+      "DurationMinutes": 120,
+      "Capacity": 10,
+      "PlayerFee": 3.00,
+      "Count": 3,
+      "Status": "Scheduled"
+    },
+    {
+      "Id": 22,
+      "Title": "\u0645\u0628\u0627\u0631\u0627\u0629 \u0627\u0644\u062C\u064A\u0631\u0627\u0646 \u2014 Madaba 22",
+      "FieldId": 22,
+      "StartsAt": "2026-12-15T18:00:00+03:00",
+      "DurationMinutes": 60,
+      "Capacity": 12,
+      "PlayerFee": 0.00,
+      "Count": 4,
+      "Status": "Scheduled"
+    },
+    {
+      "Id": 23,
+      "Title": "\u062F\u0648\u0631\u064A \u0627\u0644\u0623\u0635\u062F\u0642\u0627\u0621 \u2014 Aqaba 23",
+      "FieldId": 23,
+      "StartsAt": "2026-12-15T18:00:00+03:00",
+      "DurationMinutes": 60,
+      "Capacity": 10,
+      "PlayerFee": 0.00,
+      "Count": 5,
+      "Status": "Scheduled"
+    },
+    {
+      "Id": 24,
+      "Title": "\u0646\u062C\u0648\u0645 \u0627\u0644\u062D\u064A \u2014 Aqaba 24",
+      "FieldId": 24,
+      "StartsAt": "2026-12-15T18:00:00+03:00",
+      "DurationMinutes": 60,
+      "Capacity": 14,
+      "PlayerFee": 0.00,
+      "Count": 6,
+      "Status": "Scheduled"
+    },
+    {
+      "Id": 25,
+      "Title": "\u0644\u064A\u0644\u0629 \u0627\u0644\u064A\u0631\u0645\u0648\u0643 \u2014 \u0645\u0642\u0639\u062F \u0623\u062E\u064A\u0631 \u2014 Mafraq 25",
+      "FieldId": 25,
+      "StartsAt": "2026-12-16T18:00:00+03:00",
+      "DurationMinutes": 120,
+      "Capacity": 10,
+      "PlayerFee": 0.00,
+      "Count": 3,
+      "Status": "Scheduled"
+    },
+    {
+      "Id": 26,
+      "Title": "\u062F\u064A\u0631\u0628\u064A \u0627\u0644\u062D\u0635\u0646 \u2014 \u0645\u0643\u062A\u0645\u0644\u0629 \u2014 Mafraq 26",
+      "FieldId": 26,
+      "StartsAt": "2026-12-16T18:00:00+03:00",
+      "DurationMinutes": 60,
+      "Capacity": 12,
+      "PlayerFee": 0.00,
+      "Count": 4,
+      "Status": "Scheduled"
+    },
+    {
+      "Id": 27,
+      "Title": "\u0633\u0647\u0631\u0629 \u0625\u0631\u0628\u062F \u2014 \u0644\u0642\u0627\u0621 \u0645\u062F\u0641\u0648\u0639 \u2014 Karak 27",
+      "FieldId": 27,
+      "StartsAt": "2026-12-16T18:00:00+03:00",
+      "DurationMinutes": 60,
+      "Capacity": 10,
+      "PlayerFee": 0.00,
+      "Count": 5,
+      "Status": "Scheduled"
+    },
+    {
+      "Id": 28,
+      "Title": "\u0644\u0642\u0627\u0621 \u0627\u0644\u0623\u0635\u062F\u0642\u0627\u0621 \u2014 \u0644\u0642\u0627\u0621 \u0645\u062F\u0641\u0648\u0639 \u2014 Karak 28",
+      "FieldId": 28,
+      "StartsAt": "2026-12-17T18:00:00+03:00",
+      "DurationMinutes": 60,
+      "Capacity": 14,
+      "PlayerFee": 3.00,
+      "Count": 6,
+      "Status": "Scheduled"
+    },
+    {
+      "Id": 29,
+      "Title": "\u0643\u0631\u0629 \u0628\u0639\u062F \u0627\u0644\u062F\u0648\u0627\u0645 \u2014 Irbid 29",
+      "FieldId": 29,
+      "StartsAt": "2026-12-17T18:00:00+03:00",
+      "DurationMinutes": 120,
+      "Capacity": 10,
+      "PlayerFee": 0.00,
+      "Count": 3,
+      "Status": "Scheduled"
+    },
+    {
+      "Id": 30,
+      "Title": "\u0645\u0628\u0627\u0631\u0627\u0629 \u0627\u0644\u062C\u064A\u0631\u0627\u0646 \u2014 Irbid 30",
+      "FieldId": 1,
+      "StartsAt": "2026-12-17T18:00:00+03:00",
+      "DurationMinutes": 60,
+      "Capacity": 10,
+      "PlayerFee": 0.00,
+      "Count": 4,
+      "Status": "Scheduled"
+    },
+    {
+      "Id": 31,
+      "Title": "\u062F\u0648\u0631\u064A \u0627\u0644\u0623\u0635\u062F\u0642\u0627\u0621 \u2014 Irbid 31",
+      "FieldId": 2,
+      "StartsAt": "2026-12-18T18:00:00+03:00",
+      "DurationMinutes": 60,
+      "Capacity": 12,
+      "PlayerFee": 0.00,
+      "Count": 5,
+      "Status": "Scheduled"
+    },
+    {
+      "Id": 32,
+      "Title": "\u0646\u062C\u0648\u0645 \u0627\u0644\u062D\u064A \u2014 Irbid 32",
+      "FieldId": 3,
+      "StartsAt": "2026-12-18T18:00:00+03:00",
+      "DurationMinutes": 60,
+      "Capacity": 14,
+      "PlayerFee": 0.00,
+      "Count": 6,
+      "Status": "Scheduled"
+    },
+    {
+      "Id": 33,
+      "Title": "\u0644\u064A\u0644\u0629 \u0627\u0644\u064A\u0631\u0645\u0648\u0643 \u2014 \u0645\u0642\u0639\u062F \u0623\u062E\u064A\u0631 \u2014 Irbid 33",
+      "FieldId": 4,
+      "StartsAt": "2026-11-27T18:00:00+03:00",
+      "DurationMinutes": 120,
+      "Capacity": 10,
+      "PlayerFee": 0.00,
+      "Count": 3,
+      "Status": "Scheduled"
+    },
+    {
+      "Id": 34,
+      "Title": "\u062F\u064A\u0631\u0628\u064A \u0627\u0644\u062D\u0635\u0646 \u2014 \u0645\u0643\u062A\u0645\u0644\u0629 \u2014 Amman 34",
+      "FieldId": 5,
+      "StartsAt": "2026-11-26T18:00:00+03:00",
+      "DurationMinutes": 60,
+      "Capacity": 10,
+      "PlayerFee": 0.00,
+      "Count": 4,
+      "Status": "Scheduled"
+    },
+    {
+      "Id": 35,
+      "Title": "\u0633\u0647\u0631\u0629 \u0625\u0631\u0628\u062F \u2014 \u0644\u0642\u0627\u0621 \u0645\u062F\u0641\u0648\u0639 \u2014 Amman 35",
+      "FieldId": 6,
+      "StartsAt": "2026-11-25T18:00:00+03:00",
+      "DurationMinutes": 60,
+      "Capacity": 12,
+      "PlayerFee": 3.00,
+      "Count": 5,
+      "Status": "Scheduled"
+    },
+    {
+      "Id": 36,
+      "Title": "\u0644\u0642\u0627\u0621 \u0627\u0644\u0623\u0635\u062F\u0642\u0627\u0621 \u2014 \u0644\u0642\u0627\u0621 \u0645\u062F\u0641\u0648\u0639 \u2014 Amman 36",
+      "FieldId": 7,
+      "StartsAt": "2026-11-24T18:00:00+03:00",
+      "DurationMinutes": 60,
+      "Capacity": 14,
+      "PlayerFee": 0.00,
+      "Count": 0,
+      "Status": "Cancelled"
+    }
+  ],
+  "Challenges": [
+    {
+      "Id": 1,
+      "Host": "Yarmouk Falcons",
+      "Target": null,
+      "HostCaptain": "captain.challenge@kicks-demo.test",
+      "FieldId": null,
+      "StartsAt": "2026-12-15T16:00:00+03:00",
+      "DurationMinutes": 60,
+      "QuotedPrice": null,
+      "Status": "Open",
+      "Applications": []
+    },
+    {
+      "Id": 2,
+      "Host": "Irbid United",
+      "Target": null,
+      "HostCaptain": "captain.opponent@kicks-demo.test",
+      "FieldId": 1,
+      "StartsAt": "2026-12-16T16:00:00+03:00",
+      "DurationMinutes": 60,
+      "QuotedPrice": 18.00,
+      "Status": "Open",
+      "Applications": [
+        {
+          "Id": 1,
+          "Team": "Yarmouk Falcons",
+          "Status": "Pending"
+        },
+        {
+          "Id": 2,
+          "Team": "Amman Rovers",
+          "Status": "Pending"
+        },
+        {
+          "Id": 3,
+          "Team": "Zarqa Lions",
+          "Status": "Pending"
+        }
+      ]
+    },
+    {
+      "Id": 3,
+      "Host": "Amman Rovers",
+      "Target": null,
+      "HostCaptain": "captain.tournament@kicks-demo.test",
+      "FieldId": 4,
+      "StartsAt": "2026-12-17T16:00:00+03:00",
+      "DurationMinutes": 60,
+      "QuotedPrice": 0.00,
+      "Status": "Open",
+      "Applications": []
+    },
+    {
+      "Id": 4,
+      "Host": "Capital Strikers",
+      "Target": null,
+      "HostCaptain": "captain.requests@kicks-demo.test",
+      "FieldId": null,
+      "StartsAt": "2026-12-18T16:00:00+03:00",
+      "DurationMinutes": 60,
+      "QuotedPrice": null,
+      "Status": "Open",
+      "Applications": [
+        {
+          "Id": 4,
+          "Team": "Yarmouk Falcons",
+          "Status": "Pending"
+        },
+        {
+          "Id": 5,
+          "Team": "Amman Rovers",
+          "Status": "Pending"
+        },
+        {
+          "Id": 6,
+          "Team": "Zarqa Lions",
+          "Status": "Pending"
+        }
+      ]
+    },
+    {
+      "Id": 5,
+      "Host": "Zarqa Lions",
+      "Target": "Jerash Rangers",
+      "HostCaptain": "player020@kicks-demo.test",
+      "FieldId": null,
+      "StartsAt": "2026-12-19T16:00:00+03:00",
+      "DurationMinutes": 60,
+      "QuotedPrice": null,
+      "Status": "Agreed",
+      "Applications": [
+        {
+          "Id": 7,
+          "Team": "Jerash Rangers",
+          "Status": "Accepted"
+        }
+      ]
+    },
+    {
+      "Id": 6,
+      "Host": "Jerash Rangers",
+      "Target": "Ajloun Oaks",
+      "HostCaptain": "player025@kicks-demo.test",
+      "FieldId": 12,
+      "StartsAt": "2026-12-20T16:00:00+03:00",
+      "DurationMinutes": 60,
+      "QuotedPrice": 0.00,
+      "Status": "Booked",
+      "Applications": [
+        {
+          "Id": 8,
+          "Team": "Ajloun Oaks",
+          "Status": "Accepted"
+        }
+      ]
+    },
+    {
+      "Id": 7,
+      "Host": "Ajloun Oaks",
+      "Target": "Salt Knights",
+      "HostCaptain": "player030@kicks-demo.test",
+      "FieldId": 12,
+      "StartsAt": "2026-11-29T16:00:00+03:00",
+      "DurationMinutes": 60,
+      "QuotedPrice": 0.00,
+      "Status": "Booked",
+      "Applications": [
+        {
+          "Id": 9,
+          "Team": "Salt Knights",
+          "Status": "Accepted"
+        }
+      ]
+    },
+    {
+      "Id": 8,
+      "Host": "Salt Knights",
+      "Target": "Mosaic Football",
+      "HostCaptain": "player035@kicks-demo.test",
+      "FieldId": null,
+      "StartsAt": "2026-11-26T16:00:00+03:00",
+      "DurationMinutes": 60,
+      "QuotedPrice": null,
+      "Status": "Cancelled",
+      "Applications": [
+        {
+          "Id": 10,
+          "Team": "Mosaic Football",
+          "Status": "Declined"
+        }
+      ]
+    },
+    {
+      "Id": 9,
+      "Host": "Mosaic Football",
+      "Target": null,
+      "HostCaptain": "player040@kicks-demo.test",
+      "FieldId": null,
+      "StartsAt": "2026-12-23T16:00:00+03:00",
+      "DurationMinutes": 60,
+      "QuotedPrice": null,
+      "Status": "Open",
+      "Applications": []
+    },
+    {
+      "Id": 10,
+      "Host": "Desert Athletic",
+      "Target": "Coastal United",
+      "HostCaptain": "player045@kicks-demo.test",
+      "FieldId": null,
+      "StartsAt": "2026-12-24T16:00:00+03:00",
+      "DurationMinutes": 60,
+      "QuotedPrice": null,
+      "Status": "Open",
+      "Applications": [
+        {
+          "Id": 11,
+          "Team": "Coastal United",
+          "Status": "Pending"
+        }
+      ]
+    },
+    {
+      "Id": 11,
+      "Host": "Coastal United",
+      "Target": null,
+      "HostCaptain": "player050@kicks-demo.test",
+      "FieldId": null,
+      "StartsAt": "2026-12-25T16:00:00+03:00",
+      "DurationMinutes": 60,
+      "QuotedPrice": null,
+      "Status": "Open",
+      "Applications": []
+    },
+    {
+      "Id": 12,
+      "Host": "Northern Stars",
+      "Target": null,
+      "HostCaptain": "player055@kicks-demo.test",
+      "FieldId": null,
+      "StartsAt": "2026-12-26T16:00:00+03:00",
+      "DurationMinutes": 60,
+      "QuotedPrice": null,
+      "Status": "Open",
+      "Applications": []
+    },
+    {
+      "Id": 13,
+      "Host": "Yarmouk Falcons",
+      "Target": "Irbid United",
+      "HostCaptain": "captain.challenge@kicks-demo.test",
+      "FieldId": null,
+      "StartsAt": "2026-12-27T16:00:00+03:00",
+      "DurationMinutes": 60,
+      "QuotedPrice": null,
+      "Status": "Open",
+      "Applications": [
+        {
+          "Id": 12,
+          "Team": "Irbid United",
+          "Status": "Pending"
+        }
+      ]
+    },
+    {
+      "Id": 14,
+      "Host": "Irbid United",
+      "Target": null,
+      "HostCaptain": "captain.opponent@kicks-demo.test",
+      "FieldId": null,
+      "StartsAt": "2026-12-28T16:00:00+03:00",
+      "DurationMinutes": 60,
+      "QuotedPrice": null,
+      "Status": "Open",
+      "Applications": []
+    },
+    {
+      "Id": 15,
+      "Host": "Amman Rovers",
+      "Target": null,
+      "HostCaptain": "captain.tournament@kicks-demo.test",
+      "FieldId": null,
+      "StartsAt": "2026-12-29T16:00:00+03:00",
+      "DurationMinutes": 60,
+      "QuotedPrice": null,
+      "Status": "Open",
+      "Applications": []
+    },
+    {
+      "Id": 16,
+      "Host": "Capital Strikers",
+      "Target": "Zarqa Lions",
+      "HostCaptain": "captain.requests@kicks-demo.test",
+      "FieldId": null,
+      "StartsAt": "2026-12-30T16:00:00+03:00",
+      "DurationMinutes": 60,
+      "QuotedPrice": null,
+      "Status": "Open",
+      "Applications": [
+        {
+          "Id": 13,
+          "Team": "Zarqa Lions",
+          "Status": "Pending"
+        }
+      ]
+    },
+    {
+      "Id": 17,
+      "Host": "Zarqa Lions",
+      "Target": null,
+      "HostCaptain": "player020@kicks-demo.test",
+      "FieldId": null,
+      "StartsAt": "2026-12-31T16:00:00+03:00",
+      "DurationMinutes": 60,
+      "QuotedPrice": null,
+      "Status": "Open",
+      "Applications": []
+    },
+    {
+      "Id": 18,
+      "Host": "Jerash Rangers",
+      "Target": null,
+      "HostCaptain": "player025@kicks-demo.test",
+      "FieldId": null,
+      "StartsAt": "2027-01-01T16:00:00+03:00",
+      "DurationMinutes": 60,
+      "QuotedPrice": null,
+      "Status": "Open",
+      "Applications": []
+    },
+    {
+      "Id": 19,
+      "Host": "Ajloun Oaks",
+      "Target": "Salt Knights",
+      "HostCaptain": "player030@kicks-demo.test",
+      "FieldId": null,
+      "StartsAt": "2027-01-02T16:00:00+03:00",
+      "DurationMinutes": 60,
+      "QuotedPrice": null,
+      "Status": "Open",
+      "Applications": [
+        {
+          "Id": 14,
+          "Team": "Salt Knights",
+          "Status": "Pending"
+        }
+      ]
+    },
+    {
+      "Id": 20,
+      "Host": "Salt Knights",
+      "Target": null,
+      "HostCaptain": "player035@kicks-demo.test",
+      "FieldId": null,
+      "StartsAt": "2027-01-03T16:00:00+03:00",
+      "DurationMinutes": 60,
+      "QuotedPrice": null,
+      "Status": "Open",
+      "Applications": []
+    },
+    {
+      "Id": 21,
+      "Host": "Mosaic Football",
+      "Target": null,
+      "HostCaptain": "player040@kicks-demo.test",
+      "FieldId": null,
+      "StartsAt": "2027-01-04T16:00:00+03:00",
+      "DurationMinutes": 60,
+      "QuotedPrice": null,
+      "Status": "Open",
+      "Applications": []
+    },
+    {
+      "Id": 22,
+      "Host": "Desert Athletic",
+      "Target": "Coastal United",
+      "HostCaptain": "player045@kicks-demo.test",
+      "FieldId": null,
+      "StartsAt": "2027-01-05T16:00:00+03:00",
+      "DurationMinutes": 60,
+      "QuotedPrice": null,
+      "Status": "Open",
+      "Applications": [
+        {
+          "Id": 15,
+          "Team": "Coastal United",
+          "Status": "Pending"
+        }
+      ]
+    },
+    {
+      "Id": 23,
+      "Host": "Coastal United",
+      "Target": null,
+      "HostCaptain": "player050@kicks-demo.test",
+      "FieldId": null,
+      "StartsAt": "2027-01-06T16:00:00+03:00",
+      "DurationMinutes": 60,
+      "QuotedPrice": null,
+      "Status": "Open",
+      "Applications": []
+    },
+    {
+      "Id": 24,
+      "Host": "Northern Stars",
+      "Target": null,
+      "HostCaptain": "player055@kicks-demo.test",
+      "FieldId": null,
+      "StartsAt": "2027-01-07T16:00:00+03:00",
+      "DurationMinutes": 60,
+      "QuotedPrice": null,
+      "Status": "Open",
+      "Applications": []
+    },
+    {
+      "Id": 25,
+      "Host": "Yarmouk Falcons",
+      "Target": "Irbid United",
+      "HostCaptain": "captain.challenge@kicks-demo.test",
+      "FieldId": null,
+      "StartsAt": "2027-01-08T16:00:00+03:00",
+      "DurationMinutes": 60,
+      "QuotedPrice": null,
+      "Status": "Open",
+      "Applications": [
+        {
+          "Id": 16,
+          "Team": "Irbid United",
+          "Status": "Pending"
+        }
+      ]
+    },
+    {
+      "Id": 26,
+      "Host": "Irbid United",
+      "Target": null,
+      "HostCaptain": "captain.opponent@kicks-demo.test",
+      "FieldId": null,
+      "StartsAt": "2027-01-09T16:00:00+03:00",
+      "DurationMinutes": 60,
+      "QuotedPrice": null,
+      "Status": "Open",
+      "Applications": []
+    }
+  ],
+  "Tournaments": [
+    {
+      "Id": 1,
+      "Name": "\u062F\u0631\u0639 \u062C\u0631\u0634 \u2014 \u0627\u0644\u0645\u0642\u0639\u062F \u0627\u0644\u0623\u062E\u064A\u0631",
+      "FieldId": 15,
+      "StartsAt": "2026-12-26T13:00:00+03:00",
+      "EndsAt": "2026-12-26T23:00:00+03:00",
+      "RegistrationOpensAt": "2026-11-30T12:00:00+03:00",
+      "RegistrationClosesAt": "2026-12-24T12:00:00+03:00",
+      "Capacity": 4,
+      "EntryFee": 0.00,
+      "Status": "Scheduled",
+      "Organizer": "owner07@kicks-demo.test"
+    },
+    {
+      "Id": 2,
+      "Name": "\u0643\u0623\u0633 \u0627\u0644\u064A\u0631\u0645\u0648\u0643 \u2014 \u0641\u0631\u064A\u0642\u0643 \u0627\u0644\u062C\u062F\u064A\u062F",
+      "FieldId": 1,
+      "StartsAt": "2027-01-02T13:00:00+03:00",
+      "EndsAt": "2027-01-02T23:00:00+03:00",
+      "RegistrationOpensAt": "2026-11-30T12:00:00+03:00",
+      "RegistrationClosesAt": "2026-12-31T12:00:00+03:00",
+      "Capacity": 8,
+      "EntryFee": 0.00,
+      "Status": "Scheduled",
+      "Organizer": "owner.fields@kicks-demo.test"
+    },
+    {
+      "Id": 3,
+      "Name": "\u0643\u0623\u0633 \u0627\u0644\u0639\u0627\u0635\u0645\u0629 \u2014 \u062A\u0633\u062C\u064A\u0644 \u0645\u062F\u0641\u0648\u0639",
+      "FieldId": 5,
+      "StartsAt": "2026-12-30T13:00:00+03:00",
+      "EndsAt": "2026-12-30T23:00:00+03:00",
+      "RegistrationOpensAt": "2026-11-30T12:00:00+03:00",
+      "RegistrationClosesAt": "2026-12-28T12:00:00+03:00",
+      "Capacity": 8,
+      "EntryFee": 10.00,
+      "Status": "Scheduled",
+      "Organizer": "owner03@kicks-demo.test"
+    },
+    {
+      "Id": 4,
+      "Name": "\u0643\u0623\u0633 \u0627\u0644\u0646\u0647\u0636\u0629 \u2014 \u062C\u0627\u0647\u0632\u0629 \u0644\u0644\u0642\u0631\u0639\u0629",
+      "FieldId": 35,
+      "StartsAt": "2026-12-12T13:00:00+03:00",
+      "EndsAt": "2026-12-12T23:00:00+03:00",
+      "RegistrationOpensAt": "2026-11-30T12:00:00+03:00",
+      "RegistrationClosesAt": "2026-12-10T12:00:00+03:00",
+      "Capacity": 4,
+      "EntryFee": 0.00,
+      "Status": "Scheduled",
+      "Organizer": "owner.organizer@kicks-demo.test"
+    },
+    {
+      "Id": 5,
+      "Name": "\u062F\u0648\u0631\u064A \u0627\u0644\u0646\u0647\u0636\u0629 \u2014 \u0646\u062A\u0627\u0626\u062C \u0631\u0628\u0639 \u0627\u0644\u0646\u0647\u0627\u0626\u064A",
+      "FieldId": 35,
+      "StartsAt": "2026-12-03T13:00:00+03:00",
+      "EndsAt": "2026-12-19T23:00:00+03:00",
+      "RegistrationOpensAt": "2026-11-13T12:00:00+03:00",
+      "RegistrationClosesAt": "2026-12-01T12:00:00+03:00",
+      "Capacity": 8,
+      "EntryFee": 0.00,
+      "Status": "Scheduled",
+      "Organizer": "owner.organizer@kicks-demo.test"
+    },
+    {
+      "Id": 6,
+      "Name": "\u0643\u0623\u0633 \u0627\u0644\u0646\u0647\u0636\u0629 \u2014 \u0628\u0627\u0646\u062A\u0638\u0627\u0631 \u0646\u062A\u064A\u062C\u0629 \u0627\u0644\u0646\u0647\u0627\u0626\u064A",
+      "FieldId": 35,
+      "StartsAt": "2026-12-01T13:00:00+03:00",
+      "EndsAt": "2026-12-19T23:00:00+03:00",
+      "RegistrationOpensAt": "2026-11-11T12:00:00+03:00",
+      "RegistrationClosesAt": "2026-11-29T12:00:00+03:00",
+      "Capacity": 4,
+      "EntryFee": 0.00,
+      "Status": "Scheduled",
+      "Organizer": "owner.organizer@kicks-demo.test"
+    },
+    {
+      "Id": 7,
+      "Name": "\u0643\u0623\u0633 \u0627\u0644\u0645\u062F\u064A\u0646\u0629 \u2014 \u0623\u0628\u0637\u0627\u0644 \u0627\u0644\u0645\u0648\u0633\u0645",
+      "FieldId": 8,
+      "StartsAt": "2026-11-15T13:00:00+03:00",
+      "EndsAt": "2026-11-15T23:00:00+03:00",
+      "RegistrationOpensAt": "2026-10-26T12:00:00+03:00",
+      "RegistrationClosesAt": "2026-11-13T12:00:00+03:00",
+      "Capacity": 8,
+      "EntryFee": 0.00,
+      "Status": "Scheduled",
+      "Organizer": "owner04@kicks-demo.test"
+    },
+    {
+      "Id": 8,
+      "Name": "\u0643\u0623\u0633 \u0627\u0644\u0632\u0631\u0642\u0627\u0621 \u2014 \u0633\u062F\u0627\u0633\u064A\u0627\u062A",
+      "FieldId": 10,
+      "StartsAt": "2026-12-27T13:00:00+03:00",
+      "EndsAt": "2026-12-27T23:00:00+03:00",
+      "RegistrationOpensAt": "2026-11-30T12:00:00+03:00",
+      "RegistrationClosesAt": "2026-12-25T12:00:00+03:00",
+      "Capacity": 4,
+      "EntryFee": 0.00,
+      "Status": "Scheduled",
+      "Organizer": "owner05@kicks-demo.test"
+    },
+    {
+      "Id": 9,
+      "Name": "\u0643\u0623\u0633 \u0627\u0644\u0639\u0642\u0628\u0629 \u2014 \u0633\u0628\u0627\u0639\u064A\u0627\u062A",
+      "FieldId": 24,
+      "StartsAt": "2027-01-04T13:00:00+03:00",
+      "EndsAt": "2027-01-04T23:00:00+03:00",
+      "RegistrationOpensAt": "2026-11-30T12:00:00+03:00",
+      "RegistrationClosesAt": "2027-01-02T12:00:00+03:00",
+      "Capacity": 4,
+      "EntryFee": 0.00,
+      "Status": "Scheduled",
+      "Organizer": "owner10@kicks-demo.test"
+    },
+    {
+      "Id": 10,
+      "Name": "\u0643\u0623\u0633 \u0627\u0644\u0633\u0627\u062D\u0644 \u2014 \u064A\u0641\u062A\u062D \u0642\u0631\u064A\u0628\u0627\u064B",
+      "FieldId": 23,
+      "StartsAt": "2027-01-09T13:00:00+03:00",
+      "EndsAt": "2027-01-09T23:00:00+03:00",
+      "RegistrationOpensAt": "2026-12-10T12:00:00+03:00",
+      "RegistrationClosesAt": "2027-01-07T12:00:00+03:00",
+      "Capacity": 8,
+      "EntryFee": 0.00,
+      "Status": "Scheduled",
+      "Organizer": "owner10@kicks-demo.test"
+    },
+    {
+      "Id": 11,
+      "Name": "\u0643\u0623\u0633 \u0627\u0644\u0633\u0644\u0637 \u2014 \u062A\u0627\u0631\u064A\u062E \u0625\u0644\u063A\u0627\u0621",
+      "FieldId": 18,
+      "StartsAt": "2026-12-19T13:00:00+03:00",
+      "EndsAt": "2026-12-19T23:00:00+03:00",
+      "RegistrationOpensAt": "2026-11-30T12:00:00+03:00",
+      "RegistrationClosesAt": "2026-12-17T12:00:00+03:00",
+      "Capacity": 4,
+      "EntryFee": 0.00,
+      "Status": "Cancelled",
+      "Organizer": "owner08@kicks-demo.test"
+    },
+    {
+      "Id": 12,
+      "Name": "\u0643\u0623\u0633 \u0627\u0644\u0646\u062E\u064A\u0644 \u2014 \u062D\u062C\u0632 \u062A\u0633\u062C\u064A\u0644 \u0645\u0639\u0644\u0642",
+      "FieldId": 31,
+      "StartsAt": "2026-12-29T13:00:00+03:00",
+      "EndsAt": "2026-12-29T23:00:00+03:00",
+      "RegistrationOpensAt": "2026-11-30T12:00:00+03:00",
+      "RegistrationClosesAt": "2026-12-27T12:00:00+03:00",
+      "Capacity": 4,
+      "EntryFee": 6.00,
+      "Status": "Scheduled",
+      "Organizer": "owner11@kicks-demo.test"
+    }
+  ],
+  "Fixtures": [
+    {
+      "Id": 1,
+      "TournamentId": 5,
+      "RoundNumber": 1,
+      "MatchNumber": 1,
+      "StartsAt": "2026-12-03T13:00:00+03:00",
+      "EndsAt": "2026-12-03T14:00:00+03:00",
+      "Status": "Completed",
+      "HomeScore": 3,
+      "AwayScore": 1,
+      "WinnerRegistrationId": 10
+    },
+    {
+      "Id": 2,
+      "TournamentId": 5,
+      "RoundNumber": 1,
+      "MatchNumber": 2,
+      "StartsAt": "2026-12-03T14:00:00+03:00",
+      "EndsAt": "2026-12-03T15:00:00+03:00",
+      "Status": "Completed",
+      "HomeScore": 2,
+      "AwayScore": 2,
+      "WinnerRegistrationId": 12
+    },
+    {
+      "Id": 3,
+      "TournamentId": 5,
+      "RoundNumber": 1,
+      "MatchNumber": 3,
+      "StartsAt": "2026-12-03T15:00:00+03:00",
+      "EndsAt": "2026-12-03T16:00:00+03:00",
+      "Status": "Completed",
+      "HomeScore": 3,
+      "AwayScore": 1,
+      "WinnerRegistrationId": 14
+    },
+    {
+      "Id": 4,
+      "TournamentId": 5,
+      "RoundNumber": 1,
+      "MatchNumber": 4,
+      "StartsAt": "2026-12-04T16:00:00+03:00",
+      "EndsAt": "2026-12-04T17:00:00+03:00",
+      "Status": "Scheduled",
+      "HomeScore": null,
+      "AwayScore": null,
+      "WinnerRegistrationId": null
+    },
+    {
+      "Id": 5,
+      "TournamentId": 5,
+      "RoundNumber": 2,
+      "MatchNumber": 1,
+      "StartsAt": null,
+      "EndsAt": null,
+      "Status": "Draft",
+      "HomeScore": null,
+      "AwayScore": null,
+      "WinnerRegistrationId": null
+    },
+    {
+      "Id": 6,
+      "TournamentId": 5,
+      "RoundNumber": 2,
+      "MatchNumber": 2,
+      "StartsAt": null,
+      "EndsAt": null,
+      "Status": "Draft",
+      "HomeScore": null,
+      "AwayScore": null,
+      "WinnerRegistrationId": null
+    },
+    {
+      "Id": 7,
+      "TournamentId": 5,
+      "RoundNumber": 3,
+      "MatchNumber": 1,
+      "StartsAt": null,
+      "EndsAt": null,
+      "Status": "Draft",
+      "HomeScore": null,
+      "AwayScore": null,
+      "WinnerRegistrationId": null
+    },
+    {
+      "Id": 8,
+      "TournamentId": 6,
+      "RoundNumber": 1,
+      "MatchNumber": 1,
+      "StartsAt": "2026-12-01T13:00:00+03:00",
+      "EndsAt": "2026-12-01T14:00:00+03:00",
+      "Status": "Completed",
+      "HomeScore": 3,
+      "AwayScore": 1,
+      "WinnerRegistrationId": 18
+    },
+    {
+      "Id": 9,
+      "TournamentId": 6,
+      "RoundNumber": 1,
+      "MatchNumber": 2,
+      "StartsAt": "2026-12-01T14:00:00+03:00",
+      "EndsAt": "2026-12-01T15:00:00+03:00",
+      "Status": "Completed",
+      "HomeScore": 2,
+      "AwayScore": 2,
+      "WinnerRegistrationId": 20
+    },
+    {
+      "Id": 10,
+      "TournamentId": 6,
+      "RoundNumber": 2,
+      "MatchNumber": 1,
+      "StartsAt": "2026-12-01T20:00:00+03:00",
+      "EndsAt": "2026-12-01T21:00:00+03:00",
+      "Status": "Scheduled",
+      "HomeScore": null,
+      "AwayScore": null,
+      "WinnerRegistrationId": null
+    },
+    {
+      "Id": 11,
+      "TournamentId": 7,
+      "RoundNumber": 1,
+      "MatchNumber": 1,
+      "StartsAt": "2026-11-15T13:00:00+03:00",
+      "EndsAt": "2026-11-15T14:00:00+03:00",
+      "Status": "Completed",
+      "HomeScore": 3,
+      "AwayScore": 1,
+      "WinnerRegistrationId": 22
+    },
+    {
+      "Id": 12,
+      "TournamentId": 7,
+      "RoundNumber": 1,
+      "MatchNumber": 2,
+      "StartsAt": "2026-11-15T14:00:00+03:00",
+      "EndsAt": "2026-11-15T15:00:00+03:00",
+      "Status": "Completed",
+      "HomeScore": 2,
+      "AwayScore": 2,
+      "WinnerRegistrationId": 24
+    },
+    {
+      "Id": 13,
+      "TournamentId": 7,
+      "RoundNumber": 1,
+      "MatchNumber": 3,
+      "StartsAt": "2026-11-15T15:00:00+03:00",
+      "EndsAt": "2026-11-15T16:00:00+03:00",
+      "Status": "Completed",
+      "HomeScore": 3,
+      "AwayScore": 1,
+      "WinnerRegistrationId": 26
+    },
+    {
+      "Id": 14,
+      "TournamentId": 7,
+      "RoundNumber": 1,
+      "MatchNumber": 4,
+      "StartsAt": "2026-11-15T16:00:00+03:00",
+      "EndsAt": "2026-11-15T17:00:00+03:00",
+      "Status": "Completed",
+      "HomeScore": 3,
+      "AwayScore": 1,
+      "WinnerRegistrationId": 28
+    },
+    {
+      "Id": 15,
+      "TournamentId": 7,
+      "RoundNumber": 2,
+      "MatchNumber": 1,
+      "StartsAt": "2026-11-15T17:00:00+03:00",
+      "EndsAt": "2026-11-15T18:00:00+03:00",
+      "Status": "Completed",
+      "HomeScore": 3,
+      "AwayScore": 1,
+      "WinnerRegistrationId": 22
+    },
+    {
+      "Id": 16,
+      "TournamentId": 7,
+      "RoundNumber": 2,
+      "MatchNumber": 2,
+      "StartsAt": "2026-11-15T18:00:00+03:00",
+      "EndsAt": "2026-11-15T19:00:00+03:00",
+      "Status": "Completed",
+      "HomeScore": 3,
+      "AwayScore": 1,
+      "WinnerRegistrationId": 26
+    },
+    {
+      "Id": 17,
+      "TournamentId": 7,
+      "RoundNumber": 3,
+      "MatchNumber": 1,
+      "StartsAt": "2026-11-15T20:00:00+03:00",
+      "EndsAt": "2026-11-15T21:00:00+03:00",
+      "Status": "Completed",
+      "HomeScore": 3,
+      "AwayScore": 1,
+      "WinnerRegistrationId": 22
+    }
+  ],
+  "Bookings": [
+    {
+      "Id": 1,
+      "FieldId": 1,
+      "UserId": 17,
+      "StartsAt": "2026-10-26T15:00:00+03:00",
+      "DurationMinutes": 120,
+      "Price": 36.00,
+      "Status": "Completed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 2,
+      "FieldId": 2,
+      "UserId": 18,
+      "StartsAt": "2026-10-26T18:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 22.00,
+      "Status": "Completed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 3,
+      "FieldId": 3,
+      "UserId": 19,
+      "StartsAt": "2026-10-26T15:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 28.00,
+      "Status": "Confirmed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 4,
+      "FieldId": 4,
+      "UserId": 20,
+      "StartsAt": "2026-10-26T18:00:00+03:00",
+      "DurationMinutes": 120,
+      "Price": 0.00,
+      "Status": "Cancelled",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 5,
+      "FieldId": 5,
+      "UserId": 21,
+      "StartsAt": "2026-10-26T15:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 25.00,
+      "Status": "Completed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 6,
+      "FieldId": 6,
+      "UserId": 22,
+      "StartsAt": "2026-10-26T18:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 30.00,
+      "Status": "Completed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 7,
+      "FieldId": 7,
+      "UserId": 23,
+      "StartsAt": "2026-10-26T15:00:00+03:00",
+      "DurationMinutes": 120,
+      "Price": 76.00,
+      "Status": "Confirmed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 8,
+      "FieldId": 8,
+      "UserId": 24,
+      "StartsAt": "2026-10-26T18:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 42.00,
+      "Status": "Cancelled",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 9,
+      "FieldId": 9,
+      "UserId": 25,
+      "StartsAt": "2026-10-26T15:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 16.00,
+      "Status": "Completed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 10,
+      "FieldId": 10,
+      "UserId": 26,
+      "StartsAt": "2026-10-26T18:00:00+03:00",
+      "DurationMinutes": 120,
+      "Price": 40.00,
+      "Status": "Completed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 11,
+      "FieldId": 11,
+      "UserId": 27,
+      "StartsAt": "2026-10-26T15:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 26.00,
+      "Status": "Confirmed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 12,
+      "FieldId": 12,
+      "UserId": 28,
+      "StartsAt": "2026-10-26T18:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 0.00,
+      "Status": "Cancelled",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 13,
+      "FieldId": 13,
+      "UserId": 29,
+      "StartsAt": "2026-10-26T15:00:00+03:00",
+      "DurationMinutes": 120,
+      "Price": 36.00,
+      "Status": "Completed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 14,
+      "FieldId": 14,
+      "UserId": 30,
+      "StartsAt": "2026-10-26T18:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 24.00,
+      "Status": "Completed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 15,
+      "FieldId": 15,
+      "UserId": 31,
+      "StartsAt": "2026-10-26T15:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 15.00,
+      "Status": "Confirmed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 16,
+      "FieldId": 16,
+      "UserId": 32,
+      "StartsAt": "2026-10-26T18:00:00+03:00",
+      "DurationMinutes": 120,
+      "Price": 46.00,
+      "Status": "Cancelled",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 17,
+      "FieldId": 17,
+      "UserId": 33,
+      "StartsAt": "2026-10-26T15:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 30.00,
+      "Status": "Completed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 18,
+      "FieldId": 18,
+      "UserId": 34,
+      "StartsAt": "2026-10-26T18:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 20.00,
+      "Status": "Completed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 19,
+      "FieldId": 19,
+      "UserId": 35,
+      "StartsAt": "2026-10-26T15:00:00+03:00",
+      "DurationMinutes": 120,
+      "Price": 56.00,
+      "Status": "Confirmed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 20,
+      "FieldId": 20,
+      "UserId": 36,
+      "StartsAt": "2026-10-26T18:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 36.00,
+      "Status": "Cancelled",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 21,
+      "FieldId": 21,
+      "UserId": 37,
+      "StartsAt": "2026-10-26T15:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 22.00,
+      "Status": "Completed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 22,
+      "FieldId": 22,
+      "UserId": 38,
+      "StartsAt": "2026-10-26T18:00:00+03:00",
+      "DurationMinutes": 120,
+      "Price": 64.00,
+      "Status": "Completed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 23,
+      "FieldId": 23,
+      "UserId": 39,
+      "StartsAt": "2026-10-26T15:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 28.00,
+      "Status": "Confirmed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 24,
+      "FieldId": 24,
+      "UserId": 40,
+      "StartsAt": "2026-10-26T18:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 40.00,
+      "Status": "Cancelled",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 25,
+      "FieldId": 25,
+      "UserId": 41,
+      "StartsAt": "2026-10-26T15:00:00+03:00",
+      "DurationMinutes": 120,
+      "Price": 28.00,
+      "Status": "Completed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 26,
+      "FieldId": 26,
+      "UserId": 42,
+      "StartsAt": "2026-10-26T18:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 19.00,
+      "Status": "Completed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 27,
+      "FieldId": 27,
+      "UserId": 43,
+      "StartsAt": "2026-10-26T15:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 18.00,
+      "Status": "Confirmed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 28,
+      "FieldId": 28,
+      "UserId": 44,
+      "StartsAt": "2026-10-26T18:00:00+03:00",
+      "DurationMinutes": 120,
+      "Price": 52.00,
+      "Status": "Cancelled",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 29,
+      "FieldId": 29,
+      "UserId": 45,
+      "StartsAt": "2026-10-26T15:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 16.00,
+      "Status": "Completed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 30,
+      "FieldId": 1,
+      "UserId": 46,
+      "StartsAt": "2026-10-25T18:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 18.00,
+      "Status": "Completed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 31,
+      "FieldId": 2,
+      "UserId": 47,
+      "StartsAt": "2026-10-25T15:00:00+03:00",
+      "DurationMinutes": 120,
+      "Price": 44.00,
+      "Status": "Confirmed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 32,
+      "FieldId": 3,
+      "UserId": 48,
+      "StartsAt": "2026-10-25T18:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 28.00,
+      "Status": "Cancelled",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 33,
+      "FieldId": 4,
+      "UserId": 49,
+      "StartsAt": "2026-10-25T15:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 0.00,
+      "Status": "Completed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 34,
+      "FieldId": 5,
+      "UserId": 50,
+      "StartsAt": "2026-10-25T18:00:00+03:00",
+      "DurationMinutes": 120,
+      "Price": 50.00,
+      "Status": "Completed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 35,
+      "FieldId": 6,
+      "UserId": 51,
+      "StartsAt": "2026-10-25T15:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 30.00,
+      "Status": "Confirmed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 36,
+      "FieldId": 7,
+      "UserId": 52,
+      "StartsAt": "2026-10-25T18:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 38.00,
+      "Status": "Cancelled",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 37,
+      "FieldId": 8,
+      "UserId": 53,
+      "StartsAt": "2026-10-25T15:00:00+03:00",
+      "DurationMinutes": 120,
+      "Price": 84.00,
+      "Status": "Completed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 38,
+      "FieldId": 9,
+      "UserId": 54,
+      "StartsAt": "2026-10-25T18:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 16.00,
+      "Status": "Completed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 39,
+      "FieldId": 10,
+      "UserId": 55,
+      "StartsAt": "2026-10-25T15:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 20.00,
+      "Status": "Confirmed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 40,
+      "FieldId": 11,
+      "UserId": 56,
+      "StartsAt": "2026-10-25T18:00:00+03:00",
+      "DurationMinutes": 120,
+      "Price": 52.00,
+      "Status": "Cancelled",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 41,
+      "FieldId": 12,
+      "UserId": 57,
+      "StartsAt": "2026-10-25T15:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 0.00,
+      "Status": "Completed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 42,
+      "FieldId": 13,
+      "UserId": 58,
+      "StartsAt": "2026-10-25T18:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 18.00,
+      "Status": "Completed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 43,
+      "FieldId": 14,
+      "UserId": 59,
+      "StartsAt": "2026-10-25T15:00:00+03:00",
+      "DurationMinutes": 120,
+      "Price": 48.00,
+      "Status": "Confirmed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 44,
+      "FieldId": 15,
+      "UserId": 60,
+      "StartsAt": "2026-10-25T18:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 15.00,
+      "Status": "Cancelled",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 45,
+      "FieldId": 16,
+      "UserId": 61,
+      "StartsAt": "2026-10-25T15:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 23.00,
+      "Status": "Completed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 46,
+      "FieldId": 17,
+      "UserId": 62,
+      "StartsAt": "2026-10-25T18:00:00+03:00",
+      "DurationMinutes": 120,
+      "Price": 60.00,
+      "Status": "Completed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 47,
+      "FieldId": 18,
+      "UserId": 63,
+      "StartsAt": "2026-10-25T15:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 20.00,
+      "Status": "Confirmed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 48,
+      "FieldId": 19,
+      "UserId": 64,
+      "StartsAt": "2026-10-25T18:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 28.00,
+      "Status": "Cancelled",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 49,
+      "FieldId": 20,
+      "UserId": 65,
+      "StartsAt": "2026-10-25T15:00:00+03:00",
+      "DurationMinutes": 120,
+      "Price": 72.00,
+      "Status": "Completed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 50,
+      "FieldId": 21,
+      "UserId": 66,
+      "StartsAt": "2026-10-25T18:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 22.00,
+      "Status": "Completed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 51,
+      "FieldId": 22,
+      "UserId": 67,
+      "StartsAt": "2026-10-25T15:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 32.00,
+      "Status": "Confirmed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 52,
+      "FieldId": 23,
+      "UserId": 68,
+      "StartsAt": "2026-10-25T18:00:00+03:00",
+      "DurationMinutes": 120,
+      "Price": 56.00,
+      "Status": "Cancelled",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 53,
+      "FieldId": 24,
+      "UserId": 69,
+      "StartsAt": "2026-10-25T15:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 40.00,
+      "Status": "Completed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 54,
+      "FieldId": 25,
+      "UserId": 70,
+      "StartsAt": "2026-10-25T18:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 14.00,
+      "Status": "Completed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 55,
+      "FieldId": 26,
+      "UserId": 71,
+      "StartsAt": "2026-10-25T15:00:00+03:00",
+      "DurationMinutes": 120,
+      "Price": 38.00,
+      "Status": "Confirmed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 56,
+      "FieldId": 27,
+      "UserId": 72,
+      "StartsAt": "2026-10-25T18:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 18.00,
+      "Status": "Cancelled",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 57,
+      "FieldId": 28,
+      "UserId": 73,
+      "StartsAt": "2026-10-25T15:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 26.00,
+      "Status": "Completed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 58,
+      "FieldId": 29,
+      "UserId": 74,
+      "StartsAt": "2026-10-25T18:00:00+03:00",
+      "DurationMinutes": 120,
+      "Price": 32.00,
+      "Status": "Completed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 59,
+      "FieldId": 1,
+      "UserId": 75,
+      "StartsAt": "2026-10-24T15:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 18.00,
+      "Status": "Confirmed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 60,
+      "FieldId": 2,
+      "UserId": 76,
+      "StartsAt": "2026-10-24T18:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 22.00,
+      "Status": "Cancelled",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 61,
+      "FieldId": 1,
+      "UserId": 77,
+      "StartsAt": "2026-11-20T20:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 18.00,
+      "Status": "Completed",
+      "PaymentDeadline": "2026-11-17T20:30:00+03:00",
+      "ChallengeId": null
+    },
+    {
+      "Id": 62,
+      "FieldId": 2,
+      "UserId": 78,
+      "StartsAt": "2026-11-19T20:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 22.00,
+      "Status": "Completed",
+      "PaymentDeadline": "2026-11-16T20:30:00+03:00",
+      "ChallengeId": null
+    },
+    {
+      "Id": 63,
+      "FieldId": 3,
+      "UserId": 79,
+      "StartsAt": "2026-11-18T20:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 28.00,
+      "Status": "Completed",
+      "PaymentDeadline": "2026-11-15T20:30:00+03:00",
+      "ChallengeId": null
+    },
+    {
+      "Id": 64,
+      "FieldId": 7,
+      "UserId": 80,
+      "StartsAt": "2026-11-17T20:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 38.00,
+      "Status": "Cancelled",
+      "PaymentDeadline": "2026-11-14T20:30:00+03:00",
+      "ChallengeId": null
+    },
+    {
+      "Id": 65,
+      "FieldId": 5,
+      "UserId": 81,
+      "StartsAt": "2026-11-16T20:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 25.00,
+      "Status": "Cancelled",
+      "PaymentDeadline": "2026-11-13T20:30:00+03:00",
+      "ChallengeId": null
+    },
+    {
+      "Id": 66,
+      "FieldId": 6,
+      "UserId": 82,
+      "StartsAt": "2026-11-15T20:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 30.00,
+      "Status": "Cancelled",
+      "PaymentDeadline": "2026-11-12T20:30:00+03:00",
+      "ChallengeId": null
+    },
+    {
+      "Id": 67,
+      "FieldId": 4,
+      "UserId": 87,
+      "StartsAt": "2026-12-06T14:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 0.00,
+      "Status": "Confirmed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 68,
+      "FieldId": 12,
+      "UserId": 88,
+      "StartsAt": "2026-12-06T14:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 0.00,
+      "Status": "Confirmed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 69,
+      "FieldId": 4,
+      "UserId": 89,
+      "StartsAt": "2026-12-07T14:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 0.00,
+      "Status": "Confirmed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 70,
+      "FieldId": 12,
+      "UserId": 90,
+      "StartsAt": "2026-12-07T14:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 0.00,
+      "Status": "Confirmed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 71,
+      "FieldId": 4,
+      "UserId": 91,
+      "StartsAt": "2026-12-08T14:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 0.00,
+      "Status": "Confirmed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 72,
+      "FieldId": 12,
+      "UserId": 92,
+      "StartsAt": "2026-12-08T14:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 0.00,
+      "Status": "Confirmed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 73,
+      "FieldId": 4,
+      "UserId": 93,
+      "StartsAt": "2026-12-09T14:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 0.00,
+      "Status": "Confirmed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 74,
+      "FieldId": 12,
+      "UserId": 94,
+      "StartsAt": "2026-12-09T14:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 0.00,
+      "Status": "Confirmed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 75,
+      "FieldId": 4,
+      "UserId": 95,
+      "StartsAt": "2026-12-10T14:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 0.00,
+      "Status": "Confirmed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 76,
+      "FieldId": 12,
+      "UserId": 96,
+      "StartsAt": "2026-12-10T14:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 0.00,
+      "Status": "Confirmed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 77,
+      "FieldId": 4,
+      "UserId": 97,
+      "StartsAt": "2026-12-11T14:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 0.00,
+      "Status": "Confirmed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 78,
+      "FieldId": 12,
+      "UserId": 98,
+      "StartsAt": "2026-12-11T14:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 0.00,
+      "Status": "Confirmed",
+      "PaymentDeadline": null,
+      "ChallengeId": null
+    },
+    {
+      "Id": 79,
+      "FieldId": 1,
+      "UserId": 155,
+      "StartsAt": "2026-12-13T19:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 18.00,
+      "Status": "Pending",
+      "PaymentDeadline": "2026-12-05T18:13:35+00:00",
+      "ChallengeId": null
+    },
+    {
+      "Id": 80,
+      "FieldId": 2,
+      "UserId": 156,
+      "StartsAt": "2026-12-14T19:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 22.00,
+      "Status": "Pending",
+      "PaymentDeadline": "2026-12-05T18:13:35+00:00",
+      "ChallengeId": null
+    },
+    {
+      "Id": 81,
+      "FieldId": 12,
+      "UserId": 41,
+      "StartsAt": "2026-12-20T16:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 0.00,
+      "Status": "Confirmed",
+      "PaymentDeadline": null,
+      "ChallengeId": 6
+    },
+    {
+      "Id": 82,
+      "FieldId": 12,
+      "UserId": 46,
+      "StartsAt": "2026-11-29T16:00:00+03:00",
+      "DurationMinutes": 60,
+      "Price": 0.00,
+      "Status": "Completed",
+      "PaymentDeadline": null,
+      "ChallengeId": 7
+    }
+  ]
+}

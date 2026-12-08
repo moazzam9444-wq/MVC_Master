@@ -35,6 +35,34 @@
 }
 .kx-dashboard #dashboardView .kicks-table-pagination { display:flex; flex-wrap:wrap; gap:10px; align-items:center; padding:12px 0 0; font:600 14px var(--desk-font); color:var(--desk-muted); }
 .kx-dashboard #dashboardView .kicks-table-pagination button { min-height:38px; padding:6px 12px; border:1px solid var(--desk-rule); background:var(--desk-paper); color:var(--desk-ink); border-radius:7px; }
+/* Direct reservation actions share one size and remain distinct from field links. */
+.kx-dashboard #dashboardView #sqlBookings .booking-time{display:block;margin-block-start:5px;font-weight:650}
+.kx-dashboard #dashboardView #sqlBookings .booking-amount{display:block;font-size:18px;font-weight:750;white-space:nowrap}
+.kx-dashboard #dashboardView #sqlBookings .booking-amount>span{font-size:12px;font-weight:650}
+.kx-dashboard #dashboardView #sqlBookings .booking-reference{margin:0 0 5px;font-size:12px}
+.kx-dashboard #dashboardView #sqlBookings .sql-booking-notice{display:flex;flex-wrap:wrap;gap:8px 16px}
+.kx-dashboard #dashboardView #sqlBookings .kicks-table-pagination button[aria-current="page"]{background:var(--desk-rail);border-color:var(--desk-rail);color:#f5f7fa}
+html[data-theme=dark] .kx-dashboard #dashboardView #sqlBookings .kicks-table-pagination button[aria-current="page"]{background:var(--desk-lime);border-color:var(--desk-lime);color:var(--desk-rail)}
+.kx-dashboard #dashboardView :is(.recent-bookings,#sqlBookings) a.table-primary { text-decoration:none; }
+.kx-dashboard #dashboardView :is(.recent-bookings,#sqlBookings) a.table-primary:hover { color:var(--desk-accent); }
+.kx-dashboard #dashboardView :is(.recent-bookings,#sqlBookings) a.table-primary:focus-visible { outline:2px solid var(--desk-accent); outline-offset:4px; border-radius:3px; }
+.kx-dashboard #dashboardView .recent-bookings .booking-direct-link { min-height:44px; padding:9px 14px; white-space:nowrap; text-decoration:none; }
+.kx-dashboard #dashboardView #sqlBookings:not(.kx-ledger) .row-actions { display:flex; flex-direction:row; flex-wrap:wrap; align-items:center; justify-content:flex-start; gap:8px; }
+.kx-dashboard #dashboardView #sqlBookings:not(.kx-ledger) .row-actions .dash-btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; margin:0; padding:9px 13px; border-radius:7px; font:650 13px/1.4 var(--desk-font); white-space:nowrap; text-decoration:none; }
+.kx-dashboard #dashboardView #sqlBookings:not(.kx-ledger) [data-booking-action="cancel"] { background:var(--desk-paper); border-color:var(--desk-rule); color:var(--desk-ink); }
+.kx-dashboard #dashboardView #serverAccounts .kicks-table-pagination { justify-content:space-between; gap:12px; }
+.kx-dashboard #dashboardView #serverAccounts .table-page-buttons { display:flex; flex-wrap:wrap; gap:6px; }
+.kx-dashboard #dashboardView #serverAccounts .kicks-table-pagination button { min-width:42px; min-height:42px; font-weight:650; }
+.kx-dashboard #dashboardView #serverAccounts .kicks-table-pagination button[aria-current="page"] { background:var(--desk-rail); border-color:var(--desk-rail); color:#f5f7fa; }
+html[data-theme=dark] .kx-dashboard #dashboardView #serverAccounts .kicks-table-pagination button[aria-current="page"] { background:var(--desk-lime); border-color:var(--desk-lime); color:var(--desk-rail); }
+@media(min-width:1200px) {
+    .kx-dashboard #dashboardView #sqlBookings:not(.kx-ledger) :is(th,td):last-child { width:30%; min-width:290px; }
+}
+@media(max-width:560px) {
+    .kx-dashboard #dashboardView #sqlBookings:not(.kx-ledger) .row-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .kx-dashboard #dashboardView #sqlBookings:not(.kx-ledger) .row-actions .dash-btn { width:100%; }
+    .kx-dashboard #dashboardView #sqlBookings:not(.kx-ledger) .row-actions > a { grid-column:1/-1; order:-1; }
+}
 @media(max-width:640px) {
     .kx-dashboard #dashboardView .table-wrap { max-height:none; border:0; border-radius:0; overflow:visible; background:transparent; }
     .kx-dashboard #dashboardView .table-wrap table,.kx-dashboard #dashboardView .table-wrap tbody { display:block; min-width:0; width:100%; }

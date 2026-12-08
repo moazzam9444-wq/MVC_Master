@@ -1,0 +1,9 @@
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@inject KicksMvc.Services.Payments.CliqDemoSettings PaymentDemo
+@if (!Context.Items.ContainsKey("KicksPaymentAssets"))
+{
+    Context.Items["KicksPaymentAssets"] = true;
+    <meta name="kicks-cliq-demo" content="@(PaymentDemo.Enabled ? "true" : "false")">
+    <link rel="stylesheet" href="/css/payment-selection.css" asp-append-version="true">
+    <script src="/js/payment-selection.js" asp-append-version="true" defer></script>
+}

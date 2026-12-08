@@ -1,0 +1,5 @@
+Unmodified official brand assets, used to identify the selected demo provider.
+Stripe wordmark (Blurple): https://stripe.com/newsroom/information
+Kit: https://assets.stripeassets.com/fzn2n1nzq965/7q0dJGs6fRS1LRmMpChoAF/87def4edfbb7fd5aef4ab9baf904b2db/Stripe_logo_kit.zip
+CliQ: https://www.jopacc.com/sites/default/files/2023-09/cliq%201.svg
+Branding does not indicate a live bank integration. CliQ remains local simulation.

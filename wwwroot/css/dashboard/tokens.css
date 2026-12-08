@@ -8,11 +8,15 @@
     --desk-accent: var(--kx-accent);
     --desk-lime: var(--premium-lime);
     --desk-rail: var(--premium-night);
-    --desk-active: #1c3228;
+    --desk-active: #142438;
     --desk-radius: 12px;
     --desk-shadow: 0 2px 8px rgb(7 17 31 / 5%);
     --desk-font: var(--premium-body);
     --desk-display: var(--premium-display);
     --desk-width: 240px;
     --desk-gap: 24px;
+    --desk-ease: cubic-bezier(.22,1,.36,1);
+    --desk-fast: 180ms;
+    --desk-motion: 360ms;
+    --desk-hover-shadow: 0 8px 24px rgb(7 17 31 / 8%);
 }

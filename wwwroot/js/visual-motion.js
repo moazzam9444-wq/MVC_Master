@@ -1,5 +1,6 @@
 /* Presentation enhancements only. Never reads or mutates KicksStore or storage. */
 (() => {
+  if (document.body.hasAttribute('data-dashboard')) return; // Shared workspace owns dashboard motion.
   const root = new URL('../', document.currentScript.src);
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const cards = '.catalog-card,.match-card,.cup-card,.team-card,.challenge-card,.meeting-card,.ed-club,.catalog-intro,.section-heading,.view-heading,.ed-teams-heading';

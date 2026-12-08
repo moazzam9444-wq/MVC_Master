@@ -8,9 +8,13 @@ using Stripe;
 namespace KicksMvc.Controllers;
 
 [ResponseCache(NoStore=true,Location=ResponseCacheLocation.None)]
-public sealed class PaymentsController(StripePaymentService payments,SandboxSettings settings,TimeProvider clock):Controller
+public sealed class PaymentsController(StripePaymentService payments,SandboxSettings settings,TimeProvider clock,CliqDemoSettings demo,CliqDemoPaymentService cliq,PaymentSelectionService selection):Controller
 {
     int Actor=>int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+    [Authorize(Roles="player"),HttpGet("/api/payments/selection")]
+    public Task<IActionResult> Selection([FromQuery]PaymentReference input)=>Run(async()=>!ModelState.IsValid?BadRequest():Json(await selection.Describe(Actor,await selection.Resolve(Actor,input))));
+    [Authorize(Roles="player"),HttpPost("/payments/continue")]
+    public Task<IActionResult> Continue(PaymentReference input)=>Run(async()=>!ModelState.IsValid?BadRequest():Json(new{redirectUrl=await selection.Start(Actor,await selection.Resolve(Actor,input),input.Method)}));
     [Authorize(Roles="admin"),HttpGet("/payments/history")]
     public async Task<IActionResult> History(int page=1,bool review=false)=>page is <1 or >100000?BadRequest():PartialView("_PaymentHistory",await payments.History(page,review));
     [Authorize(Roles="admin"),HttpGet("/api/payments/history")]
@@ -22,8 +26,11 @@ public sealed class PaymentsController(StripePaymentService payments,SandboxSett
     [Authorize(Roles="player"),HttpGet("/payments/{id:guid}")]
     public async Task<IActionResult> Review(Guid id)
     {
+        if(demo.Enabled&&await cliq.Find(Actor,id) is not null)return Redirect("/payments/cliq/"+id);
         var payment=await payments.Find(Actor,id);if(payment is null)return NotFound();
         ViewData["HoldActive"]=payment.Status=="Pending"&&payment.HoldExpiresAt>clock.GetUtcNow();
+        ViewData["CliqDemoAvailable"]=await cliq.CanStart(id);
+        ViewData["PaymentSelection"]=await selection.Describe(Actor,id);
         return View("~/Views/Payments/Review.cshtml",payment);
     }
     [Authorize(Roles="player"),HttpGet("/api/payments/{id:guid}")]

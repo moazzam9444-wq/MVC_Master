@@ -14,7 +14,10 @@ public sealed class AssistantFilters
     public bool MaxPriceExclusive {get;set;}
     [Range(0,999999)] public decimal? MaxPrice {get;set;}
     [AllowedValues(null,"5v5","6v6","7v7")] public string? Format {get;set;}
+    [Range(2,100)] public int? MinPlayers {get;set;}
     [Range(1,100)] public int? Limit {get;set;}
+    [AllowedValues(null,"hour","session","person")] public string? BudgetBasis {get;set;}
+    public bool DurationSpecified {get;set;}
     public bool ExactTime {get;set;}
     public DateOnly? Date {get;set;}
     [RegularExpression(@"^(?:[01]\d|2[0-3]):[0-5]\d$")] public string? After {get;set;}

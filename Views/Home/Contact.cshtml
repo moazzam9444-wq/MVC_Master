@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+@await Html.PartialAsync("_PublicShellAssets")
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Contact KICKS and its founder Mohammad Azzam for football bookings, pitch partnerships and project enquiries.">
 <title>Contact Us | KICKS</title>
@@ -12,18 +13,18 @@
 <link rel="stylesheet" href="../../css/creative.css?v=cleanup-1">
 <link rel="stylesheet" href="../../css/contact.css?v=1">
 
-<script src="../../js/navigation.js?v=community-nav-1" defer></script>
+
 <script src="../../js/dialogs.js?v=1" defer></script>
 
 
-<script src="../../js/data-store.js?v=coordinated-writes-1" defer></script>
-@await Html.PartialAsync("_AuthState")
-<script src="../../js/account.js?identity-1" defer></script>
+
+
+
 
 <link rel="stylesheet" href="../../css/account.css?v=accounts-7">
 
 
-<script src="../../js/theme.js?v=premium-1"></script>
+
 <link rel="stylesheet" href="../../css/footer.css?v=shared-1">
 <script src="../../js/contact.js?v=coordinated-writes-1" defer></script>
 <link rel="stylesheet" href="../../css/dialogs.css?v=1">
@@ -38,39 +39,9 @@
 <link rel="stylesheet" href="../../css/table-pagination.css?v=1"><script src="../../js/table-pagination.js?v=1" defer></script>@await Html.PartialAsync("_Phase8Head")
 @await Html.PartialAsync("_PublicPageIdentity")
 <link rel="stylesheet" href="/css/contact-letter.css?v=linkedin-3"><script src="/js/contact-letter.js?v=kicks-1" defer></script></head>
-<body class="kicks-public-page contact-page kx-page kx-secondary">
+<body class="kicks-shell kicks-public-shell kicks-public-page contact-page kx-page kx-secondary">
 <a class="skip-link" href="#mainContent">Skip to content</a>
-<nav class="navbar navbar-expand-xl" aria-label="Main navigation">
-<div class="container">
-<a
-          class="navbar-brand d-flex align-items-center gap-2"
-          href="../../index.html"
-          >
-<img
-            src="../../assets/logo/kicks-logo.png"
-            alt=""
-            class="navbar-logo"
-          />
-<span class="navbar-brand-text">KICKS</span>
-</a
-        >
-<button
-          class="navbar-toggler"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#mainNavbar"
-          aria-controls="mainNavbar"
-          aria-expanded="false"
-          aria-label="Toggle navigation"
-        >
-<span class="navbar-toggler-icon">
-</span>
-</button>
-<div class="collapse navbar-collapse" id="mainNavbar">
-<ul class="navbar-nav mx-auto gap-xl-1"><li class="nav-item"><a class="nav-link" href="../../index.html">Home</a></li><li class="nav-item"><a class="nav-link" href="../Fields/fields.html">Fields</a></li><li class="nav-item"><a class="nav-link" href="../OpenGames/open-games.html">Open Games</a></li><li class="nav-item"><a class="nav-link" href="../Teams/teams.html">Teams</a></li><li class="nav-item"><a class="nav-link" href="../Challenges/challenges.html">Challenge Me</a></li><li class="nav-item"><a class="nav-link" href="../Tournaments/tournaments.html">Tournaments</a></li><li class="nav-item"><a class="nav-link" href="../About/about.html">About</a></li><li class="nav-item"><a class="nav-link active" aria-current="page" href="contact.html">Contact Us</a></li></ul>
-</div>
-</div>
-</nav>
+@await Html.PartialAsync("_PublicHeader")
 <main id="mainContent" class="kx-contact-letter">
 <div class="letter-shell">
   <header class="letter-intro">

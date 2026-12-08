@@ -1,0 +1,23 @@
+/* One motion owner for the club carousel. No wheel interception, auto-play or scroll pinning. */
+(()=>{'use strict';
+ const section=document.querySelector('#teams .club-showcase'),track=document.getElementById('home-team-showcase');if(!section||!track)return;
+ const reduced=matchMedia('(prefers-reduced-motion:reduce)'),fine=matchMedia('(hover:hover) and (pointer:fine)'),engine=window.gsap;
+ const previous=section.querySelector('[data-team-step="-1"]'),next=section.querySelector('[data-team-step="1"]'),meter=section.querySelector('.club-position-track>span');
+ let frame=0,geometry={max:0,width:0,gap:24,rtl:false},activeCard=null,lightX,lightY,crestY,watermarkX;const reveals=new Map(),seen=new WeakSet();
+ function measure(){const card=track.querySelector('.club-card');geometry={max:Math.max(0,track.scrollWidth-track.clientWidth),width:card?.offsetWidth||track.clientWidth,gap:parseFloat(getComputedStyle(track).columnGap)||24,rtl:getComputedStyle(track).direction==='rtl'};state()}
+ function state(){frame=0;const pos=Math.min(geometry.max,Math.abs(track.scrollLeft));previous.disabled=pos<2;next.disabled=pos>=geometry.max-2;meter.style.transform=`scaleX(${geometry.max?Math.max(.08,Math.min(1,(pos+track.clientWidth)/track.scrollWidth)):1})`}
+ function queue(){if(!frame)frame=requestAnimationFrame(state)}
+ function step(n){track.scrollBy({left:n*(geometry.width+geometry.gap)*(geometry.rtl?-1:1),behavior:reduced.matches?'instant':'smooth'})}
+ previous.addEventListener('click',()=>step(-1));next.addEventListener('click',()=>step(1));track.addEventListener('scroll',queue,{passive:true});
+ track.addEventListener('keydown',e=>{if(e.target!==track)return;const direction=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(direction){e.preventDefault();step(direction*(geometry.rtl?-1:1))}else if(e.key==='Home'||e.key==='End'){e.preventDefault();track.scrollTo({left:e.key==='Home'?0:geometry.max*(geometry.rtl?-1:1),behavior:reduced.matches?'instant':'smooth'})}});
+ const resize=new ResizeObserver(measure);resize.observe(track);
+ function finish(card){reveals.get(card)?.progress(1)}
+ track.addEventListener('focusin',e=>{const card=e.target.closest('.club-card');if(card)finish(card)});
+ const observer=new IntersectionObserver(entries=>{for(const {target,isIntersecting} of entries){if(!isIntersecting||!target.isConnected)continue;observer.unobserve(target);target.dataset.clubReady='true';if(!engine||reduced.matches||target.contains(document.activeElement))continue;const index=[...track.children].indexOf(target)%3;const tl=engine.timeline({defaults:{ease:'power3.out'},onComplete:()=>reveals.delete(target)});tl.from(target,{y:34,opacity:.25,duration:.78,delay:index*.1,clearProps:'transform,opacity'},0).from(target.querySelector('.ed-club-shield'),{y:15,scale:.9,duration:.95,clearProps:'transform'},index*.1+.08);reveals.set(target,tl)}},{threshold:.12});
+ function scan(){measure();track.querySelectorAll('.club-card').forEach(card=>{if(!seen.has(card)){seen.add(card);observer.observe(card)}})}
+ const changes=new MutationObserver(scan);changes.observe(track,{childList:true});scan();document.addEventListener('kicks:home-teams',scan);
+ function release(){if(!activeCard)return;if(reduced.matches)engine?.set(activeCard.querySelectorAll('.ed-club-shield,.club-monogram'),{clearProps:'transform'});else if(!reveals.has(activeCard)){engine?.to(activeCard.querySelector('.ed-club-shield'),{y:0,duration:.45,overwrite:true,ease:'power3.out'});engine?.to(activeCard.querySelector('.club-monogram'),{x:0,duration:.45,overwrite:true})}activeCard=null}
+ track.addEventListener('pointermove',event=>{if(!engine||reduced.matches||!fine.matches)return;const card=event.target.closest('.club-card');if(!card)return;if(card!==activeCard){release();activeCard=card;const light=card.querySelector('.club-spotlight');lightX=engine.quickTo(light,'x',{duration:.38,ease:'power3.out'});lightY=engine.quickTo(light,'y',{duration:.38,ease:'power3.out'});crestY=engine.quickTo(card.querySelector('.ed-club-shield'),'y',{duration:.45,ease:'power3.out'});watermarkX=engine.quickTo(card.querySelector('.club-monogram'),'x',{duration:.6,ease:'power3.out'})}const box=card.getBoundingClientRect();lightX(event.clientX-box.left);lightY(event.clientY-box.top);if(card.dataset.clubReady==='true'&&!reveals.has(card)){crestY(-5);watermarkX((event.clientX-box.left-box.width/2)*.025)}},{passive:true});
+ track.addEventListener('pointerleave',release);track.addEventListener('scroll',release,{passive:true});
+ reduced.addEventListener('change',()=>{if(reduced.matches){for(const tl of reveals.values())tl.progress(1);release();engine?.set(track.querySelectorAll('.ed-club-shield,.club-monogram'),{clearProps:'transform'})}});
+})();
