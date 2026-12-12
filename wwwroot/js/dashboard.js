@@ -259,7 +259,7 @@
         roster.setAttribute("aria-label","Joined players");roster.className="competition-roster";
         for (const player of item.participants) {
           const entry = document.createElement("li");
-          const mark=document.createElement("span"),body=document.createElement("div"),name=document.createElement("strong"),position=document.createElement("span");mark.className="competition-player-mark";mark.setAttribute("aria-hidden","true");mark.textContent=String(player.name||"").trim().split(/\s+/).slice(0,2).map(part=>Array.from(part)[0]).join("");name.textContent=player.name;name.dir="auto";position.textContent=player.position;body.append(name,position);entry.append(mark,body);
+          const mark=document.createElement("span"),body=document.createElement("div"),name=document.createElement("strong"),position=document.createElement("span");mark.className="competition-player-mark";mark.setAttribute("aria-hidden","true");mark.textContent=String(player.name||"").trim().split(/\s+/).slice(0,2).map(part=>Array.from(part.replace(/^ال(?=\S{2,})/,""))[0]).join("");name.textContent=player.name;name.dir="auto";position.textContent=player.position;body.append(name,position);entry.append(mark,body);
           roster.append(entry);
         }
         detail.append(roster);
@@ -348,7 +348,7 @@
       const squad = el("section", "kx-team-squad"); squad.append(both("h4", null, "Squad", "التشكيلة"));
       const list = el("ul");
       for (const m of members) {
-        const li = el("li"), mark = el("span", "kx-team-avatar", String(m.name || "").trim().split(/\s+/).slice(0, 2).map(w => Array.from(w)[0]).join(""));
+        const li = el("li"), mark = el("span", "kx-team-avatar", String(m.name || "").trim().split(/\s+/).slice(0, 2).map(w => Array.from(w.replace(/^ال(?=\S{2,})/, ""))[0]).join(""));
         mark.setAttribute("aria-hidden", "true");
         const body = el("div"), who = el("strong", null, m.name); who.dir = "auto";
         const pos = m.position ? both("small", null, m.position, POS[m.position] || m.position) : el("small");

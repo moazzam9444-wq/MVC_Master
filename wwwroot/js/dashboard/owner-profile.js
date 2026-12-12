@@ -53,7 +53,7 @@
       const AR_CITY = {Amman:'عمّان',Irbid:'إربد',Zarqa:'الزرقاء',Ajloun:'عجلون',Jerash:'جرش',Salt:'السلط',Madaba:'مادبا',Aqaba:'العقبة',Mafraq:'المفرق',Karak:'الكرك',Tafilah:'الطفيلة',"Ma'an":'معان',Jordan:'الأردن'};
       const city = value => value && AR_CITY[value.trim()] ? t(value.trim(), AR_CITY[value.trim()]) : esc(value);
       const plus = svg('<path d="M12 5v14M5 12h14"/>', 15);
-      const entry = (key, en, ar, value, dir = 'auto') => `<div class="kp-entry${value ? '' : ' is-missing'}" data-profile-key="${key}"><dt><span class="kp-entry-icon">${svg(icons[key])}</span>${t(en, ar)}</dt><dd dir="${dir}">${value ? (key === 'city' ? city(value) : esc(value)) : `<button type="button" class="kp-add" data-profile-add="${fieldFor(key)}">${plus}${t('Add', 'أضف')}</button>`}</dd></div>`;
+      const entry = (key, en, ar, value, dir = 'auto') => `<div class="kp-entry${value ? '' : ' is-missing'}" data-profile-key="${key}"><dt><span class="kp-entry-icon">${svg(icons[key])}</span>${t(en, ar)}</dt><dd dir="${dir}">${value ? (key === 'city' ? city(value) : esc(value)) : `<button type="button" class="kp-add" data-profile-add="${fieldFor(key)}" aria-label="${esc(document.documentElement.lang.startsWith('ar') ? 'أضف ' + ar : 'Add ' + en.toLowerCase())}">${plus}${t('Add', 'أضف')}</button>`}</dd></div>`;
       const missing = checks.filter(c => !c[3]);
       return `
         <section id="ownerAccountProfile" class="kx-owner-profile kp" data-role="${esc(role)}" aria-label="Your profile">
