@@ -5,11 +5,30 @@
     var statusLabel = Model.Kind == "feedback" ? "Rating" : "Status";
     var dateLabel = Model.Kind == "feedback" ? "Received" : Model.Kind == "fields" ? "Listed" : "Session";
     var fields = Model.Kind == "fields";
+    var feedback = Model.Kind == "feedback";
+    var inv = System.Globalization.CultureInfo.InvariantCulture;
+    string[] arMonths = { "يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر" };
 }
 <section class="dash-panel" id="sqlWorkspaceRecords" data-kind="@Model.Kind">
  <div class="panel-heading"><div><h2>@(Model.Kind=="feedback"?"Community feedback":Model.Kind=="fields"?"Field review":"Reservation history")</h2><p>@Model.Total.ToString("N0") @(Model.Total==1?"record":"records") · @(Model.Kind=="feedback"?"Submitted feedback is visible only to administrators.":Model.Kind=="fields"?"Read-only review of published, archived and unavailable fields. Owners manage their venues.":"Read-only platform review. Players and owners manage their own reservations.") Times in Amman (UTC+3).</p></div></div>
  <form class="phase8-filter" data-workspace-filter><label>Search<input type="search" name="Search" maxlength="120" value="@ViewData["Search"]" placeholder="@(Model.Kind=="feedback"?"Name or message":Model.Kind=="fields"?"Field, city or owner":"Field, player or status")"></label><button class="dash-btn secondary">Search</button></form>
  @* Fields read as columns (city, format, hourly price) rather than one "Madaba · 6v6 · 29.00 JOD / hour" string. *@
+ @if(feedback){
+ @* Feedback: the rating comes right after the person, then the message; the date is a quiet line, not a match-day tile.
+    The email stays on one line and trims with an ellipsis (its full value is in the title and the details sheet). *@
+ <div class="table-wrap"><table class="dashboard-table phase8-table kx-feedback-table" data-no-pagination><thead><tr><th scope="col">Name</th><th scope="col">Rating</th><th scope="col">Details</th><th scope="col">Received</th></tr></thead><tbody>
+ @foreach(var r in Model.Items){
+  var stars = int.TryParse(r.Status.Split(' ')[0], out var n) ? Math.Clamp(n, 0, 5) : 0;
+  var at = r.Date.ToOffset(TimeSpan.FromHours(3));
+  <tr data-kx-sheet="ready" class="kx-row-link">
+   <td data-label="Name"><button type="button" class="kx-cell-button" title="@r.Title">@r.Title</button>@if(r.Context is not null){<small class="kx-mail" dir="ltr" title="@r.Context">@r.Context</small>}</td>
+   <td data-label="Rating" class="kx-col-rating"><span class="kx-stars" data-rating="@stars"><b class="kx-stars-num" aria-hidden="true">@stars</b><span class="kx-stars-row" aria-hidden="true">@for(var i=1;i<=5;i++){<i class="@(i<=stars?"on":null)">★</i>}</span><span class="kx-stars-sr" data-ui-en="@stars out of 5" data-ui-ar="@stars من 5">@stars out of 5</span></span></td>
+   <td data-label="Details" class="phase8-long-text">@r.Detail</td>
+   <td data-label="Received" class="kx-col-received"><span class="kx-when-quiet" data-when="@at.ToString("dd MMM yyyy · HH:mm", inv)" data-when-iso="@at.ToString("yyyy-MM-ddTHH:mm", inv)"><span>@at.ToString("dd", inv) <span data-ui-en="@at.ToString("MMM", inv)" data-ui-ar="@arMonths[at.Month - 1]">@at.ToString("MMM", inv)</span></span> <span dir="ltr">@at.ToString("HH:mm", inv)</span></span></td>
+  </tr>}
+ @if(Model.Total==0){<tr><td colspan="4"><div class="phase8-empty"><h3>No matching records</h3><p>Try another search or return when new activity is available.</p></div></td></tr>}
+ </tbody></table></div>@await Html.PartialAsync("_DataPager", Tuple.Create(Model.Page,20,Model.Total,"data-workspace-page","records",""))
+ }else{
  <div class="table-wrap"><table class="dashboard-table phase8-table" data-no-pagination><thead><tr><th scope="col">@nameLabel</th>@if(fields){<th scope="col">City</th><th scope="col">Format</th><th scope="col" class="kx-col-num">Price / hour</th>}else{<th scope="col">@(Model.Kind=="bookings"?"Player":"Details")</th>}<th scope="col">@dateLabel</th><th scope="col">@statusLabel</th></tr></thead><tbody>
  @foreach(var r in Model.Items){
   var name = DisplayName.Split(r.Title);
@@ -23,12 +42,9 @@
    else if(fields){<td data-label="City"><bdi>@r.Detail</bdi></td><td data-label="Format"><span class="kx-format">@r.Reference</span></td><td data-label="Price" class="kx-col-num"><strong class="kx-amount">@r.Amount?.ToString("0.00")<span> JOD</span></strong></td>}
    else{<td data-label="Details" class="phase8-long-text">@r.Detail</td>}
    <td data-label="@dateLabel" class="kx-col-when">@await Html.PartialAsync("_TableWhen", Tuple.Create(r.Date, (DateTimeOffset?)null))</td>
-   @* Feedback ratings read as five stars; the number stays for screen readers and for the details sheet (data-rating). *@
-   <td data-label="@statusLabel" class="kx-col-status">@if(Model.Kind=="feedback"){
-    var stars = int.TryParse(r.Status.Split(' ')[0], out var n) ? Math.Clamp(n, 0, 5) : 0;
-    <span class="kx-stars" data-rating="@stars"><span class="kx-stars-row" aria-hidden="true">@for(var i=1;i<=5;i++){<i class="@(i<=stars?"on":null)">★</i>}</span><b class="kx-stars-num" aria-hidden="true">@stars</b><span class="kx-stars-sr" data-ui-en="@stars out of 5" data-ui-ar="@stars من 5">@stars out of 5</span></span>
-   }else if(Model.Kind=="bookings"){@await Html.PartialAsync("_BookingStatus", Tuple.Create(r.Status, r.Minutes is int length ? r.Date.AddMinutes(length) : (DateTimeOffset?)null))}else{@await Html.PartialAsync("_DashboardStatus", r.Status)}</td>
+   <td data-label="@statusLabel" class="kx-col-status">@if(Model.Kind=="bookings"){@await Html.PartialAsync("_BookingStatus", Tuple.Create(r.Status, r.Minutes is int length ? r.Date.AddMinutes(length) : (DateTimeOffset?)null))}else{@await Html.PartialAsync("_DashboardStatus", r.Status)}</td>
   </tr>}
  @if(Model.Total==0){<tr><td colspan="@(fields?6:4)"><div class="phase8-empty"><h3>No matching records</h3><p>Try another search or return when new activity is available.</p></div></td></tr>}
  </tbody></table></div>@await Html.PartialAsync("_DataPager", Tuple.Create(Model.Page,20,Model.Total,"data-workspace-page","records",""))
+ }
 </section>

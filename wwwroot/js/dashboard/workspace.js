@@ -682,9 +682,11 @@
             (window.KicksDialogs?.open || (d => d.showModal()))(sheet); done(sheet); return;
         }
         if (kindKey === 'feedback') {
-            // Stars from the row's data-rating (older markup had the "4 / 5" text in the cell).
-            const rated = status.querySelector('[data-rating]')?.dataset.rating, score = rated ?? String(statusText).match(/\d/)?.[0];
-            const ratingHtml = score != null ? `<span class="kx-stars"><span class="kx-stars-row" aria-hidden="true">${[1, 2, 3, 4, 5].map(i => `<i${i <= +score ? ' class="on"' : ''}>★</i>`).join('')}</span> <span>${esc(score)} / 5</span></span>` : esc(statusText);
+            // Feedback columns: Name, Rating, Details, Received; read by label so the column order does not matter.
+            const by = l => row.querySelector(`td[data-label="${l}"]`);
+            const details = by('Details') || all[1], date = by('Received') || all.at(-2), status = by('Rating') || all.at(-1);
+            const rated = status.querySelector('[data-rating]')?.dataset.rating, score = rated ?? String(statusOf(status)).match(/\d/)?.[0];
+            const ratingHtml = score != null ? `<span class="kx-stars"><b class="kx-stars-num">${esc(score)}</b><span class="kx-stars-row" aria-hidden="true">${[1, 2, 3, 4, 5].map(i => `<i${i <= +score ? ' class="on"' : ''}>★</i>`).join('')}</span></span>` : esc(statusOf(status));
             frame({kind: L('Feedback', 'رأي'), title, status: null, subtitle: context ? `<a class="kx-sheet-mail" href="mailto:${esc(context)}">${I.mail}<span dir="ltr">${esc(context)}</span></a>` : '',
                 facts: fact(I.star, L('Rating', 'التقييم'), ratingHtml) + fact(I.date, L('Sent', 'أُرسل'), esc(whenText(date))),
                 extra: `<section class="kx-sheet-section"><h3>${L('Message', 'الرسالة')}</h3><blockquote dir="auto">${esc(details.textContent.trim())}</blockquote></section>`});
