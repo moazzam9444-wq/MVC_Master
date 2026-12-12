@@ -612,7 +612,7 @@
   }
   async function renderRevenue(page=1,review=false) {
     if(role!=="admin")return;
-    const target=getElement('dashboardView'),restore=window.KicksPanelFocus?.capture(target);target.innerHTML='<section class="dash-panel"><p>Loading sandbox payments…</p></section>';
+    const target=getElement('dashboardView'),restore=window.KicksPanelFocus?.capture(target);target.innerHTML='<section class="dash-panel"><p>Loading payments…</p></section>';
     try{const r=await fetch('/payments/history?'+new URLSearchParams({page,review}),{credentials:'same-origin',cache:'no-store'});if(!r.ok||r.redirected)throw Error('Administrator access is required.');const html=await r.text();if(view==='revenue'){target.innerHTML=html;window.KicksPanelFocus?.complete(restore);}}catch(e){if(view==='revenue'){target.textContent=e.message;window.KicksPanelFocus?.complete(restore);}}
   }
   document.addEventListener('click',e=>{const b=e.target.closest('[data-payment-page]');if(b&&view==='revenue')renderRevenue(Number(b.dataset.paymentPage),b.dataset.review.toLowerCase()==='true');});

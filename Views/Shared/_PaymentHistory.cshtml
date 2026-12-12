@@ -1,16 +1,48 @@
 @model KicksMvc.ViewModels.PaymentHistoryPage
 @inject KicksMvc.Services.Payments.CliqDemoSettings CliqSettings
 @{
+    // Admin payments: what was paid, by whom, how it splits, and what needs a look. Technical details (exchange rates,
+    // gateway wording, allocation rules) stay out of the page; the details sheet shows the split in plain words.
     var inv = System.Globalization.CultureInfo.InvariantCulture;
     string[] arMonths = { "يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر" };
+    var eye = "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>";
 }
-<section class="dash-panel" id="sqlPaymentHistory">
-<div class="panel-heading"><h2>Stripe sandbox payments</h2><div class="workspace-actions"><button class="dash-btn secondary" data-payment-page="1" data-review="@(!Model.ReviewOnly)">@(Model.ReviewOnly?"All payments":"Needs financial review")</button>@if(CliqSettings.Enabled){<a class="dash-btn secondary" href="/payments/cliq/history">CliQ local simulation history · separate from Stripe</a>}</div></div>
-<p>Verified test captures: @((Model.PaidUsdCents/100m).ToString("0.00")) USD · @Model.ReviewCount payment(s) need manual financial review.</p>
-<dl class="commission-summary"><div><dt data-ui-en="Platform share" data-ui-ar="حصة الموقع">Platform share</dt><dd>@Model.PlatformCommissionJod.ToString("0.00") <small>JOD</small></dd></div><div><dt data-ui-en="Field owners' share" data-ui-ar="حصة أصحاب الملاعب">Field owners' share</dt><dd>@Model.VenueNetJod.ToString("0.00") <small>JOD</small></dd></div></dl>
-<p>Booking allocation from verified successful Stripe TEST payments only. Pending payments, cancellations, financial reviews and CliQ simulations are excluded. No cash payout or separate transfer; gateway fees are not calculated here.</p>
-<div class="table-wrap"><table class="records-table dashboard-table" data-no-pagination>@* The row keeps operation, payer, amount and status; allocation and review details stay in the cells the sheet reads, hidden from the table (kx-sheet-col). *@
-<thead><tr><th>Operation</th><th>Paid by</th><th class="kx-col-num">Amount</th><th>Status</th><th class="kx-sheet-col">Booking allocation</th><th class="kx-sheet-col">Review</th></tr></thead><tbody>
-@foreach(var p in Model.Items){var venue=DisplayName.Split(p.Description);<tr data-payment-history-id="@p.Id" data-kx-sheet="payment" class="kx-row-link"><td data-label="Operation"><button type="button" class="kx-cell-button">@(p.BookingId is int bid?"Booking #"+bid:p.RegistrationId is int rid?"Team entry #"+rid:"Open Game place")</button><small data-kx-full="@p.Description">@if(venue.Bilingual){<span data-ui-en="@venue.En" data-ui-ar="@venue.Ar">@venue.En</span>}else{@p.Description}</small><small data-kx-full="@p.CreatedAt.ToOffset(TimeSpan.FromHours(3)).ToString("dd MMM yyyy HH:mm") · Amman">@{var made=p.CreatedAt.ToOffset(TimeSpan.FromHours(3));}@made.ToString("dd", inv) <span data-ui-en="@made.ToString("MMM", inv)" data-ui-ar="@arMonths[made.Month-1]">@made.ToString("MMM", inv)</span> · <bdi dir="ltr">@made.ToString("HH:mm", inv)</bdi></small></td><td data-label="Paid by"><bdi>@p.Payer</bdi></td><td data-label="Amount" class="kx-col-num"><strong class="kx-amount">@p.AmountJod.ToString("0.00")<span> JOD</span></strong><small class="kx-usd">@((p.AmountUsdCents/100m).ToString("0.00")) USD test</small><small class="kx-sheet-only kx-rate">1 JOD = @p.UsdPerJod.ToString("0.00####") USD</small></td><td data-label="Status" class="kx-col-status">@await Html.PartialAsync("_DashboardStatus", p.Status)@if(p.FinancialReview){<small class="kx-flag" data-ui-en="Needs review" data-ui-ar="تحتاج مراجعة">Needs review</small>}</td><td data-label="Booking allocation" class="kx-sheet-col">@if(p.CommissionRate is decimal rate){<strong>@p.Commission?.ToString("0.00") JOD · site</strong><small>@rate.ToString("0.##")% snapshot · @p.OwnerNet?.ToString("0.00") JOD venue</small><small class="kx-sheet-only">@(p.CommissionCredited?"Confirmed TEST allocation":"Not included in confirmed allocation")</small>}else{<small>Not a field booking</small>}</td><td data-label="Review" class="kx-sheet-col">@(p.FinancialReview?"Manual financial review required":"—")</td></tr>}
-@if(Model.Total==0){<tr><td colspan="4">No matching sandbox payments.</td></tr>}
+<section class="dash-panel kx-payments" id="sqlPaymentHistory">
+<div class="panel-heading kx-payments-head">
+ <div><h2><span data-ui-en="Payments" data-ui-ar="المدفوعات">Payments</span> <span class="kx-test-badge" data-ui-en="Test mode" data-ui-ar="وضع تجريبي">Test mode</span></h2>
+  <p class="kx-payments-lead" data-ui-en="Online payments for bookings, team entries and open games. No real money is collected." data-ui-ar="المدفوعات الإلكترونية للحجوزات ومشاركات الفرق والمباريات المفتوحة. لا تُحصَّل أموال حقيقية.">Online payments for bookings, team entries and open games. No real money is collected.</p></div>
+ <div class="workspace-actions">
+  @if(CliqSettings.Enabled){<a class="kx-link-quiet" href="/payments/cliq/history" data-ui-en="CliQ test log" data-ui-ar="سجل CliQ التجريبي">CliQ test log</a>}
+ </div>
+</div>
+
+<dl class="kx-pay-kpis">
+ <div><dt data-ui-en="Collected" data-ui-ar="المبالغ المحصّلة">Collected</dt><dd><b>@((Model.PaidUsdCents/100m).ToString("0.00", inv))</b> <small>USD</small></dd></div>
+ <div><dt data-ui-en="Platform share" data-ui-ar="حصة الموقع">Platform share</dt><dd><b>@Model.PlatformCommissionJod.ToString("0.00", inv)</b> <small>JOD</small></dd></div>
+ <div><dt data-ui-en="Field owners' share" data-ui-ar="حصة أصحاب الملاعب">Field owners' share</dt><dd><b>@Model.VenueNetJod.ToString("0.00", inv)</b> <small>JOD</small></dd></div>
+ <div class="@(Model.ReviewCount > 0 ? "is-alert" : "")"><dt data-ui-en="Needs review" data-ui-ar="تحتاج مراجعة">Needs review</dt><dd><b>@Model.ReviewCount</b> <small data-ui-en="payments" data-ui-ar="دفعات">payments</small></dd></div>
+</dl>
+<details class="kx-howto"><summary data-ui-en="How are these totals counted?" data-ui-ar="كيف تُحسب هذه المبالغ؟">How are these totals counted?</summary>
+ <p data-ui-en="Only completed payments count. Pending, cancelled and under-review payments, and CliQ tests, are left out. Payment-provider fees are not deducted here." data-ui-ar="تُحتسب المدفوعات المكتملة فقط. لا تدخل المدفوعات المعلّقة أو الملغاة أو التي تحت المراجعة، ولا تجارب CliQ. لا تُخصم رسوم مزوّد الدفع هنا.">Only completed payments count. Pending, cancelled and under-review payments, and CliQ tests, are left out. Payment-provider fees are not deducted here.</p></details>
+
+<div class="kx-pay-tabs" role="group" aria-label="Filter">
+ @if(Model.ReviewOnly){<button type="button" class="kx-pay-tab" data-payment-page="1" data-review="False" data-ui-en="All payments" data-ui-ar="كل المدفوعات">All payments</button><span class="kx-pay-tab is-on" aria-current="true"><span data-ui-en="Needs review" data-ui-ar="تحتاج مراجعة">Needs review</span> <b>@Model.ReviewCount</b></span>}
+ else{<span class="kx-pay-tab is-on" aria-current="true" data-ui-en="All payments" data-ui-ar="كل المدفوعات">All payments</span><button type="button" class="kx-pay-tab" data-payment-page="1" data-review="True"><span data-ui-en="Needs review" data-ui-ar="تحتاج مراجعة">Needs review</span> <b>@Model.ReviewCount</b></button>}
+</div>
+
+<div class="table-wrap"><table class="records-table dashboard-table" data-no-pagination>@* Split and review stay in cells the details sheet reads, hidden from the table (kx-sheet-col). *@
+<thead><tr><th>Operation</th><th>Paid by</th><th class="kx-col-num">Amount</th><th>Status</th><th class="kx-sheet-col">Booking allocation</th><th class="kx-sheet-col">Review</th><th class="kx-col-actions"><span class="kx-sr-only">Actions</span></th></tr></thead><tbody>
+@foreach(var p in Model.Items){var venue=DisplayName.Split(p.Description);var made=p.CreatedAt.ToOffset(TimeSpan.FromHours(3));
+ <tr data-payment-history-id="@p.Id" data-kx-sheet="payment" class="kx-row-link">
+  <td data-label="Operation"><button type="button" class="kx-cell-button">@if(p.BookingId is int bid){<span data-ui-en="Booking" data-ui-ar="حجز">Booking</span> <bdi dir="ltr">#@bid</bdi>}else if(p.RegistrationId is int rid){<span data-ui-en="Team entry" data-ui-ar="مشاركة فريق">Team entry</span> <bdi dir="ltr">#@rid</bdi>}else{<span data-ui-en="Open game place" data-ui-ar="مكان في مباراة مفتوحة">Open game place</span>}</button>
+   <small data-kx-full="@p.Description">@if(venue.Bilingual){<span data-ui-en="@venue.En" data-ui-ar="@venue.Ar">@venue.En</span>}else{@p.Description}</small>
+   <small data-kx-full="@made.ToString("dd MMM yyyy HH:mm", inv) · Amman">@made.ToString("dd", inv) <span data-ui-en="@made.ToString("MMM", inv)" data-ui-ar="@arMonths[made.Month-1]">@made.ToString("MMM", inv)</span> · <bdi dir="ltr">@made.ToString("HH:mm", inv)</bdi></small></td>
+  <td data-label="Paid by"><bdi>@p.Payer</bdi></td>
+  <td data-label="Amount" class="kx-col-num"><strong class="kx-amount">@p.AmountJod.ToString("0.00", inv)<span> JOD</span></strong><small class="kx-usd" dir="ltr">≈ @((p.AmountUsdCents/100m).ToString("0.00", inv)) USD</small></td>
+  <td data-label="Status" class="kx-col-status">@await Html.PartialAsync("_DashboardStatus", p.Status)@if(p.FinancialReview){<small class="kx-flag" data-ui-en="Needs review" data-ui-ar="تحتاج مراجعة">Needs review</small>}</td>
+  <td data-label="Booking allocation" class="kx-sheet-col" data-booking="@(p.CommissionRate is null ? "no" : "yes")" data-rate="@p.CommissionRate?.ToString("0.##", inv)" data-site="@p.Commission?.ToString("0.00", inv)" data-venue="@p.OwnerNet?.ToString("0.00", inv)" data-counted="@(p.CommissionCredited ? "yes" : "no")">@if(p.CommissionRate is decimal rate){@p.Commission?.ToString("0.00", inv)<text> JOD · </text>@p.OwnerNet?.ToString("0.00", inv)<text> JOD</text>}else{<text>—</text>}</td>
+  <td data-label="Review" class="kx-sheet-col">@(p.FinancialReview?"Manual financial review required":"—")</td>
+  <td data-label="Actions" class="kx-col-actions"><button type="button" class="kx-eye-btn kx-cell-button">@Html.Raw(eye)<span data-ui-en="View" data-ui-ar="عرض">View</span></button></td>
+ </tr>}
+@if(Model.Total==0){<tr><td colspan="5"><div class="phase8-empty"><h3 data-ui-en="No payments here" data-ui-ar="لا توجد مدفوعات هنا">No payments here</h3><p data-ui-en="Payments appear here once players pay online." data-ui-ar="تظهر المدفوعات هنا عندما يدفع اللاعبون إلكترونياً.">Payments appear here once players pay online.</p></div></td></tr>}
 </tbody></table></div>@await Html.PartialAsync("_DataPager", Tuple.Create(Model.Page,Model.PageSize,Model.Total,"data-payment-page","payments",Model.ReviewOnly.ToString()))</section>

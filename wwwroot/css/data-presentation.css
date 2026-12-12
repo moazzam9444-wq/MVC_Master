@@ -907,6 +907,40 @@ html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView
   & .kx-fill small{color:var(--ki-tick);font-size:12.5px}
 }
 
+/* Admin payments: a title with a quiet "Test mode" badge, four figures, a folded "how it's counted" note, an
+   All / Needs review switch, then the table. */
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface #sqlPaymentHistory{
+  & .kx-payments-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+  & .kx-payments-head h2{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0}
+  & .kx-test-badge{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font:650 12px/1.2 var(--data-font,inherit);
+    color:var(--ki-pending,#C4901F);background:color-mix(in srgb,var(--ki-pending,#C4901F) 14%,transparent)}
+  & .kx-payments-lead{margin:8px 0 0;max-inline-size:62ch;color:var(--ki-tick);font-size:14px;line-height:1.55}
+  & .kx-pay-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 12px}
+  & .kx-pay-kpis>div{padding:18px 20px;border:1px solid var(--kt-line,rgba(127,127,127,.22));border-radius:16px;background:var(--data-soft,transparent)}
+  & .kx-pay-kpis dt{color:var(--ki-tick);font-size:13px;font-weight:600}
+  & .kx-pay-kpis dd{margin:10px 0 0;display:flex;align-items:baseline;gap:6px}
+  & .kx-pay-kpis dd b{font:800 clamp(24px,2.4vw,30px)/1 var(--font-heading,var(--data-font,inherit));color:var(--data-ink,inherit);font-variant-numeric:tabular-nums}
+  & .kx-pay-kpis dd small{color:var(--ki-tick);font-size:12.5px;font-weight:600}
+  & .kx-pay-kpis>div.is-alert{border-color:color-mix(in srgb,var(--ki-pending,#C4901F) 55%,transparent);background:color-mix(in srgb,var(--ki-pending,#C4901F) 10%,transparent)}
+  & .kx-pay-kpis>div.is-alert dd b{color:var(--ki-pending,#C4901F)}
+  & .kx-howto{margin:0 0 22px;color:var(--ki-tick);font-size:13.5px}
+  & .kx-howto summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:600;color:var(--data-ink,inherit);list-style:none}
+  & .kx-howto summary::-webkit-details-marker{display:none}
+  & .kx-howto summary::before{content:"?";display:inline-grid;place-items:center;inline-size:18px;block-size:18px;border-radius:50%;font-size:11px;font-weight:800;border:1.5px solid currentColor;opacity:.7}
+  & .kx-howto p{margin:8px 0 0;max-inline-size:70ch;line-height:1.6}
+  & .kx-pay-tabs{display:inline-flex;gap:4px;padding:4px;margin:0 0 14px;border-radius:999px;background:var(--data-soft,rgba(127,127,127,.12))}
+  & .kx-pay-tab{display:inline-flex;align-items:center;gap:8px;min-block-size:36px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--ki-tick);font:650 13.5px/1 var(--data-font,inherit);cursor:pointer}
+  & button.kx-pay-tab:hover{color:var(--data-ink,inherit)}
+  & .kx-pay-tab.is-on{background:var(--color-surface,#fff);color:var(--data-ink,inherit);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+  & .kx-pay-tab b{display:inline-grid;place-items:center;min-inline-size:20px;block-size:20px;padding:0 6px;border-radius:999px;font-size:11.5px;background:color-mix(in srgb,var(--ki-pending,#C4901F) 18%,transparent);color:var(--ki-pending,#C4901F)}
+  & .kx-usd{color:var(--ki-tick)}
+  & .data-table-shell:not(.data-table-stacked) :is(th,td):not(:first-child){white-space:nowrap}
+  & .data-table-shell:not(.data-table-stacked) :is(th,td):is(:nth-child(2),:nth-child(3),:nth-child(4)){inline-size:1%;padding-inline:clamp(14px,1.6vw,28px)}
+}
+html[data-theme=light] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface #sqlPaymentHistory :is(.kx-test-badge,.kx-pay-tab b,.kx-pay-kpis>div.is-alert dd b){color:#7A4E00}
+html[data-theme=dark] body.kx-dashboard #sqlPaymentHistory .kx-pay-tab.is-on{background:color-mix(in srgb,#fff 10%,transparent)}
+@media (max-width:900px){html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface #sqlPaymentHistory .kx-pay-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 /* Small touches (item 8). */
 /* Feedback ratings as five stars; the number is read by screen readers. */
 html[data-theme] body.kx-dashboard .kx-stars{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}

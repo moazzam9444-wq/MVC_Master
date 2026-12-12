@@ -736,8 +736,11 @@
         const amount = cell('Amount') || cell('JOD price'), alloc = cell('Booking allocation');
         const jod = amount?.querySelector('.kx-amount')?.textContent.trim() || amount?.childNodes[0]?.textContent.trim() || '';
         const usd = cell('USD test amount'), usdText = amount?.querySelector('.kx-usd')?.textContent.replace(/\s*(test|تجريبي)$/, '').trim() || usd?.childNodes[0]?.textContent.trim() || '';
-        const rate = (amount || usd)?.querySelector('.kx-rate, small.kx-sheet-only')?.textContent.trim();
-        const lines = alloc ? [alloc.querySelector('strong')?.textContent.trim(), ...[...alloc.querySelectorAll('small')].map(s => s.textContent.trim())].filter(Boolean) : [];
+        // The split in plain words, from the allocation cell's data (no rate tables or accounting jargon).
+        const split = alloc?.dataset.booking === 'yes' ? `<section class="kx-sheet-section"><h3>${L('How it splits', 'توزيع المبلغ')}</h3><ul class="kx-sheet-lines">`
+            + `<li>${L('Platform', 'الموقع')} (${esc(alloc.dataset.rate || '0')}%): <b>${esc(alloc.dataset.site || '0.00')} JOD</b></li>`
+            + `<li>${L('Field owner', 'صاحب الملعب')}: <b>${esc(alloc.dataset.venue || '0.00')} JOD</b></li></ul>`
+            + (alloc.dataset.counted === 'yes' ? '' : `<p class="kx-sheet-note">${L('Not counted in the totals yet: this payment did not complete.', 'لا يدخل في المجاميع بعد لأن الدفع لم يكتمل.')}</p>`) + '</section>' : '';
         const actions = [];
         cell('Review')?.querySelectorAll('button, a[href]').forEach(control => {
             const label = control.textContent.trim(); if (!label) return;
@@ -746,9 +749,9 @@
         frame({kind: L('Payment', 'دفعة'), title, status: statusOf(cell('Status')), subtitle: esc(half(smalls[0] || '')),
             facts: fact(I.user, L('Paid by', 'دفع بواسطة'), esc(cell('Paid by')?.textContent.trim())) + fact(I.date, L('Created · Amman', 'التاريخ · عمّان'), esc((smalls[1] || '').replace(/\s*·\s*(Amman|عمّان|عمان)\s*$/, '').replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/, m => ar() ? AR_MONTHS[m] : m))) +
                 (cell('Review')?.textContent.trim().length > 1 ? fact(I.card, L('Review', 'المراجعة'), L('Manual financial review required', 'تحتاج مراجعة مالية يدوية')) : '') +
-                fact(I.money, L('Price', 'السعر'), esc(jod)) +
-                fact(I.card, L('Stripe TEST amount', 'مبلغ Stripe التجريبي'), esc(usdText) + (rate ? ` <small>${esc(rate)}</small>` : '')),
-            extra: lines.length ? `<section class="kx-sheet-section"><h3>${L('Booking allocation', 'توزيع مبلغ الحجز')}</h3><ul class="kx-sheet-lines">${lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul></section>` : '',
+                fact(I.money, L('Amount', 'المبلغ'), esc(jod)) +
+                fact(I.card, L('Charged (test)', 'المبلغ المدفوع (تجريبي)'), esc(usdText.replace(/^≈\s*/, ''))),
+            extra: split,
             actions});
         (window.KicksDialogs?.open || (d => d.showModal()))(sheet); done(sheet);
     }
@@ -897,7 +900,7 @@
         'Find an account': 'ابحث عن حساب', Status: 'الحالة', 'All statuses': 'جميع الحالات', Approve: 'قبول', Reject: 'رفض', Reactivate: 'إعادة تفعيل', Deactivate: 'إيقاف',
         'Name or email': 'الاسم أو البريد الإلكتروني', Player: 'لاعب', 'Field owner': 'صاحب ملعب', Users: 'المستخدمون',
         'Review access requests and manage account status.': 'راجع طلبات الانضمام وأدر حالة الحسابات.', Feedback: 'الآراء',
-        'CliQ local simulation history · separate from Stripe': 'سجل محاكاة CliQ المحلية · منفصل عن Stripe', 'Stripe sandbox payments': 'مدفوعات Stripe التجريبية',
+        'CliQ local simulation history · separate from Stripe': 'سجل محاكاة CliQ المحلية · منفصل عن Stripe', 'Stripe sandbox payments': 'مدفوعات Stripe التجريبية', 'Loading payments…': 'جارٍ تحميل المدفوعات…',
         'Needs financial review': 'تحتاج مراجعة مالية', 'All payments': 'كل المدفوعات',
         'No bookings to show': 'لا توجد حجوزات لعرضها', 'Find your next pitch to reserve a session.': 'ابحث عن ملعبك القادم واحجز جلسة.', 'Reservations for your fields will appear here.': 'ستظهر هنا حجوزات ملاعبك.',
         'Booking allocation from verified successful Stripe TEST payments only. Pending payments, cancellations, financial reviews and CliQ simulations are excluded. No cash payout or separate transfer; gateway fees are not calculated here.': 'يُحتسب توزيع الحجز من مدفوعات Stripe التجريبية الناجحة والمؤكدة فقط. تُستثنى المدفوعات المعلّقة والإلغاءات والمراجعات المالية ومحاكاة CliQ. لا يوجد صرف نقدي ولا تحويل منفصل، ولا تُحتسب رسوم بوابة الدفع هنا.',
