@@ -941,6 +941,42 @@ html[data-theme=light] body.kx-dashboard[data-dashboard] #dashboardMain #dashboa
 html[data-theme=dark] body.kx-dashboard #sqlPaymentHistory .kx-pay-tab.is-on{background:color-mix(in srgb,#fff 10%,transparent)}
 @media (max-width:900px){html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface #sqlPaymentHistory .kx-pay-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+/* Admin feedback: a rating overview (average, 5→1 distribution, share of 4–5 star reviews), then rows with an initials
+   avatar, the rating, the message as a two-line quote, a quiet date and a View button. */
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface #sqlWorkspaceRecords[data-kind=feedback]{
+  & .kx-fb-summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(18px,3vw,40px);margin:0 0 22px;padding:22px clamp(18px,2.4vw,30px);
+    border:1px solid var(--kt-line,rgba(127,127,127,.22));border-radius:18px;background:var(--data-soft,transparent)}
+  & .kx-fb-score{display:grid;justify-items:center;gap:8px;min-inline-size:130px;text-align:center}
+  & .kx-fb-score b{font:800 46px/1 var(--font-heading,var(--data-font,inherit));color:var(--data-ink,inherit);font-variant-numeric:tabular-nums}
+  & .kx-fb-score .kx-stars-row{font-size:18px;letter-spacing:2px}
+  & .kx-fb-score small{color:var(--ki-tick);font-size:12.5px}
+  & .kx-fb-dist{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+  & .kx-fb-dist li{display:grid;grid-template-columns:38px minmax(0,1fr) 78px;align-items:center;gap:12px}
+  & .kx-fb-star{color:var(--data-ink,inherit);font-size:13px;font-weight:650;white-space:nowrap}
+  & .kx-fb-bar{display:block;block-size:8px;border-radius:999px;background:color-mix(in srgb,var(--ki-tick) 18%,transparent);overflow:hidden}
+  & .kx-fb-bar i{display:block;block-size:100%;border-radius:inherit;background:#F6B73C}
+  & .kx-fb-count{font-size:13px;font-weight:650;color:var(--data-ink,inherit);font-variant-numeric:tabular-nums;white-space:nowrap}
+  & .kx-fb-count small{color:var(--ki-tick);font-weight:500}
+  & .kx-fb-happy{display:grid;justify-items:center;gap:6px;min-inline-size:120px;padding-inline-start:clamp(18px,3vw,36px);border-inline-start:1px solid var(--kt-line,rgba(127,127,127,.22));text-align:center}
+  & .kx-fb-happy b{font:800 34px/1 var(--font-heading,var(--data-font,inherit));color:var(--ki-confirmed,#36A872);font-variant-numeric:tabular-nums}
+  & .kx-fb-happy small{max-inline-size:14ch;color:var(--ki-tick);font-size:12.5px;line-height:1.4}
+  & .kx-fb-who{display:flex;align-items:center;gap:12px;min-inline-size:0}
+  & .kx-fb-avatar{flex:none;display:grid;place-items:center;inline-size:38px;block-size:38px;border-radius:50%;font:750 13px/1 var(--data-font,inherit);
+    color:var(--data-ink,inherit);background:color-mix(in srgb,var(--ki-c1,#A6EE2B) 22%,transparent)}
+  & .kx-fb-who-text{display:grid;gap:3px;min-inline-size:0}
+  & .kx-fb-msg p{margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-inline-size:56ch;line-height:1.55;color:var(--data-ink,inherit)}
+}
+html[data-theme=light] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface #sqlWorkspaceRecords[data-kind=feedback] .kx-fb-bar i{background:#D99A1E}
+html[data-theme=light] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface #sqlWorkspaceRecords[data-kind=feedback] .kx-fb-happy b{color:#1F7A4D}
+@media (max-width:760px){
+  html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface #sqlWorkspaceRecords[data-kind=feedback] .kx-fb-summary{grid-template-columns:minmax(0,1fr);gap:16px}
+  html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface #sqlWorkspaceRecords[data-kind=feedback] .kx-fb-score{grid-template-columns:auto auto;justify-content:start;justify-items:start;align-items:center;column-gap:14px;text-align:start}
+  html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface #sqlWorkspaceRecords[data-kind=feedback] .kx-fb-score b{grid-row:span 2}
+  html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface #sqlWorkspaceRecords[data-kind=feedback] .kx-fb-happy{grid-column:1/-1;grid-template-columns:auto 1fr;justify-items:start;align-items:center;padding:14px 0 0;border-inline-start:0;border-block-start:1px solid var(--kt-line,rgba(127,127,127,.22));text-align:start}
+  html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface #sqlWorkspaceRecords[data-kind=feedback] .kx-fb-happy small{max-inline-size:none}
+  html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface #sqlWorkspaceRecords[data-kind=feedback] .kx-fb-score{min-inline-size:0}
+}
+
 /* Small touches (item 8). */
 /* Feedback ratings as five stars; the number is read by screen readers. */
 html[data-theme] body.kx-dashboard .kx-stars{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}

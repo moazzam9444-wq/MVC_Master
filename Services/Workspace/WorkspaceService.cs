@@ -69,7 +69,9 @@ public sealed class WorkspaceService(KicksDbContext db, TimeProvider clock)
         {
             var q=db.Feedback.AsNoTracking();if(!string.IsNullOrEmpty(search))q=q.Where(f=>f.Name.Contains(search)||f.Message.Contains(search)||f.Email.Contains(search));
             var total=await q.CountAsync();page=Math.Min(page,Math.Max(1,(total+19)/20));
-            return new(kind,page,total,await q.OrderByDescending(f=>f.Id).Skip((page-1)*20).Take(20).Select(f=>new WorkspaceRow(f.Name,f.Message,f.CreatedAt,f.Rating+" / 5",null,f.Email)).ToListAsync());
+            var counts=await db.Feedback.AsNoTracking().GroupBy(f=>f.Rating).Select(g=>new{g.Key,Count=g.Count()}).ToListAsync();
+            var ratings=Enumerable.Range(1,5).Select(star=>counts.Where(c=>c.Key==star).Sum(c=>c.Count)).ToList();
+            return new(kind,page,total,await q.OrderByDescending(f=>f.Id).Skip((page-1)*20).Take(20).Select(f=>new WorkspaceRow(f.Name,f.Message,f.CreatedAt,f.Rating+" / 5",null,f.Email)).ToListAsync(),ratings);
         }
         var b=db.Bookings.AsNoTracking();if(!string.IsNullOrEmpty(search))b=b.Where(x=>x.Field.Name.Contains(search)||x.Player.FullName.Contains(search)||x.Status.Contains(search));
         var count=await b.CountAsync();page=Math.Min(page,Math.Max(1,(count+19)/20));

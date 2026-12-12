@@ -17,7 +17,8 @@ public static class DisplayName
 public sealed record WorkspaceOverview(string Role, IReadOnlyList<WorkspaceMetric> Metrics,
     IReadOnlyList<WorkspaceMetric> BookingStatuses, IReadOnlyList<WorkspaceRow> Bookings,
     IReadOnlyList<WorkspaceRow> Activity, string? TeamName, int TeamRequests, bool UpcomingBookings = false);
-public sealed record WorkspaceLedger(string Kind, int Page, int Total, IReadOnlyList<WorkspaceRow> Items);
+/// <summary>Ratings: for feedback, how many entries gave 1..5 stars (index 0 = 1 star), across all feedback.</summary>
+public sealed record WorkspaceLedger(string Kind, int Page, int Total, IReadOnlyList<WorkspaceRow> Items, IReadOnlyList<int>? Ratings = null);
 public sealed class FeedbackInput
 {
     [Required, StringLength(100, MinimumLength=2)] public string Name { get; set; } = "";

@@ -947,6 +947,7 @@
         'Read-only platform review. Players and owners manage their own reservations. Times in Amman (UTC+3).': 'مراجعة للاطلاع فقط. يدير اللاعبون وأصحاب الملاعب حجوزاتهم بأنفسهم. الأوقات بتوقيت عمّان (UTC+3).',
         'Read-only review of published, archived and unavailable fields. Owners manage their venues. Times in Amman (UTC+3).': 'مراجعة للاطلاع فقط على الملاعب المنشورة والمؤرشفة وغير المتاحة. يدير أصحاب الملاعب ملاعبهم. الأوقات بتوقيت عمّان (UTC+3).',
         'Submitted feedback is visible only to administrators. Times in Amman (UTC+3).': 'لا يرى الآراء المرسلة إلا المشرفون. الأوقات بتوقيت عمّان (UTC+3).',
+        'Submitted feedback is visible only to administrators.': 'لا يرى الآراء المرسلة إلا المشرفون.',
         // Labels inside table rows (never the names, emails or cities beside them).
         Unassigned: 'بدون دور', player: 'لاعب', owner: 'صاحب ملعب', admin: 'مشرف', 'Requested: player': 'طلب: لاعب', 'Requested: owner': 'طلب: صاحب ملعب',
         'Assigned role': 'الدور المعيّن', Download: 'تنزيل', Review: 'مراجعة', 'Not a field booking': 'ليس حجز ملعب',
