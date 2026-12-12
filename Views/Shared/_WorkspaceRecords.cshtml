@@ -17,7 +17,7 @@
     else{<button type="button" class="kx-cell-button" title="@r.Title">@if(name.Bilingual){<span data-ui-en="@name.En" data-ui-ar="@name.Ar">@name.En</span>}else{@r.Title}</button>}
     @if(r.Context is not null){<small>@r.Context</small>}
    </td>
-   @if(r.Person is not null){<td data-label="Player" data-kx-split="done"><strong class="kx-cell-primary"><bdi>@r.Person</bdi></strong><small><span class="kx-ref">@r.Reference</span> · @r.Minutes min</small></td>}
+   @if(r.Person is not null){<td data-label="Player" data-kx-split="done"><strong class="kx-cell-primary"><bdi>@r.Person</bdi></strong><small><bdi class="kx-ref" dir="ltr">@r.Reference</bdi> · @r.Minutes <span data-ui-en="min" data-ui-ar="دقيقة">min</span></small></td>}
    else{<td data-label="Details" class="phase8-long-text">@r.Detail</td>}
    <td data-label="@dateLabel" class="kx-col-when">@await Html.PartialAsync("_TableWhen", Tuple.Create(r.Date, (DateTimeOffset?)null))</td>
    <td data-label="@statusLabel" class="kx-col-status">@await Html.PartialAsync("_DashboardStatus", r.Status)</td>

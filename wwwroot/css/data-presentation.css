@@ -250,7 +250,7 @@ html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) #filters>label
   color:var(--kf-label);font:600 12.5px/1.3 var(--font-primary,inherit);letter-spacing:0;text-transform:none}
 /* Compact filter rows: search takes the room, choices keep a readable width, the action sits on the same line. */
 html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) :is(#actFilters,#tuFilters,#sqlBookingFilters,#sqlAccountFilters,[data-workspace-filter]){
-  display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;margin:0}
+  display:flex;flex-direction:row;flex-wrap:wrap;align-items:flex-end;gap:12px;margin:0}
 html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) :is(#actFilters,#tuFilters,#sqlBookingFilters,#sqlAccountFilters,[data-workspace-filter])>label{
   display:grid;gap:6px;flex:1 1 200px;min-inline-size:0;margin:0}
 html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) :is(#actFilters,#tuFilters,#sqlBookingFilters,#sqlAccountFilters,[data-workspace-filter])>label:has(input[type=search],#actSearch,#tuSearch){flex:2 1 260px;order:-1}
@@ -259,7 +259,7 @@ html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) :is(#actFilter
 html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) :is(#actFilters,#tuFilters) .ka-near-note:empty{display:none}
 html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) :is(#actFilters,#tuFilters) .ka-near-note:not(:empty){flex-basis:100%;margin:0}
 @media (max-width:640px){
-  html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) :is(#actFilters,#tuFilters,#sqlBookingFilters,#sqlAccountFilters,[data-workspace-filter])>label{flex-basis:100%}
+  html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) :is(#actFilters,#tuFilters,#sqlBookingFilters,#sqlAccountFilters,[data-workspace-filter])>label,html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) :is(#actFilters,#tuFilters,#sqlBookingFilters,#sqlAccountFilters,[data-workspace-filter])>label:has(input[type=search],#actSearch,#tuSearch){flex-basis:100%}
   html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) :is(#actFilters,#tuFilters,#sqlBookingFilters,#sqlAccountFilters,[data-workspace-filter])>button{flex:1 1 0}
 }
 @media (prefers-reduced-motion:reduce){html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) :is(#filterForm,#filters,#actFilters,#tuFilters,#sqlBookingFilters,#sqlAccountFilters,[data-workspace-filter],#searchForm) :is(select,input){transition:none}}
@@ -716,3 +716,39 @@ html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView
 html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .data-table-shell table.data-table .phase8-long-text{max-inline-size:none}}
 /* The bookings card keeps its border on phones, so its heading and filters need inner spacing (both roles). */
 @media (max-width:560px){html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView #sqlBookings.reservations-panel{padding:20px 16px}}
+
+/* Sorting by column (workspace.js): only on tables that hold their whole list. The header reads as a quiet
+   button; the arrows show the direction, and aria-sort tells assistive technology the same thing. */
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface table.data-table thead th .kx-sort{all:unset;display:inline-flex;align-items:center;gap:6px;padding:3px 5px;margin:-3px -5px;border-radius:6px;color:inherit;font:inherit;cursor:pointer;transition:color .15s ease,background-color .15s ease}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface table.data-table thead th .kx-sort:hover{color:var(--kt-text);background:var(--kt-hover)}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface table.data-table thead th .kx-sort:focus-visible{outline:2px solid var(--kt-accent);outline-offset:2px}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface table.data-table thead th .kx-sort-icon{flex:none;inline-size:7px;block-size:12px;fill:currentColor;opacity:.4}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface table.data-table thead th[aria-sort] .kx-sort{color:var(--kt-text)}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface table.data-table thead th[aria-sort] .kx-sort-icon{opacity:1}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface table.data-table thead th[aria-sort=ascending] .kx-sort-up,html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface table.data-table thead th[aria-sort=descending] .kx-sort-down{fill:var(--kt-accent)}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface table.data-table thead th[aria-sort=ascending] .kx-sort-down,html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface table.data-table thead th[aria-sort=descending] .kx-sort-up{opacity:.25}
+
+/* Arabic card labels: the English data-label stays for scripts; CSS shows the Arabic twin. */
+html[lang^="ar"][data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .data-table-shell.data-table-stacked table.data-table tbody tr>td[data-label-ar]:not(:first-child):not(.kx-col-status):not(.kx-col-actions):not([colspan])::before{content:attr(data-label-ar)}
+@media (max-width:767px){html[lang^="ar"][data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .data-table-shell table.data-table tbody tr>td[data-label-ar]:not(:first-child):not(.kx-col-status):not(.kx-col-actions):not([colspan])::before{content:attr(data-label-ar)}}
+html[lang^="ar"][data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .kx-when-tile span{font-size:9.5px;letter-spacing:0}
+
+/* Overview figures: each metric keeps its own tile colour from the chart series, so the strip reads at a glance.
+   The first card is the filled lead card and keeps its own treatment. */
+html[data-theme] body.kx-dashboard[data-dashboard] #sqlOverview .stats-grid>.stat-card .metric-icon{transition:transform .2s ease}
+html[data-theme] body.kx-dashboard[data-dashboard] #sqlOverview .stats-grid>.stat-card:nth-child(5n+2) .metric-icon{--kx-tile:var(--ki-c3)}
+html[data-theme] body.kx-dashboard[data-dashboard] #sqlOverview .stats-grid>.stat-card:nth-child(5n+3) .metric-icon{--kx-tile:var(--ki-c2)}
+html[data-theme] body.kx-dashboard[data-dashboard] #sqlOverview .stats-grid>.stat-card:nth-child(5n+4) .metric-icon{--kx-tile:var(--ki-c4)}
+html[data-theme] body.kx-dashboard[data-dashboard] #sqlOverview .stats-grid>.stat-card:nth-child(5n) .metric-icon{--kx-tile:var(--ki-c1)}
+html[data-theme] body.kx-dashboard[data-dashboard] #sqlOverview .stats-grid>.stat-card:not(:first-child) .metric-icon{background:color-mix(in srgb,var(--kx-tile,var(--ki-c1)) 14%,transparent);color:var(--kx-tile,var(--ki-c1))}
+html[data-theme] body.kx-dashboard[data-dashboard] #sqlOverview .stats-grid>.stat-card:is(:hover,:focus-visible) .metric-icon{transform:scale(1.06)}
+@media (prefers-reduced-motion:reduce){html[data-theme] body.kx-dashboard[data-dashboard] #sqlOverview .stats-grid>.stat-card .metric-icon{transition:none}}
+
+/* Empty lists: one shape everywhere, a calm mark above a short headline and the next step. */
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardView :is(.phase8-empty,.reservations-empty,.empty-dashboard){display:grid;justify-items:center;gap:6px;text-align:center}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardView :is(.phase8-empty,.reservations-empty,.empty-dashboard)::before{content:"";inline-size:44px;block-size:44px;margin-block-end:6px;border-radius:50%;background:color-mix(in srgb,var(--ki-bar) 16%,transparent) no-repeat center/20px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2378B82A' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='m20 20-4.2-4.2'/%3E%3C/svg%3E")}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardView :is(.phase8-empty,.reservations-empty) h3{margin:0;font-size:17px;line-height:1.35}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardView :is(.phase8-empty,.reservations-empty) p{margin:0;max-inline-size:46ch;font-size:13.5px}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface table.data-table tbody tr>td[colspan]:only-child{padding:28px 18px;color:var(--kt-muted);text-align:center}
+/* Amounts read "22.00 JOD" in both languages; inside an Arabic row the number and currency stay together. */
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface table.data-table :is(.kx-amount,.booking-amount){direction:ltr;unicode-bidi:isolate}

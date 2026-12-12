@@ -504,7 +504,10 @@
     const span = text => `<span dir="ltr">${esc(text)}</span>`;
     const STATUS_AR = {Pending: 'معلّق', Confirmed: 'مؤكد', Cancelled: 'ملغى', Completed: 'مكتمل', Expired: 'منتهي الصلاحية', Paid: 'مدفوع', Unpaid: 'غير مدفوع',
         Refunded: 'مُسترد', Failed: 'فشل', Archived: 'مؤرشف', Published: 'منشور', Open: 'مفتوحة', Full: 'مكتملة العدد', Upcoming: 'قادمة',
-        'Registration Open': 'التسجيل مفتوح', 'Registration Closed': 'التسجيل مغلق', 'In Progress': 'جارية', Draft: 'مسودة', 'Not required': 'غير مطلوب'};
+        'Registration Open': 'التسجيل مفتوح', 'Registration Closed': 'التسجيل مغلق', 'In Progress': 'جارية', Draft: 'مسودة', 'Not required': 'غير مطلوب',
+        Active: 'نشط', Inactive: 'غير نشط', Approved: 'مقبول', Rejected: 'مرفوض', FinancialReview: 'مراجعة مالية'};
+    // Table status pills keep their English value in data-status (colours, charts); the sheet reads that, not the shown words.
+    const statusOf = el => { const pill = el?.matches?.('.kx-status') ? el : el?.querySelector?.('.kx-status[data-status]'); return pill?.dataset.status || el?.textContent.trim() || ''; };
     const statusText = s => ar() ? (STATUS_AR[String(s ?? '').trim()] || s) : s;
     const badge = status => status ? `<span class="kx-status kx-sheet-status" data-status="${esc(status)}">${esc(statusText(status))}</span>` : '';
     const meter = (count, capacity, label) => capacity ? `<div class="kx-sheet-meter"><div class="kx-sheet-meter-head"><span>${esc(label)}</span><strong>${count} / ${capacity}</strong></div><div class="kx-sheet-meter-track"><span style="inline-size:${Math.min(100, Math.round(count / capacity * 100))}%"></span></div></div>` : '';
@@ -560,10 +563,10 @@
     function fieldFromRow(row) {
         const name = row.querySelector('a.table-primary')?.dataset.kxFull || row.querySelector('a.table-primary')?.textContent.trim() || '';
         const price = row.querySelector('td[data-label^="Price"]')?.textContent.trim();
-        const status = row.querySelector('.kx-status')?.textContent.trim();
+        const status = statusOf(row.querySelector('.kx-status'));
         done(frame({kind: L('Field', 'ملعب'), image: row.querySelector('img')?.getAttribute('src'), title: half(name), status,
             subtitle: esc(row.querySelector('.table-secondary')?.textContent.trim() || ''),
-            facts: fact(I.money, L('Price per hour', 'السعر للساعة'), esc(price)) + fact(I.ball, L('Status', 'الحالة'), esc(status)),
+            facts: fact(I.money, L('Price per hour', 'السعر للساعة'), esc(price)) + fact(I.ball, L('Status', 'الحالة'), esc(statusText(status))),
             extra: `<p class="kx-sheet-note">${L('Archived fields keep their history but have no public page. Restore the field to publish it again.', 'تحتفظ الملاعب المؤرشفة بسجلها لكن ليست لها صفحة عامة. استعد الملعب لنشره من جديد.')}</p>`,
             actions: rowActions(row)}));
     }
@@ -655,7 +658,7 @@
         first.querySelectorAll('small').forEach(s => s.remove());
         const title = (row.cells[0].querySelector('a[title], button[title]')?.title || first.textContent).replace('↗', '').trim(), context = row.cells[0].querySelector('small')?.textContent.trim();
         const link = row.cells[0].querySelector('a[href*="field-details"]'), fieldId = link?.href.match(/id=(\d+)/)?.[1];
-        const statusText = status?.textContent.trim();
+        const statusText = statusOf(status);
         if (kindKey === 'fields' && fieldId) return showField(fieldId);
         if (kindKey === 'fields') {
             frame({kind: L('Field', 'ملعب'), title: half(title), status: statusText, subtitle: esc(other(title)),
@@ -696,7 +699,7 @@
             const label = control.textContent.trim(); if (!label) return;
             actions.push(control.tagName === 'A' ? {label, href: control.getAttribute('href'), primary: true} : {label, primary: true, run: () => control.click()});
         });
-        frame({kind: L('Payment', 'دفعة'), title, status: cell('Status')?.textContent.trim(), subtitle: esc(half(smalls[0] || '')),
+        frame({kind: L('Payment', 'دفعة'), title, status: statusOf(cell('Status')), subtitle: esc(half(smalls[0] || '')),
             facts: fact(I.user, L('Paid by', 'دفع بواسطة'), esc(cell('Paid by')?.textContent.trim())) + fact(I.date, L('Created · Amman', 'التاريخ · عمّان'), esc((smalls[1] || '').replace(/\s*·\s*(Amman|عمّان|عمان)\s*$/, ''))) +
                 fact(I.money, L('Price', 'السعر'), esc(jod)) +
                 fact(I.card, L('Stripe TEST amount', 'مبلغ Stripe التجريبي'), esc(usdText) + (rate ? ` <small>${esc(rate)}</small>` : '')),
@@ -752,8 +755,72 @@
     // The views render the table markup (row buttons, bilingual names, player and reference, sheet-only lines).
     // What stays here is behaviour that depends on the role or the page language: row hover, sheet links,
     // action tones, the overview "View" button and accessible names.
+    // Table words in the page language: headers, card labels (data-label-ar, used by CSS) and status pills.
+    // The English stays the source: data-label and data-status are what scripts and colours read.
+    const HEAD_AR = {Field: 'الملعب', Pitch: 'الملعب', Player: 'اللاعب', Session: 'الموعد', Price: 'السعر', 'Price / hour': 'السعر / ساعة',
+        'Gross / net': 'الإجمالي / الصافي', Total: 'المجموع', Status: 'الحالة', Actions: 'الإجراءات', Details: 'التفاصيل', Listed: 'تاريخ الإضافة',
+        Account: 'الحساب', Role: 'الدور', Review: 'المراجعة', Operation: 'العملية', 'Paid by': 'الدافع', Amount: 'المبلغ',
+        'Booking allocation': 'توزيع الحجز', Name: 'الاسم', Received: 'تاريخ الاستلام', Rating: 'التقييم'};
+    function headLabel(th) {
+        let label = th.querySelector('.kx-th-label, .kx-sr-only');
+        if (!label) { label = document.createElement('span'); label.className = 'kx-th-label'; label.textContent = th.textContent.trim(); th.textContent = ''; th.append(label); }
+        if (!th.dataset.kxHead) th.dataset.kxHead = label.textContent.trim();
+        return label;
+    }
+    function localizeTables(view) {
+        view.querySelectorAll('table thead th').forEach(th => setText(headLabel(th), L(th.dataset.kxHead, HEAD_AR[th.dataset.kxHead] || th.dataset.kxHead)));
+        view.querySelectorAll('table td[data-label]').forEach(td => { const ar = HEAD_AR[td.dataset.label]; if (ar && td.dataset.labelAr !== ar) td.dataset.labelAr = ar; });
+        view.querySelectorAll('table .kx-status[data-status]').forEach(pill => setText(pill, statusText(pill.dataset.status)));
+    }
+    // Sorting by column, as in a spreadsheet, but only where the table holds the whole list: its pager says one page
+    // covers every record. On a longer, server-paged list a sort would only reorder the visible page and mislead.
+    // Press once for ascending, again for descending, a third time for the original order.
+    const MONTHS = {Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11};
+    const dataRows = table => [...(table.tBodies[0]?.rows || [])].filter(r => !(r.cells.length === 1 && r.cells[0].colSpan > 1));
+    function sortKey(td, th) {
+        if (!td) return {t: ''};
+        const iso = td.querySelector('[data-when-iso]')?.dataset.whenIso; if (iso) return {n: Date.parse(iso)};
+        const w = td.querySelector('[data-when]')?.dataset.when?.match(/(\d{1,2}) (\w{3}) (\d{4}) · (\d{2}):(\d{2})/);
+        if (w && w[2] in MONTHS) return {n: Date.UTC(+w[3], MONTHS[w[2]], +w[1], +w[4], +w[5])};
+        if (th.classList.contains('kx-col-num') || td.classList.contains('kx-col-num')) {
+            const v = parseFloat((td.querySelector('.kx-amount, .booking-amount, strong')?.textContent || td.textContent).replace(/[^\d.-]/g, ''));
+            if (!Number.isNaN(v)) return {n: v};
+        }
+        const main = td.querySelector('.kx-status, .table-primary, .kx-cell-button, strong, a') || td;
+        return {t: main.textContent.trim()};
+    }
+    function sortBy(table, col, th) {
+        const now = th.getAttribute('aria-sort'), next = now === 'ascending' ? 'descending' : now === 'descending' ? null : 'ascending';
+        table.tHead.querySelectorAll('th[aria-sort]').forEach(h => h.removeAttribute('aria-sort'));
+        if (next) th.setAttribute('aria-sort', next);
+        const collator = new Intl.Collator(document.documentElement.lang || 'en', {numeric: true, sensitivity: 'base'}), dir = next === 'descending' ? -1 : 1;
+        const rows = dataRows(table).map(r => ({r, o: +r.dataset.kxOrder, k: sortKey(r.cells[col], th)}));
+        rows.sort((a, b) => {
+            if (!next) return a.o - b.o;
+            const byValue = 'n' in a.k && 'n' in b.k ? a.k.n - b.k.n : collator.compare(String(a.k.t ?? a.k.n), String(b.k.t ?? b.k.n));
+            return byValue * dir || a.o - b.o;
+        });
+        const body = table.tBodies[0]; rows.forEach(({r}) => body.append(r));
+    }
+    function mountSort(table) {
+        if (table.dataset.kxSort || !table.tHead) return;
+        const pager = table.closest('.data-panel, .dash-panel, section')?.querySelector('[data-kx-pager]');
+        if (!pager || +pager.dataset.total > +pager.dataset.size || dataRows(table).length < 2) return;
+        table.dataset.kxSort = 'on';
+        dataRows(table).forEach((r, i) => { r.dataset.kxOrder = i; });
+        [...table.tHead.rows[0].cells].forEach((th, col) => {
+            if (th.classList.contains('kx-col-actions') || th.querySelector('.kx-sr-only') || /^(Review|Booking allocation)$/.test(th.dataset.kxHead || '')) return;
+            const button = document.createElement('button'); button.type = 'button'; button.className = 'kx-sort';
+            button.append(...th.childNodes);
+            button.insertAdjacentHTML('beforeend', '<svg class="kx-sort-icon" viewBox="0 0 10 16" aria-hidden="true"><path class="kx-sort-up" d="M5 2 1 7h8z"/><path class="kx-sort-down" d="M5 14l4-5H1z"/></svg>');
+            button.addEventListener('click', () => sortBy(table, col, th));
+            th.append(button);
+        });
+    }
     function enhance() {
         const view = document.querySelector('#dashboardView'); if (!view) return;
+        localizeTables(view);
+        view.querySelectorAll('table').forEach(mountSort);
         view.querySelectorAll('tbody tr').forEach(row => { if (row.querySelector('a[href*="-details.html?id="], a[href*="teams.html?team="], [data-booking-view], .kx-cell-button')) row.classList.add('kx-row-link'); });
         // Overview "recent reservations": players and owners open the reservation in a sheet instead of jumping to Bookings.
         if (role !== 'admin') view.querySelectorAll('#sqlOverview tbody tr[data-booking-id]').forEach(row => {
