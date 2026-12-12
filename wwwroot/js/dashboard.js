@@ -267,10 +267,10 @@
       detail.append(link);
       return detail;
     }
-    // Admin games and tournaments: one row per item in a table (instead of folding cards) — name and venue, a match-day
-    // tile, how full it is, status, and an eye button. The row and the button open the details sheet in place
-    // (workspace.js routes *-details.html?id= links to its sheets), so nothing leaves the dashboard.
-    const asTable = role === "admin" && (kind === "games" || kind === "tournaments");
+    // Games and tournaments, for every role: one row per item in a table (instead of folding cards) — name and venue, a
+    // match-day tile, how full it is, status, and an eye button. The row and the button open the details sheet in place
+    // (workspace.js routes *-details.html?id= links to its sheets, which list the joined players / registered teams).
+    const asTable = kind === "games" || kind === "tournaments";
     const AR_MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
     const AR_DAYS = {Sun:"الأحد",Mon:"الاثنين",Tue:"الثلاثاء",Wed:"الأربعاء",Thu:"الخميس",Fri:"الجمعة",Sat:"السبت"};
     const ammanParts = new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Amman",day:"2-digit",month:"numeric",year:"numeric",weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
