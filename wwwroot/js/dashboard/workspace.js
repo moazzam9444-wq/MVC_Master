@@ -505,9 +505,21 @@
     const STATUS_AR = {Pending: 'معلّق', Confirmed: 'مؤكد', Cancelled: 'ملغى', Completed: 'مكتمل', Expired: 'منتهي الصلاحية', Paid: 'مدفوع', Unpaid: 'غير مدفوع',
         Refunded: 'مُسترد', Failed: 'فشل', Archived: 'مؤرشف', Published: 'منشور', Open: 'مفتوحة', Full: 'مكتملة العدد', Upcoming: 'قادمة',
         'Registration Open': 'التسجيل مفتوح', 'Registration Closed': 'التسجيل مغلق', 'In Progress': 'جارية', Draft: 'مسودة', 'Not required': 'غير مطلوب',
-        Active: 'نشط', Inactive: 'غير نشط', Approved: 'مقبول', Rejected: 'مرفوض', FinancialReview: 'مراجعة مالية'};
+        Active: 'نشط', Inactive: 'غير نشط', Approved: 'مقبول', Rejected: 'مرفوض', FinancialReview: 'مراجعة مالية', Ended: 'انتهت'};
     // Table status pills keep their English value in data-status (colours, charts); the sheet reads that, not the shown words.
-    const statusOf = el => { const pill = el?.matches?.('.kx-status') ? el : el?.querySelector?.('.kx-status[data-status]'); return pill?.dataset.status || el?.textContent.trim() || ''; };
+    // data-display, when set, is what the pill says instead (a confirmed booking whose session is over reads "Ended").
+    const statusOf = el => { const pill = el?.matches?.('.kx-status') ? el : el?.querySelector?.('.kx-status[data-status]'); return pill?.dataset.display || pill?.dataset.status || el?.textContent.trim() || ''; };
+    // Payment words for the reservation sheet; the views show the same words through PaymentLabel.cs.
+    const PAY = {Paid: ['Paid', 'مدفوع'], Pending: ['Awaiting payment', 'بانتظار الدفع'], Expired: ['Payment expired', 'انتهت مهلة الدفع'],
+        Cancelled: ['Payment cancelled', 'أُلغي الدفع'], Failed: ['Payment failed', 'فشل الدفع'], Free: ['Free', 'مجاني'],
+        'Legacy / deferred': ['No online payment', 'بدون دفع إلكتروني'], 'Simulated success': ['Paid', 'مدفوع'], SimulatedPaid: ['Paid', 'مدفوع']};
+    const payText = (raw, review) => {
+        raw = String(raw ?? '').trim();
+        const cliq = raw.startsWith('CliQ demo · '), key = cliq ? raw.slice(12) : raw, pair = PAY[key] || [key, key];
+        let text = L(pair[0], pair[1]);
+        if (cliq) text += L(' · CliQ demo', ' · تجربة CliQ'); else if (key === 'Paid') text += L(' · Stripe TEST', ' · Stripe التجريبي');
+        return review ? text + L(' · In financial review', ' · قيد المراجعة المالية') : text;
+    };
     const statusText = s => ar() ? (STATUS_AR[String(s ?? '').trim()] || s) : s;
     const badge = status => status ? `<span class="kx-status kx-sheet-status" data-status="${esc(status)}">${esc(statusText(status))}</span>` : '';
     const meter = (count, capacity, label) => capacity ? `<div class="kx-sheet-meter"><div class="kx-sheet-meter-head"><span>${esc(label)}</span><strong>${count} / ${capacity}</strong></div><div class="kx-sheet-meter-track"><span style="inline-size:${Math.min(100, Math.round(count / capacity * 100))}%"></span></div></div>` : '';
@@ -632,16 +644,17 @@
             if (v !== version) return;
             const cell = label => row?.querySelector(`td[data-label="${label}"]`);
             const player = cell('Player')?.textContent.trim();
-            const smalls = [...(cell('Price')?.querySelectorAll('small') || [])].map(s => s.textContent.trim()).filter(Boolean);
+            // The payment line has its own fact below, so the earnings breakdown leaves it out.
+            const smalls = [...(cell('Price')?.querySelectorAll('small:not(.kx-pay)') || [])].map(s => s.textContent.trim()).filter(Boolean);
             const fieldId = row?.querySelector('a[href*="field-details"]')?.href.match(/id=(\d+)/)?.[1];
             const field = fieldId ? await get('/api/fields/' + fieldId).catch(() => null) : null;
             if (v !== version) return;
             const actions = rowActions(row);
-            done(frame({kind, image: field?.photo, title: half(b.fieldName), status: b.status,
+            done(frame({kind, image: field?.photo, title: half(b.fieldName), status: b.status === 'Confirmed' && b.ended ? 'Ended' : b.status,
                 subtitle: esc([b.area, b.city].filter(Boolean).join(', ')),
                 facts: fact(I.hash, L('Reference', 'رقم الحجز'), '#' + esc(b.id)) + (player ? fact(I.user, L('Player', 'اللاعب'), esc(player)) : '') +
                     fact(I.date, L('Date', 'التاريخ'), esc(day(b.startsAt))) + fact(I.clock, L('Session', 'الجلسة'), span(time(b.startsAt) + '–' + time(b.endsAt)) + ` <small>${b.durationMinutes} ${L('min', 'دقيقة')}</small>`) +
-                    fact(I.money, role === 'owner' ? L('Gross', 'الإجمالي') : L('Total', 'المجموع'), esc(Number(b.price).toFixed(2) + ' ' + L('JOD', 'د.أ'))) + fact(I.card, L('Payment', 'الدفع'), esc(statusText(b.paymentStatus || ''))),
+                    fact(I.money, role === 'owner' ? L('Gross', 'الإجمالي') : L('Total', 'المجموع'), esc(Number(b.price).toFixed(2) + ' ' + L('JOD', 'د.أ'))) + fact(I.card, L('Payment', 'الدفع'), esc(payText(b.paymentStatus))),
                 extra: (role === 'owner' && smalls.length ? `<section class="kx-sheet-section"><h3>${L('Earnings breakdown', 'تفاصيل الأرباح')}</h3><ul class="kx-sheet-lines">${smalls.map(s => `<li>${esc(s)}</li>`).join('')}</ul></section>` : '') +
                     (b.financialReview ? `<p class="kx-sheet-note">${L('This reservation is in manual financial review.', 'هذا الحجز قيد المراجعة المالية اليدوية.')}</p>` : '') +
                     (b.cancelledAt ? `<p class="kx-sheet-note">${L('Cancelled', 'أُلغي في')} ${esc(day(b.cancelledAt) + ' · ' + time(b.cancelledAt))}</p>` : ''),
@@ -712,6 +725,47 @@
             actions});
         (window.KicksDialogs?.open || (d => d.showModal()))(sheet); done(sheet);
     }
+    // Admin accounts: who it is, what they asked for, their ownership proof and the decision. The sheet drives the row's
+    // own form, which stays in the page (hidden), so the id, concurrency stamp, antiforgery token and the reject /
+    // deactivate confirmation (phase8-ui.js) work exactly as before.
+    const ROLE_WORD = {player: ['Player', 'لاعب'], owner: ['Field owner', 'صاحب ملعب'], admin: ['Administrator', 'مشرف']};
+    const roleWord = r => ROLE_WORD[r] ? L(...ROLE_WORD[r]) : L('No role yet', 'بدون دور');
+    const docIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>';
+    function showAccount(row) {
+        const name = row.querySelector('.table-primary')?.textContent.trim() || '';
+        const email = row.querySelector('.data-email bdi')?.textContent.trim() || '';
+        const reviewed = row.querySelector('.kx-reviewed')?.textContent.trim();
+        const docs = [...row.querySelectorAll('a.account-document')];
+        const reviewForm = row.querySelector('.account-review-source form');
+        const statusForm = row.querySelector('form[action$="/accounts/status"]'), statusButton = statusForm?.querySelector('button[name=Status]');
+        const requested = row.dataset.requested;
+        let choice = reviewForm?.elements.AssignedRole?.value || (requested === 'owner' ? 'owner' : 'player');
+        const proof = docs.length
+            ? `<section class="kx-sheet-section"><h3>${L('Ownership proof', 'إثبات الملكية')}</h3><ul class="kx-sheet-docs">${docs.map(a => `<li><a href="${esc(a.getAttribute('href'))}" download>${docIcon}<bdi>${esc(a.title || a.textContent.trim())}</bdi><span>${L('Download', 'تنزيل')}</span></a></li>`).join('')}</ul></section>`
+            : '';
+        const decision = reviewForm ? `<section class="kx-sheet-section kx-sheet-decision"><h3>${L('Decision', 'القرار')}</h3>
+            <label class="kx-sheet-choice"><span>${L('Assigned role', 'الدور المعيّن')}</span><select data-kx-role><option value="player">${L('Player', 'لاعب')}</option><option value="owner">${L('Field owner', 'صاحب ملعب')}</option></select></label>
+            <p class="kx-sheet-note" data-kx-proof-warning hidden>${L('Approving as a field owner needs an ownership document, and this request has none.', 'الموافقة كصاحب ملعب تتطلب مستند ملكية، وهذا الطلب لا يتضمن أي مستند.')}</p></section>` : '';
+        const submitReview = value => {
+            const button = reviewForm?.querySelector(`button[name=Decision][value="${value}"]`);
+            if (!reviewForm?.isConnected || !button) return;
+            reviewForm.elements.AssignedRole.value = choice;
+            reviewForm.requestSubmit(button);
+        };
+        const actions = reviewForm
+            ? [{label: L('Approve', 'قبول'), primary: true, run: () => submitReview('approve')}, {label: L('Reject', 'رفض'), danger: true, run: () => submitReview('reject')}]
+            : statusButton ? [{label: statusButton.value === 'Inactive' ? L('Deactivate', 'إيقاف') : L('Reactivate', 'إعادة تفعيل'), danger: statusButton.value === 'Inactive', primary: statusButton.value !== 'Inactive',
+                run: () => statusForm.isConnected && statusForm.requestSubmit(statusButton)}] : [];
+        frame({kind: L('Account', 'حساب'), title: name, status: statusOf(row.querySelector('td[data-label="Status"]')),
+            facts: fact(I.mail, L('Email', 'البريد الإلكتروني'), `<a class="kx-sheet-mail" href="mailto:${esc(email)}"><span dir="ltr">${esc(email)}</span></a>`, true) +
+                fact(I.user, L('Requested role', 'الدور المطلوب'), esc(roleWord(requested))) + fact(I.user, L('Current role', 'الدور الحالي'), esc(roleWord(row.dataset.role))) +
+                (reviewed ? fact(I.date, L('Review', 'المراجعة'), esc(reviewed), true) : ''),
+            extra: decision + proof, actions});
+        const select = sheet.querySelector('[data-kx-role]'), warning = sheet.querySelector('[data-kx-proof-warning]');
+        const warn = () => { if (warning) warning.hidden = !(choice === 'owner' && !docs.length); };
+        if (select) { select.value = choice; select.addEventListener('change', () => { choice = select.value; warn(); }); warn(); }
+        (window.KicksDialogs?.open || (d => d.showModal()))(sheet); done(sheet);
+    }
     async function showTeam(id) {
         const kind = L('Team', 'فريق'), v = loading(kind);
         try {
@@ -739,6 +793,10 @@
         if (recent) { event.preventDefault(); opener = recent; showBooking(recent.dataset.kxBooking, null); return; }
         const viewButton = target.closest('[data-booking-view]');
         if (viewButton) { event.preventDefault(); event.stopImmediatePropagation(); opener = viewButton; showBooking(viewButton.dataset.bookingView, viewButton.closest('tr')); return; }
+        // Admin accounts: the row, its name or its Review button opens the account sheet. Document links download,
+        // and the inline Deactivate / Reactivate form keeps working as it is.
+        const accountRow = target.closest('#serverAccounts tr[data-account-id]');
+        if (accountRow && !target.closest('a[href], form, select, input, textarea')) { event.preventDefault(); opener = target.closest('button') || accountRow.querySelector('.kx-cell-button') || accountRow; showAccount(accountRow); return; }
         const paymentRow = target.closest('tr[data-kx-sheet=payment]');
         if (paymentRow && !target.closest('button:not(.kx-cell-button), a[href], input, select, textarea')) { event.preventDefault(); opener = paymentRow.querySelector('.kx-cell-button') || paymentRow; showPayment(paymentRow); return; }
         const ledgerRow = target.closest('#sqlWorkspaceRecords tbody tr');
@@ -777,7 +835,7 @@
     function localizeTables(view) {
         view.querySelectorAll('table thead th').forEach(th => setText(headLabel(th), L(th.dataset.kxHead, HEAD_AR[th.dataset.kxHead] || th.dataset.kxHead)));
         view.querySelectorAll('table td[data-label]').forEach(td => { const ar = HEAD_AR[td.dataset.label]; if (ar && td.dataset.labelAr !== ar) td.dataset.labelAr = ar; });
-        view.querySelectorAll('table .kx-status[data-status]').forEach(pill => setText(pill, statusText(pill.dataset.status)));
+        view.querySelectorAll('table .kx-status[data-status]').forEach(pill => setText(pill, statusText(pill.dataset.display || pill.dataset.status)));
     }
     // Dashboard words in Arabic: section headings, descriptions, buttons, filter labels, options and placeholders.
     // The views and scripts keep writing English; this swaps each known phrase in place and puts the English back
@@ -850,7 +908,7 @@
         'Submitted feedback is visible only to administrators. Times in Amman (UTC+3).': 'لا يرى الآراء المرسلة إلا المشرفون. الأوقات بتوقيت عمّان (UTC+3).',
         // Labels inside table rows (never the names, emails or cities beside them).
         Unassigned: 'بدون دور', player: 'لاعب', owner: 'صاحب ملعب', admin: 'مشرف', 'Requested: player': 'طلب: لاعب', 'Requested: owner': 'طلب: صاحب ملعب',
-        'Assigned role': 'الدور المعيّن', Download: 'تنزيل', 'Not a field booking': 'ليس حجز ملعب',
+        'Assigned role': 'الدور المعيّن', Download: 'تنزيل', Review: 'مراجعة', 'Not a field booking': 'ليس حجز ملعب',
         'Not included in confirmed allocation': 'غير مشمول في التوزيع المؤكد', 'Included in Stripe TEST totals': 'مشمول في إجماليات Stripe التجريبية',
         'Not included in Stripe TEST totals': 'غير مشمول في إجماليات Stripe التجريبية',
         Captain: 'القائد', Member: 'عضو', 'CliQ demo · Simulated success': 'محاكاة CliQ · ناجحة', 'Legacy / deferred': 'قديم / مؤجل', 'Session ended': 'انتهت الجلسة'
@@ -934,8 +992,8 @@
             });
             // One-tap filter buttons copy their option text; keep them in step with the options.
             select.kxSeg?.querySelectorAll('[role=radio][data-value]').forEach(b => {
-                const option = [...select.options].find(o => o.value === b.dataset.value);
-                if (option && b.textContent !== option.text) b.textContent = option.text;
+                const option = [...select.options].find(o => o.value === b.dataset.value), word = b.querySelector('.kx-seg-word') || b;
+                if (option && word.textContent !== option.text) word.textContent = option.text;
             });
         });
     }
@@ -986,6 +1044,8 @@
     }
     function enhance() {
         const view = document.querySelector('#dashboardView'); if (!view) return;
+        // Account reviews move into a sheet: the inline form hides only once this script is running (CSS keys on the class).
+        view.querySelector('#serverAccounts')?.classList.add('kx-review-sheet');
         localizeTables(view);
         translateDashboard(view);
         view.querySelectorAll('table').forEach(mountSort);

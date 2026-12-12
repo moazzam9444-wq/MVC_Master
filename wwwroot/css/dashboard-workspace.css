@@ -71,10 +71,10 @@ body[data-dashboard] .message-contact[aria-pressed=true]{background:var(--kx-rai
 
 /* Registration review controls; scoped to the Admin Users panel. */
 #serverAccounts .dashboard-table{min-width:0;table-layout:fixed}
-#serverAccounts th:nth-child(1){width:26%}
-#serverAccounts th:nth-child(2){width:15%}
-#serverAccounts th:nth-child(3){width:12%}
-#serverAccounts th:nth-child(4){width:47%}
+#serverAccounts th:nth-child(1){width:38%}
+#serverAccounts th:nth-child(2){width:17%}
+#serverAccounts th:nth-child(3){width:14%}
+#serverAccounts th:nth-child(4){width:31%}
 #serverAccounts :is(th,td){padding:16px 18px;vertical-align:middle}
 #serverAccounts .account-review-cell{max-width:none}
 #serverAccounts .account-review-controls{display:grid;gap:12px;min-width:0}

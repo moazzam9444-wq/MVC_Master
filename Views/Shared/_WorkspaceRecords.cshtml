@@ -20,7 +20,7 @@
    @if(r.Person is not null){<td data-label="Player" data-kx-split="done"><strong class="kx-cell-primary"><bdi>@r.Person</bdi></strong><small><bdi class="kx-ref" dir="ltr">@r.Reference</bdi> · @r.Minutes <span data-ui-en="min" data-ui-ar="دقيقة">min</span></small></td>}
    else{<td data-label="Details" class="phase8-long-text">@r.Detail</td>}
    <td data-label="@dateLabel" class="kx-col-when">@await Html.PartialAsync("_TableWhen", Tuple.Create(r.Date, (DateTimeOffset?)null))</td>
-   <td data-label="@statusLabel" class="kx-col-status">@await Html.PartialAsync("_DashboardStatus", r.Status)</td>
+   <td data-label="@statusLabel" class="kx-col-status">@if(Model.Kind=="bookings"){@await Html.PartialAsync("_BookingStatus", Tuple.Create(r.Status, r.Minutes is int length ? r.Date.AddMinutes(length) : (DateTimeOffset?)null))}else{@await Html.PartialAsync("_DashboardStatus", r.Status)}</td>
   </tr>}
  @if(Model.Total==0){<tr><td colspan="4"><div class="phase8-empty"><h3>No matching records</h3><p>Try another search or return when new activity is available.</p></div></td></tr>}
  </tbody></table></div>@await Html.PartialAsync("_DataPager", Tuple.Create(Model.Page,20,Model.Total,"data-workspace-page","records",""))

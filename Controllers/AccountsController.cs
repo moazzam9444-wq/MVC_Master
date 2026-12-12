@@ -21,10 +21,13 @@ public class AccountsController(KicksDbContext db, UserManager<User> users, Owne
         var query=db.Users.AsNoTracking();
         search=search?.Trim();if(search?.Length>120)search=search[..120];
         if(!string.IsNullOrEmpty(search))query=query.Where(u=>u.FullName.Contains(search)||u.Email!.Contains(search));
+        // Counts per status follow the search but not the status filter, so every filter button shows its own total.
+        ViewData["AccountCounts"]=await query.GroupBy(u=>u.Status).Select(g=>new{g.Key,Count=g.Count()}).ToDictionaryAsync(x=>x.Key,x=>x.Count);
         if(status is "Pending" or "Active" or "Inactive" or "Rejected")query=query.Where(u=>u.Status==status);
         var total=await query.CountAsync();page=Math.Clamp(page,1,Math.Max(1,(total+19)/20));
         ViewData["AccountPage"]=page;ViewData["AccountTotal"]=total;ViewData["AccountSearch"]=search;ViewData["AccountStatus"]=status;
-        var accounts = await query.Include(u => u.OwnershipDocuments).OrderByDescending(u => u.Id).Skip((page-1)*20).Take(20).ToListAsync();
+        // Requests waiting for a decision come first; the id keeps the order stable across pages.
+        var accounts = await query.Include(u => u.OwnershipDocuments).OrderBy(u => u.Status == "Pending" ? 0 : 1).ThenByDescending(u => u.Id).Skip((page-1)*20).Take(20).ToListAsync();
         var accountIds=accounts.Select(u=>u.Id).ToList();
         var memberships = await (from ur in db.UserRoles join r in db.Roles on ur.RoleId equals r.Id
                                  where accountIds.Contains(ur.UserId)

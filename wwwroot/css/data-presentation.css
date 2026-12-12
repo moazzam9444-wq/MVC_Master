@@ -752,3 +752,53 @@ html[data-theme] body.kx-dashboard[data-dashboard] #dashboardView :is(.phase8-em
 html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface table.data-table tbody tr>td[colspan]:only-child{padding:28px 18px;color:var(--kt-muted);text-align:center}
 /* Amounts read "22.00 JOD" in both languages; inside an Arabic row the number and currency stay together. */
 html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface table.data-table :is(.kx-amount,.booking-amount){direction:ltr;unicode-bidi:isolate}
+
+/* ===== Booking and payment state in words =====
+   "Ended": a confirmed session that is over, not yet marked complete. Neutral, so it reads apart from Confirmed
+   (green, still ahead), Completed and Cancelled. data-status keeps the stored value for colours elsewhere and the charts. */
+html[data-theme] body.kx-dashboard{--kx-ended-bg:#EBEFF4;--kx-ended:#45566A}
+html[data-theme=dark] body.kx-dashboard{--kx-ended-bg:rgba(166,181,198,.15);--kx-ended:#C9D4E0}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .kx-status[data-status][data-display=Ended],
+html[data-theme] body .kx-sheet .kx-status[data-status=Ended]{background:var(--kx-ended-bg);color:var(--kx-ended)}
+/* The payment line under a price: a small dot in the state's colour, then the words. */
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface table.data-table td small.kx-pay{display:flex;align-items:center;justify-content:flex-end;gap:6px;font-weight:600}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface table.data-table td small.kx-pay::before{content:"";flex:none;inline-size:6px;block-size:6px;border-radius:50%;background:currentColor}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface table.data-table td small.kx-pay[data-pay=paid]{color:var(--color-success)}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface table.data-table td small.kx-pay[data-pay=pending]{color:var(--color-warning)}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface table.data-table td small.kx-pay[data-pay=failed]{color:var(--color-danger)}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface table.data-table td small.kx-pay[data-pay=none]{color:var(--kt-muted)}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .data-table-shell.data-table-stacked table.data-table td small.kx-pay{justify-content:flex-start}
+
+/* ===== Admin accounts: counts on the status filter, one Review button per request, the decision in a sheet ===== */
+html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) .kx-seg>button .kx-seg-count{display:inline-grid;place-items:center;min-inline-size:22px;block-size:20px;margin-inline-start:7px;padding-inline:6px;border-radius:999px;background:rgba(16,28,44,.07);font-size:11.5px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+html[data-theme=dark] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) .kx-seg>button .kx-seg-count{background:rgba(244,247,251,.1)}
+html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) .kx-seg>button[aria-checked=true] .kx-seg-count{background:rgba(255,255,255,.18)}
+html[data-theme=dark] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) .kx-seg>button[aria-checked=true] .kx-seg-count{background:rgba(11,26,44,.14)}
+html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) .kx-seg>button .kx-seg-count.is-alert{background:#F6B73C;color:#2B1D00}
+/* The inline review form stays in the page as the source; once workspace.js runs it hides and Review opens the sheet. */
+html[data-theme] body.kx-dashboard #serverAccounts.kx-review-sheet .account-review-source{display:none}
+html[data-theme] body.kx-dashboard #serverAccounts:not(.kx-review-sheet) [data-account-review]{display:none}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface #serverAccounts table.data-table td.account-review-cell .account-review-controls{flex-wrap:nowrap;align-items:center}
+/* A name that opens a sheet is text, not a 44px button: the row's own height is the touch target. */
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface table.data-table tbody td:first-child button.kx-cell-button{min-block-size:0;min-height:0;block-size:auto;height:auto}
+/* Who reviewed an account and when lives in its sheet; the row keeps name and email. */
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface #serverAccounts table.data-table .kx-reviewed{display:none}
+/* Ownership proof in the row: a compact chip (icon, short name, download mark); the full name is in its title. */
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface #serverAccounts .account-document{display:inline-flex;grid-template-columns:none;align-items:center;gap:6px;max-inline-size:190px;min-block-size:36px;padding:6px 10px;border:1px solid var(--kt-line);border-radius:10px;background:transparent;color:var(--kt-text);font:600 12.5px/1.3 var(--data-font)}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface #serverAccounts .account-document:hover{border-color:var(--kt-bar);background:var(--kt-hover)}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface #serverAccounts .account-document-icon{inline-size:16px;block-size:16px;color:var(--kt-muted)}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface #serverAccounts .account-document-name{min-inline-size:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface #serverAccounts .account-document-action{display:inline-flex;padding:0;border:0;font-size:0}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface #serverAccounts .account-document-action svg{inline-size:15px;block-size:15px}
+/* The account sheet: the role choice, a proof warning, and the documents as download rows. */
+html[data-theme] body .kx-sheet .kx-sheet-choice{display:grid;gap:7px;margin:0;color:var(--ks-muted);font-size:13px;font-weight:600}
+html[data-theme] body .kx-sheet .kx-sheet-choice select{min-block-size:46px;padding:0 14px;border:1.5px solid var(--ks-line);border-radius:12px;background:var(--ks-raised);color:var(--ks-text);font:inherit;font-size:14.5px;font-weight:600}
+html[data-theme] body .kx-sheet .kx-sheet-choice select:focus-visible{outline:3px solid #8DB5FF;outline-offset:2px}
+html[data-theme] body .kx-sheet .kx-sheet-decision .kx-sheet-note:not([hidden]){border:1px solid var(--ks-danger);background:var(--ks-danger-soft);color:var(--ks-danger)}
+html[data-theme] body .kx-sheet .kx-sheet-docs{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+html[data-theme] body .kx-sheet .kx-sheet-docs a{display:flex;align-items:center;gap:10px;min-block-size:48px;padding:10px 14px;border:1px solid var(--ks-line);border-radius:12px;background:var(--ks-raised);color:var(--ks-text);font-size:14px;font-weight:600;text-decoration:none}
+html[data-theme] body .kx-sheet .kx-sheet-docs a:hover{border-color:var(--ks-accent)}
+html[data-theme] body .kx-sheet .kx-sheet-docs a:focus-visible{outline:3px solid #8DB5FF;outline-offset:2px}
+html[data-theme] body .kx-sheet .kx-sheet-docs svg{flex:none;inline-size:18px;block-size:18px;color:var(--ks-accent-ink)}
+html[data-theme] body .kx-sheet .kx-sheet-docs bdi{flex:1;min-inline-size:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html[data-theme] body .kx-sheet .kx-sheet-docs span{flex:none;color:var(--ks-accent-ink);font-size:13px}

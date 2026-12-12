@@ -19,7 +19,7 @@
                             <td data-label="Field"><a class="table-primary" href="@row.Url" title="@row.Title">@if (recentName.Bilingual){<span data-ui-en="@recentName.En" data-ui-ar="@recentName.Ar">@recentName.En</span>}else{@row.Title}</a><small><bdi class="kx-ref" dir="ltr">#@row.Reference</bdi>@if (row.Minutes is int length){<text> · @length <span data-ui-en="min" data-ui-ar="دقيقة">min</span></text>}</small></td>
                             <td data-label="Session" class="kx-col-when">@await Html.PartialAsync("_TableWhen", Tuple.Create(row.Date, row.Minutes is int m ? row.Date.AddMinutes(m) : (DateTimeOffset?)null))</td>
                             <td data-label="Price" class="kx-col-num">@if (row.Amount is decimal amount){<strong class="kx-amount">@amount.ToString("0.00")<span> JOD</span></strong>}else{<span class="kx-muted">@row.Detail</span>}</td>
-                            <td data-label="Status" class="kx-col-status">@await Html.PartialAsync("_DashboardStatus", row.Status)</td>
+                            <td data-label="Status" class="kx-col-status">@await Html.PartialAsync("_BookingStatus", Tuple.Create(row.Status, row.Minutes is int ends ? row.Date.AddMinutes(ends) : (DateTimeOffset?)null))</td>
                             <td data-label="Actions" class="kx-col-actions">
                                 <a class="dash-btn secondary booking-direct-link" href="@row.Url">View bookings</a>
                             </td>

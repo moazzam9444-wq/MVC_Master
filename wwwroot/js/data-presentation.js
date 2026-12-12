@@ -299,7 +299,9 @@
         group.querySelectorAll('[role=radio]').forEach(b => {
             const on = b.dataset.value === select.value, option = [...select.options].find(o => o.value === b.dataset.value);
             b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1;
-            if (option && b.textContent !== option.text) b.textContent = option.text;
+            // The word lives in its own span when the option also carries a count; the count is left alone.
+            const word = b.querySelector('.kx-seg-word') || b;
+            if (option && word.textContent !== option.text) word.textContent = option.text;
         });
     }
     function choose(select, value) {
@@ -324,6 +326,13 @@
             const group = document.createElement('div'); group.className = 'kx-seg'; group.setAttribute('role', 'radiogroup'); group.setAttribute('aria-labelledby', id);
             options.forEach(o => {
                 const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'radio'); b.dataset.value = o.value; b.textContent = o.text;
+                // An option with data-count (admin account statuses) shows that number beside its word.
+                if (o.dataset.count != null) {
+                    const word = document.createElement('span'), count = document.createElement('span');
+                    word.className = 'kx-seg-word'; word.textContent = o.text;
+                    count.className = 'kx-seg-count' + (o.dataset.alert === 'true' ? ' is-alert' : ''); count.textContent = o.dataset.count;
+                    b.textContent = ''; b.append(word, count);
+                }
                 b.addEventListener('click', () => choose(select, o.value));
                 group.append(b);
             });
