@@ -8,6 +8,10 @@
     var feedback = Model.Kind == "feedback";
     var inv = System.Globalization.CultureInfo.InvariantCulture;
     string[] arMonths = { "يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر" };
+    // Jordanian cities are stored in English; the Arabic page shows their Arabic names.
+    var arCities = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) {
+        ["Amman"] = "عمّان", ["Irbid"] = "إربد", ["Zarqa"] = "الزرقاء", ["Ajloun"] = "عجلون", ["Jerash"] = "جرش", ["Salt"] = "السلط",
+        ["Madaba"] = "مادبا", ["Aqaba"] = "العقبة", ["Mafraq"] = "المفرق", ["Karak"] = "الكرك", ["Tafilah"] = "الطفيلة", ["Ma'an"] = "معان" };
 }
 <section class="dash-panel" id="sqlWorkspaceRecords" data-kind="@Model.Kind">
  <div class="panel-heading"><div><h2>@(Model.Kind=="feedback"?"Community feedback":Model.Kind=="fields"?"Field review":"Reservation history")</h2><p>@Model.Total.ToString("N0") @(Model.Total==1?"record":"records") · @(Model.Kind=="feedback"?"Submitted feedback is visible only to administrators.":Model.Kind=="fields"?"Read-only review of published, archived and unavailable fields. Owners manage their venues.":"Read-only platform review. Players and owners manage their own reservations.") Times in Amman (UTC+3).</p></div></div>
@@ -32,14 +36,23 @@
  <div class="table-wrap"><table class="dashboard-table phase8-table" data-no-pagination><thead><tr><th scope="col">@nameLabel</th>@if(fields){<th scope="col">City</th><th scope="col">Format</th><th scope="col" class="kx-col-num">Price / hour</th>}else{<th scope="col">@(Model.Kind=="bookings"?"Player":"Details")</th>}<th scope="col">@dateLabel</th><th scope="col">@statusLabel</th></tr></thead><tbody>
  @foreach(var r in Model.Items){
   var name = DisplayName.Split(r.Title);
-  <tr data-kx-sheet="ready" class="kx-row-link">
+  <tr data-kx-sheet="ready" class="kx-row-link@(fields && r.Status == "Archived" ? " is-archived" : "")">
    <td data-label="@nameLabel">
-    @if(r.Url is not null){<a class="kx-sheet-link" href="@r.Url" title="@r.Title" data-kx-full="@r.Title">@if(name.Bilingual){<span data-ui-en="@name.En" data-ui-ar="@name.Ar">@name.En</span>}else{@r.Title}</a>}
-    else{<button type="button" class="kx-cell-button" title="@r.Title">@if(name.Bilingual){<span data-ui-en="@name.En" data-ui-ar="@name.Ar">@name.En</span>}else{@r.Title}</button>}
-    @if(r.Context is not null){<small>@r.Context</small>}
+    @if(fields){
+     <div class="kx-field-id"><img class="kx-field-thumb" src="@r.Photo" alt="" width="64" height="48" loading="lazy" decoding="async"><div class="kx-field-id-text">
+      @if(r.Url is not null){<a class="kx-sheet-link" href="@r.Url" title="@r.Title" data-kx-full="@r.Title">@if(name.Bilingual){<span data-ui-en="@name.En" data-ui-ar="@name.Ar">@name.En</span>}else{@r.Title}</a>}
+      else{<button type="button" class="kx-cell-button" title="@r.Title">@if(name.Bilingual){<span data-ui-en="@name.En" data-ui-ar="@name.Ar">@name.En</span>}else{@r.Title}</button>}
+      @if(r.Context is not null){<small>@r.Context</small>}
+     </div></div>
+    }
+    else{
+     @if(r.Url is not null){<a class="kx-sheet-link" href="@r.Url" title="@r.Title" data-kx-full="@r.Title">@if(name.Bilingual){<span data-ui-en="@name.En" data-ui-ar="@name.Ar">@name.En</span>}else{@r.Title}</a>}
+     else{<button type="button" class="kx-cell-button" title="@r.Title">@if(name.Bilingual){<span data-ui-en="@name.En" data-ui-ar="@name.Ar">@name.En</span>}else{@r.Title}</button>}
+     @if(r.Context is not null){<small>@r.Context</small>}
+    }
    </td>
    @if(r.Person is not null){<td data-label="Player" data-kx-split="done"><strong class="kx-cell-primary"><bdi>@r.Person</bdi></strong><small><bdi class="kx-ref" dir="ltr">@r.Reference</bdi> · @r.Minutes <span data-ui-en="min" data-ui-ar="دقيقة">min</span></small></td>}
-   else if(fields){<td data-label="City"><bdi>@r.Detail</bdi></td><td data-label="Format"><span class="kx-format">@r.Reference</span></td><td data-label="Price" class="kx-col-num"><strong class="kx-amount">@r.Amount?.ToString("0.00")<span> JOD</span></strong></td>}
+   else if(fields){<td data-label="City" class="kx-col-city"><bdi data-ui-en="@r.Detail" data-ui-ar="@(arCities.TryGetValue(r.Detail ?? "", out var cityAr) ? cityAr : r.Detail)">@r.Detail</bdi></td><td data-label="Format"><span class="kx-format">@r.Reference</span></td><td data-label="Price" class="kx-col-num"><strong class="kx-amount">@r.Amount?.ToString("0.00")<span> JOD</span></strong></td>}
    else{<td data-label="Details" class="phase8-long-text">@r.Detail</td>}
    @* A listing date is background, not a match day: a quiet "16 Sep 2026" line instead of the day tile. *@
    @if(fields){var at = r.Date.ToOffset(TimeSpan.FromHours(3));<td data-label="@dateLabel" class="kx-col-received"><span class="kx-when-quiet" data-when="@at.ToString("dd MMM yyyy · HH:mm", inv)" data-when-iso="@at.ToString("yyyy-MM-ddTHH:mm", inv)"><span>@at.ToString("dd", inv) <span data-ui-en="@at.ToString("MMM", inv)" data-ui-ar="@arMonths[at.Month - 1]">@at.ToString("MMM", inv)</span> @at.ToString("yyyy", inv)</span></span></td>}

@@ -100,10 +100,18 @@
         const canvas = plot.querySelector('canvas');
         canvas.setAttribute('role', 'img');
         canvas.removeAttribute('aria-hidden');
-        canvas.setAttribute('aria-label', (ar ? 'حالة الحجوزات: ' : 'Booking status: ') + rows.map(row => row.dataset.label + ' ' + row.dataset.count).join(', '));
+        // Labels in the page language (the pill text), and each row's share of the total beside its count.
+        const label = row => row.querySelector('.kx-status')?.textContent.trim() || row.dataset.label;
+        rows.forEach(row => {
+            let share = row.querySelector('.kx-share');
+            if (!share) { share = document.createElement('small'); share.className = 'kx-share'; row.querySelector('strong')?.after(share); }
+            const text = Math.round(Number(row.dataset.count) / Math.max(1, total) * 100) + '%';
+            if (share.textContent !== text) share.textContent = text;
+        });
+        canvas.setAttribute('aria-label', (ar ? 'حالة الحجوزات: ' : 'Booking status: ') + rows.map(row => label(row) + ' ' + row.dataset.count).join(', '));
         chart = new Chart(canvas, {
             type: 'doughnut',
-            data: { labels: rows.map(row => row.dataset.label), datasets: [{
+            data: { labels: rows.map(label), datasets: [{
                 data: rows.map(row => Number(row.dataset.count)), backgroundColor: rows.map(row => color(row.dataset.label)),
                 borderColor: style.getPropertyValue('--ki-surface').trim() || style.backgroundColor, borderWidth: 2, hoverOffset: 4
             }] },
@@ -1133,6 +1141,12 @@
         foldFilters(view);
         view.querySelectorAll('table').forEach(mountSort);
         view.querySelectorAll('tbody tr').forEach(row => { if (row.querySelector('a[href*="-details.html?id="], a[href*="teams.html?team="], [data-booking-view], .kx-cell-button')) row.classList.add('kx-row-link'); });
+        // A field photo whose file is missing falls back to the default pitch picture (once, so a missing fallback can't loop).
+        view.querySelectorAll('img.kx-field-thumb:not([data-kx-fallback])').forEach(img => {
+            img.dataset.kxFallback = '';
+            const swap = () => { if (!img.dataset.kxFallback) { img.dataset.kxFallback = 'used'; img.src = '/assets/images/field1.jpg'; } };
+            if (img.complete && !img.naturalWidth) swap(); else img.addEventListener('error', swap, {once: true});
+        });
         // Overview "recent reservations": every role opens the reservation in a sheet instead of jumping to Bookings
         // (the admin's sheet is built from the row, see showAdminRecent).
         if (role === 'admin') view.querySelectorAll('#sqlOverview tbody tr[data-booking-id]').forEach(row => {

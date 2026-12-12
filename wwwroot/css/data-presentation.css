@@ -847,6 +847,37 @@ html[data-theme] body.kx-dashboard #dashboardView .kx-filter-toggle{display:none
   html[data-theme] body.kx-dashboard #dashboardView form.kx-foldable:not(.is-open){display:none!important}
 }
 
+/* Booking status card: heading at the top, the donut centred under it, then a full-width legend. Each legend dot and
+   bar wears its slice's colour (Ended had fallen back to the brand green), with the count and its share at the end. */
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .booking-distribution{grid-template-columns:1fr;grid-template-rows:auto 1fr auto;align-content:stretch;align-items:center;row-gap:20px}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .booking-distribution .panel-heading{margin:0}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .booking-distribution .distribution-plot{max-inline-size:216px;margin:0 auto;justify-self:center}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .booking-distribution .phase8-status-list{margin:0;gap:16px}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .booking-distribution .phase8-status-list li{grid-template-columns:1fr auto auto;gap:8px 10px}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .booking-distribution .phase8-status-list li[data-label=Ended]{--bar:var(--ki-ended)}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .booking-distribution .phase8-status-list .kx-status{justify-self:start;padding:0;background:none;color:var(--data-ink,inherit);font-size:14px;font-weight:650}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .booking-distribution .phase8-status-list .kx-status::before{inline-size:10px;block-size:10px;border-radius:3px;background:var(--bar)}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .booking-distribution .phase8-status-list .kx-share{min-inline-size:4ch;text-align:end;color:var(--ki-tick);font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .booking-distribution .phase8-status-list progress{block-size:6px}
+
+/* Admin fields: a photo beside each field's name and owner, the remaining columns sized to their content so the field
+   column takes the free width (no wide gaps between City, Format and Price), Arabic city names, archived rows muted. */
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface #sqlWorkspaceRecords[data-kind=fields]{
+  & .kx-field-id{display:flex;align-items:center;gap:14px;min-inline-size:0}
+  & .kx-field-thumb{flex:none;display:block;inline-size:64px;block-size:48px;margin:0;border-radius:10px;object-fit:cover;background:var(--data-soft,rgba(127,127,127,.14));box-shadow:inset 0 0 0 1px rgba(127,127,127,.18)}
+  & .kx-field-id-text{display:grid;gap:4px;min-inline-size:0}
+  & .kx-field-id-text>:is(a,button){font-weight:700;font-size:15px}
+  & .kx-field-id-text small{display:flex;align-items:center;gap:6px;color:var(--ki-tick);font-size:13px;font-weight:500}
+  & .kx-field-id-text small::before{content:"";flex:none;inline-size:13px;block-size:13px;background:currentColor;opacity:.8;
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6'/%3E%3C/svg%3E") center/contain no-repeat;
+    mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6'/%3E%3C/svg%3E") center/contain no-repeat}
+  & .kx-col-city{color:var(--data-ink,inherit);font-weight:550}
+  & tr.is-archived :is(.kx-field-id-text>a,.kx-field-id-text>button,.kx-col-city,.kx-amount){color:var(--ki-tick)}
+  & tr.is-archived .kx-field-thumb{filter:grayscale(1);opacity:.55}
+  & .data-table-shell:not(.data-table-stacked) :is(th,td):not(:first-child){inline-size:1%;white-space:nowrap;padding-inline:clamp(14px,1.5vw,26px)}
+  & .data-table-shell:not(.data-table-stacked) td{padding-block:12px}
+}
+
 /* Small touches (item 8). */
 /* Feedback ratings as five stars; the number is read by screen readers. */
 html[data-theme] body.kx-dashboard .kx-stars{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}

@@ -62,7 +62,8 @@ public sealed class WorkspaceService(KicksDbContext db, TimeProvider clock)
         {
             var fields=db.Fields.AsNoTracking();if(!string.IsNullOrEmpty(search))fields=fields.Where(f=>f.Name.Contains(search)||f.City.Contains(search)||f.Owner.FullName.Contains(search));
             var total=await fields.CountAsync();page=Math.Min(page,Math.Max(1,(total+19)/20));
-            return new(kind,page,total,await fields.OrderByDescending(f=>f.Id).Skip((page-1)*20).Take(20).Select(f=>new WorkspaceRow(f.Name,f.City,f.CreatedAt,f.IsArchived?"Archived":f.Owner.Status=="Active"?"Published":"Owner inactive",f.IsArchived||f.Owner.Status!="Active"?null:"/Pages/Fields/field-details.html?id="+f.Id,f.Owner.FullName,f.Format,null,null,f.HourlyPrice)).ToListAsync());
+            return new(kind,page,total,await fields.OrderByDescending(f=>f.Id).Skip((page-1)*20).Take(20).Select(f=>new WorkspaceRow(f.Name,f.City,f.CreatedAt,f.IsArchived?"Archived":f.Owner.Status=="Active"?"Published":"Owner inactive",f.IsArchived||f.Owner.Status!="Active"?null:"/Pages/Fields/field-details.html?id="+f.Id,f.Owner.FullName,f.Format,null,null,f.HourlyPrice,
+                f.Images.OrderBy(i=>i.SortOrder).Select(i=>"/media/fields/"+i.StorageUrl).FirstOrDefault()??"/assets/images/field1.jpg")).ToListAsync());
         }
         if(kind=="feedback")
         {
