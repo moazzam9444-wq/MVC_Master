@@ -1045,6 +1045,32 @@
             th.append(button);
         });
     }
+    // On phones a section's filter form folds behind one "Filters" button, so the first rows show without scrolling past
+    // search, selects and Apply. The button counts the filters in use; applied-filter chips stay visible either way.
+    // Wider screens never see the button (CSS), and the form itself is untouched, so filtering works as before.
+    let foldSeq = 0;
+    function foldFilters(view) {
+        view.querySelectorAll('form.reservations-tools, form.competition-tools, form[data-workspace-filter]').forEach(form => {
+            if (form.dataset.kxFold) return;
+            form.dataset.kxFold = 'on';
+            if (!form.id) form.id = 'kxFilters' + (++foldSeq);
+            form.classList.add('kx-foldable');
+            const button = document.createElement('button');
+            button.type = 'button'; button.className = 'kx-filter-toggle';
+            button.setAttribute('aria-expanded', 'false'); button.setAttribute('aria-controls', form.id);
+            button.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span data-ui-en="Filters" data-ui-ar="فلترة">' + (ar() ? 'فلترة' : 'Filters') + '</span><b class="kx-filter-count" hidden></b>';
+            const count = () => {
+                const used = [...form.elements].filter(f => (f.type === 'search' || f.type === 'text') ? f.value.trim() : f.tagName === 'SELECT' && f.selectedIndex > 0).length;
+                const badge = button.querySelector('.kx-filter-count'); badge.hidden = !used; badge.textContent = used || '';
+            };
+            button.addEventListener('click', () => {
+                const open = form.classList.toggle('is-open');
+                button.setAttribute('aria-expanded', String(open));
+            });
+            form.addEventListener('change', count); form.addEventListener('submit', count);
+            form.before(button); count();
+        });
+    }
     function enhance() {
         const view = document.querySelector('#dashboardView'); if (!view) return;
         // Account reviews move into a sheet: the inline form hides only once this script is running (CSS keys on the class).
@@ -1062,6 +1088,7 @@
         }
         localizeTables(view);
         translateDashboard(view);
+        foldFilters(view);
         view.querySelectorAll('table').forEach(mountSort);
         view.querySelectorAll('tbody tr').forEach(row => { if (row.querySelector('a[href*="-details.html?id="], a[href*="teams.html?team="], [data-booking-view], .kx-cell-button')) row.classList.add('kx-row-link'); });
         // Overview "recent reservations": players and owners open the reservation in a sheet instead of jumping to Bookings.

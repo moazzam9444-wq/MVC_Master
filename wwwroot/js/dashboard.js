@@ -265,6 +265,60 @@
       detail.append(link);
       return detail;
     }
+    // The player's own team, from /api/teams/{id}: crest, how full the squad is, who plays where, and (for the
+    // captain) the join requests waiting. Text carries data-ui-en/ar so it follows the page language.
+    async function teamCard(id) {
+      const response = await fetch("/api/teams/" + id, {credentials: "same-origin", cache: "no-store"});
+      if (!response.ok) throw Error();
+      const t = await response.json();
+      const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+      const both = (tag, cls, en, ar) => { const n = el(tag, cls, en); n.dataset.uiEn = en; n.dataset.uiAr = ar; return n; };
+      const POS = {Goalkeeper: "حارس مرمى", Defender: "مدافع", Midfielder: "لاعب وسط", Forward: "مهاجم"};
+      const members = t.members || [], count = members.length, capacity = t.capacity || count || 1;
+      const pending = (t.requests || []).filter(r => r.status === "Pending").length;
+      const manage = directory + "?team=" + t.id;
+      const card = el("article", "kx-team-card");
+      card.setAttribute("aria-labelledby", "kxTeamName");
+      // Head: crest, name, where and how they play, and the reader's place in the team.
+      const head = el("header", "kx-team-head");
+      const crest = el("span", "kx-team-crest"); crest.dataset.color = t.color || "";
+      if (t.logo) { const img = el("img"); img.src = t.logo; img.alt = ""; img.width = 64; img.height = 64; crest.append(img); } else crest.textContent = t.initials || "";
+      const titles = el("div", "kx-team-titles"), name = el("h3", null, t.name); name.id = "kxTeamName"; name.dir = "auto";
+      const meta = el("p", "kx-team-meta"); [t.city, t.format, t.level].filter(Boolean).forEach((part, i) => { if (i) meta.append(" · "); const b = el("bdi", null, part); meta.append(b); });
+      titles.append(name, meta);
+      const role = el("span", "kx-status", t.isCaptain ? "Captain" : "Member"); role.dataset.status = role.textContent;
+      head.append(crest, titles, role);
+      // Squad size as a meter: 5 of 12 players.
+      const fill = el("div", "kx-team-fill");
+      const fillText = el("p"); fillText.append(el("strong", null, String(count)), both("span", null, " of " + capacity + " players", " من " + capacity + " لاعبين"));
+      const meter = el("div", "kx-team-meter"); meter.setAttribute("role", "img");
+      meter.setAttribute("aria-label", count + " / " + capacity); const bar = el("i"); bar.style.setProperty("--fill", Math.min(100, Math.round(count / capacity * 100)) + "%"); meter.append(bar);
+      fill.append(fillText, meter);
+      if (t.schedule) { const when = el("p", "kx-team-when"); when.append(both("span", null, "Usually plays: ", "موعد اللعب المعتاد: "), el("bdi", null, t.schedule)); fill.append(when); }
+      // Squad list: initials, name, position, captain marked.
+      const squad = el("section", "kx-team-squad"); squad.append(both("h4", null, "Squad", "التشكيلة"));
+      const list = el("ul");
+      for (const m of members) {
+        const li = el("li"), mark = el("span", "kx-team-avatar", String(m.name || "").trim().split(/\s+/).slice(0, 2).map(w => Array.from(w)[0]).join(""));
+        mark.setAttribute("aria-hidden", "true");
+        const body = el("div"), who = el("strong", null, m.name); who.dir = "auto";
+        const pos = m.position ? both("small", null, m.position, POS[m.position] || m.position) : el("small");
+        body.append(who, pos);
+        li.append(mark, body);
+        if (m.role === "Captain") li.append(both("span", "kx-team-captain", "Captain", "القائد"));
+        list.append(li);
+      }
+      squad.append(list);
+      // Actions: requests first when the captain has some waiting, then the full team page; the directory is secondary.
+      const actions = el("div", "kx-team-actions");
+      if (t.isCaptain && pending) { const a = both("a", "dash-btn", "Review " + pending + (pending === 1 ? " request" : " requests"), "مراجعة " + (pending === 1 ? "طلب واحد" : pending === 2 ? "طلبين" : pending + " طلبات")); a.href = manage; actions.append(a); }
+      const open = both("a", pending && t.isCaptain ? "dash-btn secondary" : "dash-btn", "Manage team", "إدارة الفريق"); open.href = manage; actions.append(open);
+      const browse = both("button", "kx-link-quiet", "Browse all teams", "تصفّح كل الفرق"); browse.type = "button";
+      browse.onclick = () => { form.elements.mode.value = "discover"; form.elements.mode.dispatchEvent(new Event("change", {bubbles: true})); };
+      actions.append(browse);
+      card.append(head, fill, squad, actions);
+      return card;
+    }
     function pageButton(label, number) {
       const button = document.createElement("button");
       button.type = "button"; button.className = "dash-btn secondary"; button.textContent = label;
@@ -281,6 +335,15 @@
         if (!response.ok || response.redirected) throw Error();
         const data = await response.json();
         if (!panel.isConnected || current !== version) return;
+        // "My team" for someone on a squad: their team card (squad, captain, requests) instead of a one-row directory.
+        const heading = panel.querySelector(".competition-head h2");
+        panel.classList.remove("kx-has-team-card");
+        if (isTeam && heading.textContent !== listTitle) heading.textContent = listTitle;
+        if (isTeam && mode === "my" && data.myTeam && !appliedSearch) {
+          const card = await teamCard(data.myTeam).catch(() => null);
+          if (!panel.isConnected || current !== version) return;
+          if (card) { rows.replaceChildren(card); status.textContent = ""; heading.textContent = "My team"; panel.classList.add("kx-has-team-card"); return; }
+        }
         rows.replaceChildren(...data.items.map(row));
         status.textContent = data.total ? data.total+" "+(data.total === 1 ? "result" : "results")+" · Page "+data.page
           : appliedSearch ? "No results for this search." : "Nothing to show in this view yet.";
