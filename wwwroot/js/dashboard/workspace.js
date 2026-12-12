@@ -651,7 +651,12 @@
     // Admin ledgers (reservation history, field review, feedback) are read-only rows; the sheet is built from them.
     function cells(row) { return [...row.cells].map(c => c.cloneNode(true)); }
     // Date cells carry a readable Amman time in data-when; older markup has it as the cell text.
-    const whenText = cell => cell?.querySelector('[data-when]')?.dataset.when || cell?.textContent.trim() || '';
+    // In Arabic the month reads in Arabic ("20 ديسمبر 2026 · 16:00"); data-when itself stays English for the charts.
+    const AR_MONTHS = {Jan: 'يناير', Feb: 'فبراير', Mar: 'مارس', Apr: 'أبريل', May: 'مايو', Jun: 'يونيو', Jul: 'يوليو', Aug: 'أغسطس', Sep: 'سبتمبر', Oct: 'أكتوبر', Nov: 'نوفمبر', Dec: 'ديسمبر'};
+    const whenText = cell => {
+        const when = cell?.querySelector('[data-when]')?.dataset.when || cell?.textContent.trim() || '';
+        return ar() ? when.replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/, m => AR_MONTHS[m]) : when;
+    };
     async function showLedgerRow(row) {
         const ledger = row.closest('#sqlWorkspaceRecords'), kindKey = ledger?.dataset.kind;
         const [first, details, date, status] = cells(row);
