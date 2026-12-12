@@ -783,6 +783,23 @@ html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) .kx-seg>button
 /* The inline review form stays in the page as the source; once workspace.js runs it hides and Review opens the sheet. */
 html[data-theme] body.kx-dashboard #serverAccounts.kx-review-sheet .account-review-source{display:none}
 html[data-theme] body.kx-dashboard #serverAccounts:not(.kx-review-sheet) [data-account-review]{display:none}
+
+/* Lighter tables (item 5). */
+/* Cancelled reservations step back: the row fades and its price is struck through, while the status pill and the
+   actions keep full strength so the reason and what you can still do stay readable. */
+/* Muted rather than transparent, so the text keeps AA contrast (--ki-tick: 5.9:1 light, 7:1 dark). */
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView tbody tr:has(.kx-status[data-status=Cancelled])>td:not(.kx-col-status):not(.kx-col-actions),
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView tbody tr:has(.kx-status[data-status=Cancelled])>td:not(.kx-col-status):not(.kx-col-actions) :is(a,strong,small,span,bdi,b,button){color:var(--ki-tick);font-weight:500}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView tbody tr:has(.kx-status[data-status=Cancelled]) .kx-when-tile{filter:grayscale(1);opacity:.7}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView tbody tr:has(.kx-status[data-status=Cancelled]) :is(.booking-amount,.kx-amount){text-decoration:line-through;text-decoration-thickness:1.5px}
+/* Columns whose content only the details sheet shows (payment allocation and review). */
+html[data-theme] body.kx-dashboard #dashboardView table :is(th,td).kx-sheet-col{display:none!important}
+/* A payment waiting for a manual financial review says so under its status. */
+html[data-theme] body.kx-dashboard #dashboardView .kx-col-status .kx-flag{display:block;margin-top:6px;color:#9A6400;font-size:12px;font-weight:700;white-space:nowrap}
+html[data-theme=dark] body.kx-dashboard #dashboardView .kx-col-status .kx-flag{color:#F6B73C}
+/* Field format as a small neutral tag ("5v5"), apart from city and price. */
+html[data-theme] body.kx-dashboard #dashboardView .kx-format{display:inline-block;padding:3px 9px;border-radius:999px;background:rgba(16,28,44,.06);font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+html[data-theme=dark] body.kx-dashboard #dashboardView .kx-format{background:rgba(244,247,251,.08)}
 html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface #serverAccounts table.data-table td.account-review-cell .account-review-controls{flex-wrap:nowrap;align-items:center}
 /* A name that opens a sheet is text, not a 44px button: the row's own height is the touch target. */
 html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface table.data-table tbody td:first-child button.kx-cell-button{min-block-size:0;min-height:0;block-size:auto;height:auto}

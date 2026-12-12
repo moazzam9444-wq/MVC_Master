@@ -667,7 +667,9 @@
     };
     async function showLedgerRow(row) {
         const ledger = row.closest('#sqlWorkspaceRecords'), kindKey = ledger?.dataset.kind;
-        const [first, details, date, status] = cells(row);
+        // Fields have city / format / price columns; the date and status are always the last two cells.
+        const all = cells(row), [first, details] = all, [date, status] = all.slice(-2);
+        const cityFormatPrice = ['City', 'Format', 'Price'].map(l => row.querySelector(`td[data-label="${l}"]`)?.textContent.replace(/\s+/g, ' ').trim()).filter(Boolean).join(' · ');
         first.querySelectorAll('small').forEach(s => s.remove());
         const title = (row.cells[0].querySelector('a[title], button[title]')?.title || first.textContent).replace('↗', '').trim(), context = row.cells[0].querySelector('small')?.textContent.trim();
         const link = row.cells[0].querySelector('a[href*="field-details"]'), fieldId = link?.href.match(/id=(\d+)/)?.[1];
@@ -675,7 +677,7 @@
         if (kindKey === 'fields' && fieldId) return showField(fieldId);
         if (kindKey === 'fields') {
             frame({kind: L('Field', 'ملعب'), title: half(title), status: statusText, subtitle: esc(other(title)),
-                facts: fact(I.user, L('Owner', 'المالك'), esc(context)) + fact(I.ball, L('City · format · price', 'المدينة · النوع · السعر'), esc(details.textContent.trim()), true) + fact(I.date, L('Listed', 'تاريخ الإضافة'), esc(whenText(date))),
+                facts: fact(I.user, L('Owner', 'المالك'), esc(context)) + fact(I.ball, L('City · format · price', 'المدينة · النوع · السعر'), esc(cityFormatPrice || details.textContent.trim()), true) + fact(I.date, L('Listed', 'تاريخ الإضافة'), esc(whenText(date))),
                 extra: `<p class="kx-sheet-note">${L('This field is not public right now, so it has no public listing.', 'هذا الملعب غير منشور حالياً، لذلك لا توجد له صفحة عامة.')}</p>`});
             (window.KicksDialogs?.open || (d => d.showModal()))(sheet); done(sheet); return;
         }
@@ -713,7 +715,8 @@
             actions.push(control.tagName === 'A' ? {label, href: control.getAttribute('href'), primary: true} : {label, primary: true, run: () => control.click()});
         });
         frame({kind: L('Payment', 'دفعة'), title, status: statusOf(cell('Status')), subtitle: esc(half(smalls[0] || '')),
-            facts: fact(I.user, L('Paid by', 'دفع بواسطة'), esc(cell('Paid by')?.textContent.trim())) + fact(I.date, L('Created · Amman', 'التاريخ · عمّان'), esc((smalls[1] || '').replace(/\s*·\s*(Amman|عمّان|عمان)\s*$/, ''))) +
+            facts: fact(I.user, L('Paid by', 'دفع بواسطة'), esc(cell('Paid by')?.textContent.trim())) + fact(I.date, L('Created · Amman', 'التاريخ · عمّان'), esc((smalls[1] || '').replace(/\s*·\s*(Amman|عمّان|عمان)\s*$/, '').replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/, m => ar() ? AR_MONTHS[m] : m))) +
+                (cell('Review')?.textContent.trim().length > 1 ? fact(I.card, L('Review', 'المراجعة'), L('Manual financial review required', 'تحتاج مراجعة مالية يدوية')) : '') +
                 fact(I.money, L('Price', 'السعر'), esc(jod)) +
                 fact(I.card, L('Stripe TEST amount', 'مبلغ Stripe التجريبي'), esc(usdText) + (rate ? ` <small>${esc(rate)}</small>` : '')),
             extra: lines.length ? `<section class="kx-sheet-section"><h3>${L('Booking allocation', 'توزيع مبلغ الحجز')}</h3><ul class="kx-sheet-lines">${lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul></section>` : '',
@@ -820,7 +823,7 @@
     const HEAD_AR = {Field: 'الملعب', Pitch: 'الملعب', Player: 'اللاعب', Session: 'الموعد', Price: 'السعر', 'Price / hour': 'السعر / ساعة',
         'Gross / net': 'الإجمالي / الصافي', Total: 'المجموع', Status: 'الحالة', Actions: 'الإجراءات', Details: 'التفاصيل', Listed: 'تاريخ الإضافة',
         Account: 'الحساب', Role: 'الدور', Review: 'المراجعة', Operation: 'العملية', 'Paid by': 'الدافع', Amount: 'المبلغ',
-        'Booking allocation': 'توزيع الحجز', Name: 'الاسم', Received: 'تاريخ الاستلام', Rating: 'التقييم'};
+        'Booking allocation': 'توزيع الحجز', Name: 'الاسم', Received: 'تاريخ الاستلام', Rating: 'التقييم', City: 'المدينة', Format: 'الحجم'};
     function headLabel(th) {
         let label = th.querySelector('.kx-th-label, .kx-sr-only');
         if (!label) { label = document.createElement('span'); label.className = 'kx-th-label'; label.textContent = th.textContent.trim(); th.textContent = ''; th.append(label); }

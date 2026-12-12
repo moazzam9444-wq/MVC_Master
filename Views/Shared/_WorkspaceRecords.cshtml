@@ -4,11 +4,13 @@
     var nameLabel = Model.Kind == "feedback" ? "Name" : "Field";
     var statusLabel = Model.Kind == "feedback" ? "Rating" : "Status";
     var dateLabel = Model.Kind == "feedback" ? "Received" : Model.Kind == "fields" ? "Listed" : "Session";
+    var fields = Model.Kind == "fields";
 }
 <section class="dash-panel" id="sqlWorkspaceRecords" data-kind="@Model.Kind">
  <div class="panel-heading"><div><h2>@(Model.Kind=="feedback"?"Community feedback":Model.Kind=="fields"?"Field review":"Reservation history")</h2><p>@Model.Total.ToString("N0") @(Model.Total==1?"record":"records") · @(Model.Kind=="feedback"?"Submitted feedback is visible only to administrators.":Model.Kind=="fields"?"Read-only review of published, archived and unavailable fields. Owners manage their venues.":"Read-only platform review. Players and owners manage their own reservations.") Times in Amman (UTC+3).</p></div></div>
  <form class="phase8-filter" data-workspace-filter><label>Search<input type="search" name="Search" maxlength="120" value="@ViewData["Search"]" placeholder="@(Model.Kind=="feedback"?"Name or message":Model.Kind=="fields"?"Field, city or owner":"Field, player or status")"></label><button class="dash-btn secondary">Search</button></form>
- <div class="table-wrap"><table class="dashboard-table phase8-table" data-no-pagination><thead><tr><th scope="col">@nameLabel</th><th scope="col">@(Model.Kind=="bookings"?"Player":"Details")</th><th scope="col">@dateLabel</th><th scope="col">@statusLabel</th></tr></thead><tbody>
+ @* Fields read as columns (city, format, hourly price) rather than one "Madaba · 6v6 · 29.00 JOD / hour" string. *@
+ <div class="table-wrap"><table class="dashboard-table phase8-table" data-no-pagination><thead><tr><th scope="col">@nameLabel</th>@if(fields){<th scope="col">City</th><th scope="col">Format</th><th scope="col" class="kx-col-num">Price / hour</th>}else{<th scope="col">@(Model.Kind=="bookings"?"Player":"Details")</th>}<th scope="col">@dateLabel</th><th scope="col">@statusLabel</th></tr></thead><tbody>
  @foreach(var r in Model.Items){
   var name = DisplayName.Split(r.Title);
   <tr data-kx-sheet="ready" class="kx-row-link">
@@ -18,10 +20,11 @@
     @if(r.Context is not null){<small>@r.Context</small>}
    </td>
    @if(r.Person is not null){<td data-label="Player" data-kx-split="done"><strong class="kx-cell-primary"><bdi>@r.Person</bdi></strong><small><bdi class="kx-ref" dir="ltr">@r.Reference</bdi> · @r.Minutes <span data-ui-en="min" data-ui-ar="دقيقة">min</span></small></td>}
+   else if(fields){<td data-label="City"><bdi>@r.Detail</bdi></td><td data-label="Format"><span class="kx-format">@r.Reference</span></td><td data-label="Price" class="kx-col-num"><strong class="kx-amount">@r.Amount?.ToString("0.00")<span> JOD</span></strong></td>}
    else{<td data-label="Details" class="phase8-long-text">@r.Detail</td>}
    <td data-label="@dateLabel" class="kx-col-when">@await Html.PartialAsync("_TableWhen", Tuple.Create(r.Date, (DateTimeOffset?)null))</td>
    <td data-label="@statusLabel" class="kx-col-status">@if(Model.Kind=="bookings"){@await Html.PartialAsync("_BookingStatus", Tuple.Create(r.Status, r.Minutes is int length ? r.Date.AddMinutes(length) : (DateTimeOffset?)null))}else{@await Html.PartialAsync("_DashboardStatus", r.Status)}</td>
   </tr>}
- @if(Model.Total==0){<tr><td colspan="4"><div class="phase8-empty"><h3>No matching records</h3><p>Try another search or return when new activity is available.</p></div></td></tr>}
+ @if(Model.Total==0){<tr><td colspan="@(fields?6:4)"><div class="phase8-empty"><h3>No matching records</h3><p>Try another search or return when new activity is available.</p></div></td></tr>}
  </tbody></table></div>@await Html.PartialAsync("_DataPager", Tuple.Create(Model.Page,20,Model.Total,"data-workspace-page","records",""))
 </section>
