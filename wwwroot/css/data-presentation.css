@@ -770,7 +770,7 @@ html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView
 html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .data-table-shell.data-table-stacked table.data-table td small.kx-pay{justify-content:flex-start}
 
 /* ===== Admin accounts: counts on the status filter, one Review button per request, the decision in a sheet ===== */
-html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) .kx-seg>button .kx-seg-count{display:inline-grid;place-items:center;min-inline-size:22px;block-size:20px;margin-inline-start:7px;padding-inline:6px;border-radius:999px;background:rgba(16,28,44,.07);font-size:11.5px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) .kx-seg>button .kx-seg-count{display:inline-grid;place-items:center;min-inline-size:22px;block-size:20px;margin-inline-start:3px;padding-inline:6px;border-radius:999px;background:rgba(16,28,44,.07);font-size:11.5px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
 html[data-theme=dark] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) .kx-seg>button .kx-seg-count{background:rgba(244,247,251,.1)}
 html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) .kx-seg>button[aria-checked=true] .kx-seg-count{background:rgba(255,255,255,.18)}
 html[data-theme=dark] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) .kx-seg>button[aria-checked=true] .kx-seg-count{background:rgba(11,26,44,.14)}

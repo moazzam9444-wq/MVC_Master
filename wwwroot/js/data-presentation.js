@@ -331,7 +331,7 @@
                     const word = document.createElement('span'), count = document.createElement('span');
                     word.className = 'kx-seg-word'; word.textContent = o.text;
                     count.className = 'kx-seg-count' + (o.dataset.alert === 'true' ? ' is-alert' : ''); count.textContent = o.dataset.count;
-                    b.textContent = ''; b.append(word, count);
+                    b.textContent = ''; b.append(word, ' ', count); // the space keeps the accessible name "Pending 4", not "Pending4"
                 }
                 b.addEventListener('click', () => choose(select, o.value));
                 group.append(b);

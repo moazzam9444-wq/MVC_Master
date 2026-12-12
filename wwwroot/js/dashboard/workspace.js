@@ -517,7 +517,7 @@
         raw = String(raw ?? '').trim();
         const cliq = raw.startsWith('CliQ demo · '), key = cliq ? raw.slice(12) : raw, pair = PAY[key] || [key, key];
         let text = L(pair[0], pair[1]);
-        if (cliq) text += L(' · CliQ demo', ' · تجربة CliQ'); else if (key === 'Paid') text += L(' · Stripe TEST', ' · Stripe التجريبي');
+        if (cliq) text += L(' · CliQ demo', ' · تجربة CliQ');
         return review ? text + L(' · In financial review', ' · قيد المراجعة المالية') : text;
     };
     const statusText = s => ar() ? (STATUS_AR[String(s ?? '').trim()] || s) : s;
