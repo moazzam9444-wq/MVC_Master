@@ -28,5 +28,5 @@ test('field imagery and other image failures are not replaced',()=>{
 test('branded monograms support Arabic/English, empty names and hostile input',()=>{
  const {avatar}=setup();for(const name of ['رامي العبدلي','Alex Morgan','','<script> &']){const uri=avatar.url(name),svg=decodeURIComponent(uri.split(',')[1]);assert.ok(svg.includes('#B5FF36'));assert.ok(!svg.includes('<script>'));assert.ok(svg.includes('<text'));assert.ok(uri.startsWith('data:image/svg+xml'));assert.ok(!svg.includes('href='));}
  assert.ok(decodeURIComponent(avatar.url('Alex Morgan')).includes('A M'));
- assert.ok(decodeURIComponent(avatar.url('رامي العبدلي')).includes('ر ا'));
+ assert.ok(decodeURIComponent(avatar.url('رامي العبدلي')).includes('ر ع'));// the article "ال" is skipped
 });

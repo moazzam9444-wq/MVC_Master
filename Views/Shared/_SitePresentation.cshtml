@@ -1,17 +1,28 @@
 @model SitePresentationInput
-<section class="dash-panel"><div class="panel-heading"><div><p class="workspace-eyebrow">SITE PRESENTATION</p><h2>Make KICKS feel at home</h2><p>Update the public introduction and contact text.</p></div></div>
- <form id="sitePresentationForm" class="phase8-settings" method="post" action="/dashboard/settings">
- @Html.AntiForgeryToken()
- <label>Introduction title (required)<input name="Title" required maxlength="200" value="@Model.Title"></label>
- <label>Introduction description (required)<textarea name="Description" required maxlength="1000" rows="4">@Model.Description</textarea></label>
- <div class="form-grid"><label>City (required)<input name="City" required maxlength="100" value="@Model.City"></label><label>Public contact text<input name="Contact" maxlength="254" value="@Model.Contact"></label></div>
- <p id="sitePresentationStatus" role="status" aria-live="polite"></p><button class="dash-btn">Save presentation</button></form>
- <form id="commissionSettingsForm" class="phase8-settings" data-async method="post" action="/dashboard/settings/commission">
- @Html.AntiForgeryToken()
- <h3>Booking commission</h3><p>The platform share is deducted from the booking total. The customer total does not increase. New bookings only.</p>
- <input type="hidden" name="PreviousRate" value="@Convert.ToDecimal(ViewData["CommissionRate"]).ToString(System.Globalization.CultureInfo.InvariantCulture)">
- <label>Platform commission (%)<input name="CommissionRate" type="number" min="0" max="100" step="0.01" required value="@Convert.ToDecimal(ViewData["CommissionRate"]).ToString(System.Globalization.CultureInfo.InvariantCulture)"></label>
- <p role="status" aria-live="polite"></p><button class="dash-btn" type="submit">Save commission</button>
+@{
+    // Admin site settings: two cards, each saving on its own. Payment-provider rules stay out of the page;
+    // the commission card explains the rate with a worked example instead.
+    var inv = System.Globalization.CultureInfo.InvariantCulture;
+    var rate = Convert.ToDecimal(ViewData["CommissionRate"]);
+}
+<section class="dash-panel kx-settings" id="sqlSiteSettings">
+ <div class="panel-heading"><div><h2 data-ui-en="Site settings" data-ui-ar="إعدادات الموقع">Site settings</h2><p data-ui-en="What visitors see on the home page, and the platform's share of each booking." data-ui-ar="ما يراه الزوار في الصفحة الرئيسية، وحصة المنصة من كل حجز.">What visitors see on the home page, and the platform's share of each booking.</p></div></div>
+ <div class="kx-settings-grid">
+ <form id="sitePresentationForm" class="phase8-settings kx-set-card" method="post" action="/dashboard/settings">
+  @Html.AntiForgeryToken()
+  <header class="kx-set-head"><span class="kx-set-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h8"/></svg></span><div><h3 data-ui-en="Home page introduction" data-ui-ar="تعريف الصفحة الرئيسية">Home page introduction</h3><p data-ui-en="The heading and text visitors read first." data-ui-ar="العنوان والنص اللذان يقرؤهما الزوار أولاً.">The heading and text visitors read first.</p></div></header>
+  <label class="kx-set-field"><span><span data-ui-en="Heading" data-ui-ar="العنوان">Heading</span> <b class="kx-req" aria-hidden="true">*</b></span><input name="Title" required maxlength="200" value="@Model.Title" dir="auto"></label>
+  <label class="kx-set-field"><span><span data-ui-en="Description" data-ui-ar="الوصف">Description</span> <b class="kx-req" aria-hidden="true">*</b></span><textarea name="Description" required maxlength="1000" rows="4" dir="auto">@Model.Description</textarea></label>
+  <div class="form-grid"><label class="kx-set-field"><span><span data-ui-en="Country or city" data-ui-ar="الدولة أو المدينة">Country or city</span> <b class="kx-req" aria-hidden="true">*</b></span><input name="City" required maxlength="100" value="@Model.City" dir="auto"></label><label class="kx-set-field"><span data-ui-en="Public contact" data-ui-ar="وسيلة التواصل العامة">Public contact</span><input name="Contact" maxlength="254" value="@Model.Contact" dir="auto"></label></div>
+  <footer class="kx-set-foot"><button class="dash-btn ku-btn ku-btn--primary" data-ui-en="Save changes" data-ui-ar="حفظ التغييرات">Save changes</button><p id="sitePresentationStatus" role="status" aria-live="polite"></p></footer>
  </form>
- <aside class="phase8-policy"><h3>Stripe TEST allocation</h3><p>Only verified successful Stripe booking payments count toward the platform share. Pending, failed, cancelled and CliQ simulations do not count. Existing bookings keep their original percentage.</p><p>Test allocation only: no bank transfers, payouts or automatic refunds. Payments flagged for financial review are excluded.</p></aside>
+ <form id="commissionSettingsForm" class="phase8-settings kx-set-card" data-async method="post" action="/dashboard/settings/commission">
+  @Html.AntiForgeryToken()
+  <header class="kx-set-head"><span class="kx-set-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></span><div><h3 data-ui-en="Booking commission" data-ui-ar="عمولة الحجز">Booking commission</h3><p data-ui-en="Taken from the booking price; the player pays the same. Applies to new bookings only." data-ui-ar="تُقتطع من سعر الحجز ولا يتغير ما يدفعه اللاعب. تنطبق على الحجوزات الجديدة فقط.">Taken from the booking price; the player pays the same. Applies to new bookings only.</p></div></header>
+  <input type="hidden" name="PreviousRate" value="@rate.ToString(inv)">
+  <label class="kx-set-field kx-rate-field"><span data-ui-en="Platform share" data-ui-ar="حصة المنصة">Platform share</span><span class="kx-rate-input"><input name="CommissionRate" type="number" min="0" max="100" step="0.01" required value="@rate.ToString(inv)" dir="ltr" inputmode="decimal"><b aria-hidden="true">%</b></span></label>
+  <div class="kx-rate-example" data-rate-example aria-live="polite"><span data-ui-en="On a 20.00 JOD booking" data-ui-ar="في حجز بقيمة 20.00 JOD">On a 20.00 JOD booking</span><dl><div><dt data-ui-en="Platform" data-ui-ar="المنصة">Platform</dt><dd data-rate-site>@((20m*rate/100m).ToString("0.00", inv)) JOD</dd></div><div><dt data-ui-en="Field owner" data-ui-ar="صاحب الملعب">Field owner</dt><dd data-rate-owner>@((20m-20m*rate/100m).ToString("0.00", inv)) JOD</dd></div></dl><span class="kx-rate-bar" aria-hidden="true"><i data-rate-bar style="inline-size:@(Math.Clamp(rate,0m,100m).ToString("0.##", inv))%"></i></span></div>
+  <footer class="kx-set-foot"><button class="dash-btn ku-btn ku-btn--primary" type="submit" data-ui-en="Save commission" data-ui-ar="حفظ العمولة">Save commission</button><p role="status" aria-live="polite"></p></footer>
+ </form>
+ </div>
 </section>

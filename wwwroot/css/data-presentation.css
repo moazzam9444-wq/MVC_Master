@@ -977,6 +977,136 @@ html[data-theme=light] body.kx-dashboard[data-dashboard] #dashboardMain #dashboa
   html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface #sqlWorkspaceRecords[data-kind=feedback] .kx-fb-score{min-inline-size:0}
 }
 
+/* Admin site settings: two cards side by side, each with its own save; the commission card shows the rate large with
+   a worked example and a split bar. */
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface #sqlSiteSettings{
+  & .kx-settings-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(16px,1.8vw,22px);align-items:start}
+  & .kx-set-card{display:grid;gap:18px;margin:0;padding:clamp(18px,2vw,26px);border:1px solid var(--kp-line);border-radius:20px;background:var(--kp-surface);box-shadow:var(--kp-shadow);max-inline-size:none}
+  & .kx-set-head{display:flex;align-items:flex-start;gap:14px;padding-block-end:16px;border-block-end:1px solid var(--kp-line)}
+  & .kx-set-icon{display:grid;place-items:center;flex:none;inline-size:42px;block-size:42px;border-radius:12px;background:var(--kp-accent-soft);color:var(--kp-accent-ink)}
+  & .kx-set-head h3{margin:0;color:var(--kp-text);font-size:17px;line-height:1.3}
+  & .kx-set-head p{margin:4px 0 0;color:var(--kp-muted);font-size:13px;line-height:1.55}
+  & .kx-set-field{display:grid;gap:8px;margin:0;color:var(--kp-text);font-size:13.5px;font-weight:650}
+  & .kx-set-field :is(input,textarea){inline-size:100%;min-block-size:46px;margin:0;padding:11px 14px;border:1px solid var(--kp-line);border-radius:12px;background:var(--kp-raised);color:var(--kp-text);font:inherit;font-weight:500;font-size:14.5px;line-height:1.5;box-shadow:none}
+  & .kx-set-field textarea{min-block-size:112px;resize:vertical}
+  & .kx-set-field :is(input,textarea):focus-visible{outline:3px solid var(--kf-focus,#8DB5FF);outline-offset:1px;border-color:transparent}
+  & .kx-req{color:var(--kp-missing);font-weight:700}
+  & .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  & .kx-set-foot{display:flex;align-items:center;flex-wrap:wrap;gap:12px 16px;padding-block-start:4px}
+  & .kx-set-foot .dash-btn{min-block-size:46px;margin:0;padding:0 22px;border-radius:999px}
+  & .kx-set-foot [role=status]{margin:0;color:var(--kp-muted);font-size:13px;font-weight:600}
+  & .kx-set-foot [role=status][data-tone=ok]{color:var(--kp-accent)}
+  & .kx-set-foot [role=status][data-tone=error]{color:#C2413B}
+  & .kx-rate-input{position:relative;display:block;max-inline-size:220px}
+  & .kx-rate-input input{min-block-size:64px;padding-left:16px;padding-right:46px;font:800 30px/1 var(--font-heading,inherit);font-variant-numeric:tabular-nums;text-align:start}
+  & .kx-rate-input b{position:absolute;inset-block:0;right:16px;left:auto;display:grid;place-items:center;color:var(--kp-muted);font-size:20px;font-weight:700;pointer-events:none}
+  & .kx-rate-example{display:grid;gap:12px;padding:16px;border-radius:14px;background:var(--kp-raised);color:var(--kp-muted);font-size:13px;font-weight:600}
+  & .kx-rate-example dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
+  & .kx-rate-example dl div{display:grid;gap:4px}
+  & .kx-rate-example dt{color:var(--kp-muted);font-size:12.5px}
+  & .kx-rate-example dd{margin:0;color:var(--kp-text);font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}
+  & .kx-rate-bar{display:block;block-size:8px;border-radius:999px;background:color-mix(in srgb,var(--kp-muted) 22%,transparent);overflow:hidden}
+  & .kx-rate-bar i{display:block;block-size:100%;min-inline-size:2px;border-radius:inherit;background:var(--kp-accent);transition:inline-size .2s ease}
+}
+@media (max-width:1100px){html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface #sqlSiteSettings .kx-settings-grid{grid-template-columns:1fr}}
+@media (max-width:560px){html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface #sqlSiteSettings .form-grid{grid-template-columns:1fr}
+  html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface #sqlSiteSettings .kx-set-foot .dash-btn{inline-size:100%}}
+
+/* Profile: details card and a slimmer "profile strength" card; missing items are buttons, not underlined links. */
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-grid{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-details{grid-row:auto}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-add{display:inline-flex;align-items:center;gap:6px;min-block-size:34px;padding:0 14px;border:1.5px dashed var(--kp-missing);border-radius:999px;color:var(--kp-missing);font-size:13.5px;text-decoration:none}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-add:hover{border-style:solid;background:color-mix(in srgb,var(--kp-missing) 10%,transparent)}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-note{display:flex;align-items:center;gap:8px;margin:0;padding-block-start:14px;border-block-start:1px solid var(--kp-line);color:var(--kp-muted);font-size:13px;line-height:1.5}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-note svg{flex:none;color:var(--kp-accent)}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-missing h3{margin:0 0 10px;color:var(--kp-muted);font-size:12.5px;font-weight:700}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-missing ul{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-chip{display:inline-flex;align-items:center;gap:6px;min-block-size:36px;margin:0;padding:0 14px;border:1px solid var(--kp-line);border-radius:999px;background:var(--kp-raised);color:var(--kp-text);font:inherit;font-size:13.5px;font-weight:650;cursor:pointer}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-chip svg{color:var(--kp-missing)}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-chip:hover{border-color:var(--kp-accent);background:var(--kp-accent-soft)}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile :is(.kp-chip,.kp-add):focus-visible{outline:3px solid var(--kf-focus,#8DB5FF);outline-offset:2px}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-complete-button{justify-self:stretch;background:var(--kp-accent);color:var(--kp-surface);border-color:var(--kp-accent)}
+html[data-theme=dark] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-complete-button{color:#0B1A2C}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-complete-button:hover{background:var(--kp-accent);filter:brightness(1.06)}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-all-done{display:flex;align-items:center;gap:8px;margin:0;color:var(--kp-accent);font-weight:700}
+@media (max-width:1100px){html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-grid{grid-template-columns:1fr}}
+
+/* Messages: one card. Contacts scroll inside their column, the conversation fills the rest, and the compose box is a
+   single row (send button, text, counter) at the bottom of the thread. */
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface #messagesPanel{
+  display:grid;gap:18px;padding:0;border:0;background:none;box-shadow:none;
+  & .msg-sr,& .msg-sr-btn{position:absolute;inline-size:1px;block-size:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  & .msg-panel-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0;padding:0;border:0;background:none}
+  & .msg-panel-heading h2{margin:0;color:var(--kp-text);font:800 clamp(24px,2.2vw,30px)/1.15 var(--font-heading,inherit)}
+  & .msg-panel-heading p{margin:6px 0 0;max-inline-size:60ch;color:var(--kp-muted);font-size:14px;line-height:1.55}
+  & .msg-head-tools{display:flex;align-items:center;gap:12px}
+  & .msg-updated{color:var(--kp-muted);font-size:12.5px;font-weight:600}
+  & .msg-refresh{min-block-size:42px;padding:0 16px;border:1px solid var(--kp-line);border-radius:999px;background:var(--kp-surface);color:var(--kp-text);font-weight:650}
+  & .msg-refresh:hover{border-color:var(--kp-accent)}
+  & .msg-layout{grid-template-columns:320px minmax(0,1fr);block-size:clamp(520px,calc(100dvh - 230px),820px);min-block-size:0;border:1px solid var(--kp-line);border-radius:20px;overflow:hidden;background:var(--kp-surface);box-shadow:var(--kp-shadow)}
+  & .msg-contacts{gap:12px;padding:16px 12px 12px;background:var(--kp-surface);border-inline-end:1px solid var(--kp-line)}
+  & .msg-contacts-heading{display:flex;align-items:center;justify-content:space-between;padding-inline:6px}
+  & .msg-contacts-heading h3{margin:0;color:var(--kp-text);font-size:15px}
+  & .msg-count{display:inline-grid;place-items:center;min-inline-size:28px;block-size:24px;padding:0 8px;border-radius:999px;background:var(--kp-accent-soft);color:var(--kp-accent-ink);font-size:12px;font-weight:700}
+  & .msg-search{display:flex;align-items:center;gap:8px;padding-inline:14px 4px;border:1px solid var(--kp-line);border-radius:12px;background:var(--kp-raised)}
+  & .msg-search>svg{inline-size:16px;block-size:16px;color:var(--kp-muted)}
+  & .msg-search:focus-within{outline:3px solid var(--kf-focus,#8DB5FF);outline-offset:1px}
+  & .msg-search input{min-block-size:42px;font-size:14px;color:var(--kp-text);outline:0}
+  & .msg-contact-list{gap:2px;padding:2px}
+  & .msg-contact{display:flex;align-items:center;gap:12px;min-block-size:56px;padding:8px 10px;border:0;border-radius:12px;background:transparent;color:var(--kp-text);text-align:start;position:relative}
+  & .msg-contact:hover{background:var(--kp-raised)}
+  & .msg-contact[aria-pressed=true]{background:var(--kp-accent-soft)}
+  & .msg-contact[aria-pressed=true]::before{content:"";position:absolute;inset-block:12px;inset-inline-start:0;inline-size:3px;border-radius:3px;background:var(--kp-accent)}
+  & .msg-contact:focus-visible{outline:3px solid var(--kf-focus,#8DB5FF);outline-offset:-2px}
+  & .msg-avatar{flex:0 0 40px;inline-size:40px;block-size:40px;border:0;border-radius:50%;background:color-mix(in srgb,var(--kp-accent) 18%,var(--kp-raised));color:var(--kp-text);font-size:13.5px;font-weight:750}
+  & .msg-contact-name{flex:0 1 auto;font-size:14px;font-weight:650;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  & .msg-contact-arrow{margin-inline-start:auto;color:var(--kp-muted);opacity:0;transition:opacity .15s ease}
+  & .msg-contact:is(:hover,[aria-pressed=true]) .msg-contact-arrow{opacity:1}
+  & .msg-pages{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;padding:10px 6px 0;border-block-start:1px solid var(--kp-line)}
+  & .msg-pages .table-page-summary{color:var(--kp-muted);font-size:12px;font-weight:600}
+  & .msg-pages .table-page-buttons{display:flex;gap:6px}
+  & .msg-pages .table-page-buttons>:not(:first-child):not(:last-child){display:none}
+  & .msg-pages button{min-block-size:34px;padding:0 12px;border:1px solid var(--kp-line);border-radius:999px;background:var(--kp-surface);color:var(--kp-text);font-size:12.5px;font-weight:650}
+  & .msg-pages button:disabled{opacity:.45}
+  & .msg-thread{background:var(--kp-raised)}
+  & .msg-thread-heading{display:flex;align-items:center;gap:12px;padding:14px 20px;border-block-end:1px solid var(--kp-line);background:var(--kp-surface)}
+  & .msg-back{display:none}
+  & .msg-thread-heading h3{margin:0;font-size:15.5px;color:var(--kp-text)}
+  & .msg-thread-heading p{margin:2px 0 0;color:var(--kp-muted);font-size:12.5px}
+  & .msg-history{padding:22px clamp(16px,2.4vw,32px);gap:12px}
+  & .msg-bubble{max-inline-size:min(72%,560px);padding:10px 14px;border-radius:16px;border:0;box-shadow:none}
+  & .msg-bubble.incoming{align-self:flex-start;background:var(--kp-surface);color:var(--kp-text);border-end-start-radius:6px}
+  & .msg-bubble.outgoing{align-self:flex-end;background:var(--kp-accent);color:var(--kp-surface);border-end-end-radius:6px}
+  & .msg-bubble p{font-size:14.5px;line-height:1.6}
+  & .msg-bubble footer{margin-block-start:4px;font-size:11px;color:inherit;opacity:.72}
+  & #sqlMessageForm{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"text send" "chars chars" "error error";align-items:end;gap:6px 10px;margin:0;padding:12px 16px 10px;border-block-start:1px solid var(--kp-line);background:var(--kp-surface)}
+  & #messageText{grid-area:text;min-block-size:48px;max-block-size:140px;padding:12px 14px;border:1px solid var(--kp-line);border-radius:14px;background:var(--kp-raised);color:var(--kp-text);font-size:14.5px;line-height:1.5;resize:none}
+  & #messageText:focus-visible{outline:3px solid var(--kf-focus,#8DB5FF);outline-offset:1px}
+  & .msg-send{grid-area:send;min-block-size:48px;padding:0 20px;border:0;border-radius:14px;background:var(--kp-accent);color:var(--kp-surface);font-weight:750}
+  & .msg-send:disabled{opacity:.45;cursor:not-allowed}
+  & .msg-chars{grid-area:chars;color:var(--kp-muted);font-size:11.5px;text-align:end}
+  & #messageError{grid-area:error}
+  & #messageError:empty{display:none}
+  & .msg-welcome{gap:10px;padding:24px;text-align:center}
+  & .msg-welcome-icon{inline-size:64px;block-size:64px;border:0;border-radius:20px;background:var(--kp-accent-soft);color:var(--kp-accent-ink)}
+  & .msg-welcome h3{margin:6px 0 0;color:var(--kp-text);font-size:18px}
+  & .msg-welcome p{max-inline-size:360px;color:var(--kp-muted);font-size:14px;line-height:1.6}
+  & .msg-welcome-hint{display:inline-flex;align-items:center;gap:6px;margin-block-start:8px;padding:6px 12px;border-radius:999px;background:var(--kp-surface);color:var(--kp-muted);font-size:12px}
+  & .msg-welcome-hint svg{inline-size:14px;block-size:14px}
+  & .msg-thread-empty{color:var(--kp-muted)}
+}
+html[data-theme=dark] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface #messagesPanel :is(.msg-bubble.outgoing,.msg-send){color:#0B1A2C}
+@media (max-width:1100px){html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface #messagesPanel .msg-layout{grid-template-columns:260px minmax(0,1fr)}}
+@media (max-width:760px){
+  html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface #messagesPanel .msg-layout{grid-template-columns:1fr;block-size:calc(100dvh - 200px);min-block-size:480px}
+  html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface #messagesPanel .msg-contacts{border-inline-end:0}
+  html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface #messagesPanel .msg-back{display:grid;place-items:center;inline-size:40px;block-size:40px;border:1px solid var(--kp-line);border-radius:12px;background:var(--kp-surface);color:var(--kp-text)}
+  html[dir=rtl] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface #messagesPanel .msg-back svg{transform:scaleX(-1)}
+  html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface #messagesPanel .msg-bubble{max-inline-size:86%}
+  html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface #messagesPanel .msg-send span{display:none}
+  html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface #messagesPanel .msg-send{padding:0 14px}
+}
+
 /* Small touches (item 8). */
 /* Feedback ratings as five stars; the number is read by screen readers. */
 html[data-theme] body.kx-dashboard .kx-stars{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}

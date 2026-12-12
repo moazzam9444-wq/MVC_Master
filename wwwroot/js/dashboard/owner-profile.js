@@ -6,7 +6,7 @@
   const pencil = icon('<path d="m15 5 4 4M4 20l4-1L20 7a2.8 2.8 0 0 0-4-4L4 15l-1 6 5-2"/>');
   let opening = false, last = null;
   function savedNotice() {
-    try { const saved = sessionStorage.getItem('kicks-owner-profile-saved'); sessionStorage.removeItem('kicks-owner-profile-saved'); return saved ? '<p class="owner-profile-saved" role="status">Your profile has been updated.</p>' : ''; } catch { return ''; }
+    try { const saved = sessionStorage.getItem('kicks-owner-profile-saved'); sessionStorage.removeItem('kicks-owner-profile-saved'); return saved ? '<p class="owner-profile-saved" role="status">' + (document.documentElement.lang.startsWith('ar') ? 'تم تحديث ملفك.' : 'Your profile has been updated.') + '</p>' : ''; } catch { return ''; }
   }
   window.KicksOwnerProfile = {
     render(data, avatar, roleName) {
@@ -49,7 +49,11 @@
       const fieldFor = key => checks.find(c => c[0] === key)?.[4] || 'Name';
       const filled = checks.filter(c => c[3]).length, percent = Math.round(filled / checks.length * 100);
       const circumference = 2 * Math.PI * 30;
-      const entry = (key, en, ar, value, dir = 'auto') => `<div class="kp-entry${value ? '' : ' is-missing'}" data-profile-key="${key}"><dt><span class="kp-entry-icon">${svg(icons[key])}</span>${t(en, ar)}</dt><dd dir="${dir}">${value ? esc(value) : `<button type="button" class="kp-add" data-profile-add="${fieldFor(key)}">${t('Add ' + en.toLowerCase(), 'أضف ' + ar)}</button>`}</dd></div>`;
+      // City names in the page language (stored in English); anything else is shown as typed.
+      const AR_CITY = {Amman:'عمّان',Irbid:'إربد',Zarqa:'الزرقاء',Ajloun:'عجلون',Jerash:'جرش',Salt:'السلط',Madaba:'مادبا',Aqaba:'العقبة',Mafraq:'المفرق',Karak:'الكرك',Tafilah:'الطفيلة',"Ma'an":'معان',Jordan:'الأردن'};
+      const city = value => value && AR_CITY[value.trim()] ? t(value.trim(), AR_CITY[value.trim()]) : esc(value);
+      const plus = svg('<path d="M12 5v14M5 12h14"/>', 15);
+      const entry = (key, en, ar, value, dir = 'auto') => `<div class="kp-entry${value ? '' : ' is-missing'}" data-profile-key="${key}"><dt><span class="kp-entry-icon">${svg(icons[key])}</span>${t(en, ar)}</dt><dd dir="${dir}">${value ? (key === 'city' ? city(value) : esc(value)) : `<button type="button" class="kp-add" data-profile-add="${fieldFor(key)}">${plus}${t('Add', 'أضف')}</button>`}</dd></div>`;
       const missing = checks.filter(c => !c[3]);
       return `
         <section id="ownerAccountProfile" class="kx-owner-profile kp" data-role="${esc(role)}" aria-label="Your profile">
@@ -62,7 +66,8 @@
                 <dl class="owner-profile-name-block"><div class="owner-profile-entry" data-profile-key="name"><dt class="profile-visually-hidden">${t('Full name', 'الاسم الكامل')}</dt><dd><h2 id="ownerProfileName" dir="auto">${esc(data.name || 'Not added yet')}</h2></dd></div></dl>
                 <ul class="kp-facts">
                   <li dir="ltr">${svg(icons.email, 15)}<bdi>${esc(data.email || '')}</bdi></li>
-                  ${data.city ? `<li>${svg(icons.city, 15)}<bdi>${esc(data.city)}</bdi></li>` : ''}
+                  ${data.phone ? `<li dir="ltr">${svg(icons.phone, 15)}<bdi>${esc(data.phone)}</bdi></li>` : ''}
+                  ${data.city ? `<li>${svg(icons.city, 15)}<bdi>${city(data.city)}</bdi></li>` : ''}
                 </ul>
               </div>
               <button type="button" class="owner-profile-edit-button kp-edit" id="editOwnerProfile">${pencil}${t('Edit profile', 'تعديل الملف')}</button>
@@ -76,6 +81,7 @@
                 <section class="kp-group" aria-labelledby="ownerProfileContactTitle"><h3 id="ownerProfileContactTitle">${t('Contact', 'التواصل')}</h3><dl class="kp-list">${entry('email', 'Email address', 'البريد الإلكتروني', data.email, 'ltr')}${entry('phone', 'Phone number', 'رقم الهاتف', data.phone, 'ltr')}</dl></section>
                 <section class="kp-group" aria-labelledby="ownerProfileLocationTitle"><h3 id="ownerProfileLocationTitle">${t('Location', 'الموقع')}</h3><dl class="kp-list">${entry('city', 'City', 'المدينة', data.city)}${entry('address', 'Address', 'العنوان', data.address)}</dl></section>
               </div>
+              <p class="kp-note owner-profile-privacy" id="ownerProfilePrivacyTitle">${svg(icons.lock, 15)}${role === 'admin' ? t('Only you can see and change these details.', 'لا يرى هذه البيانات ويعدّلها إلا أنت.') : t('Only you can see these details. Contact the administrator to change your sign-in email.', 'لا يرى هذه البيانات إلا أنت. لتغيير بريد تسجيل الدخول تواصل مع المسؤول.')}</p>
             </section>
             <section class="kp-card kp-complete" aria-labelledby="kpCompleteTitle">
               <div class="kp-card-head"><h2 id="kpCompleteTitle">${t('Profile strength', 'اكتمال الملف')}</h2><p>${percent === 100 ? t('All your details are filled in.', 'جميع بياناتك مكتملة.') : t('Keep your details complete and up to date.', 'احرص على أن تكون بياناتك مكتملة ومحدّثة.')}</p></div>
@@ -84,17 +90,9 @@
                 <strong>${percent}%</strong>
                 <span>${t(filled + ' of ' + checks.length + ' details', filled + ' من ' + checks.length + ' بيانات')}</span>
               </div>
-              <ul class="kp-checklist">${checks.map(c => `<li class="${c[3] ? 'is-done' : ''}"><span class="kp-check">${svg(c[3] ? icons.check : icons[c[0]], 14)}</span>${t(c[1], c[2])}<span class="profile-visually-hidden">${c[3] ? t(' — done', ' — مكتمل') : t(' — missing', ' — ناقص')}</span></li>`).join('')}</ul>
-              ${missing.length ? `<button type="button" class="kp-complete-button" data-profile-add="${missing[0][4]}">${t('Complete your profile', 'أكمل ملفك')}</button>` : ''}
+              ${missing.length ? `<div class="kp-missing"><h3>${t('Still missing', 'ما زال ناقصاً')}</h3><ul>${missing.map(c => `<li><button type="button" class="kp-chip" data-profile-add="${c[4]}">${plus}${t(c[1], c[2])}</button></li>`).join('')}</ul></div>
+              <button type="button" class="kp-complete-button" data-profile-add="${missing[0][4]}">${t('Complete your profile', 'أكمل ملفك')}</button>` : `<p class="kp-all-done">${svg(icons.check, 16)}${t('Nothing left to add.', 'لا يوجد ما تضيفه.')}</p>`}
             </section>
-            <nav class="kp-card kp-shortcuts" aria-labelledby="kpShortcutsTitle">
-              <div class="kp-card-head"><h2 id="kpShortcutsTitle">${t('Your workspace', 'مساحة عملك')}</h2></div>
-              <ul>${info.links.map(([hash, ic, en, ar, den, dar]) => `<li><a href="#${hash}"><span class="kp-shortcut-icon">${svg(icons[ic], 20)}</span><span class="kp-shortcut-text"><strong>${t(en, ar)}</strong><small>${t(den, dar)}</small></span><span class="kp-shortcut-arrow">${svg(icons.arrow, 16)}</span></a></li>`).join('')}</ul>
-            </nav>
-            <aside class="kp-privacy owner-profile-privacy" aria-labelledby="ownerProfilePrivacyTitle">
-              <span class="kp-privacy-icon">${svg('<path d="m12 3 8 4v5c0 5-8 9-8 9s-8-4-8-9V7l8-4Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>', 20)}</span>
-              <div><h3 id="ownerProfilePrivacyTitle">${t('Your information is private to your account', 'معلوماتك خاصة بحسابك')}</h3><p>${role === 'admin' ? t('Use Edit profile to update your personal details.', 'استخدم «تعديل الملف» لتحديث بياناتك الشخصية.') : t('Use Edit profile to update your personal details. Contact the administrator for email or account access changes.', 'استخدم «تعديل الملف» لتحديث بياناتك الشخصية. تواصل مع المسؤول لتغيير البريد الإلكتروني أو صلاحيات الحساب.')}</p></div>
-            </aside>
           </div>
         </section>`;
     },
@@ -126,7 +124,8 @@
     dialog.id = 'ownerProfileEditor';
     dialog.setAttribute('aria-labelledby', 'ownerProfileEditTitle');
     dialog.setAttribute('aria-describedby', 'ownerProfileEditDescription');
-    dialog.innerHTML = `<header class="profile-editor-header"><div><h2 id="ownerProfileEditTitle">Edit profile</h2><p id="ownerProfileEditDescription">Keep your personal details up to date.</p></div><button type="button" class="profile-editor-close" aria-label="Close profile editor">${icon('<path d="m6 6 12 12M18 6 6 18"/>')}</button></header><div class="profile-editor-loading" role="status">Loading your details…</div>`;
+    const ar = document.documentElement.lang.startsWith('ar'), L = (en, arText) => ar ? arText : en;
+    dialog.innerHTML = `<header class="profile-editor-header"><div><h2 id="ownerProfileEditTitle">${L('Edit profile', 'تعديل الملف')}</h2><p id="ownerProfileEditDescription">${L('Keep your personal details up to date.', 'حدّث بياناتك الشخصية.')}</p></div><button type="button" class="profile-editor-close" aria-label="${L('Close profile editor', 'إغلاق نافذة التعديل')}">${icon('<path d="m6 6 12 12M18 6 6 18"/>')}</button></header><div class="profile-editor-loading" role="status">${L('Loading your details…', 'جارٍ تحميل بياناتك…')}</div>`;
     document.body.append(dialog);
     const controller = new AbortController();
     let saving = false, objectUrl = null;
@@ -148,7 +147,7 @@
       const data = await response.json();
       if (!dialog.open) return;
       const field = (key, label, max, type = 'text', autocomplete = '') => `<div class="profile-editor-field"><label for="ownerProfile-${key}">${label}${key === 'Name' ? ' <span aria-hidden="true">*</span>' : ''}</label><input id="ownerProfile-${key}" name="${key}" value="${esc(data[key.toLowerCase()] || '')}" type="${type}" maxlength="${max}" ${key === 'Name' ? 'required minlength="2"' : ''} ${type === 'tel' ? 'inputmode="tel" pattern="\\+?[0-9][0-9 \\(\\)\\-]{5,28}" data-pattern-en="Use digits only, for example +962 7X XXX XXXX." data-pattern-ar="استخدم أرقاماً فقط، مثل ‎+962 7X XXX XXXX."' : ''} ${autocomplete ? `autocomplete="${autocomplete}"` : ''} dir="${type === 'tel' ? 'ltr' : 'auto'}" aria-describedby="ownerProfileError-${key}"><span class="profile-editor-field-error" id="ownerProfileError-${key}"></span></div>`;
-      dialog.querySelector('.profile-editor-loading').outerHTML = `<form id="ownerProfileForm" data-async method="post" enctype="multipart/form-data"><div class="profile-editor-body"><div class="profile-editor-photo"><img id="ownerProfilePhotoPreview" data-avatar-name="${esc(data.name)}" src="${esc(data.avatar || KicksAvatar.url(data.name))}" alt="Your profile picture" width="72" height="72"><div><label class="profile-photo-label" for="ownerProfileAvatar">Profile photo</label><label class="profile-photo-upload" for="ownerProfileAvatar">${icon('<path d="M12 16V4m-4 4 4-4 4 4M4 16v4h16v-4"/>')}<span>Change photo</span><input type="file" name="Avatar" id="ownerProfileAvatar" accept="image/jpeg,image/png,image/webp"></label><p>JPG, PNG or WebP · up to 200 KB</p><label class="profile-photo-remove" ${data.avatar ? '' : 'hidden'}><input type="checkbox" name="RemoveAvatar" value="true">Remove current photo</label><span class="profile-editor-field-error" id="ownerProfileError-Avatar"></span><span id="ownerProfilePhotoStatus" role="status"></span></div></div>${field('Name','Full name',100,'text','name')}<div class="profile-editor-email"><span>Email address</span><p dir="ltr">${esc(data.email)}</p><small>Contact the administrator to change your sign-in email.</small></div><section class="profile-editor-section" aria-labelledby="profileEditContact"><h3 id="profileEditContact">Contact &amp; location</h3><div class="profile-editor-grid">${field('Phone','Phone number',30,'tel','tel')}${field('City','City',100,'text','address-level2')}<div class="profile-editor-field profile-editor-wide"><label for="ownerProfile-Address">Address</label><textarea id="ownerProfile-Address" name="Address" rows="2" maxlength="300" autocomplete="street-address" dir="auto" aria-describedby="ownerProfileError-Address">${esc(data.address || '')}</textarea><span class="profile-editor-field-error" id="ownerProfileError-Address"></span></div></div></section><p id="ownerProfileSaveError" class="profile-editor-error" role="alert" tabindex="-1" hidden></p></div><footer class="profile-editor-footer"><button type="button" class="profile-editor-cancel">Cancel</button><button type="submit" class="profile-editor-save">Save changes</button></footer></form>`;
+      dialog.querySelector('.profile-editor-loading').outerHTML = `<form id="ownerProfileForm" data-async method="post" enctype="multipart/form-data"><div class="profile-editor-body"><div class="profile-editor-photo"><img id="ownerProfilePhotoPreview" data-avatar-name="${esc(data.name)}" src="${esc(data.avatar || KicksAvatar.url(data.name))}" alt="${L('Your profile picture', 'صورة ملفك')}" width="72" height="72"><div><label class="profile-photo-label" for="ownerProfileAvatar">${L('Profile photo', 'صورة الملف')}</label><label class="profile-photo-upload" for="ownerProfileAvatar">${icon('<path d="M12 16V4m-4 4 4-4 4 4M4 16v4h16v-4"/>')}<span>${L('Change photo', 'تغيير الصورة')}</span><input type="file" name="Avatar" id="ownerProfileAvatar" accept="image/jpeg,image/png,image/webp"></label><p>${L('JPG, PNG or WebP, up to 200 KB', 'JPG أو PNG أو WebP، حتى 200 KB')}</p><label class="profile-photo-remove" ${data.avatar ? '' : 'hidden'}><input type="checkbox" name="RemoveAvatar" value="true">${L('Remove current photo', 'إزالة الصورة الحالية')}</label><span class="profile-editor-field-error" id="ownerProfileError-Avatar"></span><span id="ownerProfilePhotoStatus" role="status"></span></div></div>${field('Name',L('Full name','الاسم الكامل'),100,'text','name')}<div class="profile-editor-email"><span>${L('Email address','البريد الإلكتروني')}</span><p dir="ltr">${esc(data.email)}</p><small>${L('Contact the administrator to change your sign-in email.', 'لتغيير بريد تسجيل الدخول تواصل مع المسؤول.')}</small></div><section class="profile-editor-section" aria-labelledby="profileEditContact"><h3 id="profileEditContact">${L('Contact &amp; location', 'التواصل والموقع')}</h3><div class="profile-editor-grid">${field('Phone',L('Phone number','رقم الهاتف'),30,'tel','tel')}${field('City',L('City','المدينة'),100,'text','address-level2')}<div class="profile-editor-field profile-editor-wide"><label for="ownerProfile-Address">${L('Address', 'العنوان')}</label><textarea id="ownerProfile-Address" name="Address" rows="2" maxlength="300" autocomplete="street-address" dir="auto" aria-describedby="ownerProfileError-Address">${esc(data.address || '')}</textarea><span class="profile-editor-field-error" id="ownerProfileError-Address"></span></div></div></section><p id="ownerProfileSaveError" class="profile-editor-error" role="alert" tabindex="-1" hidden></p></div><footer class="profile-editor-footer"><button type="button" class="profile-editor-cancel">${L('Cancel', 'إلغاء')}</button><button type="submit" class="profile-editor-save">${L('Save changes', 'حفظ التغييرات')}</button></footer></form>`;
       const form = dialog.querySelector('form'), photoInput = form.elements.Avatar;
       const photoError = document.getElementById('ownerProfileError-Avatar');
       const preview = document.getElementById('ownerProfilePhotoPreview');
@@ -171,7 +170,7 @@
         preview.src = remove.checked ? defaultPhoto : (data.avatar || defaultPhoto);
         if (!file) return;
         if (!['image/jpeg','image/png','image/webp'].includes(file.type) || file.size > 204800 || !file.size) {
-          photoInput.value = ''; photoError.textContent = 'Choose a JPG, PNG or WebP photo up to 200 KB.'; return;
+          photoInput.value = ''; photoError.textContent = L('Choose a JPG, PNG or WebP photo up to 200 KB.', 'اختر صورة JPG أو PNG أو WebP حتى 200 KB.'); return;
         }
         photoLoading = true;
         const candidateUrl = URL.createObjectURL(file), image = new Image(); image.src = candidateUrl;
@@ -179,16 +178,16 @@
           await image.decode();
           if (version !== photoVersion || !dialog.isConnected) { URL.revokeObjectURL(candidateUrl); return; }
           objectUrl = candidateUrl; preview.src = candidateUrl; remove.checked = false;
-          photoStatus.textContent = 'New photo selected. Save to apply.';
+          photoStatus.textContent = L('New photo selected. Save to apply.', 'تم اختيار صورة جديدة. احفظ لتطبيقها.');
         } catch {
           URL.revokeObjectURL(candidateUrl);
-          if (version === photoVersion) { photoInput.value = ''; photoError.textContent = 'This photo could not be opened. Choose another image.'; }
+          if (version === photoVersion) { photoInput.value = ''; photoError.textContent = L('This photo could not be opened. Choose another image.', 'تعذّر فتح هذه الصورة. اختر صورة أخرى.'); }
         } finally { if (version === photoVersion) photoLoading = false; }
       });
       form.addEventListener('submit', async event => {
         event.preventDefault();
         if (saving) return;
-        if (photoLoading) { photoError.textContent = 'Wait for the photo to finish loading.'; return; }
+        if (photoLoading) { photoError.textContent = L('Wait for the photo to finish loading.', 'انتظر حتى يكتمل تحميل الصورة.'); return; }
         form.querySelectorAll('.profile-editor-field-error').forEach(el => { el.textContent = ''; });
         form.querySelectorAll('[aria-invalid]').forEach(el => el.removeAttribute('aria-invalid'));
         errorBox.hidden = true;
@@ -199,7 +198,7 @@
         const save = form.querySelector('.profile-editor-save');
         saving = true; form.setAttribute('aria-busy','true');
         dialog.querySelectorAll('button,input,textarea').forEach(el => { el.disabled = true; });
-        save.textContent = 'Saving…';
+        save.textContent = L('Saving…', 'جارٍ الحفظ…');
         try {
           const result = await fetch('/api/account/profile',{method:'POST',body,credentials:'same-origin'});
           if (result.redirected || result.status === 401 || result.status === 403) throw Error('Your session has expired or access changed. Reload the page and sign in again.');
@@ -220,7 +219,7 @@
           errorBox.hidden = false;
           saving = false; form.removeAttribute('aria-busy');
           dialog.querySelectorAll('button,input,textarea').forEach(el => { el.disabled = false; });
-          save.textContent = 'Save changes';
+          save.textContent = L('Save changes', 'حفظ التغييرات');
           const invalid = form.querySelector('[aria-invalid="true"]');
           (invalid || errorBox).focus();
           if (!dialog.open) KicksDialogs.open(dialog);

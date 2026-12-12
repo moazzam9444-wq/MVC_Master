@@ -910,7 +910,7 @@
         Contacts: 'جهات الاتصال', 'Find a contact': 'ابحث عن جهة اتصال', 'Your next conversation starts here.': 'محادثتك القادمة تبدأ من هنا.',
         'Choose a contact to discuss a booking, arrange a match or keep in touch with your football community.': 'اختر جهة اتصال لمناقشة حجز أو ترتيب مباراة أو التواصل مع مجتمعك الكروي.',
         'Your conversations are only visible to you and the recipient.': 'لا يرى محادثاتك إلا أنت والطرف الآخر.', 'Refresh to check for new messages': 'اضغط تحديث لعرض الرسائل الجديدة',
-        'Search by name…': 'ابحث بالاسم…', Messages: 'الرسائل', 'Read conversations and reply to your contacts.': 'اقرأ المحادثات وردّ على جهات اتصالك.',
+        'Search by name…': 'ابحث بالاسم…', 'Write a message…': 'اكتب رسالة…', 'Loading conversations…': 'جارٍ تحميل المحادثات…', Messages: 'الرسائل', 'Read conversations and reply to your contacts.': 'اقرأ المحادثات وردّ على جهات اتصالك.',
         'My profile': 'ملفي الشخصي', 'Manage your account information and preferences.': 'أدر معلومات حسابك وتفضيلاتك.',
         'View your account information and contact details.': 'اطّلع على معلومات حسابك وبيانات التواصل.',
         'SITE PRESENTATION': 'واجهة الموقع', 'Make KICKS feel at home': 'عرّف زوار KICKS بالمنصة', 'Update the public introduction and contact text.': 'حدّث نص التعريف العام ومعلومات التواصل.',
@@ -1021,7 +1021,7 @@
     function translateDashboard(view) {
         const toArabic = ar();
         [view, document.querySelector('#sectionMasthead')].forEach(root => root && translateText(root, toArabic));
-        view.querySelectorAll('input[placeholder]').forEach(input => {
+        view.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(input => {
             const en = input.dataset.kxPhEn ?? input.placeholder, arText = toArabic ? UI_AR[en] : null;
             if (arText) { input.dataset.kxPhEn = en; if (input.placeholder !== arText) input.placeholder = arText; }
             else if (input.dataset.kxPhEn != null) { input.placeholder = input.dataset.kxPhEn; delete input.dataset.kxPhEn; }
