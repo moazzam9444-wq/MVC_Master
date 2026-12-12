@@ -6,13 +6,13 @@
     <form id="sqlAccountFilters" class="phase8-filter"><label>Find an account<input type="search" name="Search" maxlength="120" value="@ViewData["AccountSearch"]" placeholder="Name or email"></label><label>Status<select name="Status">@foreach(var value in new[]{"all","Pending","Active","Inactive","Rejected"}){<option value="@value" selected="@(status==value)">@(value=="all"?"All statuses":value)</option>}</select></label><button class="dash-btn secondary">Search</button></form>
     @if (Model.Count == 0) { <p class="empty-dashboard">No matching accounts. Try another search or status.</p> }
     <div class="table-wrap dashboard-table-wrap"><table class="dashboard-table" data-no-pagination>
-        <thead><tr><th>Account</th><th>Role</th><th>Status</th><th>Review</th></tr></thead>
+        <thead><tr><th>Account</th><th>Role</th><th>Status</th><th class="kx-col-actions">Review</th></tr></thead>
         <tbody>
         @foreach (var account in Model)
         {
-            <tr data-account-id="@account.Id"><td><div class="data-person"><span class="data-person-avatar" aria-hidden="true">@string.Concat(account.Name.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(p => System.Globalization.StringInfo.GetNextTextElement(p))).ToUpperInvariant()</span><div><strong class="table-primary" dir="auto">@account.Name</strong><small class="data-email">@await Html.PartialAsync("_LedgerIcon", "email")<bdi>@account.Email</bdi></small></div></div>
-                @if (account.ReviewedAt is not null) { <small class="table-secondary">Reviewed @account.ReviewedAt.Value.ToOffset(TimeSpan.FromHours(3)).ToString("dd MMM yyyy HH:mm") Amman by #@account.ReviewedBy</small> }
-            </td><td><span class="data-role">@(account.Role ?? "Unassigned")</span><small>Requested: @account.RequestedRole</small></td><td>@await Html.PartialAsync("_DashboardStatus", account.Status)</td><td class="account-review-cell"><div class="account-review-controls">
+            <tr data-account-id="@account.Id"><td data-label="Account"><div class="data-person"><span class="data-person-avatar" aria-hidden="true">@string.Concat(account.Name.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(p => System.Globalization.StringInfo.GetNextTextElement(p))).ToUpperInvariant()</span><div><strong class="table-primary" dir="auto">@account.Name</strong><small class="data-email">@await Html.PartialAsync("_LedgerIcon", "email")<bdi>@account.Email</bdi></small></div></div>
+                @if (account.ReviewedAt is not null) { <small class="table-secondary kx-reviewed">Reviewed @account.ReviewedAt.Value.ToOffset(TimeSpan.FromHours(3)).ToString("dd MMM yyyy, HH:mm") by #@account.ReviewedBy</small> }
+            </td><td data-label="Role"><span class="data-role">@(account.Role ?? "Unassigned")</span><small>Requested: @account.RequestedRole</small></td><td data-label="Status" class="kx-col-status">@await Html.PartialAsync("_DashboardStatus", account.Status)</td><td data-label="Review" class="account-review-cell kx-col-actions"><div class="account-review-controls">
                 @foreach (var document in account.Documents)
                 {
                     <a class="account-document" href="/Pages/Auth/accounts/documents/@document.Id" download title="@document.FileName" aria-label="Download @document.FileName">

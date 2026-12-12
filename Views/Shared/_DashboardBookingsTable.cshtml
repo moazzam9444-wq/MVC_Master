@@ -1,6 +1,6 @@
 @model IReadOnlyList<WorkspaceRow>
 <section class="dash-panel recent-bookings">
-    <div class="panel-heading"><h2>Recent bookings</h2><a class="dash-btn secondary" href="#bookings">View all</a></div>
+    <div class="panel-heading"><div><h2>Recent bookings</h2><p>The five latest reservations. Times in Amman (UTC+3).</p></div><a class="dash-btn secondary" href="#bookings">View all</a></div>
     @if (Model.Count == 0)
     {
         @await Html.PartialAsync("_DashboardEmpty")
@@ -10,17 +10,17 @@
         <div class="table-wrap">
             <table class="dashboard-table phase8-table" data-no-pagination>
                 <caption class="kx-sr-only">Five most recently created reservations</caption>
-                <thead><tr><th scope="col">Field</th><th scope="col">Reservation</th><th scope="col">Session · Amman</th><th scope="col">Status</th><th scope="col"><span class="kx-sr-only">Actions</span></th></tr></thead>
+                <thead><tr><th scope="col">Field</th><th scope="col">Session</th><th scope="col" class="kx-col-num">Price</th><th scope="col">Status</th><th scope="col"><span class="kx-sr-only">Actions</span></th></tr></thead>
                 <tbody>
                     @foreach (var row in Model)
                     {
                         var recentName = DisplayName.Split(row.Title);
                         <tr data-booking-id="@row.Reference">
-                            <td data-label="Field"><a class="table-primary" href="@row.Url" title="@row.Title">@if (recentName.Bilingual){<span data-ui-en="@recentName.En" data-ui-ar="@recentName.Ar">@recentName.En</span>}else{@row.Title}</a></td>
-                            <td data-label="Reservation">@row.Detail</td>
-                            <td data-label="Session · Amman">@row.Date.ToOffset(TimeSpan.FromHours(3)).ToString("dd MMM yyyy · HH:mm")</td>
-                            <td data-label="Status">@await Html.PartialAsync("_DashboardStatus", row.Status)</td>
-                            <td data-label="Actions">
+                            <td data-label="Field"><a class="table-primary" href="@row.Url" title="@row.Title">@if (recentName.Bilingual){<span data-ui-en="@recentName.En" data-ui-ar="@recentName.Ar">@recentName.En</span>}else{@row.Title}</a><small><span class="kx-ref">#@row.Reference</span>@if (row.Minutes is int length){<text> · @length min</text>}</small></td>
+                            <td data-label="Session" class="kx-col-when">@await Html.PartialAsync("_TableWhen", Tuple.Create(row.Date, row.Minutes is int m ? row.Date.AddMinutes(m) : (DateTimeOffset?)null))</td>
+                            <td data-label="Price" class="kx-col-num">@if (row.Amount is decimal amount){<strong class="kx-amount">@amount.ToString("0.00")<span> JOD</span></strong>}else{<span class="kx-muted">@row.Detail</span>}</td>
+                            <td data-label="Status" class="kx-col-status">@await Html.PartialAsync("_DashboardStatus", row.Status)</td>
+                            <td data-label="Actions" class="kx-col-actions">
                                 <a class="dash-btn secondary booking-direct-link" href="@row.Url">View bookings</a>
                             </td>
                         </tr>

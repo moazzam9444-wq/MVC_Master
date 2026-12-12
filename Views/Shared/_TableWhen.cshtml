@@ -1,0 +1,15 @@
+@model Tuple<DateTimeOffset, DateTimeOffset?>
+@{
+    // One date-and-time cell for every dashboard table: a fixture-style day tile, then the time and the weekday.
+    // data-when keeps a machine-readable Amman time for scripts that read the table (charts, details sheets).
+    var start = Model.Item1.ToOffset(TimeSpan.FromHours(3));
+    var end = Model.Item2?.ToOffset(TimeSpan.FromHours(3));
+    var inv = System.Globalization.CultureInfo.InvariantCulture;
+}
+<span class="kx-when" data-when="@start.ToString("dd MMM yyyy · HH:mm", inv)" title="@start.ToString("dddd, dd MMMM yyyy", inv)">
+    <span class="kx-when-tile" aria-hidden="true"><b>@start.ToString("dd", inv)</b><span>@start.ToString("MMM", inv)</span></span>
+    <span class="kx-when-text">
+        <span class="kx-when-time" dir="ltr">@start.ToString("HH:mm", inv)@if (end is not null){<text>–@end.Value.ToString("HH:mm", inv)</text>}</span>
+        <span class="kx-when-day"><span class="kx-sr-only">@start.ToString("dd MMMM", inv) </span>@start.ToString("ddd", inv), @start.ToString("yyyy", inv)</span>
+    </span>
+</span>

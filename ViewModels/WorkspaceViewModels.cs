@@ -3,7 +3,7 @@ namespace KicksMvc.ViewModels;
 
 public sealed record WorkspaceMetric(string Label, int Value, string Note, string Url);
 public sealed record WorkspaceRow(string Title, string Detail, DateTimeOffset Date, string Status, string? Url = null, string? Context = null,
-    string? Reference = null, string? Person = null, int? Minutes = null);
+    string? Reference = null, string? Person = null, int? Minutes = null, decimal? Amount = null);
 
 /// <summary>Names stored as "عربي | English" render both halves; the page shows the one matching its language.</summary>
 public static class DisplayName

@@ -547,16 +547,6 @@ html[data-theme] body .kx-sheet .kx-sheet-head{display:grid!important;flex-direc
 html[data-theme] body .kx-sheet .kx-sheet-foot{margin:0}
 @media (max-width:640px){html[data-theme] body dialog.kx-sheet{inset-block:auto 0!important;inset-inline:0!important;inline-size:100vw!important;block-size:auto!important;max-block-size:92dvh!important;border-radius:24px 24px 0 0!important}}
 /* ===== Tables across the three dashboards ===== */
-html[data-theme] body.kx-dashboard{--kt-head:#F3F6F9;--kt-line:#E6EBF1;--kt-hover:#F6F9F2;--kt-text:#101C2C;--kt-muted:#5A687A;--kt-accent:#3F7A1C}
-html[data-theme=dark] body.kx-dashboard{--kt-head:#0F1E32;--kt-line:#203349;--kt-hover:rgba(181,255,54,.05);--kt-text:#F4F7FB;--kt-muted:#A9B7C7;--kt-accent:#B5FF36}
-html[data-theme] body.kx-dashboard #dashboardView .table-wrap{border:1px solid var(--kt-line);border-radius:16px;overflow:hidden}
-html[data-theme] body.kx-dashboard #dashboardView .table-wrap>table{border-collapse:separate;border-spacing:0;inline-size:100%}
-html[data-theme] body.kx-dashboard #dashboardView .table-wrap>table>thead th{padding:12px 16px;border-block-end:1px solid var(--kt-line);background:var(--kt-head);color:var(--kt-muted);font-size:12px;font-weight:700;letter-spacing:.01em;text-transform:none;text-align:start;white-space:nowrap}
-html[data-theme] body.kx-dashboard #dashboardView .table-wrap>table>tbody>tr>td{padding:14px 16px;border-block-end:1px solid var(--kt-line);color:var(--kt-text);font-size:14px;line-height:1.45;vertical-align:middle;font-variant-numeric:tabular-nums}
-html[data-theme] body.kx-dashboard #dashboardView .table-wrap>table>tbody>tr:last-child>td{border-block-end:0}
-html[data-theme] body.kx-dashboard #dashboardView .table-wrap>table>tbody>tr>td small{display:block;margin-top:3px;color:var(--kt-muted);font-size:12.5px;font-weight:500}
-html[data-theme] body.kx-dashboard #dashboardView .table-wrap>table>tbody>tr.kx-row-link{cursor:pointer;transition:background .12s ease}
-html[data-theme] body.kx-dashboard #dashboardView .table-wrap>table>tbody>tr.kx-row-link:hover>td{background:var(--kt-hover)}
 html[data-theme] body.kx-dashboard #dashboardView button.kx-cell-button{display:block;margin:0;padding:0;border:0;background:none;color:var(--kt-text);font:inherit;font-weight:700;text-align:start;cursor:pointer}
 html[data-theme] body.kx-dashboard #dashboardView button.kx-cell-button:hover{color:var(--kt-accent)}
 html[data-theme] body.kx-dashboard #dashboardView button.kx-cell-button:focus-visible{outline:2px solid #8DB5FF;outline-offset:3px;border-radius:4px}
@@ -572,11 +562,8 @@ html[data-theme] body.kx-dashboard #dashboardView a.kx-sheet-link:not(.dash-btn)
 html[data-theme] body.kx-dashboard #dashboardView a.kx-sheet-link:not(.dash-btn):hover{color:var(--kt-accent)}
 html[data-theme] body.kx-dashboard #dashboardView a.kx-sheet-link:not(.dash-btn):focus-visible{outline:2px solid #8DB5FF;outline-offset:2px;border-radius:4px}
 html[data-theme] body.kx-dashboard #dashboardView a.kx-sheet-link svg{display:none}
-html[data-theme] body.kx-dashboard #dashboardView #sqlWorkspaceRecords tbody td:first-child a{color:var(--kt-text);font-weight:700;text-decoration:none}
-html[data-theme] body.kx-dashboard #dashboardView #sqlWorkspaceRecords tbody td:last-child{white-space:nowrap}
 html[data-theme] body.kx-dashboard #dashboardView #sqlWorkspaceRecords .phase8-long-text{max-inline-size:44ch;color:var(--kt-muted)}
 html[data-theme] body.kx-dashboard #dashboardView #sqlWorkspaceRecords[data-kind=feedback] .phase8-long-text{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-/* Less noise: the all-caps workspace eyebrow and the owner's per-row accounting lines move into the sheet. */
 
 
 
@@ -598,7 +585,6 @@ html[data-theme=dark] body.kx-dashboard #dashboardView button.kx-btn-tone[data-t
 html[data-theme=dark] body.kx-dashboard #dashboardView button.kx-btn-tone[data-tone=danger]{background:rgba(219,95,118,.14)!important;color:#FF9AAB!important}
 html[data-theme=dark] body.kx-dashboard #dashboardView button.kx-btn-tone[data-tone=danger]:hover{background:rgba(219,95,118,.24)!important}
 @media (prefers-reduced-motion:reduce){html[data-theme] body.kx-dashboard #dashboardView :is(.dash-btn,.row-actions button,.row-actions a,tr.kx-row-link){transition:none}}
-html[data-theme] body.kx-dashboard #dashboardView .table-wrap>table>thead th{text-transform:none!important;letter-spacing:0!important;font-size:12.5px!important}
 html[data-theme] body.kx-dashboard #dashboardView .kx-cell-primary{display:block;color:var(--kt-text);font-weight:700}
 /* Mixed-script names keep their own reading order but line up with their column. */
 html:not([dir=rtl]) body.kx-dashboard #dashboardView td [dir=auto]{text-align:left}
@@ -611,3 +597,122 @@ html[dir=rtl] body .kx-sheet [dir=auto]{text-align:right}
 /* Lines the views mark as sheet-only stay in the markup for the details sheet but not in the table. */
 html[data-theme] body.kx-dashboard #dashboardView .kx-sheet-only{display:none!important}
 html[data-theme] body.kx-dashboard #dashboardView #sqlBookings small.booking-net{white-space:nowrap}
+
+/* ===== Dashboard tables: one system for the three roles =====
+   A fixture-list rhythm: the name leads, the match day sits in a small tile, numbers line up at the end,
+   status is a fixed pill and actions stay at the row's end. Scoped above dashboard/design.css (two ids) so
+   the older table layers no longer decide padding, wrapping or colour. Light and dark share one token set. */
+html[data-theme] body.kx-dashboard{--kt-surface:#FFFFFF;--kt-head:#F4F7FA;--kt-line:#E5EBF1;--kt-hover:#F5F9EE;--kt-text:#0F1B2B;--kt-muted:#5A6A7C;--kt-accent:#3F7A1C;--kt-bar:#7CC41A;--kt-tile:#0F1E32;--kt-tile-ink:#FFFFFF;--kt-tile-mon:#B5FF36;--kt-avatar:#E9F2DC;--kt-avatar-ink:#2E5C10}
+html[data-theme=dark] body.kx-dashboard{--kt-surface:#16283D;--kt-head:#11223A;--kt-line:#243A52;--kt-hover:rgba(181,255,54,.05);--kt-text:#F4F7FB;--kt-muted:#A6B5C6;--kt-accent:#B5FF36;--kt-bar:#B5FF36;--kt-tile:rgba(181,255,54,.12);--kt-tile-ink:#F4F7FB;--kt-tile-mon:#B5FF36;--kt-avatar:rgba(181,255,54,.14);--kt-avatar-ink:#CFFF7A}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface{
+  & .data-table-shell{padding:0;border:1px solid var(--kt-line);border-radius:16px;background:var(--kt-surface);box-shadow:none;overflow:hidden}
+  & table.data-table{inline-size:100%;min-inline-size:0;border:0;border-collapse:separate;border-spacing:0;background:transparent;color:var(--kt-text);font:500 14px/1.45 var(--data-font);white-space:normal}
+  & table.data-table thead th{padding:11px 18px;border:0;border-block-end:1px solid var(--kt-line);background:var(--kt-head);color:var(--kt-muted);font:600 12px/1.4 var(--data-font);letter-spacing:0;text-transform:none;text-align:start;white-space:nowrap;vertical-align:middle}
+  & table.data-table tbody td{padding:13px 18px;border:0;border-block-end:1px solid var(--kt-line);background:transparent;color:var(--kt-text);font:500 14px/1.45 var(--data-font);vertical-align:middle;overflow-wrap:break-word;word-break:normal;font-variant-numeric:tabular-nums}
+  & table.data-table tbody tr:last-child>td{border-block-end:0}
+  & table.data-table :is(th,td):first-child{padding-inline-start:22px}
+  & table.data-table :is(th,td):last-child{padding-inline-end:22px}
+  & table.data-table tbody td small{display:block;margin-block-start:3px;color:var(--kt-muted);font:500 12.5px/1.45 var(--data-font)}
+  & table.data-table tbody td small.booking-reference{display:none}
+
+  /* Rows that open a details sheet: a soft tint and a lime edge on hover or keyboard focus. */
+  & table.data-table tbody tr>td{transition:background-color .14s ease}
+  & table.data-table tbody tr.kx-row-link{cursor:pointer}
+  & table.data-table tbody tr:is(:hover,:focus-within)>td{background:var(--kt-hover)}
+  & table.data-table tbody tr>td:first-child{position:relative}
+  & table.data-table tbody tr.kx-row-link>td:first-child::after{content:"";position:absolute;inset-block:10px;inset-inline-start:0;inline-size:3px;border-start-end-radius:3px;border-end-end-radius:3px;background:var(--kt-bar);opacity:0;transform:scaleY(.5);transition:opacity .16s ease,transform .16s ease}
+  & table.data-table tbody tr.kx-row-link:is(:hover,:focus-within)>td:first-child::after{opacity:1;transform:none}
+
+  /* The lead column: the name, then one quiet line. */
+  & table.data-table tbody td:first-child :is(a.table-primary,a.kx-sheet-link,button.kx-cell-button,strong.table-primary){display:inline;padding:0;border:0;background:none;color:var(--kt-text);font:650 14.5px/1.35 var(--data-font);text-align:start;text-decoration:none;cursor:pointer}
+  & table.data-table tbody td:first-child :is(a.table-primary,a.kx-sheet-link,button.kx-cell-button):hover{color:var(--kt-accent)}
+  & table.data-table tbody td:first-child :is(a,button):focus-visible{outline:2px solid #8DB5FF;outline-offset:3px;border-radius:4px}
+  & table.data-table .kx-cell-primary{display:block;color:var(--kt-text);font:650 14px/1.35 var(--data-font)}
+  & table.data-table .kx-ref{color:var(--kt-text);font-weight:650;font-variant-numeric:tabular-nums;opacity:.78}
+  & table.data-table .data-person{display:flex;align-items:center;gap:12px}
+  & table.data-table .data-person-avatar{display:inline-grid;place-items:center;flex:none;inline-size:36px;block-size:36px;border-radius:50%;background:var(--kt-avatar);color:var(--kt-avatar-ink);font:750 12.5px/1 var(--data-font)}
+  & table.data-table .owner-field-identity{display:flex;align-items:center;gap:14px}
+  & table.data-table .field-row-thumbnail{flex:none;inline-size:60px;block-size:44px;border-radius:10px;object-fit:cover;background:var(--kt-head)}
+  & table.data-table .data-role{display:inline-block;color:var(--kt-text);font:650 13.5px/1.35 var(--data-font);text-transform:capitalize}
+
+  /* Match day: a small fixture tile, then the time and the weekday. */
+  & table.data-table td.kx-col-when{white-space:nowrap}
+  & .kx-when{display:inline-flex;align-items:center;gap:12px}
+  & .kx-when-tile{display:inline-grid;place-content:center;justify-items:center;flex:none;inline-size:42px;block-size:44px;border-radius:10px;background:var(--kt-tile);color:var(--kt-tile-ink)}
+  & .kx-when-tile b{font:800 16px/1 var(--data-font);font-variant-numeric:tabular-nums}
+  & .kx-when-tile span{margin-block-start:4px;color:var(--kt-tile-mon);font:700 10.5px/1 var(--data-font);letter-spacing:.02em}
+  & .kx-when-text{display:grid;gap:2px}
+  & .kx-when-time{color:var(--kt-text);font:650 14px/1.3 var(--data-font);font-variant-numeric:tabular-nums}
+  & .kx-when-day{color:var(--kt-muted);font:500 12.5px/1.3 var(--data-font)}
+
+  /* Money and other figures line up at the end of their column. */
+  & table.data-table :is(th,td).kx-col-num{text-align:end;white-space:nowrap}
+  & table.data-table :is(.kx-amount,.booking-amount){color:var(--kt-text);font:700 14.5px/1.3 var(--data-font);font-variant-numeric:tabular-nums}
+  & table.data-table :is(.kx-amount,.booking-amount) span{color:var(--kt-muted);font-size:12px;font-weight:600}
+  & table.data-table td.kx-col-num small{white-space:nowrap}
+
+  /* Status: one pill shape with a leading dot; the colour follows the state, the word carries the meaning. */
+  & table.data-table :is(th,td).kx-col-status{inline-size:1%;white-space:nowrap}
+  & table.data-table .kx-status{gap:7px;min-block-size:26px;padding:3px 11px 3px 9px;border:0;border-radius:999px;font:650 12px/1.4 var(--data-font);letter-spacing:0;text-transform:none}
+  & table.data-table .kx-status::before{content:"";flex:none;inline-size:6px;block-size:6px;border-radius:50%;background:currentColor}
+
+  /* Actions sit at the row's end and never wrap into a tall stack. */
+  & table.data-table :is(th,td).kx-col-actions{inline-size:1%;text-align:end;white-space:nowrap}
+  & table.data-table td.kx-col-actions .row-actions{justify-content:flex-end;flex-wrap:nowrap}
+  & table.data-table td.account-review-cell .account-review-controls{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:flex-end;gap:8px}
+  & table.data-table td.account-review-cell .account-review-form{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:flex-end;gap:8px;margin:0}
+  & table.data-table td.account-review-cell .account-review-form label{display:grid;gap:4px;color:var(--kt-muted);font:600 11.5px/1.3 var(--data-font);text-align:start}
+  & table.data-table td.account-review-cell select{min-block-size:36px;padding-block:6px;font-size:13px}
+  & table.data-table td.account-review-cell .dash-btn{min-block-size:36px;padding-inline:14px;font-size:13px}
+
+  /* Admin feedback keeps two lines of the message in the table; the full text opens in the sheet. */
+  & #sqlWorkspaceRecords .phase8-long-text{max-inline-size:46ch;color:var(--kt-muted)}
+  & #sqlWorkspaceRecords[data-kind=feedback] .phase8-long-text{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+}
+@media (prefers-reduced-motion:reduce){html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface table.data-table tbody tr>td,html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface table.data-table tbody tr>td:first-child::after{transition:none}}
+
+/* Cards: phones, and any table too wide for its card (data-presentation.js marks it .data-table-stacked).
+   The name leads with the status beside it; every other value gets its column label above it. */
+/* Cards: phones, and any table too wide for its card (data-presentation.js marks it .data-table-stacked).
+   The name leads with the status beside it; every other value gets its column label above it. */
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .data-table-shell.data-table-stacked{overflow:visible;border:0;border-radius:0;background:transparent;box-shadow:none}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .data-table-shell.data-table-stacked table.data-table{display:block;inline-size:100%;min-inline-size:0;background:transparent}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .data-table-shell.data-table-stacked table.data-table thead{display:block;position:absolute;inline-size:1px;block-size:1px;margin:-1px;overflow:hidden;clip-path:inset(50%)}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .data-table-shell.data-table-stacked table.data-table tbody{display:grid;gap:10px}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .data-table-shell.data-table-stacked table.data-table tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:12px 16px;padding:16px 18px;border:1px solid var(--kt-line);border-radius:16px;background:var(--kt-surface);transition:border-color .15s ease}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .data-table-shell.data-table-stacked table.data-table tbody tr[hidden]{display:none}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .data-table-shell.data-table-stacked table.data-table tbody tr.kx-row-link:is(:hover,:focus-within){border-color:color-mix(in srgb,var(--kt-bar) 55%,var(--kt-line))}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .data-table-shell.data-table-stacked table.data-table tbody tr>td,html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .data-table-shell.data-table-stacked table.data-table tbody tr:is(:hover,:focus-within)>td{display:block;grid-column:1/-1;inline-size:auto;min-inline-size:0;max-inline-size:none;padding:0;border:0;background:transparent;text-align:start;white-space:normal}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .data-table-shell.data-table-stacked table.data-table tbody tr>td:first-child{grid-column:1;padding:0}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .data-table-shell.data-table-stacked table.data-table tbody tr>td:first-child::after,html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .data-table-shell.data-table-stacked table.data-table tbody tr>td:first-child::before{content:none}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .data-table-shell.data-table-stacked table.data-table tbody tr>td.kx-col-status{grid-column:2;grid-row:1;justify-self:end}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .data-table-shell.data-table-stacked table.data-table tbody tr>td.kx-col-status.kx-col-status.kx-col-status.kx-col-status::before{content:none}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .data-table-shell.data-table-stacked table.data-table tbody tr>td[data-label]:not(:first-child):not(.kx-col-status):not(.kx-col-actions):not([colspan])::before{content:attr(data-label);display:block;margin-block-end:5px;color:var(--kt-muted);font:600 11.5px/1.3 var(--data-font);letter-spacing:0;text-transform:none}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .data-table-shell.data-table-stacked table.data-table tbody tr>td.kx-col-actions{padding-block-start:12px;border-block-start:1px solid var(--kt-line)}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .data-table-shell.data-table-stacked table.data-table tbody tr>td.kx-col-actions.kx-col-actions.kx-col-actions.kx-col-actions::before{content:none}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .data-table-shell.data-table-stacked table.data-table tbody tr>td.kx-col-actions .row-actions,html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .data-table-shell.data-table-stacked table.data-table td.account-review-cell :is(.account-review-controls,.account-review-form){justify-content:flex-start;flex-wrap:wrap}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .data-table-shell.data-table-stacked table.data-table tbody tr>td[colspan]{grid-column:1/-1;text-align:center}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .data-table-shell.data-table-stacked table.data-table tbody tr>td.kx-col-num small{white-space:normal}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .data-table-shell.data-table-stacked table.data-table .phase8-long-text{max-inline-size:none}
+@media (max-width:767px){
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .data-table-shell{overflow:visible;border:0;border-radius:0;background:transparent;box-shadow:none}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .data-table-shell table.data-table{display:block;inline-size:100%;min-inline-size:0;background:transparent}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .data-table-shell table.data-table thead{display:block;position:absolute;inline-size:1px;block-size:1px;margin:-1px;overflow:hidden;clip-path:inset(50%)}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .data-table-shell table.data-table tbody{display:grid;gap:10px}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .data-table-shell table.data-table tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:12px 16px;padding:16px 18px;border:1px solid var(--kt-line);border-radius:16px;background:var(--kt-surface);transition:border-color .15s ease}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .data-table-shell table.data-table tbody tr[hidden]{display:none}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .data-table-shell table.data-table tbody tr.kx-row-link:is(:hover,:focus-within){border-color:color-mix(in srgb,var(--kt-bar) 55%,var(--kt-line))}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .data-table-shell table.data-table tbody tr>td,html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .data-table-shell table.data-table tbody tr:is(:hover,:focus-within)>td{display:block;grid-column:1/-1;inline-size:auto;min-inline-size:0;max-inline-size:none;padding:0;border:0;background:transparent;text-align:start;white-space:normal}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .data-table-shell table.data-table tbody tr>td:first-child{grid-column:1;padding:0}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .data-table-shell table.data-table tbody tr>td:first-child::after,html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .data-table-shell table.data-table tbody tr>td:first-child::before{content:none}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .data-table-shell table.data-table tbody tr>td.kx-col-status{grid-column:2;grid-row:1;justify-self:end}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .data-table-shell table.data-table tbody tr>td.kx-col-status.kx-col-status.kx-col-status.kx-col-status::before{content:none}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .data-table-shell table.data-table tbody tr>td[data-label]:not(:first-child):not(.kx-col-status):not(.kx-col-actions):not([colspan])::before{content:attr(data-label);display:block;margin-block-end:5px;color:var(--kt-muted);font:600 11.5px/1.3 var(--data-font);letter-spacing:0;text-transform:none}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .data-table-shell table.data-table tbody tr>td.kx-col-actions{padding-block-start:12px;border-block-start:1px solid var(--kt-line)}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .data-table-shell table.data-table tbody tr>td.kx-col-actions.kx-col-actions.kx-col-actions.kx-col-actions::before{content:none}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .data-table-shell table.data-table tbody tr>td.kx-col-actions .row-actions,html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .data-table-shell table.data-table td.account-review-cell :is(.account-review-controls,.account-review-form){justify-content:flex-start;flex-wrap:wrap}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .data-table-shell table.data-table tbody tr>td[colspan]{grid-column:1/-1;text-align:center}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .data-table-shell table.data-table tbody tr>td.kx-col-num small{white-space:normal}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .data-table-shell table.data-table .phase8-long-text{max-inline-size:none}}
+/* The bookings card keeps its border on phones, so its heading and filters need inner spacing (both roles). */
+@media (max-width:560px){html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView #sqlBookings.reservations-panel{padding:20px 16px}}

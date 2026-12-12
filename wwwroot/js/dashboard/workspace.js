@@ -277,7 +277,7 @@
         const pages = Math.min(Math.ceil(total / size), Math.ceil(120 / size));
         const rest = await Promise.all(Array.from({length: Math.max(0, pages - 1)}, (_, i) => page(i + 2)));
         const rows = [first, ...rest].flatMap(doc => [...doc.querySelectorAll('#sqlWorkspaceRecords tbody tr')]).map(tr => {
-            const m = (tr.cells[2]?.textContent || '').match(/(\d{1,2}) (\w{3}) (\d{4}) · (\d{2}):/);
+            const m = (tr.cells[2]?.querySelector('[data-when]')?.dataset.when || tr.cells[2]?.textContent || '').match(/(\d{1,2}) (\w{3}) (\d{4}) · (\d{2}):/);
             const minutes = Number((tr.cells[1]?.textContent || '').match(/(\d+) min/)?.[1] || 60);
             return m ? {day: Date.UTC(+m[3], months[m[2]], +m[1]), hour: +m[4], minutes, status: tr.querySelector('[data-status]')?.dataset.status || '', field: (tr.cells[0]?.textContent || '').replace('↗', '').trim()} : null;
         }).filter(Boolean);
@@ -647,6 +647,8 @@
     }
     // Admin ledgers (reservation history, field review, feedback) are read-only rows; the sheet is built from them.
     function cells(row) { return [...row.cells].map(c => c.cloneNode(true)); }
+    // Date cells carry a readable Amman time in data-when; older markup has it as the cell text.
+    const whenText = cell => cell?.querySelector('[data-when]')?.dataset.when || cell?.textContent.trim() || '';
     async function showLedgerRow(row) {
         const ledger = row.closest('#sqlWorkspaceRecords'), kindKey = ledger?.dataset.kind;
         const [first, details, date, status] = cells(row);
@@ -657,13 +659,13 @@
         if (kindKey === 'fields' && fieldId) return showField(fieldId);
         if (kindKey === 'fields') {
             frame({kind: L('Field', 'ملعب'), title: half(title), status: statusText, subtitle: esc(other(title)),
-                facts: fact(I.user, L('Owner', 'المالك'), esc(context)) + fact(I.ball, L('City · format · price', 'المدينة · النوع · السعر'), esc(details.textContent.trim()), true) + fact(I.date, L('Listed', 'تاريخ الإضافة'), esc(date.textContent.trim())),
+                facts: fact(I.user, L('Owner', 'المالك'), esc(context)) + fact(I.ball, L('City · format · price', 'المدينة · النوع · السعر'), esc(details.textContent.trim()), true) + fact(I.date, L('Listed', 'تاريخ الإضافة'), esc(whenText(date))),
                 extra: `<p class="kx-sheet-note">${L('This field is not public right now, so it has no public listing.', 'هذا الملعب غير منشور حالياً، لذلك لا توجد له صفحة عامة.')}</p>`});
             (window.KicksDialogs?.open || (d => d.showModal()))(sheet); done(sheet); return;
         }
         if (kindKey === 'feedback') {
             frame({kind: L('Feedback', 'رأي'), title, status: null, subtitle: context ? `<a class="kx-sheet-mail" href="mailto:${esc(context)}">${I.mail}<span dir="ltr">${esc(context)}</span></a>` : '',
-                facts: fact(I.star, L('Rating', 'التقييم'), esc(statusText)) + fact(I.date, L('Sent', 'أُرسل'), esc(date.textContent.trim())),
+                facts: fact(I.star, L('Rating', 'التقييم'), esc(statusText)) + fact(I.date, L('Sent', 'أُرسل'), esc(whenText(date))),
                 extra: `<section class="kx-sheet-section"><h3>${L('Message', 'الرسالة')}</h3><blockquote dir="auto">${esc(details.textContent.trim())}</blockquote></section>`});
             (window.KicksDialogs?.open || (d => d.showModal()))(sheet); done(sheet); return;
         }
@@ -674,7 +676,7 @@
         if (v !== version) return;
         done(frame({kind, image: field?.photo, title: half(title), status: statusText, subtitle: esc([field?.area, field?.city].filter(Boolean).join(', ')),
             facts: fact(I.hash, L('Reference', 'رقم الحجز'), esc(ref)) + fact(I.user, L('Player', 'اللاعب'), esc(player)) +
-                fact(I.date, L('Session · Amman', 'الجلسة · عمّان'), esc(date.textContent.trim())) + fact(I.clock, L('Duration', 'المدة'), esc(minutes)) +
+                fact(I.date, L('Session · Amman', 'الجلسة · عمّان'), esc(whenText(date))) + fact(I.clock, L('Duration', 'المدة'), esc(minutes)) +
                 (field ? fact(I.money, L('Field price per hour', 'سعر الملعب للساعة'), esc(money(field.price))) + fact(I.ball, L('Format', 'النوع'), esc(field.type)) : ''),
             extra: `<p class="kx-sheet-note">${L('Read-only review. Players and owners manage their own reservations.', 'عرض للمراجعة فقط. يدير اللاعبون وأصحاب الملاعب حجوزاتهم بأنفسهم.')}</p>`,
             actions: fieldId ? [{label: L('View public listing', 'عرض صفحة الملعب'), href: '/Pages/Fields/field-details.html?id=' + fieldId}] : []}));
@@ -684,7 +686,10 @@
         const cell = label => row.querySelector(`td[data-label="${label}"]`);
         const op = cell('Operation'), smalls = [...op.querySelectorAll('small')].map(s => s.dataset.kxFull || s.textContent.trim());
         const title = op.querySelector('.kx-cell-button')?.textContent.trim() || op.childNodes[0]?.textContent.trim();
-        const usd = cell('USD test amount'), alloc = cell('Booking allocation');
+        const amount = cell('Amount') || cell('JOD price'), alloc = cell('Booking allocation');
+        const jod = amount?.querySelector('.kx-amount')?.textContent.trim() || amount?.childNodes[0]?.textContent.trim() || '';
+        const usd = cell('USD test amount'), usdText = amount?.querySelector('.kx-usd')?.textContent.replace(/\s*test$/, '').trim() || usd?.childNodes[0]?.textContent.trim() || '';
+        const rate = (amount || usd)?.querySelector('.kx-rate, small.kx-sheet-only')?.textContent.trim();
         const lines = alloc ? [alloc.querySelector('strong')?.textContent.trim(), ...[...alloc.querySelectorAll('small')].map(s => s.textContent.trim())].filter(Boolean) : [];
         const actions = [];
         cell('Review')?.querySelectorAll('button, a[href]').forEach(control => {
@@ -693,8 +698,8 @@
         });
         frame({kind: L('Payment', 'دفعة'), title, status: cell('Status')?.textContent.trim(), subtitle: esc(half(smalls[0] || '')),
             facts: fact(I.user, L('Paid by', 'دفع بواسطة'), esc(cell('Paid by')?.textContent.trim())) + fact(I.date, L('Created · Amman', 'التاريخ · عمّان'), esc((smalls[1] || '').replace(/\s*·\s*(Amman|عمّان|عمان)\s*$/, ''))) +
-                fact(I.money, L('Price', 'السعر'), esc(cell('JOD price')?.textContent.trim())) +
-                fact(I.card, L('Stripe TEST amount', 'مبلغ Stripe التجريبي'), esc(usd?.childNodes[0]?.textContent.trim() || '') + (usd?.querySelector('small') ? ` <small>${esc(usd.querySelector('small').textContent.trim())}</small>` : '')),
+                fact(I.money, L('Price', 'السعر'), esc(jod)) +
+                fact(I.card, L('Stripe TEST amount', 'مبلغ Stripe التجريبي'), esc(usdText) + (rate ? ` <small>${esc(rate)}</small>` : '')),
             extra: lines.length ? `<section class="kx-sheet-section"><h3>${L('Booking allocation', 'توزيع مبلغ الحجز')}</h3><ul class="kx-sheet-lines">${lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul></section>` : '',
             actions});
         (window.KicksDialogs?.open || (d => d.showModal()))(sheet); done(sheet);

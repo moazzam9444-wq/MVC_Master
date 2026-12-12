@@ -34,7 +34,7 @@ public sealed class WorkspaceService(KicksDbContext db, TimeProvider clock)
         var groups=await bookings.GroupBy(b=>b.Status).Select(g=>new {Status=g.Key,Count=g.Count()}).ToListAsync();
         var statuses=new[]{"Pending","Confirmed","Completed","Cancelled"}.Select(s=>new WorkspaceMetric(s,groups.FirstOrDefault(g=>g.Status==s)?.Count??0,"All bookings","#bookings")).ToList();
         var recent=await bookings.OrderByDescending(b=>b.CreatedAt).ThenByDescending(b=>b.Id).Take(5)
-            .Select(b=>new WorkspaceRow(b.Field.Name,"#"+b.Id+" · "+b.DurationMinutes+" min · "+b.Price.ToString()+" JOD",b.StartsAt,b.Status,"#bookings",null,b.Id.ToString())).ToListAsync();
+            .Select(b=>new WorkspaceRow(b.Field.Name,"#"+b.Id+" · "+b.DurationMinutes+" min · "+b.Price.ToString()+" JOD",b.StartsAt,b.Status,"#bookings",null,b.Id.ToString(),null,b.DurationMinutes,b.Price)).ToListAsync();
         var activity=await games.OrderBy(g=>g.StartsAt).ThenBy(g=>g.Id).Take(3)
             .Select(g=>new WorkspaceRow(g.Title,g.Field.Name,g.StartsAt,"Open game","/Pages/OpenGames/game-details.html?id="+g.Id)).ToListAsync();
         activity.AddRange(await tournaments.OrderBy(t=>t.StartsAt).ThenBy(t=>t.Id).Take(3)
