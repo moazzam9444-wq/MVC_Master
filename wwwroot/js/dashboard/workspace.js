@@ -823,7 +823,7 @@
     const HEAD_AR = {Field: 'الملعب', Pitch: 'الملعب', Player: 'اللاعب', Session: 'الموعد', Price: 'السعر', 'Price / hour': 'السعر / ساعة',
         'Gross / net': 'الإجمالي / الصافي', Total: 'المجموع', Status: 'الحالة', Actions: 'الإجراءات', Details: 'التفاصيل', Listed: 'تاريخ الإضافة',
         Account: 'الحساب', Role: 'الدور', Review: 'المراجعة', Operation: 'العملية', 'Paid by': 'الدافع', Amount: 'المبلغ',
-        'Booking allocation': 'توزيع الحجز', Name: 'الاسم', Received: 'تاريخ الاستلام', Rating: 'التقييم', City: 'المدينة', Format: 'الحجم'};
+        'Booking allocation': 'توزيع الحجز', Name: 'الاسم', Received: 'تاريخ الاستلام', Rating: 'التقييم', City: 'المدينة', Format: 'الحجم', 'Last 30 days': 'آخر 30 يوماً'};
     function headLabel(th) {
         let label = th.querySelector('.kx-th-label, .kx-sr-only');
         if (!label) { label = document.createElement('span'); label.className = 'kx-th-label'; label.textContent = th.textContent.trim(); th.textContent = ''; th.append(label); }

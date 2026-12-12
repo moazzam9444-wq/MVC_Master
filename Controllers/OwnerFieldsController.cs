@@ -1,3 +1,4 @@
+using KicksMvc.Data;
 using KicksMvc.Services.Fields;
 using KicksMvc.ViewModels;
 using Microsoft.AspNetCore.Authorization;
@@ -8,11 +9,22 @@ namespace KicksMvc.Controllers;
 
 [Authorize(Roles = "owner")]
 [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
-public sealed class OwnerFieldsController(FieldService fields) : Controller
+public sealed class OwnerFieldsController(FieldService fields, KicksDbContext db, TimeProvider clock) : Controller
 {
     private int OwnerId => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
     [HttpGet("/owner/fields")]
-    public async Task<IActionResult> Index(int page = 1) => PartialView("_OwnerFields", await fields.ListAsync(new FieldQuery { Page = Math.Clamp(page, 1, 100000) }, OwnerId));
+    public async Task<IActionResult> Index(int page = 1)
+    {
+        var list = await fields.ListAsync(new FieldQuery { Page = Math.Clamp(page, 1, 100000) }, OwnerId);
+        // How each listed field is doing: sessions (not cancelled) in the last 30 days. A rolling window, so the
+        // column does not drop to zero on the first of every month.
+        var to = clock.GetUtcNow(); var from = to.AddDays(-30);
+        var ids = list.Items.Select(f => f.Id).ToList();
+        ViewData["MonthBookings"] = await db.Bookings.AsNoTracking()
+            .Where(b => ids.Contains(b.FieldId) && b.Status != "Cancelled" && b.StartsAt >= from && b.StartsAt < to)
+            .GroupBy(b => b.FieldId).Select(g => new { g.Key, Count = g.Count() }).ToDictionaryAsync(g => g.Key, g => g.Count);
+        return PartialView("_OwnerFields", list);
+    }
     [HttpGet("/owner/fields-data")]
     public async Task<IActionResult> Summary() => Json(await fields.ListAsync(new FieldQuery(), OwnerId));
     [HttpGet("/owner/fields/{id:int}")]

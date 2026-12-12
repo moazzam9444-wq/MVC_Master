@@ -53,7 +53,9 @@ public sealed class FieldService(KicksDbContext db, IDataProtectionProvider prot
         if (input.Max is decimal max) query = query.Where(f => f.HourlyPrice <= max);
         if (input.Rating is decimal rating) query = query.Where(f => f.Rating >= rating);
         var total = await query.CountAsync(); const int size = 12; var page = Math.Min(input.Page, Math.Max(1, (int)Math.Ceiling(total / (double)size)));
-        query = input.Sort switch { "price-low" => query.OrderBy(f => f.HourlyPrice).ThenBy(f => f.Id), "price-high" => query.OrderByDescending(f => f.HourlyPrice).ThenBy(f => f.Id), "rating" => query.OrderByDescending(f => f.Rating).ThenBy(f => f.Id), _ => query.OrderByDescending(f => f.Id) };
+        query = input.Sort switch { "price-low" => query.OrderBy(f => f.HourlyPrice).ThenBy(f => f.Id), "price-high" => query.OrderByDescending(f => f.HourlyPrice).ThenBy(f => f.Id), "rating" => query.OrderByDescending(f => f.Rating).ThenBy(f => f.Id),
+            // An owner's own list puts live fields first and archived ones last; the public list has no archived fields.
+            _ => ownerId != null ? query.OrderBy(f => f.IsArchived).ThenByDescending(f => f.Id) : query.OrderByDescending(f => f.Id) };
         var rows = await Full(query.AsNoTracking().Skip((page - 1) * size).Take(size)).ToListAsync(); return new(rows.Select(f => Display(f, ownerId != null)).ToList(), total, page, size);
     }
     public async Task<FieldDisplay?> GetAsync(int id, int? owner = null)

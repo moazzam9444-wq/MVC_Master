@@ -629,7 +629,7 @@ html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView
   & table.data-table .data-person{display:flex;align-items:center;gap:12px}
   & table.data-table .data-person-avatar{display:inline-grid;place-items:center;flex:none;inline-size:36px;block-size:36px;border-radius:50%;background:var(--kt-avatar);color:var(--kt-avatar-ink);font:750 12.5px/1 var(--data-font)}
   & table.data-table .owner-field-identity{display:flex;align-items:center;gap:14px}
-  & table.data-table .field-row-thumbnail{flex:none;inline-size:60px;block-size:44px;border-radius:10px;object-fit:cover;background:var(--kt-head)}
+  & table.data-table .field-row-thumbnail{flex:none;inline-size:72px;block-size:52px;border-radius:10px;object-fit:cover;background:var(--kt-head)}
   & table.data-table .data-role{display:inline-block;color:var(--kt-text);font:650 13.5px/1.35 var(--data-font);text-transform:capitalize}
 
   /* Match day: a small fixture tile, then the time and the weekday. */
@@ -800,6 +800,22 @@ html[data-theme=dark] body.kx-dashboard #dashboardView .kx-col-status .kx-flag{c
 /* Field format as a small neutral tag ("5v5"), apart from city and price. */
 html[data-theme] body.kx-dashboard #dashboardView .kx-format{display:inline-block;padding:3px 9px;border-radius:999px;background:rgba(16,28,44,.06);font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 html[data-theme=dark] body.kx-dashboard #dashboardView .kx-format{background:rgba(244,247,251,.08)}
+
+/* Owner (item 6). */
+/* "Last 30 days" in My fields: the count reads like the price beside it; zero steps back. */
+html[data-theme] body.kx-dashboard #dashboardView #sqlFields td[data-label="Last 30 days"]{white-space:nowrap}
+html[data-theme] body.kx-dashboard #dashboardView #sqlFields .kx-month{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
+html[data-theme] body.kx-dashboard #dashboardView #sqlFields .kx-month.is-zero{color:var(--ki-tick);font-weight:600}
+html[data-theme] body.kx-dashboard #dashboardView #sqlFields .kx-month-unit{color:var(--ki-tick);font-size:12.5px;font-weight:500}
+/* No paid revenue yet: one quiet line with the counting rules behind a disclosure, instead of three 0.00 cards. */
+html[data-theme] body.kx-dashboard #dashboardView .kx-revenue-strip{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:start;margin:0 0 18px;padding:14px 16px;border:1px solid color-mix(in srgb,var(--ki-tick) 25%,transparent);border-radius:14px;background:color-mix(in srgb,var(--ki-tick) 6%,transparent)}
+html[data-theme] body.kx-dashboard #dashboardView .kx-revenue-icon{display:grid;place-items:center;inline-size:36px;block-size:36px;border-radius:10px;background:color-mix(in srgb,var(--ki-c3) 14%,transparent);color:var(--ki-c3)}
+html[data-theme] body.kx-dashboard #dashboardView .kx-revenue-strip>p{margin:0;align-self:center;font-size:14px;line-height:1.55}
+html[data-theme] body.kx-dashboard #dashboardView .kx-revenue-strip>p span{color:var(--ki-tick)}
+html[data-theme] body.kx-dashboard #dashboardView .kx-revenue-strip details{grid-column:2;font-size:13px}
+html[data-theme] body.kx-dashboard #dashboardView .kx-revenue-strip summary{inline-size:max-content;cursor:pointer;color:var(--ki-c3);font-weight:700}
+html[data-theme] body.kx-dashboard #dashboardView .kx-revenue-strip summary:focus-visible{outline:2px solid var(--ki-c3);outline-offset:3px;border-radius:4px}
+html[data-theme] body.kx-dashboard #dashboardView .kx-revenue-strip details p{margin:6px 0 0;color:var(--ki-tick);line-height:1.6;max-inline-size:72ch}
 html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface #serverAccounts table.data-table td.account-review-cell .account-review-controls{flex-wrap:nowrap;align-items:center}
 /* A name that opens a sheet is text, not a 44px button: the row's own height is the touch target. */
 html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface table.data-table tbody td:first-child button.kx-cell-button{min-block-size:0;min-height:0;block-size:auto;height:auto}
