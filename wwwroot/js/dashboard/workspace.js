@@ -862,7 +862,8 @@
         'Name or email': 'الاسم أو البريد الإلكتروني', Player: 'لاعب', 'Field owner': 'صاحب ملعب', Users: 'المستخدمون',
         'Review access requests and manage account status.': 'راجع طلبات الانضمام وأدر حالة الحسابات.', Feedback: 'الآراء',
         'CliQ local simulation history · separate from Stripe': 'سجل محاكاة CliQ المحلية · منفصل عن Stripe', 'Stripe sandbox payments': 'مدفوعات Stripe التجريبية',
-        'Needs financial review': 'تحتاج مراجعة مالية',
+        'Needs financial review': 'تحتاج مراجعة مالية', 'All payments': 'كل المدفوعات',
+        'No bookings to show': 'لا توجد حجوزات لعرضها', 'Find your next pitch to reserve a session.': 'ابحث عن ملعبك القادم واحجز جلسة.', 'Reservations for your fields will appear here.': 'ستظهر هنا حجوزات ملاعبك.',
         'Booking allocation from verified successful Stripe TEST payments only. Pending payments, cancellations, financial reviews and CliQ simulations are excluded. No cash payout or separate transfer; gateway fees are not calculated here.': 'يُحتسب توزيع الحجز من مدفوعات Stripe التجريبية الناجحة والمؤكدة فقط. تُستثنى المدفوعات المعلّقة والإلغاءات والمراجعات المالية ومحاكاة CliQ. لا يوجد صرف نقدي ولا تحويل منفصل، ولا تُحتسب رسوم بوابة الدفع هنا.',
         'Review sandbox transactions and payments requiring attention.': 'راجع المعاملات التجريبية والمدفوعات التي تحتاج إلى متابعة.',
         'Community feedback': 'آراء المجتمع', 'Name or message': 'الاسم أو الرسالة', 'Read community feedback and ratings.': 'اطّلع على آراء المجتمع وتقييماته.',
@@ -1046,6 +1047,17 @@
         const view = document.querySelector('#dashboardView'); if (!view) return;
         // Account reviews move into a sheet: the inline form hides only once this script is running (CSS keys on the class).
         view.querySelector('#serverAccounts')?.classList.add('kx-review-sheet');
+        // The first card's heading is the section's page header (there is no banner above it), so it reads one step larger.
+        // The overview has its own hero and the profile's first heading is the person's name, so both keep theirs.
+        const lead = view.querySelector(':scope > :not(p)');
+        if (lead && !lead.matches('#sqlOverview, #ownerAccountProfile') && !lead.querySelector('.kx-page-title')) {
+            const head = lead.querySelector('h2');
+            if (head && !head.closest('table, dialog, #ownerAccountProfile')) {
+                head.classList.add('kx-page-title');
+                // The details line is the paragraph right under the title (an eyebrow above it stays as it is).
+                if (head.nextElementSibling?.matches('p')) head.nextElementSibling.classList.add('kx-page-lede');
+            }
+        }
         localizeTables(view);
         translateDashboard(view);
         view.querySelectorAll('table').forEach(mountSort);

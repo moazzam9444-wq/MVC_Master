@@ -1,8 +1,7 @@
 @model KicksMvc.ViewModels.PaymentHistoryPage
 @inject KicksMvc.Services.Payments.CliqDemoSettings CliqSettings
-@if(CliqSettings.Enabled){<p><a class="dash-btn secondary" href="/payments/cliq/history">CliQ local simulation history · separate from Stripe</a></p>}
 <section class="dash-panel" id="sqlPaymentHistory">
-<div class="panel-heading"><h2>Stripe sandbox payments</h2><button class="dash-btn secondary" data-payment-page="1" data-review="@(!Model.ReviewOnly)">@(Model.ReviewOnly?"All payments":"Needs financial review")</button></div>
+<div class="panel-heading"><h2>Stripe sandbox payments</h2><div class="workspace-actions"><button class="dash-btn secondary" data-payment-page="1" data-review="@(!Model.ReviewOnly)">@(Model.ReviewOnly?"All payments":"Needs financial review")</button>@if(CliqSettings.Enabled){<a class="dash-btn secondary" href="/payments/cliq/history">CliQ local simulation history · separate from Stripe</a>}</div></div>
 <p>Verified test captures: @((Model.PaidUsdCents/100m).ToString("0.00")) USD · @Model.ReviewCount payment(s) need manual financial review.</p>
 <dl class="commission-summary"><div><dt>Platform share · حصة الموقع</dt><dd>@Model.PlatformCommissionJod.ToString("0.00") <small>JOD</small></dd></div><div><dt>Field owners' share · حصة أصحاب الملاعب</dt><dd>@Model.VenueNetJod.ToString("0.00") <small>JOD</small></dd></div></dl>
 <p>Booking allocation from verified successful Stripe TEST payments only. Pending payments, cancellations, financial reviews and CliQ simulations are excluded. No cash payout or separate transfer; gateway fees are not calculated here.</p>

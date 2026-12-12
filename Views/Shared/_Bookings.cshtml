@@ -2,7 +2,7 @@
 @inject KicksMvc.Services.Payments.CliqDemoSettings CliqSettings
 @{var owner=ViewData["BookingOwner"] is true;}
 <section class="dash-panel reservations-panel @(owner ? "kx-ledger" : "")" id="sqlBookings" data-kx-composed="true">
- <div class="reservations-heading"><div><h2>@(owner?"Your field bookings":"Your reservations")</h2><p>1- or 2-hour sessions · 13:00–23:00 Amman (UTC+03:00) · @(CliqSettings.Enabled?"Stripe sandbox or CliQ local simulation.":"Stripe sandbox payments only.")</p></div><a class="dash-btn" href="@(owner?"#fields":"/Pages/Fields/fields.html")">@(owner?"Manage fields":"Book a field")</a></div>
+ <div class="reservations-heading"><div><h2>@(owner?"Your field bookings":"Your reservations")</h2><p>1- or 2-hour sessions · 13:00–23:00 Amman (UTC+03:00) · @(CliqSettings.Enabled?"Stripe sandbox or CliQ local simulation.":"Stripe sandbox payments only.")</p></div>@if(!owner){<a class="dash-btn" href="/Pages/Fields/fields.html">Book a field</a>}</div>
  @if(owner && Model.OwnerEarnings is { } earnings)
  {
   <dl class="commission-summary owner-earnings" aria-label="Stripe TEST booking revenue">

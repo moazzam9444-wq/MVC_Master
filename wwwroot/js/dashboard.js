@@ -144,7 +144,6 @@
     getElement('accountRole').textContent = document.documentElement.lang.startsWith('ar') ? uiRole[1] : uiRole[0];
     getElement("avatarLetters").innerHTML='<img src="'+escapeHtml(u.avatar||KicksAvatar.url(u.name))+'" data-avatar-name="'+escapeHtml(u.name)+'" alt="">';
     getElement("viewTitle").textContent = labels[view];
-    updateSectionBanner();
     // نبني روابط السايدبار بالتسلسل حتى تبقى سهلة القراءة.
     let navigation = '';
     for (const section of views) {
@@ -192,36 +191,8 @@
     decorateDashboardTables();
     if(["profile","settings"].includes(view))window.KicksPanelFocus?.complete();
   }
-  function updateSectionBanner() {
-    let banner = getElement("sectionMasthead");
-    if (!banner) {
-      banner = document.createElement("header");
-      banner.id = "sectionMasthead";
-      banner.className = "workspace-intro";
-      getElement("dashboardView").before(banner);
-    }
-    banner.hidden = view === "overview";
-    if (banner.hidden) return;
-    const sections = {
-      fields:["Review pitches, locations and availability.", "#bookings"],
-      bookings:["Review reservations, session times and booking status.", role === "player" ? "#memberships" : "#fields"],
-      games:["Browse fixtures, kick-off times and player places.", "#tournaments"],
-      memberships:["Your joined games and match history.", "#bookings"],
-      tournaments:["Follow tournament dates, venues and team entries.", "#games"],
-      registrations:["Follow your team's tournament entries and schedule.", "#teams"],
-      teams:["Review your squad, captain and membership requests.", "#challenges"],
-      challenges:["Track challenges sent and received by your team.", "#teams"],
-      users:["Review access requests and manage account status.", "#feedback"],
-      revenue:["Review sandbox transactions and payments requiring attention.", "#bookings"],
-      feedback:["Read community feedback and ratings.", "#users"],
-      messages:["Read conversations and reply to your contacts.", "#profile"],
-      profile:[role === "owner" ? "View your account information and contact details." : "Manage your account information and preferences.", "#messages"],
-      settings:["Manage the site's public information and contact details.", "#profile"]
-    };
-    const [description,related] = sections[view];
-    // The page h1 (#viewTitle) already names the section, so this large title is visual only.
-    banner.innerHTML = '<div><h2 aria-hidden="true">'+labels[view]+'</h2><p>'+description+'</p></div><div class="workspace-actions"><a class="dash-btn" href="'+related+'">'+labels[related.slice(1)]+'</a><a class="dash-btn secondary" href="#overview">Overview</a></div>';
-  }
+  // No banner above the sections: each section's own card heading (title, details, main action) is the page header,
+  // and the sidebar already links between sections, so a second title and its navigation buttons only repeated them.
 
   // Sidebar destinations keep the role workspace mounted. Full workflows have explicit links.
   function renderCompetitionDesk(section) {
@@ -600,7 +571,7 @@
       </tr>`;
     }).join("");
     getElement("dashboardView").innerHTML = `<section class="dash-panel reservations-panel" aria-label="Your bookings">
-      <div class="reservations-heading"><div><h2>${ownerView ? "Your field bookings" : "Your reservations"}</h2><p>Keep track of current bookings and completed booking history.</p></div><a class="dash-btn" href="${ownerView ? "#fields" : "../Fields/fields.html"}">${ownerView ? "Manage fields" : "Book a field"}</a></div>
+      <div class="reservations-heading"><div><h2>${ownerView ? "Your field bookings" : "Your reservations"}</h2><p>Keep track of current bookings and completed booking history.</p></div>${ownerView ? "" : '<a class="dash-btn" href="../Fields/fields.html">Book a field</a>'}</div>
       <div class="reservations-tools"><label class="reservation-search" for="tableSearch"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><span class="visually-hidden">Search your bookings</span><input id="tableSearch" type="search" placeholder="Search by field, date or status"></label><span id="bookingResults" class="reservation-count">${records.length} booking${records.length === 1 ? "" : "s"}</span></div>
       <div class="table-wrap reservations-table-wrap"><table class="reservations-table" aria-label="Booking history"><thead><tr><th scope="col">Field</th><th scope="col">Date & time</th><th scope="col">Amount</th><th scope="col">Payment</th><th scope="col">Status</th></tr></thead><tbody>${rows}</tbody></table></div>
       <div id="emptySearch" class="reservations-empty" ${records.length ? "hidden" : ""}><h3>No bookings to show</h3><p>${records.length ? "Try a different field name, date or status." : "Your next game starts with the right pitch. Book a field to see it here."}</p></div>
