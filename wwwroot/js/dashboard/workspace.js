@@ -853,7 +853,7 @@
         'Assigned role': 'الدور المعيّن', Download: 'تنزيل', 'Not a field booking': 'ليس حجز ملعب',
         'Not included in confirmed allocation': 'غير مشمول في التوزيع المؤكد', 'Included in Stripe TEST totals': 'مشمول في إجماليات Stripe التجريبية',
         'Not included in Stripe TEST totals': 'غير مشمول في إجماليات Stripe التجريبية',
-        'CliQ demo · Simulated success': 'محاكاة CliQ · ناجحة', 'Legacy / deferred': 'قديم / مؤجل', 'Session ended': 'انتهت الجلسة'
+        Captain: 'القائد', Member: 'عضو', 'CliQ demo · Simulated success': 'محاكاة CliQ · ناجحة', 'Legacy / deferred': 'قديم / مؤجل', 'Session ended': 'انتهت الجلسة'
     };
     const MONTH_AR = {Jan: 'يناير', Feb: 'فبراير', Mar: 'مارس', Apr: 'أبريل', May: 'مايو', Jun: 'يونيو', Jul: 'يوليو', Aug: 'أغسطس', Sep: 'سبتمبر', Oct: 'أكتوبر', Nov: 'نوفمبر', Dec: 'ديسمبر'};
     const MON = '(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)';
@@ -868,6 +868,7 @@
         [/^(\d+) reservations?$/, (m, n) => arCount(n, NOUN.booking)],
         [/^(\d+) fields? · Archived fields retain their history\.$/, (m, n) => `${arCount(n, NOUN.field)} · تحتفظ الملاعب المؤرشفة بسجلها.`],
         [/^(\d+) \/ (\d+) players · (\d+) minutes$/, (m, a, b, min) => `اللاعبون ${a} من ${b} · ${min} دقيقة`],
+        [/^(\d+) \/ (\d+) players · Captain: (.+)$/, (m, a, b, name) => `اللاعبون ${a} من ${b} · القائد: ${name}`],
         [/^(\d+) \/ (\d+) teams · ([\d.]+) JOD per team$/, (m, a, b, fee) => `الفرق ${a} من ${b} · رسوم الفريق ${fee} JOD`],
         [/^(\d+) minutes · No field reservation$/, (m, min) => `${min} دقيقة · بدون حجز ملعب`],
         [new RegExp(`^(\\d{1,2}) ${MON} (\\d{4}), (\\d{2}:\\d{2}) Amman$`), (m, d, mon, y, t) => `${d} ${MONTH_AR[mon]} ${y}، ${t} بتوقيت عمّان`],
