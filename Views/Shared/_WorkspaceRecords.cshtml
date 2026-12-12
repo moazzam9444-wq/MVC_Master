@@ -41,7 +41,9 @@
    @if(r.Person is not null){<td data-label="Player" data-kx-split="done"><strong class="kx-cell-primary"><bdi>@r.Person</bdi></strong><small><bdi class="kx-ref" dir="ltr">@r.Reference</bdi> · @r.Minutes <span data-ui-en="min" data-ui-ar="دقيقة">min</span></small></td>}
    else if(fields){<td data-label="City"><bdi>@r.Detail</bdi></td><td data-label="Format"><span class="kx-format">@r.Reference</span></td><td data-label="Price" class="kx-col-num"><strong class="kx-amount">@r.Amount?.ToString("0.00")<span> JOD</span></strong></td>}
    else{<td data-label="Details" class="phase8-long-text">@r.Detail</td>}
-   <td data-label="@dateLabel" class="kx-col-when">@await Html.PartialAsync("_TableWhen", Tuple.Create(r.Date, (DateTimeOffset?)null))</td>
+   @* A listing date is background, not a match day: a quiet "16 Sep 2026" line instead of the day tile. *@
+   @if(fields){var at = r.Date.ToOffset(TimeSpan.FromHours(3));<td data-label="@dateLabel" class="kx-col-received"><span class="kx-when-quiet" data-when="@at.ToString("dd MMM yyyy · HH:mm", inv)" data-when-iso="@at.ToString("yyyy-MM-ddTHH:mm", inv)"><span>@at.ToString("dd", inv) <span data-ui-en="@at.ToString("MMM", inv)" data-ui-ar="@arMonths[at.Month - 1]">@at.ToString("MMM", inv)</span> @at.ToString("yyyy", inv)</span></span></td>}
+   else{<td data-label="@dateLabel" class="kx-col-when">@await Html.PartialAsync("_TableWhen", Tuple.Create(r.Date, (DateTimeOffset?)null))</td>}
    <td data-label="@statusLabel" class="kx-col-status">@if(Model.Kind=="bookings"){@await Html.PartialAsync("_BookingStatus", Tuple.Create(r.Status, r.Minutes is int length ? r.Date.AddMinutes(length) : (DateTimeOffset?)null))}else{@await Html.PartialAsync("_DashboardStatus", r.Status)}</td>
   </tr>}
  @if(Model.Total==0){<tr><td colspan="@(fields?6:4)"><div class="phase8-empty"><h3>No matching records</h3><p>Try another search or return when new activity is available.</p></div></td></tr>}

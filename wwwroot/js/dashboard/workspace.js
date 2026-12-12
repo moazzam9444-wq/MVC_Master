@@ -704,6 +704,22 @@
             extra: `<p class="kx-sheet-note">${L('Read-only review. Players and owners manage their own reservations.', 'عرض للمراجعة فقط. يدير اللاعبون وأصحاب الملاعب حجوزاتهم بأنفسهم.')}</p>`,
             actions: fieldId ? [{label: L('View public listing', 'عرض صفحة الملعب'), href: '/Pages/Fields/field-details.html?id=' + fieldId}] : []}));
     }
+    async function showAdminRecent(row) {
+        const cell = label => row.querySelector(`td[data-label="${label}"]`);
+        const name = cell('Field')?.querySelector('a, .kx-cell-button'), title = name?.title || name?.textContent.trim() || '';
+        const fieldId = row.dataset.fieldId, ref = '#' + row.dataset.bookingId;
+        const minutes = cell('Field')?.querySelector('small')?.textContent.split('·')[1]?.trim() || '';
+        const price = cell('Price')?.textContent.replace(/\s+/g, ' ').trim() || '';
+        const kind = L('Reservation', 'حجز'), v = loading(kind);
+        const field = fieldId ? await get('/api/fields/' + fieldId).catch(() => null) : null;
+        if (v !== version) return;
+        done(frame({kind, image: field?.photo, title: half(title), status: statusOf(cell('Status')), subtitle: esc([field?.area, field?.city].filter(Boolean).join(', ')),
+            facts: fact(I.hash, L('Reference', 'رقم الحجز'), esc(ref)) + fact(I.user, L('Player', 'اللاعب'), esc(row.dataset.player || '')) +
+                fact(I.date, L('Session · Amman', 'الجلسة · عمّان'), esc(whenText(cell('Session')))) + fact(I.clock, L('Duration', 'المدة'), esc(minutes)) +
+                fact(I.money, L('Price', 'السعر'), esc(price)) + (field ? fact(I.ball, L('Format', 'النوع'), esc(field.type)) : ''),
+            extra: `<p class="kx-sheet-note">${L('Read-only review. Players and owners manage their own reservations.', 'عرض للمراجعة فقط. يدير اللاعبون وأصحاب الملاعب حجوزاتهم بأنفسهم.')}</p>`,
+            actions: [{label: L('All bookings', 'كل الحجوزات'), href: '#bookings'}].concat(fieldId ? [{label: L('View public listing', 'عرض صفحة الملعب'), href: '/Pages/Fields/field-details.html?id=' + fieldId}] : [])}));
+    }
     // Admin payment review: one row per payment operation, shown in full in the sheet.
     function showPayment(row) {
         const cell = label => row.querySelector(`td[data-label="${label}"]`);
@@ -792,6 +808,10 @@
         const view = document.querySelector('#dashboardView');
         const target = event.target instanceof Element ? event.target : null;
         if (!target || !view?.contains(target)) return;
+        // Admin overview "Recent bookings": the row opens that booking's sheet (built from the row; the admin cannot fetch
+        // another person's booking), instead of jumping to the whole Bookings section.
+        const adminRecent = role === 'admin' && target.closest('#sqlOverview tbody tr[data-booking-id]');
+        if (adminRecent) { event.preventDefault(); opener = target.closest('a, button') || adminRecent; showAdminRecent(adminRecent); return; }
         const recent = target.closest('[data-kx-booking]');
         if (recent) { event.preventDefault(); opener = recent; showBooking(recent.dataset.kxBooking, null); return; }
         const viewButton = target.closest('[data-booking-view]');
@@ -1113,7 +1133,12 @@
         foldFilters(view);
         view.querySelectorAll('table').forEach(mountSort);
         view.querySelectorAll('tbody tr').forEach(row => { if (row.querySelector('a[href*="-details.html?id="], a[href*="teams.html?team="], [data-booking-view], .kx-cell-button')) row.classList.add('kx-row-link'); });
-        // Overview "recent reservations": players and owners open the reservation in a sheet instead of jumping to Bookings.
+        // Overview "recent reservations": every role opens the reservation in a sheet instead of jumping to Bookings
+        // (the admin's sheet is built from the row, see showAdminRecent).
+        if (role === 'admin') view.querySelectorAll('#sqlOverview tbody tr[data-booking-id]').forEach(row => {
+            row.classList.add('kx-row-link');
+            row.querySelectorAll('a.dash-btn[href="#bookings"]').forEach(a => { setText(a, L('View', 'عرض')); a.setAttribute('role', 'button'); });
+        });
         if (role !== 'admin') view.querySelectorAll('#sqlOverview tbody tr[data-booking-id]').forEach(row => {
             const id = row.dataset.bookingId;
             if (!id) return;

@@ -860,12 +860,15 @@ html[data-theme] body.kx-dashboard .kx-stars-sr{position:absolute!important;inli
 html[data-theme] body.kx-dashboard .kx-feedback-table td[data-label="Name"]{max-inline-size:240px}
 html[data-theme] body.kx-dashboard .kx-feedback-table .kx-mail{display:block;max-inline-size:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;overflow-wrap:normal;word-break:normal;text-align:match-parent}
 html[data-theme] body.kx-dashboard .kx-feedback-table td.kx-col-rating{white-space:nowrap;inline-size:1%}
-html[data-theme] body.kx-dashboard .kx-feedback-table td.kx-col-received{white-space:nowrap;inline-size:1%}
+html[data-theme] body.kx-dashboard :is(.kx-feedback-table,#sqlWorkspaceRecords[data-kind=fields]) td.kx-col-received{white-space:nowrap;inline-size:1%}
 html[data-theme] body.kx-dashboard .kx-when-quiet{display:inline-flex;gap:6px;color:var(--ki-tick);font-size:13px;font-variant-numeric:tabular-nums}
 @media (max-width:760px){
   html[data-theme] body.kx-dashboard .kx-feedback-table td[data-label="Name"]{max-inline-size:none}
   html[data-theme] body.kx-dashboard .kx-feedback-table td.kx-col-rating,html[data-theme] body.kx-dashboard .kx-feedback-table td.kx-col-received{inline-size:auto}
 }
+/* Accounts: the ownership document opens from the review sheet, so the table cell keeps only the Review button.
+   Its long file name had widened the column and pushed the table into cards on laptop screens. */
+html[data-theme] body.kx-dashboard #serverAccounts td.account-review-cell .account-review-controls>a.account-document{display:none!important}
 /* A list that fits on one page needs no pager. */
 html[data-theme] body.kx-dashboard [data-kx-pager]:has(.table-page-buttons.is-single){display:none!important}
 /* Phones: the assistant slides out of the way while scrolling down (workspace.js sets kx-dock-away). */

@@ -43,7 +43,8 @@ public sealed class WorkspaceService(KicksDbContext db, TimeProvider clock)
             ? bookings.Where(b=>(b.Status=="Confirmed"||b.Status=="Pending") && b.EndsAt>now).OrderBy(b=>b.StartsAt).ThenBy(b=>b.Id)
             : bookings.OrderByDescending(b=>b.CreatedAt).ThenByDescending(b=>b.Id);
         var recent=await listed.Take(5)
-            .Select(b=>new WorkspaceRow(b.Field.Name,"#"+b.Id+" · "+b.DurationMinutes+" min · "+b.Price.ToString()+" JOD",b.StartsAt,b.Status,"#bookings",null,b.Id.ToString(),null,b.DurationMinutes,b.Price)).ToListAsync();
+            // Context carries the field id and Person the player, so the admin's overview can open the booking in a sheet.
+            .Select(b=>new WorkspaceRow(b.Field.Name,"#"+b.Id+" · "+b.DurationMinutes+" min · "+b.Price.ToString()+" JOD",b.StartsAt,b.Status,"#bookings",b.FieldId.ToString(),b.Id.ToString(),b.Player.FullName,b.DurationMinutes,b.Price)).ToListAsync();
         // Something that has started and not finished (a tournament over several days) is listed as running, dated by its end.
         var activity=await games.OrderBy(g=>g.StartsAt).ThenBy(g=>g.Id).Take(3)
             .Select(g=>new WorkspaceRow(g.Title,g.Field.Name,g.StartsAt<=now?g.EndsAt:g.StartsAt,"Open game","/Pages/OpenGames/game-details.html?id="+g.Id,g.StartsAt<=now?"In progress":null)).ToListAsync();
