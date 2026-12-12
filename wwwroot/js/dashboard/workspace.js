@@ -682,8 +682,11 @@
             (window.KicksDialogs?.open || (d => d.showModal()))(sheet); done(sheet); return;
         }
         if (kindKey === 'feedback') {
+            // Stars from the row's data-rating (older markup had the "4 / 5" text in the cell).
+            const rated = status.querySelector('[data-rating]')?.dataset.rating, score = rated ?? String(statusText).match(/\d/)?.[0];
+            const ratingHtml = score != null ? `<span class="kx-stars"><span class="kx-stars-row" aria-hidden="true">${[1, 2, 3, 4, 5].map(i => `<i${i <= +score ? ' class="on"' : ''}>★</i>`).join('')}</span> <span>${esc(score)} / 5</span></span>` : esc(statusText);
             frame({kind: L('Feedback', 'رأي'), title, status: null, subtitle: context ? `<a class="kx-sheet-mail" href="mailto:${esc(context)}">${I.mail}<span dir="ltr">${esc(context)}</span></a>` : '',
-                facts: fact(I.star, L('Rating', 'التقييم'), esc(statusText)) + fact(I.date, L('Sent', 'أُرسل'), esc(whenText(date))),
+                facts: fact(I.star, L('Rating', 'التقييم'), ratingHtml) + fact(I.date, L('Sent', 'أُرسل'), esc(whenText(date))),
                 extra: `<section class="kx-sheet-section"><h3>${L('Message', 'الرسالة')}</h3><blockquote dir="auto">${esc(details.textContent.trim())}</blockquote></section>`});
             (window.KicksDialogs?.open || (d => d.showModal()))(sheet); done(sheet); return;
         }
@@ -881,6 +884,7 @@
         'Public contact text': 'نص التواصل العام', 'Save presentation': 'حفظ التغييرات',
         'The platform share is deducted from the booking total. The customer total does not increase. New bookings only.': 'تُخصم حصة المنصة من إجمالي الحجز، ولا يزيد المبلغ على العميل. تنطبق على الحجوزات الجديدة فقط.',
         'Stripe TEST allocation': 'توزيع مدفوعات Stripe التجريبية',
+        'Booking commission': 'عمولة الموقع', 'Platform commission (%)': 'نسبة الموقع (%)', 'Save commission': 'حفظ النسبة',
         'Only verified successful Stripe booking payments count toward the platform share. Pending, failed, cancelled and CliQ simulations do not count. Existing bookings keep their original percentage.': 'تُحتسب حصة المنصة من مدفوعات Stripe الناجحة والمؤكدة فقط، ولا تُحتسب المدفوعات المعلّقة أو الفاشلة أو الملغاة أو محاكاة CliQ. تحتفظ الحجوزات الحالية بنسبتها الأصلية.',
         'Test allocation only: no bank transfers, payouts or automatic refunds. Payments flagged for financial review are excluded.': 'توزيع تجريبي فقط: لا تحويلات بنكية ولا صرف ولا استرداد تلقائي. تُستثنى المدفوعات المحالة إلى المراجعة المالية.',
         'Site settings': 'إعدادات الموقع', "Manage the site's public information and contact details.": 'أدر معلومات الموقع العامة وبيانات التواصل.',
@@ -1048,6 +1052,22 @@
     // On phones a section's filter form folds behind one "Filters" button, so the first rows show without scrolling past
     // search, selects and Apply. The button counts the filters in use; applied-filter chips stay visible either way.
     // Wider screens never see the button (CSS), and the form itself is untouched, so filtering works as before.
+    // On phones the assistant button sits over the bottom of cards while reading. It slides away while scrolling down and
+    // comes back on scrolling up or near the top; it never hides while open or focused. Wider screens keep it in place (CSS).
+    (() => {
+        let lastY = scrollY, ticking = false;
+        addEventListener('scroll', () => {
+            if (ticking) return; ticking = true;
+            requestAnimationFrame(() => {
+                ticking = false;
+                const dock = document.querySelector('.ka-dock'), y = scrollY;
+                const busy = dock?.contains(document.activeElement) || dock?.querySelector('[aria-expanded="true"]');
+                if (Math.abs(y - lastY) < 6) return;
+                document.body.classList.toggle('kx-dock-away', !busy && y > lastY && y > 120);
+                lastY = y;
+            });
+        }, {passive: true});
+    })();
     let foldSeq = 0;
     function foldFilters(view) {
         view.querySelectorAll('form.reservations-tools, form.competition-tools, form[data-workspace-filter]').forEach(form => {
@@ -1112,7 +1132,7 @@
         view.querySelectorAll('a[href]').forEach(a => {
             const href = a.getAttribute('href');
             if (/(field|game|tournament)-details\.html\?id=\d+|teams\.html\?team=\d+/.test(href)) a.classList.add('kx-sheet-link');
-            else if (!href.startsWith('#') && !href.startsWith('mailto:') && !a.classList.contains('dash-btn') && !a.classList.contains('account-document') && !a.closest('.kx-applied, nav, .kx-seg') && a.closest('.competition-rows, td, .kx-ledger, .data-panel')) a.classList.add('kx-link-btn');
+            else if (!href.startsWith('#') && !href.startsWith('mailto:') && !a.classList.contains('dash-btn') && !a.classList.contains('kx-link-quiet') && !a.classList.contains('account-document') && !a.closest('.kx-applied, nav, .kx-seg') && a.closest('.competition-rows, td, .kx-ledger, .data-panel')) a.classList.add('kx-link-btn');
         });
         // Other dashboard scripts still render ↗ and ledger arrow icons; links here open sheets or read as buttons, so drop them.
         view.querySelectorAll('a, button').forEach(el => {

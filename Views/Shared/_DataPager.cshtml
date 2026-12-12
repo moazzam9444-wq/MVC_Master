@@ -13,7 +13,7 @@
 }
 <nav class="kicks-table-pagination" aria-label="@Model.Item5 pages" data-kx-pager data-page="@(page)" data-total="@total" data-size="@size" data-page-attribute="@(attribute)" data-record-label="@Model.Item5" data-review="@(string.IsNullOrEmpty(Model.Item6) ? null : Model.Item6)">
     <span class="table-page-summary" role="status" aria-live="polite">Showing @(total == 0 ? 0 : (page-1)*size+1)–@Math.Min(page*size,total) of @total @Model.Item5</span>
-    <div class="table-page-buttons">
+    <div class="table-page-buttons@(count <= 1 ? " is-single" : "")">
         <button type="button" @Html.Raw(attribute)="@Math.Max(1,page-1)" data-review="@(string.IsNullOrEmpty(Model.Item6) ? null : Model.Item6)" aria-label="Previous page" disabled="@(page <= 1)">Previous</button>
         @foreach (var n in numbers)
         {

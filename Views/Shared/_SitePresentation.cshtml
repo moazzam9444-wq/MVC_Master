@@ -8,10 +8,10 @@
  <p id="sitePresentationStatus" role="status" aria-live="polite"></p><button class="dash-btn">Save presentation</button></form>
  <form id="commissionSettingsForm" class="phase8-settings" data-async method="post" action="/dashboard/settings/commission">
  @Html.AntiForgeryToken()
- <h3>Booking commission · عمولة الموقع</h3><p>The platform share is deducted from the booking total. The customer total does not increase. New bookings only.</p>
+ <h3>Booking commission</h3><p>The platform share is deducted from the booking total. The customer total does not increase. New bookings only.</p>
  <input type="hidden" name="PreviousRate" value="@Convert.ToDecimal(ViewData["CommissionRate"]).ToString(System.Globalization.CultureInfo.InvariantCulture)">
- <label>Platform commission (%) · نسبة الموقع<input name="CommissionRate" type="number" min="0" max="100" step="0.01" required value="@Convert.ToDecimal(ViewData["CommissionRate"]).ToString(System.Globalization.CultureInfo.InvariantCulture)"></label>
- <p role="status" aria-live="polite"></p><button class="dash-btn" type="submit">Save commission · حفظ النسبة</button>
+ <label>Platform commission (%)<input name="CommissionRate" type="number" min="0" max="100" step="0.01" required value="@Convert.ToDecimal(ViewData["CommissionRate"]).ToString(System.Globalization.CultureInfo.InvariantCulture)"></label>
+ <p role="status" aria-live="polite"></p><button class="dash-btn" type="submit">Save commission</button>
  </form>
  <aside class="phase8-policy"><h3>Stripe TEST allocation</h3><p>Only verified successful Stripe booking payments count toward the platform share. Pending, failed, cancelled and CliQ simulations do not count. Existing bookings keep their original percentage.</p><p>Test allocation only: no bank transfers, payouts or automatic refunds. Payments flagged for financial review are excluded.</p></aside>
 </section>

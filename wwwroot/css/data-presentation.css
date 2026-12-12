@@ -827,6 +827,9 @@ html[data-theme] body.kx-dashboard #dashboardView .kx-team-captain{padding:3px 8
 html[data-theme=dark] body.kx-dashboard #dashboardView .kx-team-captain{color:#F6B73C}
 html[data-theme] body.kx-dashboard #dashboardView .kx-team-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 html[data-theme] body.kx-dashboard #dashboardView .kx-link-quiet{margin-inline-start:auto;padding:8px 4px;border:0;background:none;color:var(--ki-c3);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+html[data-theme] body.kx-dashboard #dashboardView a.kx-link-quiet{display:inline-flex;align-items:center;min-block-size:44px;text-decoration:none}
+html[data-theme] body.kx-dashboard #dashboardView a.kx-link-quiet:hover{text-decoration:underline;text-underline-offset:3px}
+html[data-theme] body.kx-dashboard #dashboardView .workspace-actions .kx-link-quiet{margin-inline-start:0;padding-inline:8px}
 html[data-theme] body.kx-dashboard #dashboardView .kx-link-quiet:focus-visible{outline:2px solid var(--ki-c3);outline-offset:2px;border-radius:6px}
 @media (max-width:560px){
   html[data-theme] body.kx-dashboard #dashboardView .kx-team-head{grid-template-columns:auto 1fr}
@@ -842,6 +845,25 @@ html[data-theme] body.kx-dashboard #dashboardView .kx-filter-toggle{display:none
   html[data-theme] body.kx-dashboard #dashboardView .kx-filter-count{display:inline-grid;place-items:center;min-inline-size:20px;block-size:20px;padding:0 6px;border-radius:999px;background:var(--ki-c3);color:#fff;font-size:11.5px;line-height:1}
   html[data-theme] body.kx-dashboard #dashboardView .kx-filter-count[hidden]{display:none}
   html[data-theme] body.kx-dashboard #dashboardView form.kx-foldable:not(.is-open){display:none!important}
+}
+
+/* Small touches (item 8). */
+/* Feedback ratings as five stars; the number is read by screen readers. */
+html[data-theme] body.kx-dashboard .kx-stars{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+html[data-theme] body.kx-dashboard .kx-stars-row{display:inline-flex;gap:1px;font-size:15px;line-height:1;letter-spacing:0}
+html[data-theme] body.kx-dashboard .kx-stars-row i{font-style:normal;color:color-mix(in srgb,var(--ki-tick) 50%,transparent)}
+html[data-theme] body.kx-dashboard .kx-stars-row i.on{color:#B07A12}
+html[data-theme=dark] body.kx-dashboard .kx-stars-row i.on{color:#F6B73C}
+html[data-theme] body.kx-dashboard .kx-stars-sr{position:absolute!important;inline-size:1px;block-size:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+/* A list that fits on one page needs no pager. */
+html[data-theme] body.kx-dashboard [data-kx-pager]:has(.table-page-buttons.is-single){display:none!important}
+/* Phones: the assistant slides out of the way while scrolling down (workspace.js sets kx-dock-away). */
+@media (max-width:760px){
+  html[data-theme] body.kx-dashboard .ka-dock{transition:transform .28s ease,opacity .2s ease}
+  html[data-theme] body.kx-dashboard.kx-dock-away .ka-dock{transform:translateY(calc(100% + 24px));opacity:0;pointer-events:none}
+}
+@media (max-width:760px) and (prefers-reduced-motion:reduce){
+  html[data-theme] body.kx-dashboard .ka-dock{transition:none}
 }
 
 /* Owner (item 6). */

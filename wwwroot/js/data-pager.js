@@ -27,7 +27,8 @@
     let last = 0, numbers = '';
     for (const n of r.numbers) { if (last && n-last>1) numbers += '<span class="table-page-gap" aria-hidden="true">…</span>'; numbers += button(n,n,false,n===r.page); last=n; }
     const summary = ar ? `عرض ${r.start}–${r.end} من ${r.total} سجل` : `Showing ${r.start}–${r.end} of ${r.total} ${escape(label)}`;
-    return `<span class="table-page-summary" role="status" aria-live="polite">${summary}</span><div class="table-page-buttons">${button(Math.max(1,r.page-1),ar?'السابق':'Previous',r.page===1,false,ar?'الصفحة السابقة':'Previous page')}${numbers}${button(Math.min(r.pages,r.page+1),ar?'التالي':'Next',r.page===r.pages,false,ar?'الصفحة التالية':'Next page')}</div>`;
+    // is-single marks a list that fits on one page; dashboards hide that pager (CSS), other pages keep it as it was.
+    return `<span class="table-page-summary" role="status" aria-live="polite">${summary}</span><div class="table-page-buttons${r.pages <= 1 ? ' is-single' : ''}">${button(Math.max(1,r.page-1),ar?'السابق':'Previous',r.page===1,false,ar?'الصفحة السابقة':'Previous page')}${numbers}${button(Math.min(r.pages,r.page+1),ar?'التالي':'Next',r.page===r.pages,false,ar?'الصفحة التالية':'Next page')}</div>`;
   }
   function mount(nav, options) {
     nav.classList.add('data-pagination');

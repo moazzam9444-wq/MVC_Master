@@ -211,7 +211,9 @@
     panel.className = "dash-panel competition-desk";panel.dataset.kind=kind;
     const action = {games:"Open game directory", tournaments:"Open tournament directory", teams:"Manage teams", challenges:"Manage challenges"}[kind];
     const listTitle = {games:"Game schedule",tournaments:"Tournament calendar",teams:"Team directory",challenges:"Challenge history"}[kind];
-    panel.innerHTML = '<header class="competition-head"><h2>'+listTitle+'</h2><div class="workspace-actions">'+(kind === "games" && role === "owner" ? '<a class="dash-btn" href="'+directory+'?create=1">Create Open Game</a>' : '')+'<a class="dash-btn secondary" data-directory>'+action+'</a></div></header>'
+    // When the section has a create action, it is the one button; the public directory becomes a quiet link beside it.
+    const creates = kind === "games" && role === "owner";
+    panel.innerHTML = '<header class="competition-head"><h2>'+listTitle+'</h2><div class="workspace-actions">'+(creates ? '<a class="dash-btn" href="'+directory+'?create=1">Create Open Game</a>' : '')+'<a class="'+(creates ? 'kx-link-quiet' : 'dash-btn secondary')+'" data-directory>'+action+'</a></div></header>'
       + '<form class="competition-tools"><label>Show<select name="mode"></select></label><label>Search<input type="search" name="search" maxlength="100" placeholder="Search '+kind+'"></label><button class="dash-btn">Search</button></form>'
       + '<p role="status" class="competition-result"></p><div class="competition-rows"></div><nav class="competition-pages" aria-label="Result pages"></nav>';
     const host = getElement("dashboardView");
