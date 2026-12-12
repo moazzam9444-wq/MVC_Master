@@ -556,7 +556,7 @@
             const label = control.textContent.trim();
             if (!label) return;
             if (control.tagName === 'A') actions.push({label, href: control.getAttribute('href'), primary: true});
-            else actions.push({label, danger: /^(Archive|Cancel|Reject|Deactivate)$/.test(label) || control.dataset.bookingAction === 'cancel', run: () => control.click()});
+            else actions.push({label, danger: /^(Archive|Cancel|Reject|Deactivate)$/.test(enText(control)) || control.dataset.bookingAction === 'cancel', run: () => control.click()});
         });
         return actions;
     }
@@ -696,7 +696,7 @@
         const title = op.querySelector('.kx-cell-button')?.textContent.trim() || op.childNodes[0]?.textContent.trim();
         const amount = cell('Amount') || cell('JOD price'), alloc = cell('Booking allocation');
         const jod = amount?.querySelector('.kx-amount')?.textContent.trim() || amount?.childNodes[0]?.textContent.trim() || '';
-        const usd = cell('USD test amount'), usdText = amount?.querySelector('.kx-usd')?.textContent.replace(/\s*test$/, '').trim() || usd?.childNodes[0]?.textContent.trim() || '';
+        const usd = cell('USD test amount'), usdText = amount?.querySelector('.kx-usd')?.textContent.replace(/\s*(test|تجريبي)$/, '').trim() || usd?.childNodes[0]?.textContent.trim() || '';
         const rate = (amount || usd)?.querySelector('.kx-rate, small.kx-sheet-only')?.textContent.trim();
         const lines = alloc ? [alloc.querySelector('strong')?.textContent.trim(), ...[...alloc.querySelectorAll('small')].map(s => s.textContent.trim())].filter(Boolean) : [];
         const actions = [];
@@ -757,6 +757,8 @@
     }, true);
     // Sets text only when it differs, so the observer that calls enhance() never loops on its own writes.
     const setText = (el, text) => { if (el.textContent !== text) el.textContent = text; };
+    // A control's English words, even when the dashboard shows them in Arabic (the translator keeps them on __kxEn).
+    const enText = el => [...el.childNodes].map(n => n.nodeType === 3 ? (n.__kxEn ?? n.textContent) : n.nodeType === 1 ? enText(n) : '').join('').replace(/\s+/g, ' ').trim();
     // The views render the table markup (row buttons, bilingual names, player and reference, sheet-only lines).
     // What stays here is behaviour that depends on the role or the page language: row hover, sheet links,
     // action tones, the overview "View" button and accessible names.
@@ -776,6 +778,165 @@
         view.querySelectorAll('table thead th').forEach(th => setText(headLabel(th), L(th.dataset.kxHead, HEAD_AR[th.dataset.kxHead] || th.dataset.kxHead)));
         view.querySelectorAll('table td[data-label]').forEach(td => { const ar = HEAD_AR[td.dataset.label]; if (ar && td.dataset.labelAr !== ar) td.dataset.labelAr = ar; });
         view.querySelectorAll('table .kx-status[data-status]').forEach(pill => setText(pill, statusText(pill.dataset.status)));
+    }
+    // Dashboard words in Arabic: section headings, descriptions, buttons, filter labels, options and placeholders.
+    // The views and scripts keep writing English; this swaps each known phrase in place and puts the English back
+    // when the page returns to English. Data (names, cities, emails) is never in the dictionary, so it stays as is.
+    // Text is changed on its own text node (no new elements), so the observers that run enhance() never loop.
+    const UI_AR = {
+        'Platform overview': 'نظرة عامة على المنصة', 'Review account access, reservations and sandbox payments.': 'راجع صلاحيات الحسابات والحجوزات ومدفوعات الاختبار.',
+        'Review requests': 'مراجعة الطلبات', 'Payment review': 'مراجعة المدفوعات', 'Awaiting approval': 'بانتظار الموافقة', 'Player and owner requests': 'طلبات اللاعبين وأصحاب الملاعب',
+        'Payment reviews': 'مراجعات الدفع', 'Stripe sandbox · manual review': 'Stripe التجريبي · مراجعة يدوية', Accounts: 'الحسابات', 'All account statuses': 'جميع حالات الحسابات',
+        Fields: 'الملاعب', 'Published and archived': 'المنشورة والمؤرشفة', 'Booking status': 'حالة الحجوزات', 'View bookings': 'عرض الحجوزات', 'total reservations': 'إجمالي الحجوزات',
+        'Upcoming activity': 'النشاط القادم', Tournament: 'بطولة', 'Open game': 'مباراة مفتوحة', Show: 'عرض', 'All listed': 'الكل', Today: 'اليوم', '7 days': '7 أيام', '30 days': '30 يومًا',
+        'No listed activities in this period.': 'لا توجد أنشطة في هذه الفترة.', 'Recent bookings': 'أحدث الحجوزات',
+        'The five latest reservations. Times in Amman (UTC+3).': 'آخر خمسة حجوزات. الأوقات بتوقيت عمّان (UTC+3).', 'View all': 'عرض الكل',
+        'Five most recently created reservations': 'آخر خمسة حجوزات أُنشئت', 'Stripe TEST MODE ONLY · No automatic refunds, commissions or payouts.': 'وضع اختبار Stripe فقط · لا استرداد تلقائي ولا عمولات ولا تحويلات.',
+        Bookings: 'الحجوزات', 'Review reservations, session times and booking status.': 'راجع الحجوزات ومواعيد الجلسات وحالاتها.', Overview: 'نظرة عامة',
+        'Reservation history': 'سجل الحجوزات', Search: 'بحث', 'Field, player or status': 'الملعب أو اللاعب أو الحالة', 'Field review': 'مراجعة الملاعب',
+        'Field, city or owner': 'الملعب أو المدينة أو المالك', 'Review pitches, locations and availability.': 'راجع الملاعب ومواقعها وتوفرها.',
+        'Game schedule': 'جدول المباريات', 'Open game directory': 'دليل المباريات المفتوحة', 'Browse all': 'تصفح الكل', 'Search games': 'ابحث في المباريات',
+        'Open games': 'المباريات المفتوحة', 'Browse fixtures, kick-off times and player places.': 'تصفح المباريات ومواعيد انطلاقها والأماكن المتاحة للاعبين.',
+        Tournaments: 'البطولات', 'Tournament calendar': 'تقويم البطولات', 'Open tournament directory': 'دليل البطولات', 'Search tournaments': 'ابحث في البطولات',
+        'Follow tournament dates, venues and team entries.': 'تابع مواعيد البطولات وملاعبها والفرق المشاركة.',
+        'Registration & account access': 'التسجيل وصلاحيات الحسابات', 'Review requests and assign one account role. Ownership proof is required for field owners.': 'راجع الطلبات وحدد دورًا واحدًا لكل حساب. يلزم إثبات الملكية لأصحاب الملاعب.',
+        'Find an account': 'ابحث عن حساب', Status: 'الحالة', 'All statuses': 'جميع الحالات', Approve: 'قبول', Reject: 'رفض', Reactivate: 'إعادة تفعيل', Deactivate: 'إيقاف',
+        'Name or email': 'الاسم أو البريد الإلكتروني', Player: 'لاعب', 'Field owner': 'صاحب ملعب', Users: 'المستخدمون',
+        'Review access requests and manage account status.': 'راجع طلبات الانضمام وأدر حالة الحسابات.', Feedback: 'الآراء',
+        'CliQ local simulation history · separate from Stripe': 'سجل محاكاة CliQ المحلية · منفصل عن Stripe', 'Stripe sandbox payments': 'مدفوعات Stripe التجريبية',
+        'Needs financial review': 'تحتاج مراجعة مالية',
+        'Booking allocation from verified successful Stripe TEST payments only. Pending payments, cancellations, financial reviews and CliQ simulations are excluded. No cash payout or separate transfer; gateway fees are not calculated here.': 'يُحتسب توزيع الحجز من مدفوعات Stripe التجريبية الناجحة والمؤكدة فقط. تُستثنى المدفوعات المعلّقة والإلغاءات والمراجعات المالية ومحاكاة CliQ. لا يوجد صرف نقدي ولا تحويل منفصل، ولا تُحتسب رسوم بوابة الدفع هنا.',
+        'Review sandbox transactions and payments requiring attention.': 'راجع المعاملات التجريبية والمدفوعات التي تحتاج إلى متابعة.',
+        'Community feedback': 'آراء المجتمع', 'Name or message': 'الاسم أو الرسالة', 'Read community feedback and ratings.': 'اطّلع على آراء المجتمع وتقييماته.',
+        'Direct messages': 'الرسائل المباشرة', 'Keep your football plans in one conversation.': 'اجمع خطط مبارياتك في محادثة واحدة.', Refresh: 'تحديث',
+        Contacts: 'جهات الاتصال', 'Find a contact': 'ابحث عن جهة اتصال', 'Your next conversation starts here.': 'محادثتك القادمة تبدأ من هنا.',
+        'Choose a contact to discuss a booking, arrange a match or keep in touch with your football community.': 'اختر جهة اتصال لمناقشة حجز أو ترتيب مباراة أو التواصل مع مجتمعك الكروي.',
+        'Your conversations are only visible to you and the recipient.': 'لا يرى محادثاتك إلا أنت والطرف الآخر.', 'Refresh to check for new messages': 'اضغط تحديث لعرض الرسائل الجديدة',
+        'Search by name…': 'ابحث بالاسم…', Messages: 'الرسائل', 'Read conversations and reply to your contacts.': 'اقرأ المحادثات وردّ على جهات اتصالك.',
+        'My profile': 'ملفي الشخصي', 'Manage your account information and preferences.': 'أدر معلومات حسابك وتفضيلاتك.',
+        'View your account information and contact details.': 'اطّلع على معلومات حسابك وبيانات التواصل.',
+        'SITE PRESENTATION': 'واجهة الموقع', 'Make KICKS feel at home': 'عرّف زوار KICKS بالمنصة', 'Update the public introduction and contact text.': 'حدّث نص التعريف العام ومعلومات التواصل.',
+        'Introduction title (required)': 'عنوان التعريف (مطلوب)', 'Introduction description (required)': 'وصف التعريف (مطلوب)', 'City (required)': 'المدينة (مطلوبة)',
+        'Public contact text': 'نص التواصل العام', 'Save presentation': 'حفظ التغييرات',
+        'The platform share is deducted from the booking total. The customer total does not increase. New bookings only.': 'تُخصم حصة المنصة من إجمالي الحجز، ولا يزيد المبلغ على العميل. تنطبق على الحجوزات الجديدة فقط.',
+        'Stripe TEST allocation': 'توزيع مدفوعات Stripe التجريبية',
+        'Only verified successful Stripe booking payments count toward the platform share. Pending, failed, cancelled and CliQ simulations do not count. Existing bookings keep their original percentage.': 'تُحتسب حصة المنصة من مدفوعات Stripe الناجحة والمؤكدة فقط، ولا تُحتسب المدفوعات المعلّقة أو الفاشلة أو الملغاة أو محاكاة CliQ. تحتفظ الحجوزات الحالية بنسبتها الأصلية.',
+        'Test allocation only: no bank transfers, payouts or automatic refunds. Payments flagged for financial review are excluded.': 'توزيع تجريبي فقط: لا تحويلات بنكية ولا صرف ولا استرداد تلقائي. تُستثنى المدفوعات المحالة إلى المراجعة المالية.',
+        'Site settings': 'إعدادات الموقع', "Manage the site's public information and contact details.": 'أدر معلومات الموقع العامة وبيانات التواصل.',
+        'Venue operations': 'إدارة الملاعب', 'Manage your venues, reservations and competitions in one place.': 'أدر ملاعبك وحجوزاتك ومنافساتك من مكان واحد.',
+        'Manage fields': 'إدارة الملاعب', 'Your fields': 'ملاعبك', 'All reservation statuses': 'جميع حالات الحجوزات', 'Your active games': 'مبارياتك النشطة',
+        'Players joined': 'اللاعبون المنضمون', 'Across your active Open Games': 'في مبارياتك المفتوحة النشطة', 'Your active tournaments': 'بطولاتك النشطة',
+        'My fields': 'ملاعبي', 'Add field': 'إضافة ملعب', Restore: 'استعادة', Edit: 'تعديل', Archive: 'أرشفة',
+        'Your field bookings': 'حجوزات ملاعبك', '1- or 2-hour sessions · 13:00–23:00 Amman (UTC+03:00) · Stripe sandbox or CliQ local simulation.': 'جلسات مدتها ساعة أو ساعتان · من 13:00 إلى 23:00 بتوقيت عمّان (UTC+03:00) · Stripe التجريبي أو محاكاة CliQ المحلية.',
+        'Total paid booking revenue': 'إجمالي إيرادات الحجوزات المدفوعة', 'Platform commission deducted': 'عمولة المنصة المخصومة', 'Net owner earnings': 'صافي أرباح المالك',
+        'All-time totals, independent of list filters and pages. CliQ simulations, unpaid/cancelled bookings and financial reviews are excluded. Test allocation before gateway fees; no cash payout.': 'إجماليات كل الفترات، بغض النظر عن الفلاتر والصفحات. تُستثنى محاكاة CliQ والحجوزات غير المدفوعة أو الملغاة والمراجعات المالية. توزيع تجريبي قبل رسوم بوابة الدفع، ولا يوجد صرف نقدي.',
+        'Search bookings': 'ابحث في الحجوزات', 'All bookings': 'كل الحجوزات', 'Upcoming / in progress': 'القادمة والجارية', History: 'السجل', Apply: 'تطبيق',
+        'Times shown in Amman (UTC+03:00).': 'الأوقات بتوقيت عمّان (UTC+03:00).', 'Reservations, session times, payment status and available actions': 'الحجوزات ومواعيد الجلسات وحالة الدفع والإجراءات المتاحة',
+        View: 'عرض', Complete: 'إتمام', 'Field, city or status': 'الملعب أو المدينة أو الحالة', 'Create Open Game': 'إنشاء مباراة مفتوحة', 'Organised by me': 'من تنظيمي',
+        Goalkeeper: 'حارس مرمى', Defender: 'مدافع', Midfielder: 'لاعب وسط', Forward: 'مهاجم', 'Games & players': 'المباريات واللاعبون',
+        'Matchday overview': 'نظرة على يوم المباراة', 'Your reservations, team and upcoming football, together.': 'حجوزاتك وفريقك ومبارياتك القادمة في مكان واحد.',
+        'Find a pitch': 'ابحث عن ملعب', 'Your active joined games': 'المباريات النشطة التي انضممت إليها', 'Your active team entries': 'مشاركات فريقك النشطة',
+        'Completed bookings': 'الحجوزات المكتملة', 'Finished reservations': 'الحجوزات المنتهية', 'My team': 'فريقي', 'Team challenges': 'تحديات الفريق',
+        'Your reservations': 'حجوزاتك', 'Book a field': 'احجز ملعبًا',
+        'Cancel confirmed reservations up to 3 hours before kick-off. After that, contact the field owner.': 'يمكنك إلغاء الحجز المؤكد حتى 3 ساعات قبل موعد المباراة، وبعد ذلك تواصل مع صاحب الملعب.',
+        'My games': 'مبارياتي', 'My entries': 'مشاركاتي', 'Your joined games and match history.': 'المباريات التي انضممت إليها وسجل مبارياتك.',
+        'My tournaments': 'بطولاتي', "Follow your team's tournament entries and schedule.": 'تابع مشاركات فريقك في البطولات ومواعيدها.',
+        'Team directory': 'دليل الفرق', 'Manage teams': 'إدارة الفرق', 'My requests': 'طلباتي', 'All teams': 'كل الفرق', 'Search teams': 'ابحث في الفرق',
+        'Review your squad, captain and membership requests.': 'راجع تشكيلتك وقائد الفريق وطلبات الانضمام.', Challenges: 'التحديات', 'Challenge history': 'سجل التحديات',
+        'Manage challenges': 'إدارة التحديات', 'Challenge board': 'لوحة التحديات', 'My challenges': 'تحدياتي', 'My applications / invitations': 'طلباتي ودعواتي',
+        'Search challenges': 'ابحث في التحديات', 'Track challenges sent and received by your team.': 'تابع التحديات التي أرسلها فريقك أو استقبلها.',
+        'Read-only platform review. Players and owners manage their own reservations. Times in Amman (UTC+3).': 'مراجعة للاطلاع فقط. يدير اللاعبون وأصحاب الملاعب حجوزاتهم بأنفسهم. الأوقات بتوقيت عمّان (UTC+3).',
+        'Read-only review of published, archived and unavailable fields. Owners manage their venues. Times in Amman (UTC+3).': 'مراجعة للاطلاع فقط على الملاعب المنشورة والمؤرشفة وغير المتاحة. يدير أصحاب الملاعب ملاعبهم. الأوقات بتوقيت عمّان (UTC+3).',
+        'Submitted feedback is visible only to administrators. Times in Amman (UTC+3).': 'لا يرى الآراء المرسلة إلا المشرفون. الأوقات بتوقيت عمّان (UTC+3).',
+        // Labels inside table rows (never the names, emails or cities beside them).
+        Unassigned: 'بدون دور', player: 'لاعب', owner: 'صاحب ملعب', admin: 'مشرف', 'Requested: player': 'طلب: لاعب', 'Requested: owner': 'طلب: صاحب ملعب',
+        'Assigned role': 'الدور المعيّن', Download: 'تنزيل', 'Not a field booking': 'ليس حجز ملعب',
+        'Not included in confirmed allocation': 'غير مشمول في التوزيع المؤكد', 'Included in Stripe TEST totals': 'مشمول في إجماليات Stripe التجريبية',
+        'Not included in Stripe TEST totals': 'غير مشمول في إجماليات Stripe التجريبية',
+        'CliQ demo · Simulated success': 'محاكاة CliQ · ناجحة', 'Legacy / deferred': 'قديم / مؤجل', 'Session ended': 'انتهت الجلسة'
+    };
+    const MONTH_AR = {Jan: 'يناير', Feb: 'فبراير', Mar: 'مارس', Apr: 'أبريل', May: 'مايو', Jun: 'يونيو', Jul: 'يوليو', Aug: 'أغسطس', Sep: 'سبتمبر', Oct: 'أكتوبر', Nov: 'نوفمبر', Dec: 'ديسمبر'};
+    const MON = '(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)';
+    // Arabic counting: "حجز واحد", "حجزان", "3 حجوزات", "14 حجزًا".
+    const arCount = (n, [one, two, few, many]) => { n = +n; return n === 1 ? one : n === 2 ? two : n % 100 >= 3 && n % 100 <= 10 ? `${n} ${few}` : `${n} ${n ? many : few}`; };
+    const NOUN = {record: ['سجل واحد', 'سجلان', 'سجلات', 'سجلًا'], result: ['نتيجة واحدة', 'نتيجتان', 'نتائج', 'نتيجة'], booking: ['حجز واحد', 'حجزان', 'حجوزات', 'حجزًا'],
+        field: ['ملعب واحد', 'ملعبان', 'ملاعب', 'ملعبًا'], payment: ['دفعة واحدة', 'دفعتان', 'دفعات', 'دفعة']};
+    const iso = s => `⁦${s}⁩`; // keeps "#80" whole inside Arabic text
+    const UI_PATTERNS = [
+        [/^(\d+) records? · (.+)$/, (m, n, rest) => `${arCount(n, NOUN.record)} · ${UI_AR[rest] || rest}`],
+        [/^(\d+) results? · Page (\d+)$/, (m, n, p) => `${arCount(n, NOUN.result)} · الصفحة ${p}`],
+        [/^(\d+) reservations?$/, (m, n) => arCount(n, NOUN.booking)],
+        [/^(\d+) fields? · Archived fields retain their history\.$/, (m, n) => `${arCount(n, NOUN.field)} · تحتفظ الملاعب المؤرشفة بسجلها.`],
+        [/^(\d+) \/ (\d+) players · (\d+) minutes$/, (m, a, b, min) => `اللاعبون ${a} من ${b} · ${min} دقيقة`],
+        [/^(\d+) \/ (\d+) teams · ([\d.]+) JOD per team$/, (m, a, b, fee) => `الفرق ${a} من ${b} · رسوم الفريق ${fee} JOD`],
+        [/^(\d+) minutes · No field reservation$/, (m, min) => `${min} دقيقة · بدون حجز ملعب`],
+        [new RegExp(`^(\\d{1,2}) ${MON} (\\d{4}), (\\d{2}:\\d{2}) Amman$`), (m, d, mon, y, t) => `${d} ${MONTH_AR[mon]} ${y}، ${t} بتوقيت عمّان`],
+        [new RegExp(`^(\\d{1,2}) ${MON} (\\d{4}) (\\d{2}:\\d{2}) · Amman$`), (m, d, mon, y, t) => `${d} ${MONTH_AR[mon]} ${y}، ${t} · عمّان`],
+        [new RegExp(`^Reviewed (\\d{1,2}) ${MON} (\\d{4}), (\\d{2}:\\d{2}) by (#\\d+)$`), (m, d, mon, y, t, by) => `رُوجع في ${d} ${MONTH_AR[mon]} ${y}، ${t} بواسطة ${iso(by)}`],
+        [/^Updated (\d{1,2}:\d{2}) · Amman$/, (m, t) => `آخر تحديث ${t} · عمّان`],
+        [/^Booking (#\d+)$/, (m, ref) => `حجز ${iso(ref)}`],
+        [/^Team entry (#\d+)$/, (m, ref) => `مشاركة فريق ${iso(ref)}`],
+        [/^(.+) · Open challenge$/, (m, team) => `${team} · تحدٍّ مفتوح`],
+        [/^(\d+) pending team requests?\. Manage your roster and captaincy\.$/, (m, n) => `طلبات الانضمام المعلّقة: ${n}. أدر تشكيلة فريقك وقيادته.`],
+        [/^(\d+) eligible Stripe TEST bookings? · (.+)$/, (m, n, rest) => `${arCount(n, NOUN.booking)} مؤهلة عبر Stripe التجريبي · ${UI_AR[rest] || rest}`],
+        [/^Verified test captures: ([\d.,]+) USD · (\d+) payment\(s\) need manual financial review\.$/, (m, amt, n) => `المبالغ التجريبية المؤكدة: ${amt} USD · ${arCount(n, NOUN.payment)} بحاجة إلى مراجعة مالية يدوية.`],
+        [/^([\d.,]+) USD test$/, (m, amt) => `${amt} USD تجريبي`],
+        [/^([\d.,]+) JOD · site$/, (m, amt) => `${amt} JOD · للمنصة`],
+        [/^Site (\d+(?:\.\d+)?)% · ([\d.,]+) JOD$/, (m, pct, amt) => `المنصة ${pct}% · ${amt} JOD`],
+        [/^Net ([\d.,]+) JOD$/, (m, amt) => `الصافي ${amt} JOD`],
+        [/^(\d+(?:\.\d+)?)% snapshot · ([\d.,]+) JOD venue$/, (m, pct, amt) => `نسبة ${pct}% · ${amt} JOD للملعب`],
+        [new RegExp(`^${MON}$`), (m, mon) => MONTH_AR[mon]]
+    ];
+    function uiArabic(text) {
+        let out = UI_AR[text] || STATUS_AR[text] || null;
+        if (!out) for (const [re, fn] of UI_PATTERNS) { const m = text.match(re); if (m) { out = fn(...m); break; } }
+        // "(UTC+03:00)" beside "Stripe" would otherwise pull the brackets and the dot out of place in Arabic.
+        return out && out.replace(/\(UTC[^)]*\)/g, iso);
+    }
+    // Skipped: data (bdi), words other code already translates (headers, table pills, data-ui-en, filter chips,
+    // pagers, sheets), and the one-tap filter buttons, which copy their select's option text.
+    const UI_SKIP = 'script, style, textarea, select, svg, bdi, thead, table .kx-status, [data-ui-en], .kx-applied, [data-kx-pager], .data-pagination, dialog, [role=radio], [translate=no]';
+    function translateText(root, toArabic) {
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+            const p = n.parentElement;
+            // In table rows only labels inside their own element change; text sitting straight in a cell is left to the
+            // mixed-script isolation in data-presentation.js, which rebuilds such cells.
+            if (!p || p.closest(UI_SKIP) || (p.tagName === 'TD' && p.closest('tbody'))) continue;
+            // A script may have rewritten this node since it was translated: its current text is the new English.
+            if (n.__kxEn != null && n.data !== n.__kxAr) { delete n.__kxEn; delete n.__kxAr; }
+            if (!toArabic) { if (n.__kxEn != null) { n.data = n.__kxEn; delete n.__kxEn; delete n.__kxAr; } continue; }
+            if (n.__kxEn != null) continue;
+            const text = n.data.replace(/\s+/g, ' ').trim();
+            if (!text || !/[A-Za-z]/.test(text)) continue;
+            const arText = uiArabic(text);
+            if (!arText) continue;
+            // Inside a left-to-right element (a <time dir=ltr>, a dir=auto name) the Arabic is isolated so it reads right to left.
+            const rtl = getComputedStyle(p).direction === 'ltr' ? `⁧${arText}⁩` : arText;
+            const lead = n.data.match(/^\s*/)[0], trail = n.data.match(/\s*$/)[0];
+            n.__kxEn = n.data; n.__kxAr = lead + rtl + trail; n.data = n.__kxAr;
+        }
+    }
+    function translateDashboard(view) {
+        const toArabic = ar();
+        [view, document.querySelector('#sectionMasthead')].forEach(root => root && translateText(root, toArabic));
+        view.querySelectorAll('input[placeholder]').forEach(input => {
+            const en = input.dataset.kxPhEn ?? input.placeholder, arText = toArabic ? UI_AR[en] : null;
+            if (arText) { input.dataset.kxPhEn = en; if (input.placeholder !== arText) input.placeholder = arText; }
+            else if (input.dataset.kxPhEn != null) { input.placeholder = input.dataset.kxPhEn; delete input.dataset.kxPhEn; }
+        });
+        view.querySelectorAll('select').forEach(select => {
+            [...select.options].forEach(option => {
+                const en = option.dataset.kxEn ?? option.text.trim(), arText = toArabic ? uiArabic(en) : null;
+                if (arText) { option.dataset.kxEn = en; if (option.text !== arText) option.text = arText; }
+                else if (option.dataset.kxEn != null) { option.text = option.dataset.kxEn; delete option.dataset.kxEn; }
+            });
+            // One-tap filter buttons copy their option text; keep them in step with the options.
+            select.kxSeg?.querySelectorAll('[role=radio][data-value]').forEach(b => {
+                const option = [...select.options].find(o => o.value === b.dataset.value);
+                if (option && b.textContent !== option.text) b.textContent = option.text;
+            });
+        });
     }
     // Sorting by column, as in a spreadsheet, but only where the table holds the whole list: its pager says one page
     // covers every record. On a longer, server-paged list a sort would only reorder the visible page and mislead.
@@ -825,6 +986,7 @@
     function enhance() {
         const view = document.querySelector('#dashboardView'); if (!view) return;
         localizeTables(view);
+        translateDashboard(view);
         view.querySelectorAll('table').forEach(mountSort);
         view.querySelectorAll('tbody tr').forEach(row => { if (row.querySelector('a[href*="-details.html?id="], a[href*="teams.html?team="], [data-booking-view], .kx-cell-button')) row.classList.add('kx-row-link'); });
         // Overview "recent reservations": players and owners open the reservation in a sheet instead of jumping to Bookings.
@@ -840,7 +1002,7 @@
         // Review and row actions get a tone: approving is positive, rejecting, deactivating and cancelling are not.
         view.querySelectorAll('button').forEach(b => {
             if (b.dataset.tone) return;
-            const text = b.textContent.trim();
+            const text = enText(b);
             const tone = /^(Approve|Reactivate|Complete)$/.test(text) ? 'positive' : /^(Reject|Deactivate|Cancel)$/.test(text) && b.closest('td, .account-review, .row-actions') ? 'danger' : '';
             if (tone) { b.dataset.tone = tone; b.classList.add('kx-btn-tone'); }
         });
@@ -860,7 +1022,8 @@
     }
     const view = document.querySelector('#dashboardView');
     let queued = false;
-    new MutationObserver(() => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; enhance(); }); }).observe(view, {childList: true, subtree: true});
+    // The section masthead sits beside the view, so watch their shared parent.
+    new MutationObserver(() => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; enhance(); }); }).observe(view.closest('#dashboardMain') || view, {childList: true, subtree: true});
     new MutationObserver(enhance).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
     enhance();
 })();
