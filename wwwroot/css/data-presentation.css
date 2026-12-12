@@ -878,6 +878,35 @@ html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView
   & .data-table-shell:not(.data-table-stacked) td{padding-block:12px}
 }
 
+/* The eye "View" button at the end of a row: opens that row's details sheet in place. */
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface{
+  & .kx-eye-btn{display:inline-flex;align-items:center;gap:7px;min-block-size:38px;padding:0 14px;border:1px solid var(--kt-line,rgba(127,127,127,.28));border-radius:999px;
+    background:transparent;color:var(--data-ink,inherit);font:650 13.5px/1 var(--data-font,inherit);text-decoration:none;white-space:nowrap;cursor:pointer;
+    transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+  & .kx-eye-btn svg{flex:none;opacity:.75}
+  & tr:hover .kx-eye-btn,& .kx-eye-btn:hover{border-color:var(--ki-c1,#A6EE2B);background:color-mix(in srgb,var(--ki-c1,#A6EE2B) 14%,transparent)}
+  & .kx-eye-btn:focus-visible{outline:2px solid var(--ki-c1,#A6EE2B);outline-offset:2px}
+  & .data-table-shell:not(.data-table-stacked) :is(th,td).kx-col-actions{inline-size:1%;white-space:nowrap;text-align:end}
+
+  /* Admin bookings: the field column takes the free width; player, session and status size to their content. */
+  & #sqlWorkspaceRecords[data-kind=bookings] .data-table-shell:not(.data-table-stacked) :is(th,td):not(:first-child){inline-size:1%;white-space:nowrap;padding-inline:clamp(14px,1.6vw,28px)}
+  & #sqlWorkspaceRecords[data-kind=bookings] td:first-child :is(a,button){font-weight:700;font-size:15px}
+
+  /* Admin games and tournaments as a table: name over venue, kick-off tile, how full it is, status, View. */
+  & .kx-comp-as-table .competition-rows{display:block}
+  & .kx-competition-table .kx-comp-name{display:block;font-weight:700;font-size:15px;color:var(--data-ink,inherit);text-decoration:none}
+  & .kx-competition-table .kx-comp-name:hover{text-decoration:underline;text-underline-offset:3px}
+  & .kx-competition-table .kx-comp-venue{display:block;margin-top:4px;color:var(--ki-tick);font-size:13px}
+  & .data-table-shell:not(.data-table-stacked) .kx-competition-table :is(th,td):not(:first-child){inline-size:1%;white-space:nowrap;padding-inline:clamp(14px,1.6vw,28px)}
+  & .kx-fill{display:grid;grid-template-columns:auto;gap:6px;min-inline-size:120px}
+  & .kx-fill-num{font-size:13.5px;color:var(--ki-tick);font-variant-numeric:tabular-nums}
+  & .kx-fill-num b{font-size:15px;font-weight:750;color:var(--data-ink,inherit)}
+  & .kx-fill-bar{display:block;block-size:6px;border-radius:999px;background:var(--data-soft,rgba(127,127,127,.16));overflow:hidden}
+  & .kx-fill-bar i{display:block;block-size:100%;border-radius:inherit;background:var(--ki-c1,#A6EE2B)}
+  & .kx-fill.is-full .kx-fill-bar i{background:var(--ki-c3,#E9AD27)}
+  & .kx-fill small{color:var(--ki-tick);font-size:12.5px}
+}
+
 /* Small touches (item 8). */
 /* Feedback ratings as five stars; the number is read by screen readers. */
 html[data-theme] body.kx-dashboard .kx-stars{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}

@@ -676,7 +676,7 @@
     async function showLedgerRow(row) {
         const ledger = row.closest('#sqlWorkspaceRecords'), kindKey = ledger?.dataset.kind;
         // Fields have city / format / price columns; the date and status are always the last two cells.
-        const all = cells(row), [first, details] = all, [date, status] = all.slice(-2);
+        const all = cells(row).filter(c => !c.classList.contains('kx-col-actions')), [first, details] = all, [date, status] = all.slice(-2);
         const cityFormatPrice = ['City', 'Format', 'Price'].map(l => row.querySelector(`td[data-label="${l}"]`)?.textContent.replace(/\s+/g, ' ').trim()).filter(Boolean).join(' · ');
         first.querySelectorAll('small').forEach(s => s.remove());
         const title = (row.cells[0].querySelector('a[title], button[title]')?.title || first.textContent).replace('↗', '').trim(), context = row.cells[0].querySelector('small')?.textContent.trim();
@@ -856,7 +856,8 @@
     const HEAD_AR = {Field: 'الملعب', Pitch: 'الملعب', Player: 'اللاعب', Session: 'الموعد', Price: 'السعر', 'Price / hour': 'السعر / ساعة',
         'Gross / net': 'الإجمالي / الصافي', Total: 'المجموع', Status: 'الحالة', Actions: 'الإجراءات', Details: 'التفاصيل', Listed: 'تاريخ الإضافة',
         Account: 'الحساب', Role: 'الدور', Review: 'المراجعة', Operation: 'العملية', 'Paid by': 'الدافع', Amount: 'المبلغ',
-        'Booking allocation': 'توزيع الحجز', Name: 'الاسم', Received: 'تاريخ الاستلام', Rating: 'التقييم', City: 'المدينة', Format: 'الحجم', 'Last 30 days': 'آخر 30 يوماً'};
+        'Booking allocation': 'توزيع الحجز', Name: 'الاسم', Received: 'تاريخ الاستلام', Rating: 'التقييم', City: 'المدينة', Format: 'الحجم', 'Last 30 days': 'آخر 30 يوماً',
+        Game: 'المباراة', Tournament: 'البطولة', 'Kick-off': 'موعد البداية', Starts: 'تبدأ', Players: 'اللاعبون', Teams: 'الفرق'};
     function headLabel(th) {
         let label = th.querySelector('.kx-th-label, .kx-sr-only');
         if (!label) { label = document.createElement('span'); label.className = 'kx-th-label'; label.textContent = th.textContent.trim(); th.textContent = ''; th.append(label); }

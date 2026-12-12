@@ -267,6 +267,53 @@
       detail.append(link);
       return detail;
     }
+    // Admin games and tournaments: one row per item in a table (instead of folding cards) — name and venue, a match-day
+    // tile, how full it is, status, and an eye button. The row and the button open the details sheet in place
+    // (workspace.js routes *-details.html?id= links to its sheets), so nothing leaves the dashboard.
+    const asTable = role === "admin" && (kind === "games" || kind === "tournaments");
+    const AR_MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+    const AR_DAYS = {Sun:"الأحد",Mon:"الاثنين",Tue:"الثلاثاء",Wed:"الأربعاء",Thu:"الخميس",Fri:"الجمعة",Sat:"السبت"};
+    const ammanParts = new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Amman",day:"2-digit",month:"numeric",year:"numeric",weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+    const MONTHS_EN = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+    const ui = (en, ar) => '<span data-ui-en="'+esc(en)+'" data-ui-ar="'+esc(ar)+'">'+esc(en)+'</span>';
+    function whenTile(iso) {
+      const p = Object.fromEntries(ammanParts.formatToParts(new Date(iso)).map(x => [x.type, x.value]));
+      const month = MONTHS_EN[Number(p.month) - 1], monthAr = AR_MONTHS[Number(p.month) - 1];
+      return '<span class="kx-when" data-when="'+p.day+' '+month+' '+p.year+' · '+p.hour+':'+p.minute+'" data-when-iso="'+esc(iso)+'">'
+        + '<span class="kx-when-tile" aria-hidden="true"><b>'+p.day+'</b>'+ui(month, monthAr)+'</span>'
+        + '<span class="kx-when-text"><span class="kx-when-time" dir="ltr">'+p.hour+':'+p.minute+'</span>'
+        + '<span class="kx-when-day"><span class="kx-sr-only">'+p.day+' '+ui(month, monthAr)+' </span>'+ui(p.weekday+', '+p.year, (AR_DAYS[p.weekday]||p.weekday)+'، '+p.year)+'</span></span></span>';
+    }
+    const EYE = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+    // Venue names stored as "عربي | English" show the half that matches the page language.
+    const venue = name => { const [ar, en] = String(name || "").split("|").map(s => s.trim()); return ar && en ? ui(en, ar) : esc(name || ""); };
+    function table(items) {
+      const games = kind === "games";
+      const wrap = document.createElement("div");
+      wrap.className = "table-wrap kx-competition-wrap";
+      wrap.innerHTML = '<table class="dashboard-table phase8-table kx-competition-table" data-no-pagination><thead><tr>'
+        + '<th scope="col">'+(games ? "Game" : "Tournament")+'</th><th scope="col">'+(games ? "Kick-off" : "Starts")+'</th>'
+        + '<th scope="col">'+(games ? "Players" : "Teams")+'</th><th scope="col">Status</th><th scope="col"><span class="kx-sr-only">Actions</span></th></tr></thead><tbody></tbody></table>';
+      const body = wrap.querySelector("tbody");
+      for (const item of items) {
+        const href = games ? "/Pages/OpenGames/game-details.html?id="+item.id : "/Pages/Tournaments/tournament-details.html?id="+item.id;
+        const count = Number(item.count) || 0, capacity = Number(item.capacity) || 0;
+        const fill = capacity ? Math.min(100, Math.round(count / capacity * 100)) : 0;
+        const extra = games ? ui(item.durationMinutes+" min", item.durationMinutes+" دقيقة")
+          : (Number(item.entryFee) ? ui(item.entryFee+" JOD per team", item.entryFee+" JOD للفريق") : ui("Free entry", "مشاركة مجانية"));
+        const tr = document.createElement("tr");
+        tr.innerHTML = '<td data-label="'+(games ? "Game" : "Tournament")+'"><a class="kx-sheet-link kx-comp-name" href="'+href+'" dir="auto">'+esc(item.title || item.name)+'</a>'
+          + '<small class="kx-comp-venue" title="'+esc(item.field || "")+'"><bdi dir="auto">'+venue(item.field)+'</bdi></small></td>'
+          + '<td data-label="'+(games ? "Kick-off" : "Starts")+'" class="kx-col-when">'+whenTile(item.startsAt)+'</td>'
+          + '<td data-label="'+(games ? "Players" : "Teams")+'" class="kx-col-fill"><span class="kx-fill'+(capacity && count >= capacity ? ' is-full' : '')+'"><span class="kx-fill-num"><b>'+count+'</b> / '+capacity+'</span>'
+          + '<span class="kx-fill-bar" aria-hidden="true"><i style="inline-size:'+fill+'%"></i></span><small>'+extra+'</small></span></td>'
+          + '<td data-label="Status" class="kx-col-status"><span class="kx-status" data-status="'+esc(item.status)+'">'+esc(item.status)+'</span></td>'
+          + '<td data-label="Actions" class="kx-col-actions"><a class="kx-eye-btn" href="'+href+'">'+EYE+ui("View", "عرض")+'<span class="kx-sr-only"> '+esc(item.title || item.name)+'</span></a></td>';
+        body.append(tr);
+      }
+      return wrap;
+    }
     // The player's own team, from /api/teams/{id}: crest, how full the squad is, who plays where, and (for the
     // captain) the join requests waiting. Text carries data-ui-en/ar so it follows the page language.
     async function teamCard(id) {
@@ -346,7 +393,8 @@
           if (!panel.isConnected || current !== version) return;
           if (card) { rows.replaceChildren(card); status.textContent = ""; heading.textContent = "My team"; panel.classList.add("kx-has-team-card"); return; }
         }
-        rows.replaceChildren(...data.items.map(row));
+        if (asTable && data.items.length) rows.replaceChildren(table(data.items)); else rows.replaceChildren(...data.items.map(row));
+        panel.classList.toggle("kx-comp-as-table", asTable);
         status.textContent = data.total ? data.total+" "+(data.total === 1 ? "result" : "results")+" · Page "+data.page
           : appliedSearch ? "No results for this search." : "Nothing to show in this view yet.";
         if (!data.total) {
