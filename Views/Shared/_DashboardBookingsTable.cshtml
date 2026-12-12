@@ -14,8 +14,9 @@
                 <tbody>
                     @foreach (var row in Model)
                     {
-                        <tr>
-                            <td data-label="Field"><a class="table-primary" href="@row.Url">@row.Title</a></td>
+                        var recentName = DisplayName.Split(row.Title);
+                        <tr data-booking-id="@row.Reference">
+                            <td data-label="Field"><a class="table-primary" href="@row.Url" title="@row.Title">@if (recentName.Bilingual){<span data-ui-en="@recentName.En" data-ui-ar="@recentName.Ar">@recentName.En</span>}else{@row.Title}</a></td>
                             <td data-label="Reservation">@row.Detail</td>
                             <td data-label="Session · Amman">@row.Date.ToOffset(TimeSpan.FromHours(3)).ToString("dd MMM yyyy · HH:mm")</td>
                             <td data-label="Status">@await Html.PartialAsync("_DashboardStatus", row.Status)</td>

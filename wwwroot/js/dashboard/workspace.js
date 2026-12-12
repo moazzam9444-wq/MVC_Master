@@ -651,7 +651,7 @@
         const ledger = row.closest('#sqlWorkspaceRecords'), kindKey = ledger?.dataset.kind;
         const [first, details, date, status] = cells(row);
         first.querySelectorAll('small').forEach(s => s.remove());
-        const title = first.textContent.replace('↗', '').trim(), context = row.cells[0].querySelector('small')?.textContent.trim();
+        const title = (row.cells[0].querySelector('a[title], button[title]')?.title || first.textContent).replace('↗', '').trim(), context = row.cells[0].querySelector('small')?.textContent.trim();
         const link = row.cells[0].querySelector('a[href*="field-details"]'), fieldId = link?.href.match(/id=(\d+)/)?.[1];
         const statusText = status?.textContent.trim();
         if (kindKey === 'fields' && fieldId) return showField(fieldId);
@@ -744,69 +744,21 @@
     }, true);
     // Sets text only when it differs, so the observer that calls enhance() never loops on its own writes.
     const setText = (el, text) => { if (el.textContent !== text) el.textContent = text; };
+    // The views render the table markup (row buttons, bilingual names, player and reference, sheet-only lines).
+    // What stays here is behaviour that depends on the role or the page language: row hover, sheet links,
+    // action tones, the overview "View" button and accessible names.
     function enhance() {
         const view = document.querySelector('#dashboardView'); if (!view) return;
-        // Ledger rows without a link (feedback, unpublished fields): the first cell's name becomes a real button,
-        // so keyboard users reach it and screen readers keep the table's cell and header semantics.
-        view.querySelectorAll('#sqlWorkspaceRecords tbody tr').forEach(row => {
-            if (row.cells.length < 4) return;
-            row.classList.add('kx-row-link');
-            if (row.dataset.kxSheet || row.querySelector('a')) { row.dataset.kxSheet = 'ready'; return; }
-            row.dataset.kxSheet = 'ready';
-            const cell = row.cells[0], button = document.createElement('button');
-            button.type = 'button'; button.className = 'kx-cell-button';
-            [...cell.childNodes].filter(n => !(n.nodeType === 1 && n.matches('small, .workspace-eyebrow'))).forEach(n => button.append(n));
-            cell.prepend(button);
-        });
-        // Payment review rows: the operation name becomes the row's button; the venue line follows the page language.
-        view.querySelectorAll('tbody td[data-label=Operation]').forEach(cell => {
-            const row = cell.parentElement;
-            if (row.dataset.kxSheet) return;
-            row.dataset.kxSheet = 'payment'; row.classList.add('kx-row-link');
-            const button = document.createElement('button');
-            button.type = 'button'; button.className = 'kx-cell-button';
-            [...cell.childNodes].filter(n => !(n.nodeType === 1 && n.matches('small'))).forEach(n => button.append(n));
-            cell.prepend(button);
-            const venue = cell.querySelector('small');
-            if (venue && venue.textContent.includes('|')) venue.dataset.kxFull = venue.textContent.trim();
-        });
-        view.querySelectorAll('tbody td[data-label=Operation] small[data-kx-full]').forEach(s => setText(s, half(s.dataset.kxFull)));
-        view.querySelectorAll('tbody tr').forEach(row => { if (row.querySelector('a[href*="-details.html?id="], a[href*="teams.html?team="], [data-booking-view]')) row.classList.add('kx-row-link'); });
-        // Bilingual names ("عجلون | Community Ground") show the half in the page language; the full name stays as a tooltip.
-        view.querySelectorAll('#sqlWorkspaceRecords tbody td:first-child > a, #sqlWorkspaceRecords tbody td:first-child > button.kx-cell-button, tbody a.table-primary').forEach(link => {
-            const node = link.querySelector(':scope > span[dir=auto]') || link;
-            if (node !== link && link.dataset.kxFull && !node.dataset.kxFull) node.dataset.kxFull = link.dataset.kxFull;
-            const text = [...node.childNodes].find(n => n.nodeType === 3 && n.textContent.includes('|'));
-            if (!text && !node.dataset.kxFull) return;
-            const target = text || [...node.childNodes].find(n => n.nodeType === 3 && n.textContent.trim());
-            if (!node.dataset.kxFull) node.dataset.kxFull = text.textContent.replace('↗', '').trim();
-            const shown = half(node.dataset.kxFull) + (node === link && link.tagName === 'A' ? ' ' : '');
-            if (target && target.textContent !== shown) target.textContent = shown;
-            link.dataset.kxFull = node.dataset.kxFull;
-            link.title = node.dataset.kxFull;
-        });
+        view.querySelectorAll('tbody tr').forEach(row => { if (row.querySelector('a[href*="-details.html?id="], a[href*="teams.html?team="], [data-booking-view], .kx-cell-button')) row.classList.add('kx-row-link'); });
         // Overview "recent reservations": players and owners open the reservation in a sheet instead of jumping to Bookings.
-        if (role !== 'admin') view.querySelectorAll('#sqlOverview tbody tr').forEach(row => {
-            const id = row.dataset.kxBooking || row.querySelector('td[data-label=Reservation]')?.textContent.trim().match(/^#(\d+)/)?.[1];
+        if (role !== 'admin') view.querySelectorAll('#sqlOverview tbody tr[data-booking-id]').forEach(row => {
+            const id = row.dataset.bookingId;
             if (!id) return;
             row.dataset.kxBooking = id; row.classList.add('kx-row-link');
             row.querySelectorAll('a[href="#bookings"]').forEach(a => {
                 a.dataset.kxBooking = id;
                 if (a.classList.contains('dash-btn')) { setText(a, L('View', 'عرض')); a.setAttribute('role', 'button'); }
             });
-        });
-        // The owner's price column now shows gross and net only; the commission line lives in the details sheet.
-        view.querySelectorAll('#sqlBookings thead th').forEach(th => {
-            if (/^(Gross \/ commission \/ net|Gross \/ net|الإجمالي \/ الصافي)$/.test(th.textContent.trim())) th.textContent = L('Gross / net', 'الإجمالي / الصافي');
-        });
-        // Admin reservation history: "#81 · Player · 60 min" becomes the player's name with the reference and length below.
-        view.querySelectorAll('#sqlWorkspaceRecords[data-kind=bookings] tbody tr').forEach(row => {
-            const cell = row.cells[1];
-            if (!cell || cell.dataset.kxSplit || row.cells.length < 4) return;
-            const [ref, player, minutes] = cell.textContent.split('·').map(s => s.trim());
-            if (!player) return;
-            cell.dataset.kxSplit = 'done';
-            cell.innerHTML = `<strong class="kx-cell-primary"><bdi>${esc(player)}</bdi></strong><small>${esc(ref)} · ${esc(minutes || '')}</small>`;
         });
         // Review and row actions get a tone: approving is positive, rejecting, deactivating and cancelling are not.
         view.querySelectorAll('button').forEach(b => {
@@ -815,23 +767,18 @@
             const tone = /^(Approve|Reactivate|Complete)$/.test(text) ? 'positive' : /^(Reject|Deactivate|Cancel)$/.test(text) && b.closest('td, .account-review, .row-actions') ? 'danger' : '';
             if (tone) { b.dataset.tone = tone; b.classList.add('kx-btn-tone'); }
         });
-        // No ↗ anywhere in the dashboards: links that open a sheet read as names or "View details", and the few links
-        // that still lead to a full page (book a field, manage challenges, payment history) read as clear buttons.
+        // Links that open a sheet read as names; the few that still lead to a full page read as quiet buttons.
+        view.querySelectorAll('a[href]').forEach(a => {
+            const href = a.getAttribute('href');
+            if (/(field|game|tournament)-details\.html\?id=\d+|teams\.html\?team=\d+/.test(href)) a.classList.add('kx-sheet-link');
+            else if (!href.startsWith('#') && !href.startsWith('mailto:') && !a.classList.contains('dash-btn') && !a.classList.contains('account-document') && !a.closest('.kx-applied, nav, .kx-seg') && a.closest('.competition-rows, td, .kx-ledger, .data-panel')) a.classList.add('kx-link-btn');
+        });
+        // Other dashboard scripts still render ↗ and ledger arrow icons; links here open sheets or read as buttons, so drop them.
         view.querySelectorAll('a, button').forEach(el => {
             el.querySelectorAll('svg.ledger-icon').forEach(icon => icon.remove());
             el.childNodes.forEach(n => { if (n.nodeType === 3 && n.textContent.includes('↗')) n.textContent = n.textContent.replace(/\s*↗\s*/g, ' ').trimEnd(); });
         });
-        view.querySelectorAll('a[href]').forEach(a => {
-            const href = a.getAttribute('href');
-            const opensSheet = /(field|game|tournament)-details\.html\?id=\d+|teams\.html\?team=\d+/.test(href);
-            if (opensSheet) {
-                a.classList.add('kx-sheet-link');
-                if (a.dataset.kxLabel === 'details' || /^Open full details/.test(a.textContent.trim())) { a.dataset.kxLabel = 'details'; setText(a, L('View details', 'عرض التفاصيل')); }
-            } else if (!href.startsWith('#') && !href.startsWith('mailto:') && !a.classList.contains('dash-btn') && !a.classList.contains('account-document') && !a.closest('.kx-applied, nav, .kx-seg') && a.closest('.competition-rows, td, .kx-ledger, .data-panel')) {
-                a.classList.add('kx-link-btn');
-            }
-        });
-        // Rows given a button in the first cell keep an accessible name that follows the page language.
+        // Row buttons keep an accessible name that follows the page language.
         view.querySelectorAll('button.kx-cell-button').forEach(b => b.setAttribute('aria-label', L('Show details: ', 'عرض التفاصيل: ') + b.textContent.trim()));
     }
     const view = document.querySelector('#dashboardView');

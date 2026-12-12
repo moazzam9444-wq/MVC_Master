@@ -5,7 +5,7 @@
  <label>Introduction title (required)<input name="Title" required maxlength="200" value="@Model.Title"></label>
  <label>Introduction description (required)<textarea name="Description" required maxlength="1000" rows="4">@Model.Description</textarea></label>
  <div class="form-grid"><label>City (required)<input name="City" required maxlength="100" value="@Model.City"></label><label>Public contact text<input name="Contact" maxlength="254" value="@Model.Contact"></label></div>
- <p id="sitePresentationStatus" role="status" aria-live="polite"></p><button class="dash-btn">Save presentation ↗</button></form>
+ <p id="sitePresentationStatus" role="status" aria-live="polite"></p><button class="dash-btn">Save presentation</button></form>
  <form id="commissionSettingsForm" class="phase8-settings" data-async method="post" action="/dashboard/settings/commission">
  @Html.AntiForgeryToken()
  <h3>Booking commission · عمولة الموقع</h3><p>The platform share is deducted from the booking total. The customer total does not increase. New bookings only.</p>

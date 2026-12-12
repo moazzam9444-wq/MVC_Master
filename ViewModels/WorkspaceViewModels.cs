@@ -2,7 +2,18 @@ using System.ComponentModel.DataAnnotations;
 namespace KicksMvc.ViewModels;
 
 public sealed record WorkspaceMetric(string Label, int Value, string Note, string Url);
-public sealed record WorkspaceRow(string Title, string Detail, DateTimeOffset Date, string Status, string? Url = null, string? Context = null);
+public sealed record WorkspaceRow(string Title, string Detail, DateTimeOffset Date, string Status, string? Url = null, string? Context = null,
+    string? Reference = null, string? Person = null, int? Minutes = null);
+
+/// <summary>Names stored as "عربي | English" render both halves; the page shows the one matching its language.</summary>
+public static class DisplayName
+{
+    public static (string En, string Ar, bool Bilingual) Split(string? name)
+    {
+        var parts = (name ?? "").Split('|', 2, StringSplitOptions.TrimEntries);
+        return parts.Length == 2 && parts[0].Length > 0 && parts[1].Length > 0 ? (parts[1], parts[0], true) : ((name ?? "").Trim(), (name ?? "").Trim(), false);
+    }
+}
 public sealed record WorkspaceOverview(string Role, IReadOnlyList<WorkspaceMetric> Metrics,
     IReadOnlyList<WorkspaceMetric> BookingStatuses, IReadOnlyList<WorkspaceRow> Bookings,
     IReadOnlyList<WorkspaceRow> Activity, string? TeamName, int TeamRequests);

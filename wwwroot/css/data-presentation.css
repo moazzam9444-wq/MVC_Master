@@ -577,9 +577,9 @@ html[data-theme] body.kx-dashboard #dashboardView #sqlWorkspaceRecords tbody td:
 html[data-theme] body.kx-dashboard #dashboardView #sqlWorkspaceRecords .phase8-long-text{max-inline-size:44ch;color:var(--kt-muted)}
 html[data-theme] body.kx-dashboard #dashboardView #sqlWorkspaceRecords[data-kind=feedback] .phase8-long-text{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 /* Less noise: the all-caps workspace eyebrow and the owner's per-row accounting lines move into the sheet. */
-html[data-theme] body.kx-dashboard #dashboardView #sqlWorkspaceRecords .workspace-eyebrow{display:none}
-html[data-theme] body.kx-dashboard #dashboardView #sqlBookings.kx-ledger td[data-label=Price] small{display:none!important}
-html[data-theme] body.kx-dashboard #dashboardView #sqlBookings.kx-ledger td[data-label=Price] small:nth-of-type(2){display:block!important}
+
+
+
 
 /* ===== Buttons in the dashboards ===== */
 html[data-theme] body.kx-dashboard #dashboardView :is(.dash-btn,.row-actions button,.row-actions a){display:inline-flex;align-items:center;justify-content:center;gap:7px;min-block-size:40px;padding:0 16px;border-radius:12px;font-size:13.5px;font-weight:700;letter-spacing:0;text-decoration:none;white-space:nowrap;transition:background .15s ease,border-color .15s ease,color .15s ease,transform .15s ease,box-shadow .15s ease}
@@ -603,10 +603,11 @@ html[data-theme] body.kx-dashboard #dashboardView .kx-cell-primary{display:block
 /* Mixed-script names keep their own reading order but line up with their column. */
 html:not([dir=rtl]) body.kx-dashboard #dashboardView td [dir=auto]{text-align:left}
 html[dir=rtl] body.kx-dashboard #dashboardView td [dir=auto]{text-align:right}
-html[data-theme] body.kx-dashboard #dashboardView #sqlBookings.kx-ledger td[data-label=Price] small:nth-of-type(2){white-space:nowrap}
+
 html[data-theme] body .kx-sheet .kx-sheet-head :is(h2,p){text-align:start!important}
 html:not([dir=rtl]) body .kx-sheet [dir=auto]{text-align:left}
 html[dir=rtl] body .kx-sheet [dir=auto]{text-align:right}
 /* Payment review: the exchange-rate and allocation footnotes move into the sheet. */
-html[data-theme] body.kx-dashboard #dashboardView td[data-label="USD test amount"] small,
-html[data-theme] body.kx-dashboard #dashboardView td[data-label="Booking allocation"] small:nth-of-type(2){display:none!important}
+/* Lines the views mark as sheet-only stay in the markup for the details sheet but not in the table. */
+html[data-theme] body.kx-dashboard #dashboardView .kx-sheet-only{display:none!important}
+html[data-theme] body.kx-dashboard #dashboardView #sqlBookings small.booking-net{white-space:nowrap}

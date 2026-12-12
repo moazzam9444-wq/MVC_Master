@@ -240,7 +240,7 @@
     panel.className = "dash-panel competition-desk";panel.dataset.kind=kind;
     const action = {games:"Open game directory", tournaments:"Open tournament directory", teams:"Manage teams", challenges:"Manage challenges"}[kind];
     const listTitle = {games:"Game schedule",tournaments:"Tournament calendar",teams:"Team directory",challenges:"Challenge history"}[kind];
-    panel.innerHTML = '<header class="competition-head"><h2>'+listTitle+'</h2><div class="workspace-actions">'+(kind === "games" && role === "owner" ? '<a class="dash-btn" href="'+directory+'?create=1">Create Open Game</a>' : '')+'<a class="dash-btn secondary" data-directory>'+action+' ↗</a></div></header>'
+    panel.innerHTML = '<header class="competition-head"><h2>'+listTitle+'</h2><div class="workspace-actions">'+(kind === "games" && role === "owner" ? '<a class="dash-btn" href="'+directory+'?create=1">Create Open Game</a>' : '')+'<a class="dash-btn secondary" data-directory>'+action+'</a></div></header>'
       + '<form class="competition-tools"><label>Show<select name="mode"></select></label><label>Search<input type="search" name="search" maxlength="100" placeholder="Search '+kind+'"></label><button class="dash-btn">Search</button></form>'
       + '<p role="status" class="competition-result"></p><div class="competition-rows"></div><nav class="competition-pages" aria-label="Result pages"></nav>';
     const host = getElement("dashboardView");
@@ -279,7 +279,7 @@
       const link = document.createElement("a");
       link.href = isTeam ? directory+"?team="+item.id : isChallenge ? directory+"?mode="+form.elements.mode.value
         : kind === "games" ? "/Pages/OpenGames/game-details.html?id="+item.id : "/Pages/Tournaments/tournament-details.html?id="+item.id;
-      link.textContent = isChallenge ? "Manage challenges ↗" : "Open full details ↗";if(kind==="games"){link.className="dash-btn secondary competition-match-link";info.className="competition-match-info";}
+      link.textContent = isChallenge ? "Manage challenges" : "View details";link.dataset.uiEn = link.textContent;link.dataset.uiAr = isChallenge ? "إدارة التحديات" : "عرض التفاصيل";if(kind==="games"){link.className="dash-btn secondary competition-match-link";info.className="competition-match-info";}
       detail.append(summary,info);
       if (Array.isArray(item.participants) && item.participants.length) {
         const roster = document.createElement("ul");
@@ -430,9 +430,9 @@
     if (collectionName === "users") {
       const toggle = record.id !== currentUserId && ["Active", "Inactive"].includes(record.status)
         ? '<button class="' + (record.status === "Active" ? 'record-delete' : 'record-edit') + '" data-account-access="' + record.id + '">' + (record.status === "Active" ? 'Deactivate' : 'Reactivate') + '</button>' : '';
-      return '<button class="record-edit" data-edit="users" data-id="' + record.id + '">' + (record.status === "Pending" ? 'Review request' : 'Edit') + ' <span aria-hidden="true">↗</span></button>' + toggle;
+      return '<button class="record-edit" data-edit="users" data-id="' + record.id + '">' + (record.status === "Pending" ? 'Review request' : 'Edit') + '</button>' + toggle;
     }
-    return `${collectionName==='tournaments' && role==='admin' && !['Cancelled','Ended'].includes(record.status)?`<button class="record-delete" data-cancel-tournament="${record.id}">Cancel & refund</button>`:''}<button class="record-edit" data-edit="${collectionName}" data-id="${record.id}">${collectionName === "users" && record.status === "Pending" ? "Review request" : "Edit"} <span aria-hidden="true">↗</span></button>
+    return `${collectionName==='tournaments' && role==='admin' && !['Cancelled','Ended'].includes(record.status)?`<button class="record-delete" data-cancel-tournament="${record.id}">Cancel & refund</button>`:''}<button class="record-edit" data-edit="${collectionName}" data-id="${record.id}">${collectionName === "users" && record.status === "Pending" ? "Review request" : "Edit"}</button>
             <button class="record-delete" data-delete="${collectionName}" data-id="${record.id}">Delete</button>`;
   }
   function tableBadge(value) {
@@ -467,7 +467,7 @@
     if (key === "bookingInfo") {
       const field = getRecord("fields", record.fieldId);
       const player = getRecord("users", record.userId);
-      return `<div class="table-venue"><img src="${escapeHtml(fieldThumbnail(field))}" alt="" loading="lazy"><div><strong class="table-primary" dir="auto">${escapeHtml(field?.name || "Unavailable field")}</strong><small class="table-secondary">${escapeHtml(player?.name || "Player")} · #${record.id}${record.challengeId ? `<br><a href="../Challenges/challenges.html?id=${record.challengeId}">${escapeHtml(record.teamNames?.join(" vs ") || "Team challenge")} ↗</a>` : ""}</small></div></div>`;
+      return `<div class="table-venue"><img src="${escapeHtml(fieldThumbnail(field))}" alt="" loading="lazy"><div><strong class="table-primary" dir="auto">${escapeHtml(field?.name || "Unavailable field")}</strong><small class="table-secondary">${escapeHtml(player?.name || "Player")} · #${record.id}${record.challengeId ? `<br><a href="../Challenges/challenges.html?id=${record.challengeId}">${escapeHtml(record.teamNames?.join(" vs ") || "Team challenge")}</a>` : ""}</small></div></div>`;
     }
     if (["price", "fee", "commission", "ownerNet"].includes(key)) return `<strong class="table-money">${Number(record[key] || 0).toFixed(2)} <small>JD</small></strong>`;
     if (key === "name" && kind === "users") return `<div class="table-person"><span class="table-initial" aria-hidden="true">${escapeHtml(record.name?.charAt(0) || "?")}</span><div><strong class="table-primary" dir="auto">${escapeHtml(record.name)}</strong><small class="table-secondary">${escapeHtml(record.email)}</small></div></div>`;
@@ -475,11 +475,11 @@
       const field = key === "fieldId" ? getRecord("fields", record.fieldId) : record;
       return `<div class="table-venue"><img src="${escapeHtml(fieldThumbnail(field))}" alt="" loading="lazy"><div><strong class="table-primary" dir="auto">${escapeHtml(field?.name || "Unavailable field")}</strong><small class="table-secondary">${escapeHtml(field?.city || "")}</small></div></div>`;
     }
-    if(key==='tournamentId')return `<a class="table-primary" href="../Tournaments/tournament-details.html?id=${record.tournamentId}" dir="auto">${escapeHtml(event?.name||"Tournament")} ↗</a><small class="table-secondary">${escapeHtml(getRecord("fields",event?.fieldId)?.name||"")}</small>`;
+    if(key==='tournamentId')return `<a class="table-primary" href="../Tournaments/tournament-details.html?id=${record.tournamentId}" dir="auto">${escapeHtml(event?.name||"Tournament")}</a><small class="table-secondary">${escapeHtml(getRecord("fields",event?.fieldId)?.name||"")}</small>`;
     if (["gameId", "tournamentId"].includes(key)) return `<strong class="table-primary" dir="auto">${escapeHtml(event?.title || event?.name || "Unavailable activity")}</strong><small class="table-secondary">${escapeHtml(getRecord("fields", event?.fieldId)?.name || "")}</small>`;
     if (["games", "tournaments"].includes(kind) && ["name", "title"].includes(key)) {
       const field = getRecord("fields", record.fieldId);
-      return `<div class="table-venue"><img src="${escapeHtml(fieldThumbnail(field))}" alt="" loading="lazy"><div><strong class="table-primary" dir="auto">${kind==='tournaments'?`<a href="../Tournaments/tournament-details.html?id=${record.id}">${escapeHtml(record[key])} ↗</a>`:escapeHtml(record[key])}</strong><small class="table-secondary">${escapeHtml(field?.name || "Unavailable field")}</small></div></div>`;
+      return `<div class="table-venue"><img src="${escapeHtml(fieldThumbnail(field))}" alt="" loading="lazy"><div><strong class="table-primary" dir="auto">${kind==='tournaments'?`<a href="../Tournaments/tournament-details.html?id=${record.id}">${escapeHtml(record[key])}</a>`:escapeHtml(record[key])}</strong><small class="table-secondary">${escapeHtml(field?.name || "Unavailable field")}</small></div></div>`;
     }
     if (["name", "title", "teamName"].includes(key)) return `<strong class="table-primary" dir="auto">${escapeHtml(record[key])}</strong>`;
     return getCellText(key, record[key]) || '<span class="table-secondary">—</span>';
@@ -499,7 +499,7 @@
         return `
         <tr data-search="${escapeHtml(searchText)}">
           ${cells.map((text) => "<td>" + text + "</td>").join("")}
-          ${role !== "player" ? `<td><div class="row-actions">${collectionName==='tournaments'?`<a class="dash-btn" href="../Tournaments/tournament-details.html?id=${record.id}">Details & bracket ↗</a>`:''}${renderRowActions(collectionName, record)}</div></td>` : ""}
+          ${role !== "player" ? `<td><div class="row-actions">${collectionName==='tournaments'?`<a class="dash-btn" href="../Tournaments/tournament-details.html?id=${record.id}">Details & bracket</a>`:''}${renderRowActions(collectionName, record)}</div></td>` : ""}
         </tr>`;
       })
       .join("");
@@ -592,7 +592,7 @@
       const playerName = ownerView ? getRecord("users", booking.userId)?.name || "Player" : "";
       const search = Object.values(booking).join(" ") + " " + fieldName + " " + dateLabel + " " + playerName;
       return `<tr data-search="${escapeHtml(search.toLowerCase())}">
-        <td data-label="Field"><div class="reservation-field"><img src="${escapeHtml(fieldThumbnail(field))}" alt="" loading="lazy"><div><strong dir="auto">${escapeHtml(fieldName)}</strong><small>Booking #${escapeHtml(String(booking.id))}${ownerView ? " · " + escapeHtml(playerName) : ""}</small>${booking.challengeId ? `<small><a href="../Challenges/challenges.html?id=${booking.challengeId}">${escapeHtml(booking.teamNames?.join(" vs ") || "Team match")} ↗</a></small>` : ""}</div></div></td>
+        <td data-label="Field"><div class="reservation-field"><img src="${escapeHtml(fieldThumbnail(field))}" alt="" loading="lazy"><div><strong dir="auto">${escapeHtml(fieldName)}</strong><small>Booking #${escapeHtml(String(booking.id))}${ownerView ? " · " + escapeHtml(playerName) : ""}</small>${booking.challengeId ? `<small><a href="../Challenges/challenges.html?id=${booking.challengeId}">${escapeHtml(booking.teamNames?.join(" vs ") || "Team match")}</a></small>` : ""}</div></div></td>
         <td data-label="Date & time"><div class="reservation-schedule"><strong>${escapeHtml(dateLabel)}</strong><small>${escapeHtml(booking.time)} <span>· 1 hour</span></small></div></td>
         <td data-label="Amount"><strong class="reservation-price">${Number(booking.price || 0).toFixed(2)} <small>JD total</small></strong>${booking.splitPayment?`<small>${ownerView?'Two captain payments':('Your half: '+Number(booking.shares?.find(s=>s.userId===currentUserId)?.amount||0).toFixed(2)+' JD')}</small>`:''}</td>
         <td data-label="Payment"><div class="reservation-payment"><span class="payment-label payment-label--${paymentStyle}">${escapeHtml(payment)}</span><small>${escapeHtml(booking.splitPayment ? 'Split between both captains' : booking.challengeId ? "Booked by " + (getRecord("users", booking.userId)?.name || "Posting captain") : booking.paymentMethod || "No method recorded")}</small>${booking.splitPayment?`<small>${booking.shares.filter(s=>s.paid).length}/2 halves received${booking.status==='Pending'?' · Not confirmed yet':''}</small>`:''}</div></td>
@@ -600,7 +600,7 @@
       </tr>`;
     }).join("");
     getElement("dashboardView").innerHTML = `<section class="dash-panel reservations-panel" aria-label="Your bookings">
-      <div class="reservations-heading"><div><p class="reservation-eyebrow">YOUR TIME ON THE PITCH</p><h2>${ownerView ? "Your field bookings" : "Your reservations"}</h2><p>Keep track of current bookings and completed booking history.</p></div><a class="dash-btn" href="${ownerView ? "#fields" : "../Fields/fields.html"}">${ownerView ? "Manage fields" : "Book a field"} <span aria-hidden="true">↗</span></a></div>
+      <div class="reservations-heading"><div><h2>${ownerView ? "Your field bookings" : "Your reservations"}</h2><p>Keep track of current bookings and completed booking history.</p></div><a class="dash-btn" href="${ownerView ? "#fields" : "../Fields/fields.html"}">${ownerView ? "Manage fields" : "Book a field"}</a></div>
       <div class="reservations-tools"><label class="reservation-search" for="tableSearch"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><span class="visually-hidden">Search your bookings</span><input id="tableSearch" type="search" placeholder="Search by field, date or status"></label><span id="bookingResults" class="reservation-count">${records.length} booking${records.length === 1 ? "" : "s"}</span></div>
       <div class="table-wrap reservations-table-wrap"><table class="reservations-table" aria-label="Booking history"><thead><tr><th scope="col">Field</th><th scope="col">Date & time</th><th scope="col">Amount</th><th scope="col">Payment</th><th scope="col">Status</th></tr></thead><tbody>${rows}</tbody></table></div>
       <div id="emptySearch" class="reservations-empty" ${records.length ? "hidden" : ""}><h3>No bookings to show</h3><p>${records.length ? "Try a different field name, date or status." : "Your next game starts with the right pitch. Book a field to see it here."}</p></div>
@@ -1181,7 +1181,7 @@
       <p>${settings ? "Update public site details, booking commission and field listing fees." : "Update the name and picture shown on your account."}</p>
       <form id="personalForm" class="profile-form">${photoEditor}<div class="form-grid">
       ${keys.map((key) => `<div class="form-field"><label for="personal-${key}">${getFieldLabel(key)}</label><input id="personal-${key}" name="${key}" value="${escapeHtml(data[key] ?? "")}" type="${["commissionRate", "listingFee"].includes(key) ? "number" : key === "email" || key === "contact" ? "email" : key === "phone" ? "tel" : "text"}" ${["commissionRate", "listingFee"].includes(key) ? 'min="0" step="0.01"' : ""} maxlength="300" ${["city", "contact", "phone", "address"].includes(key) ? "" : "required"}></div>`).join("")}
-      </div>${settings ? "" : `<fieldset class="password-settings"><legend>Change password</legend><p>Leave these blank to keep your current password.</p><label>Current password<input name="currentPassword" type="password" autocomplete="current-password"></label><label>New password<input name="newPassword" type="password" autocomplete="new-password"></label><label>Confirm new password<input name="confirmPassword" type="password" autocomplete="new-password"></label></fieldset>`}<p id="personalError" role="alert"></p><div class="profile-edit-actions">${createButton("Save changes ↗")}${settings ? "" : '<button type="button" class="dash-btn secondary" id="cancelProfileEdit">Cancel</button>'}</div></form></section>`;
+      </div>${settings ? "" : `<fieldset class="password-settings"><legend>Change password</legend><p>Leave these blank to keep your current password.</p><label>Current password<input name="currentPassword" type="password" autocomplete="current-password"></label><label>New password<input name="newPassword" type="password" autocomplete="new-password"></label><label>Confirm new password<input name="confirmPassword" type="password" autocomplete="new-password"></label></fieldset>`}<p id="personalError" role="alert"></p><div class="profile-edit-actions">${createButton("Save changes")}${settings ? "" : '<button type="button" class="dash-btn secondary" id="cancelProfileEdit">Cancel</button>'}</div></form></section>`;
     if (!settings)
       getElement("cancelProfileEdit").addEventListener("click", () => {
         profileEditing = false;

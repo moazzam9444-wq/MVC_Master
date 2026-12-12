@@ -163,6 +163,20 @@ dotnet bin/Release/net10.0/KicksMvc.dll --stripe-local-listener
 
 Keep the listener running and wait for `READY` before starting or restarting the website. The default checkout return origin and webhook forwarding target use port `5602`. The listener expects the documented Windows-authenticated local database configuration. See the [Stripe sandbox guide](docs/backend/STRIPE-SANDBOX-COMPLETE.md) for details.
 
+**Where the keys live.** The Stripe test keys, the webhook signing secret and the Google client settings are read from .NET user secrets: `%APPDATA%\Microsoft\UserSecrets\42470eff-9b73-4b47-a559-141b0ffc1e3a\secrets.json`. Never commit that file and never print it; to check it exists, use `Test-Path` on that path rather than `dotnet user-secrets list`, which shows the values.
+
+**If the presentation start reports `TestCredentialsRequired`.** The shell that started the site cannot see that file. Desktop apps that run in a Windows app container (for example the Codex and Claude desktop apps) redirect `%APPDATA%` to their own package folder, so secrets set from inside one of them are invisible to a normal PowerShell, and the other way round. Either start the site from the same app that set the secrets, or copy the file once into the real profile from a normal PowerShell:
+
+```powershell
+$id = '42470eff-9b73-4b47-a559-141b0ffc1e3a'
+$from = "$env:LOCALAPPDATA\Packages\OpenAI.Codex_2p2nqsd0c76g0\LocalCache\Roaming\Microsoft\UserSecrets\$id\secrets.json"
+$to = "$env:APPDATA\Microsoft\UserSecrets\$id"
+New-Item -ItemType Directory -Force $to | Out-Null
+Copy-Item $from $to
+```
+
+Then start the site from that normal PowerShell with `tests/PresentationPrep/Start-Presentation.ps1`. It should end with `Stripe TEST True · listener True`. The listener saves a fresh webhook secret into whichever copy it can see, so start the site from one place.
+
 #### Google sign-in
 
 Configure `Authentication:Google:ClientId` and `Authentication:Google:ClientSecret` through .NET User Secrets or environment configuration. The provider is enabled only when both values are present. Existing account, role, and approval rules still apply.

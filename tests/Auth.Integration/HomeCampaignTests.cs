@@ -29,7 +29,7 @@ static class HomeCampaignTests
   var assets=Regex.Matches(html,"(?:src|href|poster)=\"(/(?:assets|js|css)/[^\"]+)\"").Select(m=>m.Groups[1].Value).Distinct().ToArray();
   foreach(var asset in assets){using var response=await guest.GetAsync(asset);Check(response.StatusCode==HttpStatusCode.OK,"asset resolves: "+asset.Split('?')[0]);}
   var destinations=Regex.Matches(html,"href=\"(/Pages/[^\"]+)\"").Select(m=>m.Groups[1].Value).Distinct().ToArray();foreach(var destination in destinations){using var response=await guest.GetAsync(destination);Check(response.StatusCode==HttpStatusCode.OK,"public CTA resolves: "+destination);}
-  using(var request=new HttpRequestMessage(HttpMethod.Get,"/assets/home-campaign/media/player-polished-1080.mp4")){request.Headers.Range=new(0,1023);using var response=await guest.SendAsync(request);Check(response.StatusCode==HttpStatusCode.PartialContent&&(await response.Content.ReadAsByteArrayAsync()).Length==1024,"hero video supports byte ranges for reversible seeking");}
+  using(var request=new HttpRequestMessage(HttpMethod.Get,"/assets/home-campaign/media/player-polished-1080-web.mp4")){request.Headers.Range=new(0,1023);using var response=await guest.SendAsync(request);Check(response.StatusCode==HttpStatusCode.PartialContent&&(await response.Content.ReadAsByteArrayAsync()).Length==1024,"hero video supports byte ranges for reversible seeking");}
   var created=new List<int>();const string password="CampaignTest2026!";
   try{
    foreach(var role in new[]{"player","owner","admin"}){

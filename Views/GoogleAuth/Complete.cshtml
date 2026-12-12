@@ -9,7 +9,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>@(Model.LinkExisting ? "Link your Google account" : "Complete your registration") | KICKS</title>
     
-    <link rel="stylesheet" href="/css/google-auth.css?v=1">
+    <link rel="stylesheet" href="/css/google-auth.css" asp-append-version="true">
 </head>
 <body class="kicks-shell kicks-public-shell google-completion">
 @await Html.PartialAsync("_PublicHeader")
@@ -51,7 +51,7 @@
     }
     <a class="google-back" href="/Pages/Auth/login.html">Back to log in</a>
 </main>
-<script src="/js/google-auth.js?v=1" defer></script>
+<script src="/js/google-auth.js" asp-append-version="true" defer></script>
 @await Html.PartialAsync("_PublicFooter")
 </body>
 </html>

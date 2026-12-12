@@ -34,7 +34,7 @@ public sealed class WorkspaceService(KicksDbContext db, TimeProvider clock)
         var groups=await bookings.GroupBy(b=>b.Status).Select(g=>new {Status=g.Key,Count=g.Count()}).ToListAsync();
         var statuses=new[]{"Pending","Confirmed","Completed","Cancelled"}.Select(s=>new WorkspaceMetric(s,groups.FirstOrDefault(g=>g.Status==s)?.Count??0,"All bookings","#bookings")).ToList();
         var recent=await bookings.OrderByDescending(b=>b.CreatedAt).ThenByDescending(b=>b.Id).Take(5)
-            .Select(b=>new WorkspaceRow(b.Field.Name,"#"+b.Id+" · "+b.DurationMinutes+" min · "+b.Price.ToString()+" JOD",b.StartsAt,b.Status,"#bookings")).ToListAsync();
+            .Select(b=>new WorkspaceRow(b.Field.Name,"#"+b.Id+" · "+b.DurationMinutes+" min · "+b.Price.ToString()+" JOD",b.StartsAt,b.Status,"#bookings",null,b.Id.ToString())).ToListAsync();
         var activity=await games.OrderBy(g=>g.StartsAt).ThenBy(g=>g.Id).Take(3)
             .Select(g=>new WorkspaceRow(g.Title,g.Field.Name,g.StartsAt,"Open game","/Pages/OpenGames/game-details.html?id="+g.Id)).ToListAsync();
         activity.AddRange(await tournaments.OrderBy(t=>t.StartsAt).ThenBy(t=>t.Id).Take(3)
@@ -61,7 +61,7 @@ public sealed class WorkspaceService(KicksDbContext db, TimeProvider clock)
         }
         var b=db.Bookings.AsNoTracking();if(!string.IsNullOrEmpty(search))b=b.Where(x=>x.Field.Name.Contains(search)||x.Player.FullName.Contains(search)||x.Status.Contains(search));
         var count=await b.CountAsync();page=Math.Min(page,Math.Max(1,(count+19)/20));
-        return new("bookings",page,count,await b.OrderByDescending(x=>x.StartsAt).ThenByDescending(x=>x.Id).Skip((page-1)*20).Take(20).Select(x=>new WorkspaceRow(x.Field.Name,"#"+x.Id+" · "+x.Player.FullName+" · "+x.DurationMinutes+" min",x.StartsAt,x.Status,"/Pages/Fields/field-details.html?id="+x.FieldId)).ToListAsync());
+        return new("bookings",page,count,await b.OrderByDescending(x=>x.StartsAt).ThenByDescending(x=>x.Id).Skip((page-1)*20).Take(20).Select(x=>new WorkspaceRow(x.Field.Name,"#"+x.Id+" · "+x.Player.FullName+" · "+x.DurationMinutes+" min",x.StartsAt,x.Status,"/Pages/Fields/field-details.html?id="+x.FieldId,null,"#"+x.Id,x.Player.FullName,x.DurationMinutes)).ToListAsync());
     }
 
     // Never let browser-provided roles, IDs, or message history grant contact access.

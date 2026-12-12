@@ -29,7 +29,7 @@ let browser,passed=0;const ok=name=>{console.log('PASS: '+name);passed++;};
  fixture('Approve');
  await page.locator('#email').fill(ownerEmail);await page.locator('#password').fill(password);await Promise.all([page.waitForURL('**/Dashboard/owner.html'),page.locator('#submitAuth').click()]);
  await page.waitForFunction(()=>document.querySelector('#accountName').textContent==='Browser Owner');assert.equal(await page.evaluate(()=>KicksAuth.current().role),'owner');
- await page.goto(base+'/Pages/Dashboard/owner.html#profile');await page.locator('.profile-details-grid').waitFor();assert.match(await page.locator('.profile-details-grid').innerText(),/Browser Owner/);ok('approved owner login and SQL-backed profile render');
+ await page.goto(base+'/Pages/Dashboard/owner.html#profile');await page.locator('#ownerAccountProfile').waitFor();assert.match(await page.locator('#ownerAccountProfile').innerText(),/Browser Owner/);ok('approved owner login and SQL-backed profile render');
  await page.goto(base+'/Pages/Dashboard/admin.html');await page.waitForURL('**/access-denied.html*');assert.match(await page.locator('h1').innerText(),/Access denied/);ok('cross-role dashboard blocked by server');
  await page.goto(base+'/Pages/Dashboard/owner.html');await page.locator('[data-logout]').click();await page.waitForURL('**/index.html');assert.equal(await page.evaluate(()=>KicksAuth.current()),null);ok('logout removes authenticated navigation');
  await page.evaluate(()=>{sessionStorage.setItem('kicks-session-v2','1');const state=JSON.parse(localStorage.getItem('kicks-data-v2')||'{}');state.users=[{id:1,name:'Forged admin',role:'admin',status:'Active'}];localStorage.setItem('kicks-data-v2',JSON.stringify(state));});

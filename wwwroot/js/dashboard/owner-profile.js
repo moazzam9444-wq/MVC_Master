@@ -4,12 +4,13 @@
   const esc = value => KicksStore.escape(String(value ?? ''));
   const icon = paths => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
   const pencil = icon('<path d="m15 5 4 4M4 20l4-1L20 7a2.8 2.8 0 0 0-4-4L4 15l-1 6 5-2"/>');
-  let opening = false;
+  let opening = false, last = null;
   function savedNotice() {
     try { const saved = sessionStorage.getItem('kicks-owner-profile-saved'); sessionStorage.removeItem('kicks-owner-profile-saved'); return saved ? '<p class="owner-profile-saved" role="status">Your profile has been updated.</p>' : ''; } catch { return ''; }
   }
   window.KicksOwnerProfile = {
     render(data, avatar, roleName) {
+      last = {data, roleName};
       const role = document.body.dataset.dashboard || 'player';
       const t = (en, ar) => `<span data-ui-en="${esc(en)}" data-ui-ar="${esc(ar)}">${esc(document.documentElement.lang.startsWith('ar') ? ar : en)}</span>`;
       const svg = (paths, size = 18) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
@@ -100,6 +101,19 @@
     bind() {
       document.getElementById('editOwnerProfile')?.addEventListener('click', openEditor);
       document.querySelectorAll('#ownerAccountProfile [data-profile-add]').forEach(button => button.addEventListener('click', openEditor));
+      // A photo path whose file is gone does not count as a profile photo: re-render with it marked missing.
+      const shown = last;
+      if (shown?.data?.avatar && !shown.data.photoChecked) {
+        const probe = new Image();
+        probe.onerror = () => {
+          const section = document.getElementById('ownerAccountProfile');
+          if (!section || last !== shown) return;
+          const data = {...shown.data, avatar: '', photoChecked: true};
+          section.outerHTML = KicksOwnerProfile.render(data, KicksAvatar.url(data.name), shown.roleName);
+          KicksOwnerProfile.bind();
+        };
+        probe.src = shown.data.avatar;
+      }
     }
   };
 
