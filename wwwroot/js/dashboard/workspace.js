@@ -81,12 +81,12 @@
     });
     let chart;
     // Booking status as a donut: the status list beside it stays the legend and the accessible values.
-    // Segment order (Confirmed, Completed, Pending, Cancelled) keeps neighbouring colours apart for colour-blind readers.
+    // Segment order (Confirmed, Ended, Completed, Pending, Cancelled) keeps neighbouring colours apart for colour-blind readers.
     function drawChart() {
         if (chart) { chart.destroy(); chart = null; }
         const panel = view.querySelector('.booking-distribution');
         if (!panel || !window.Chart) return;
-        const order = ['Confirmed', 'Completed', 'Pending', 'Cancelled'];
+        const order = ['Confirmed', 'Ended', 'Completed', 'Pending', 'Cancelled'];
         const rows = [...panel.querySelectorAll('li[data-count]')].sort((a, b) => order.indexOf(a.dataset.label) - order.indexOf(b.dataset.label));
         const total = rows.reduce((sum, row) => sum + Number(row.dataset.count), 0);
         const style = getComputedStyle(panel);
@@ -182,8 +182,20 @@
     function translateNavigation(){const ar=document.documentElement.lang.startsWith('ar');if(language){language.textContent=ar?'EN':'عربي';language.setAttribute('aria-label',ar?'Switch to English':'التبديل إلى العربية');}for(const a of nav.querySelectorAll('a')){const key=a.hash.slice(1),label=a.querySelector('.sidebar-link-label');if(label){if(!label.dataset.en)label.dataset.en=label.textContent;label.textContent=ar?(arabicLabels[key]||label.dataset.en):label.dataset.en;a.title=label.textContent;a.setAttribute('aria-label',label.textContent);}}const title=document.querySelector('#viewTitle');if(title){const key=location.hash.slice(1).split('?')[0]||'overview';if(!title.dataset.en||title.dataset.key!==key){title.dataset.en=title.textContent;title.dataset.key=key;}title.textContent=ar?(arabicLabels[key]||title.dataset.en):title.dataset.en;}}
     language?.addEventListener('click',()=>{const next=document.documentElement.lang.startsWith('ar')?'en':'ar';document.documentElement.lang=next;document.documentElement.dir=next==='ar'?'rtl':'ltr';try{localStorage.setItem('kicks-lang',next)}catch{}translateNavigation();});
     try{if(localStorage.getItem('kicks-lang')==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl';}}catch{}
-    const localeObserver=new MutationObserver(()=>{translateNavigation();const q=view.querySelector('.desk-quick-access');if(q){q.remove();polishComponents();}});localeObserver.observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-    function polishComponents(){translateNavigation();const overview=view.querySelector('#sqlOverview');if(overview&&!overview.querySelector('.desk-quick-access')){const section=document.createElement('section');section.className='desk-quick-access';const title=document.createElement('h3');title.textContent=document.documentElement.lang.startsWith('ar')?'وصول سريع':'Quick access';section.append(title);const links=document.createElement('nav');links.setAttribute('aria-label',title.textContent);for(const a of nav.querySelectorAll('a:not([href="#overview"])')){const copy=a.cloneNode(true);copy.removeAttribute('aria-current');copy.removeAttribute('title');copy.className='';links.append(copy);}section.append(links);overview.querySelector('.workspace-intro')?.after(section);}for(const td of view.querySelectorAll('#serverAccounts tbody tr td:first-child')){if(td.hasAttribute('data-desk-initial'))continue;const name=td.querySelector('strong')?.textContent?.trim();if(name)td.dataset.deskInitial=name.split(/\s+/).slice(0,2).map(p=>Array.from(p)[0]).join('').toUpperCase();}}
+    // "In 3 days" under the next booking, in the page language (Arabic counts: يومين، 3–10 أيام، 11+ يوماً).
+    function countdown(){
+        const time = view.querySelector('.booking-countdown');
+        if (!time) return;
+        const hours = Math.ceil((Date.parse(time.dateTime) - Date.now()) / 3600000), days = Math.ceil(hours / 24);
+        if (hours <= 0) return;
+        const arDays = days === 2 ? 'بعد يومين' : 'بعد ' + days + (days <= 10 ? ' أيام' : ' يوماً');
+        const arHours = hours === 1 ? 'خلال ساعة' : hours === 2 ? 'خلال ساعتين' : 'خلال ' + hours + (hours <= 10 ? ' ساعات' : ' ساعة');
+        time.textContent = document.documentElement.lang.startsWith('ar') ? (hours > 24 ? arDays : arHours)
+            : (hours > 24 ? 'In ' + days + ' days' : 'Within ' + hours + (hours === 1 ? ' hour' : ' hours'));
+    }
+    const localeObserver=new MutationObserver(()=>{translateNavigation();countdown();});localeObserver.observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+    // No "quick access" block on the overview: it repeated the sidebar link for link and pushed what's next further down.
+    function polishComponents(){translateNavigation();for(const td of view.querySelectorAll('#serverAccounts tbody tr td:first-child')){if(td.hasAttribute('data-desk-initial'))continue;const name=td.querySelector('strong')?.textContent?.trim();if(name)td.dataset.deskInitial=name.split(/\s+/).slice(0,2).map(p=>Array.from(p)[0]).join('').toUpperCase();}}
     new MutationObserver(translateNavigation).observe(nav,{childList:true});
 
     function present() {
@@ -191,11 +203,7 @@
         introduce();
         labelTables();
         drawChart();
-        const time = view.querySelector('.booking-countdown');
-        if (time) {
-            const hours = Math.ceil((Date.parse(time.dateTime) - Date.now()) / 3600000);
-            if (hours > 0) time.textContent = hours > 24 ? 'In ' + Math.ceil(hours / 24) + ' days' : 'Within ' + hours + (hours === 1 ? ' hour' : ' hours');
-        }
+        countdown();
         view.querySelectorAll('[data-metric]').forEach(node => {
             const key = node.dataset.metric;
             const original = node.textContent;
@@ -226,8 +234,9 @@
 
 /* Overview insights: an analytics board under the statistics, built from the reservations the person can already
    see (players and owners: /bookings/data, admin: the read-only reservation history). Read-only, capped at the
-   latest 120 reservations, all times in Amman. Five views of the same reservations:
-   trend (smooth area), reservation mix (rings), week rhythm (radar), kick-off times (gradient bars), top fields (bars). */
+   latest 120 reservations, all times in Amman. Four views of the same reservations:
+   trend (smooth area), week rhythm (radar), kick-off times (gradient bars), top fields (bars). Below FEW active
+   reservations the board is one line instead. */
 (() => {
     'use strict';
     const body = document.body, role = body.dataset.dashboard;
@@ -235,10 +244,11 @@
     if (!role || !view || !window.fetch) return;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const ar = () => document.documentElement.lang.startsWith('ar');
+    const FEW = 5; // fewer active reservations than this: no charts, one line saying when they appear
     const words = () => ar() ? {
         region: 'تحليلات الحجوزات', trend: 'نشاط الحجوزات', trendNote: 'كل الحجوزات الفعّالة والمكتملة منها، أسبوعياً',
         active: 'حجوزات فعّالة', completed: 'مكتملة', inWeeks: n => 'خلال ' + n + ' أسابيع', thisWeek: 'هذا الأسبوع', weekOf: 'أسبوع',
-        mix: 'مزيج الحجوزات', mixNote: 'نسبة من جميع الحجوزات', rDone: 'مكتملة', rCancel: 'ملغاة', rLong: 'جلسات ساعتين',
+        few: n => 'تظهر الرسوم البيانية بعد ' + FEW + ' حجوزات فعّالة. لديك ' + (n === 0 ? 'لا شيء' : n === 1 ? 'حجز واحد' : n === 2 ? 'حجزان' : n + ' حجوزات') + ' حتى الآن.',
         rhythm: 'إيقاع الأسبوع', rhythmNote: 'الحجوزات الفعّالة حسب يوم الأسبوع', busiestDay: 'اليوم الأكثر حجزاً',
         days: ['السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'],
         hours: 'أوقات الذروة', hoursNote: 'حسب ساعة بداية الحجز', peak: 'الأكثر طلباً',
@@ -249,7 +259,7 @@
     } : {
         region: 'Reservation insights', trend: 'Reservation activity', trendNote: 'Active reservations and how many were completed, per week',
         active: 'Active', completed: 'Completed', inWeeks: n => 'in ' + n + ' weeks', thisWeek: 'This week', weekOf: 'Week of',
-        mix: 'Reservation mix', mixNote: 'Share of all reservations', rDone: 'Completed', rCancel: 'Cancelled', rLong: '2-hour sessions',
+        few: n => 'Charts appear after ' + FEW + ' active reservations. You have ' + (n === 0 ? 'none' : n) + ' so far.',
         rhythm: 'Weekly rhythm', rhythmNote: 'Active reservations by day of the week', busiestDay: 'Busiest day',
         days: ['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
         hours: 'Peak kick-off times', hoursNote: 'By the hour each reservation starts', peak: 'Busiest',
@@ -336,17 +346,6 @@
         charts.push(new Chart(canvas, config));
     }
     function empty(section) { section.querySelector('.kx-insight-plot').hidden = true; const p = section.querySelector('.kx-insight-empty'); p.hidden = false; p.textContent = words().empty; }
-    // Progress rings in SVG: a track, the share as an arc, the percentage in the middle and the label below.
-    function ring(label, share, color) {
-        const r = 34, c = 2 * Math.PI * r, item = document.createElement('li');
-        item.className = 'kx-ring';
-        item.innerHTML = `<svg viewBox="0 0 84 84" aria-hidden="true"><circle class="kx-ring-track" cx="42" cy="42" r="${r}"/><circle class="kx-ring-value" cx="42" cy="42" r="${r}" stroke-dasharray="${c}" stroke-dashoffset="${c}" style="--ring:${color};--ring-to:${c * (1 - share / 100)}"/></svg><strong></strong><span></span>`;
-        item.querySelector('strong').textContent = words().share(share);
-        item.querySelector('span').textContent = label;
-        item.setAttribute('aria-label', label + ' ' + words().share(share));
-        item.setAttribute('role', 'img');
-        return item;
-    }
     let building = 0;
     async function build() {
         const overview = view.querySelector('#sqlOverview');
@@ -360,12 +359,19 @@
         const wrap = document.createElement('section');
         wrap.className = 'kx-insights';
         wrap.setAttribute('aria-label', w.region);
-        const trend = panel('kx-insight-trend', w.trend, w.trendNote), mix = panel('kx-insight-mix', w.mix, w.mixNote),
+        // Analytics come after what needs doing (next booking, upcoming bookings, activity): just before the footnote.
+        const place = () => { const note = overview.querySelector('.phase8-footnote'); note ? note.before(wrap) : overview.append(wrap); };
+        // A handful of reservations makes a radar with one point and a single bar: say so in one line instead of charting.
+        if (rows.length < FEW) {
+            const few = document.createElement('p'); few.className = 'kx-insights-few'; few.textContent = w.few(rows.length);
+            wrap.append(few); place(); return;
+        }
+        const trend = panel('kx-insight-trend', w.trend, w.trendNote),
             rhythm = panel('kx-insight-rhythm', w.rhythm, w.rhythmNote), hours = panel('kx-insight-hours', w.hours, w.hoursNote),
             fields = panel('kx-insight-fields', w.fields, w.fieldsNote);
         const basis = document.createElement('p'); basis.className = 'kx-insights-basis'; basis.textContent = w.basis(all.length, data.total, all.length - rows.length);
-        wrap.append(trend, mix, rhythm, hours, fields, basis);
-        (overview.querySelector('.stats-grid') || overview.querySelector('.workspace-intro')).after(wrap);
+        wrap.append(trend, rhythm, hours, fields, basis);
+        place();
         const t = tokens(wrap), day = 86400000;
 
         // 1. Activity trend: smooth area for active reservations, a line for completed ones.
@@ -388,20 +394,9 @@
                 w.trend + ': ' + starts.map((s, i) => fmt.format(s) + ' ' + perWeek[i] + '/' + done[i]).join(', '));
         } else empty(trend);
 
-        // 2. Reservation mix: three rings, each a share of every reservation (cancelled included). Completed and
-        //    Cancelled wear the same status colours as the donut; 2-hour sessions take the one unused series colour.
-        mix.querySelector('.kx-insight-plot').remove();
-        if (all.length) {
-            const pct = n => Math.round(n / all.length * 100);
-            const list = document.createElement('ul'); list.className = 'kx-rings';
-            list.append(ring(w.rDone, pct(all.filter(r => r.status === 'Completed').length), t.done),
-                ring(w.rCancel, pct(all.filter(r => r.status === 'Cancelled').length), t.cancelled),
-                ring(w.rLong, pct(all.filter(r => r.minutes >= 120).length), t.c4));
-            mix.querySelector('.kx-insight-head').after(list);
-            requestAnimationFrame(() => list.classList.add('is-drawn'));
-        } else { const p = mix.querySelector('.kx-insight-empty'); p.hidden = false; p.textContent = w.empty; }
+        // (No separate "reservation mix": the Booking status card already shows every status with its count.)
 
-        // 3. Weekly rhythm: radar of active reservations over the seven days, in the same green as Active.
+        // 2. Weekly rhythm: radar of active reservations over the seven days, in the same green as Active.
         const dayIndex = r => (new Date(r.day).getUTCDay() + 1) % 7; // 0 = Saturday
         const perDay = w.days.map((_, i) => rows.filter(r => dayIndex(r) === i).length);
         if (rows.length) {
@@ -414,7 +409,7 @@
                 w.rhythm + ': ' + w.days.map((d, i) => d + ' ' + perDay[i]).join(', '));
         } else empty(rhythm);
 
-        // 4. Kick-off times: gradient columns, the busiest hour called out.
+        // 3. Kick-off times: gradient columns, the busiest hour called out.
         const hourList = Array.from({length: 11}, (_, i) => 13 + i);
         const perHour = hourList.map(h => rows.filter(r => r.hour === h).length);
         if (perHour.some(Boolean)) {
@@ -425,7 +420,7 @@
                 w.hours + ': ' + hourList.map((h, i) => h + ':00 ' + perHour[i]).join(', '));
         } else empty(hours);
 
-        // 5. Top fields: one-hue share bars (names are written beside each bar), values written out.
+        // 4. Top fields: one-hue share bars (names are written beside each bar), values written out.
         fields.querySelector('.kx-insight-plot').remove();
         const counts = new Map();
         rows.forEach(r => counts.set(r.field, (counts.get(r.field) || 0) + 1));
@@ -848,6 +843,10 @@
         Fields: 'الملاعب', 'Published and archived': 'المنشورة والمؤرشفة', 'Booking status': 'حالة الحجوزات', 'View bookings': 'عرض الحجوزات', 'total reservations': 'إجمالي الحجوزات',
         'Upcoming activity': 'النشاط القادم', Tournament: 'بطولة', 'Open game': 'مباراة مفتوحة', Show: 'عرض', 'All listed': 'الكل', Today: 'اليوم', '7 days': '7 أيام', '30 days': '30 يومًا',
         'No listed activities in this period.': 'لا توجد أنشطة في هذه الفترة.', 'Recent bookings': 'أحدث الحجوزات',
+        'Upcoming bookings': 'الحجوزات القادمة', 'Your next reservations, soonest first. Times in Amman (UTC+3).': 'حجوزاتك القادمة، الأقرب أولاً. الأوقات بتوقيت عمّان (UTC+3).',
+        'Your next booking': 'حجزك القادم', 'View booking': 'عرض الحجز', 'In progress': 'جارية', 'ends': 'ينتهي',
+        'Your football starts here': 'كرة القدم تبدأ من هنا', 'Find a local pitch or join an Open Game. Your reservations and upcoming activity will appear here.': 'اعثر على ملعب قريب أو انضم إلى مباراة مفتوحة. ستظهر هنا حجوزاتك ونشاطك القادم.',
+        'Explore Open Games': 'استكشف المباريات المفتوحة', 'Football is better together': 'كرة القدم أجمل مع فريق', 'Create a team or find your place in a squad.': 'أنشئ فريقاً أو ابحث عن مكانك في تشكيلة.', 'Explore teams': 'استكشف الفرق',
         'The five latest reservations. Times in Amman (UTC+3).': 'آخر خمسة حجوزات. الأوقات بتوقيت عمّان (UTC+3).', 'View all': 'عرض الكل',
         'Five most recently created reservations': 'آخر خمسة حجوزات أُنشئت', 'Stripe TEST MODE ONLY · No automatic refunds, commissions or payouts.': 'وضع اختبار Stripe فقط · لا استرداد تلقائي ولا عمولات ولا تحويلات.',
         Bookings: 'الحجوزات', 'Review reservations, session times and booking status.': 'راجع الحجوزات ومواعيد الجلسات وحالاتها.', Overview: 'نظرة عامة',

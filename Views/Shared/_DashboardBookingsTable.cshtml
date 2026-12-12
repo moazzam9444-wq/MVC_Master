@@ -1,6 +1,7 @@
 @model IReadOnlyList<WorkspaceRow>
+@{ var upcoming = ViewData["Upcoming"] is true; }
 <section class="dash-panel recent-bookings">
-    <div class="panel-heading"><div><h2>Recent bookings</h2><p>The five latest reservations. Times in Amman (UTC+3).</p></div><a class="dash-btn secondary" href="#bookings">View all</a></div>
+    <div class="panel-heading"><div><h2>@(upcoming ? "Upcoming bookings" : "Recent bookings")</h2><p>@(upcoming ? "Your next reservations, soonest first. Times in Amman (UTC+3)." : "The five latest reservations. Times in Amman (UTC+3).")</p></div><a class="dash-btn secondary" href="#bookings">View all</a></div>
     @if (Model.Count == 0)
     {
         @await Html.PartialAsync("_DashboardEmpty")
@@ -9,7 +10,7 @@
     {
         <div class="table-wrap">
             <table class="dashboard-table phase8-table" data-no-pagination>
-                <caption class="kx-sr-only">Five most recently created reservations</caption>
+                <caption class="kx-sr-only">@(upcoming ? "Next five reservations" : "Five most recently created reservations")</caption>
                 <thead><tr><th scope="col">Field</th><th scope="col">Session</th><th scope="col" class="kx-col-num">Price</th><th scope="col">Status</th><th scope="col"><span class="kx-sr-only">Actions</span></th></tr></thead>
                 <tbody>
                     @foreach (var row in Model)

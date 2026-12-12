@@ -16,7 +16,7 @@ public static class DisplayName
 }
 public sealed record WorkspaceOverview(string Role, IReadOnlyList<WorkspaceMetric> Metrics,
     IReadOnlyList<WorkspaceMetric> BookingStatuses, IReadOnlyList<WorkspaceRow> Bookings,
-    IReadOnlyList<WorkspaceRow> Activity, string? TeamName, int TeamRequests);
+    IReadOnlyList<WorkspaceRow> Activity, string? TeamName, int TeamRequests, bool UpcomingBookings = false);
 public sealed record WorkspaceLedger(string Kind, int Page, int Total, IReadOnlyList<WorkspaceRow> Items);
 public sealed class FeedbackInput
 {

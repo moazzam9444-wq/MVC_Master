@@ -1,6 +1,10 @@
 @* TODO: needs backend data for period comparisons, revenue, occupancy, peak hours, and the earliest reservation across all bookings. *@
 @model WorkspaceOverview
+@inject TimeProvider Clock
 @{
+    var inv = System.Globalization.CultureInfo.InvariantCulture;
+    var ammanToday = Clock.GetUtcNow().ToOffset(TimeSpan.FromHours(3)).ToString("yyyy-MM-dd", inv);
+    string[] arMonths = { "يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر" };
     var hasBookings = Model.BookingStatuses.Sum(s => s.Value) > 0;
     var quiet = !hasBookings && Model.Activity.Count == 0;
     var firstField = Model.Role == "owner" && Model.Metrics.FirstOrDefault(m => m.Label == "Your fields")?.Value == 0;
@@ -19,7 +23,9 @@
  </header>
  @if (nextBooking is not null)
  {
-  <section class="dash-panel workspace-next-booking"><div><p class="workspace-eyebrow">Upcoming reservation · recent bookings</p><h2>@nextBooking.Title</h2><p>@nextBooking.Date.ToOffset(TimeSpan.FromHours(3)).ToString("dd MMM yyyy · HH:mm") Amman · @nextBooking.Detail</p><time class="booking-countdown" datetime="@nextBooking.Date.ToString("O")"></time></div><a class="dash-btn secondary" href="#bookings">View reservation</a></section>
+  var nextName = DisplayName.Split(nextBooking.Title);
+  @* The first thing a player needs: where and when they play next. The button opens the reservation in its sheet. *@
+  <section class="dash-panel workspace-next-booking"><div><p class="workspace-eyebrow">Your next booking</p><h2>@if (nextName.Bilingual){<span data-ui-en="@nextName.En" data-ui-ar="@nextName.Ar">@nextName.En</span>}else{@nextBooking.Title}</h2><div class="kx-next-when">@await Html.PartialAsync("_TableWhen", Tuple.Create(nextBooking.Date, nextBooking.Minutes is int m ? nextBooking.Date.AddMinutes(m) : (DateTimeOffset?)null))</div><time class="booking-countdown" datetime="@nextBooking.Date.ToString("O")"></time></div><a class="dash-btn" href="#bookings" data-kx-booking="@nextBooking.Reference">View booking</a></section>
  }
  <section class="stats-grid" aria-label="Workspace statistics">
  @foreach (var metric in metrics)
@@ -27,6 +33,10 @@
     @await Html.PartialAsync("_DashboardMetric", metric, new ViewDataDictionary(ViewData) { ["Role"] = Model.Role })
  }
  </section>
+ @if (!quiet)
+ {
+  @await Html.PartialAsync("_DashboardBookingsTable", Model.Bookings, new ViewDataDictionary(ViewData) { ["Upcoming"] = Model.UpcomingBookings })
+ }
  @if (quiet)
  {
   <section class="dash-panel workspace-first-use"><div><h2>@(Model.Role == "admin" ? "Ready for the next matchday" : firstField ? "Bring your pitch to the community" : "Your football starts here")</h2><p>@(Model.Role == "admin" ? "Use the review queues above to manage access and sandbox payment reviews. New reservations and competitions will appear here." : firstField ? "Add your venue, photos and facilities. Your reservations will appear here when players book." : Model.Role == "owner" ? "Your fields are ready. Manage your reservations or organise an Open Game." : "Find a local pitch or join an Open Game. Your reservations and upcoming activity will appear here.")</p></div><a class="dash-btn secondary" href="@(Model.Role == "admin" ? "#fields" : Model.Role == "owner" ? "#fields" : "/Pages/OpenGames/open-games.html")">@(Model.Role == "admin" ? "Review fields" : Model.Role == "owner" ? "Manage fields" : "Explore Open Games")</a></section>
@@ -40,11 +50,16 @@
  }
  @if (Model.Activity.Count > 0)
  {
-  <section class="dash-panel"><div class="panel-heading"><h2>Upcoming activity</h2><label class="activity-range">Show <select aria-label="Filter listed activities by Amman date"><option value="all">All listed</option><option value="1">Today</option><option value="7">7 days</option><option value="30">30 days</option></select></label></div><ul class="phase8-activity-list">@foreach (var item in Model.Activity) { <li data-activity-day="@item.Date.ToOffset(TimeSpan.FromHours(3)).ToString("yyyy-MM-dd")"><div class="phase8-date"><strong>@item.Date.ToOffset(TimeSpan.FromHours(3)).ToString("dd")</strong><span>@item.Date.ToOffset(TimeSpan.FromHours(3)).ToString("MMM")</span></div><div><a href="@item.Url">@item.Title</a><small>@item.Detail · @item.Date.ToOffset(TimeSpan.FromHours(3)).ToString("HH:mm") Amman</small><span class="kx-status">@item.Status</span></div></li> }</ul><p class="activity-range-empty" role="status" hidden>No listed activities in this period.</p></section>
+  <section class="dash-panel"><div class="panel-heading"><h2>Upcoming activity</h2><label class="activity-range">Show <select aria-label="Filter listed activities by Amman date"><option value="all">All listed</option><option value="1">Today</option><option value="7">7 days</option><option value="30">30 days</option></select></label></div><ul class="phase8-activity-list">@foreach (var item in Model.Activity) { var live = item.Context == "In progress"; var at = item.Date.ToOffset(TimeSpan.FromHours(3)); var where = DisplayName.Split(item.Detail);
+   @* Running items count as today for the range filter, and their date is when they finish. *@
+   <li data-activity-day="@(live ? ammanToday : at.ToString("yyyy-MM-dd", inv))" class="@(live ? "is-live" : "")"><div class="phase8-date"><strong>@at.ToString("dd", inv)</strong><span data-ui-en="@at.ToString("MMM", inv)" data-ui-ar="@arMonths[at.Month - 1]">@at.ToString("MMM", inv)</span></div><div><a href="@item.Url">@item.Title</a><small>@if (where.Bilingual){<span data-ui-en="@where.En" data-ui-ar="@where.Ar">@where.En</span>}else{@item.Detail} · @if (live){<span data-ui-en="ends" data-ui-ar="ينتهي">ends</span><text> </text>}<bdi dir="ltr">@at.ToString("HH:mm", inv)</bdi></small><span class="kx-status" data-status="@item.Status">@item.Status</span>@if (live){<span class="kx-status kx-live" data-status="In progress">In progress</span>}</div></li> }</ul><p class="activity-range-empty" role="status" hidden>No listed activities in this period.</p></section>
  }
  </div>
  }
  @if (Model.Role == "player") { <section class="dash-panel phase8-team"><div><h2>@(Model.TeamName ?? "Football is better together")</h2><p>@(Model.TeamName is null ? "Create a team or find your place in a squad." : $"{Model.TeamRequests} pending team requests. Manage your roster and captaincy.")</p></div><div class="workspace-actions"><a class="dash-btn secondary" href="/Pages/Teams/teams.html">@(Model.TeamName is null ? "Explore teams" : "My team")</a><a class="dash-btn secondary" href="/Pages/Challenges/challenges.html">Team challenges</a></div></section> }
- @await Html.PartialAsync("_DashboardBookingsTable", Model.Bookings)
+ @if (quiet)
+ {
+  @await Html.PartialAsync("_DashboardBookingsTable", Model.Bookings)
+ }
  <p class="phase8-footnote">Stripe TEST MODE ONLY · No automatic refunds, commissions or payouts.</p>
 </div>

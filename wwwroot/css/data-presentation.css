@@ -278,7 +278,10 @@ html[dir=rtl] body.kx-dashboard #sqlBookings #sqlBookingFilters select{backgroun
    separation in both modes. Green is active reservations everywhere; Completed and Cancelled reuse the status colours. */
 html[data-theme] body.kx-dashboard{--ki-confirmed:#2E8B57;--ki-completed:#2F6FD0;--ki-pending:#C98A14;--ki-cancelled:#C2415A;
   --ki-c1:#3F7A1C;--ki-c2:#C07F05;--ki-c3:#2F6FD0;--ki-c4:#0E8F7A;--ki-grid:rgba(16,28,44,.07);--ki-tick:#5A687A;--ki-surface:#FFFFFF;--ki-track:#E8EDF3;--ki-tip-bg:#101C2C;--ki-tip-text:#F4F7FB;
-  --ki-bar:#3F7A1C;--ki-bar-soft:rgba(63,122,28,.3)}
+  --ki-bar:#3F7A1C;--ki-bar-soft:rgba(63,122,28,.3);
+  /* Ended (a confirmed session that is over): a neutral, next to Confirmed in the donut; ΔE ≥15 normal / ≥8 CVD from its neighbours. */
+  --ki-ended:#A9B4C2}
+html[data-theme=dark] body.kx-dashboard{--ki-ended:#5A687A}
 html[data-theme=dark] body.kx-dashboard{--ki-confirmed:#36A872;--ki-completed:#5B8FE6;--ki-pending:#C4901F;--ki-cancelled:#DB5F76;
   --ki-c1:#6FAE24;--ki-c2:#C98A1E;--ki-c3:#6A96E8;--ki-c4:#22A38D;--ki-grid:rgba(244,247,251,.07);--ki-tick:#A9B7C7;--ki-surface:#13233A;--ki-track:rgba(244,247,251,.08);--ki-tip-bg:#F4F7FB;--ki-tip-text:#101C2C;
   --ki-bar:#B5FF36;--ki-bar-soft:rgba(181,255,54,.3)}
@@ -320,14 +323,8 @@ html[data-theme] body.kx-dashboard #sqlOverview .kx-share-bar{display:block;bloc
 html[data-theme] body.kx-dashboard #sqlOverview .kx-share-list.is-drawn .kx-share-bar{inline-size:var(--share)}
 html[data-theme] body.kx-dashboard #sqlOverview .kx-insights-basis{grid-column:1/-1;margin:-4px 0 0;color:var(--ki-tick);font-size:12px;line-height:1.5}
 @media (min-width:1200px){
-  html[data-theme] body.kx-dashboard #sqlOverview .kx-insight-trend{grid-column:span 8}
-  html[data-theme] body.kx-dashboard #sqlOverview .kx-insight-mix{grid-column:span 4}
+  /* The trend runs full width; the three smaller views share the row below it. */
   html[data-theme] body.kx-dashboard #sqlOverview :is(.kx-insight-rhythm,.kx-insight-hours,.kx-insight-fields){grid-column:span 4}
-  html[data-theme] body.kx-dashboard #sqlOverview .kx-rings{grid-template-columns:1fr;gap:16px}
-  html[data-theme] body.kx-dashboard #sqlOverview .kx-ring{grid-template-columns:76px 1fr;justify-items:start;align-items:center;text-align:start;column-gap:14px}
-  html[data-theme] body.kx-dashboard #sqlOverview .kx-ring svg{inline-size:76px}
-  html[data-theme] body.kx-dashboard #sqlOverview .kx-ring strong{inline-size:76px;font-size:16px}
-  html[data-theme] body.kx-dashboard #sqlOverview .kx-ring span{font-size:13px}
 }
 @media (min-width:720px) and (max-width:1199px){
   html[data-theme] body.kx-dashboard #sqlOverview :is(.kx-insight-rhythm,.kx-insight-hours){grid-column:span 6}
@@ -759,7 +756,15 @@ html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView
 html[data-theme] body.kx-dashboard{--kx-ended-bg:#EBEFF4;--kx-ended:#45566A}
 html[data-theme=dark] body.kx-dashboard{--kx-ended-bg:rgba(166,181,198,.15);--kx-ended:#C9D4E0}
 html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .kx-status[data-status][data-display=Ended],
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .phase8-status-list .kx-status[data-status=Ended],
 html[data-theme] body .kx-sheet .kx-status[data-status=Ended]{background:var(--kx-ended-bg);color:var(--kx-ended)}
+/* Overview: something running now (a tournament over several days) wears a green "In progress" beside its kind. */
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .phase8-activity-list .kx-status.kx-live{margin-inline-start:6px;background:var(--color-success-soft,rgba(46,139,87,.14));color:var(--color-success)}
+/* The next booking card leads the player's overview: name, the same date tile as the tables, the countdown, one button. */
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView .workspace-next-booking .kx-next-when{margin-block:10px 6px}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView .workspace-next-booking .booking-countdown{color:var(--color-success);font-weight:700;font-size:13.5px}
+/* Too few reservations to chart: one quiet line in place of the analytics board. */
+html[data-theme] body.kx-dashboard #sqlOverview .kx-insights-few{grid-column:1/-1;margin:0;padding:18px 22px;border:1px dashed color-mix(in srgb,var(--ki-tick) 35%,transparent);border-radius:16px;color:var(--ki-tick);font-size:14px;line-height:1.6}
 /* The payment line under a price: a small dot in the state's colour, then the words. */
 html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface table.data-table td small.kx-pay{display:flex;align-items:center;justify-content:flex-end;gap:6px;font-weight:600}
 html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface table.data-table td small.kx-pay::before{content:"";flex:none;inline-size:6px;block-size:6px;border-radius:50%;background:currentColor}

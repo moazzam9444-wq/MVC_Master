@@ -32,16 +32,26 @@ public sealed class WorkspaceService(KicksDbContext db, TimeProvider clock)
             metrics.Add(new("Tournaments",await tournaments.CountAsync(),role=="owner"?"Your active tournaments":"Your active team entries",role=="owner"?"#tournaments":"#registrations"));
         }
         var groups=await bookings.GroupBy(b=>b.Status).Select(g=>new {Status=g.Key,Count=g.Count()}).ToListAsync();
-        var statuses=new[]{"Pending","Confirmed","Completed","Cancelled"}.Select(s=>new WorkspaceMetric(s,groups.FirstOrDefault(g=>g.Status==s)?.Count??0,"All bookings","#bookings")).ToList();
-        var recent=await bookings.OrderByDescending(b=>b.CreatedAt).ThenByDescending(b=>b.Id).Take(5)
+        int Count(string status)=>groups.FirstOrDefault(g=>g.Status==status)?.Count??0;
+        // A confirmed session that is over is "Ended" (as the tables show it), so "Confirmed" here means still ahead.
+        var ended=await bookings.CountAsync(b=>b.Status=="Confirmed" && b.EndsAt<=now);
+        var statuses=new List<WorkspaceMetric>{new("Pending",Count("Pending"),"All bookings","#bookings"),new("Confirmed",Count("Confirmed")-ended,"All bookings","#bookings"),
+            new("Ended",ended,"All bookings","#bookings"),new("Completed",Count("Completed"),"All bookings","#bookings"),new("Cancelled",Count("Cancelled"),"All bookings","#bookings")};
+        // Players and owners see what is coming next (soonest first); the admin, and anyone with nothing ahead, the latest made.
+        var upcoming=role!="admin" && await bookings.AnyAsync(b=>(b.Status=="Confirmed"||b.Status=="Pending") && b.EndsAt>now);
+        var listed=upcoming
+            ? bookings.Where(b=>(b.Status=="Confirmed"||b.Status=="Pending") && b.EndsAt>now).OrderBy(b=>b.StartsAt).ThenBy(b=>b.Id)
+            : bookings.OrderByDescending(b=>b.CreatedAt).ThenByDescending(b=>b.Id);
+        var recent=await listed.Take(5)
             .Select(b=>new WorkspaceRow(b.Field.Name,"#"+b.Id+" · "+b.DurationMinutes+" min · "+b.Price.ToString()+" JOD",b.StartsAt,b.Status,"#bookings",null,b.Id.ToString(),null,b.DurationMinutes,b.Price)).ToListAsync();
+        // Something that has started and not finished (a tournament over several days) is listed as running, dated by its end.
         var activity=await games.OrderBy(g=>g.StartsAt).ThenBy(g=>g.Id).Take(3)
-            .Select(g=>new WorkspaceRow(g.Title,g.Field.Name,g.StartsAt,"Open game","/Pages/OpenGames/game-details.html?id="+g.Id)).ToListAsync();
+            .Select(g=>new WorkspaceRow(g.Title,g.Field.Name,g.StartsAt<=now?g.EndsAt:g.StartsAt,"Open game","/Pages/OpenGames/game-details.html?id="+g.Id,g.StartsAt<=now?"In progress":null)).ToListAsync();
         activity.AddRange(await tournaments.OrderBy(t=>t.StartsAt).ThenBy(t=>t.Id).Take(3)
-            .Select(t=>new WorkspaceRow(t.Name,t.Field.Name,t.StartsAt,"Tournament","/Pages/Tournaments/tournament-details.html?id="+t.Id)).ToListAsync());
+            .Select(t=>new WorkspaceRow(t.Name,t.Field.Name,t.StartsAt<=now?t.EndsAt:t.StartsAt,"Tournament","/Pages/Tournaments/tournament-details.html?id="+t.Id,t.StartsAt<=now?"In progress":null)).ToListAsync());
         var team=role=="player"?await db.Teams.AsNoTracking().Where(t=>t.CaptainId==actor||t.Members.Any(m=>m.UserId==actor)).Select(t=>new{t.Name,t.Id,t.CaptainId}).FirstOrDefaultAsync():null;
         var requests=team is null?0:await db.TeamRequests.CountAsync(r=>r.Status=="Pending" && (team.CaptainId==actor?r.TeamId==team.Id:r.UserId==actor));
-        return new(role,metrics,statuses,recent,activity.OrderBy(a=>a.Date).Take(5).ToList(),team?.Name,requests);
+        return new(role,metrics,statuses,recent,activity.OrderBy(a=>a.Context=="In progress"?0:1).ThenBy(a=>a.Date).Take(5).ToList(),team?.Name,requests,upcoming);
     }
 
     public async Task<WorkspaceLedger> Ledger(string kind,int page,string? search)
