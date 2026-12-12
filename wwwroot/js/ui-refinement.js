@@ -66,9 +66,31 @@
   }
 
   let fieldId = 0;
+  // One wording for every form, in the page language, instead of each browser's own text.
+  const arabic = () => document.documentElement.lang.startsWith('ar');
+  function message(field) {
+    const v = field.validity, ar = arabic();
+    if (v.valueMissing) return field.type === 'file' ? (ar ? 'اختر ملفاً.' : 'Choose a file.') : (field.matches('select,[type=checkbox],[type=radio]') ? (ar ? 'اختر خياراً.' : 'Choose an option.') : (ar ? 'هذا الحقل مطلوب.' : 'This field is required.'));
+    if (v.typeMismatch && field.type === 'email') return ar ? 'أدخل بريداً إلكترونياً صحيحاً، مثل name@example.com.' : 'Enter a valid email address, like name@example.com.';
+    if (v.typeMismatch && field.type === 'url') return ar ? 'أدخل رابطاً صحيحاً يبدأ بـ https://.' : 'Enter a valid link starting with https://.';
+    if (v.tooShort) return ar ? `استخدم ${field.minLength} أحرف على الأقل.` : `Use at least ${field.minLength} characters.`;
+    if (v.tooLong) return ar ? `استخدم ${field.maxLength} حرفاً كحد أقصى.` : `Use ${field.maxLength} characters or fewer.`;
+    if (v.rangeUnderflow) return ar ? `أدخل ${field.min} أو أكثر.` : `Enter ${field.min} or more.`;
+    if (v.rangeOverflow) return ar ? `أدخل ${field.max} أو أقل.` : `Enter ${field.max} or less.`;
+    if (v.badInput || v.stepMismatch) return ar ? 'أدخل رقماً صحيحاً.' : 'Enter a valid number.';
+    if (v.patternMismatch) return (ar ? field.dataset.patternAr : field.dataset.patternEn) || field.title || (ar ? 'تحقق من صيغة هذا الحقل.' : 'Check the format of this field.');
+    return field.validationMessage;
+  }
+  function errorSlot(field) {
+    // Reuse a form's own inline error element when it already has one (e.g. the profile editor).
+    const ids = (field.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean);
+    return ids.map(id => document.getElementById(id)).find(el => el && /field-error|validation/.test(el.className + ' ' + el.id)) || null;
+  }
   function fieldLabel(field) {
     const label = field.labels?.[0];
-    return label ? [...label.childNodes].filter(node => node.nodeType === Node.TEXT_NODE).map(node => node.textContent).join(' ').trim() || field.name : field.name;
+    const legend = field.closest('fieldset')?.querySelector('legend')?.textContent.trim();
+    const fallback = (field.type === 'radio' || field.type === 'checkbox') && legend ? legend : field.name;
+    return label ? [...label.childNodes].filter(node => node.nodeType === Node.TEXT_NODE).map(node => node.textContent).join(' ').trim() || fallback : fallback;
   }
   function summary(form) {
     let box = form.querySelector('.p81-error-summary');
@@ -79,15 +101,16 @@
     const invalid = [...form.elements].filter(field => field.willValidate && !field.validity.valid);
     box.replaceChildren(); box.hidden = !invalid.length;
     if (!invalid.length) return box;
-    const heading = document.createElement('h3'), list = document.createElement('ul'); heading.textContent = 'Check these details'; box.append(heading,list);
+    const heading = document.createElement('h3'), list = document.createElement('ul'); heading.textContent = arabic() ? 'تحقق من هذه التفاصيل' : 'Check these details'; box.append(heading,list);
     for (const field of invalid) {
       field.id ||= 'p81-field-' + (++fieldId);
       field.setAttribute('aria-invalid','true');
-      let error = document.getElementById(field.id + '-validation');
+      const text = message(field);
+      let error = errorSlot(field) || document.getElementById(field.id + '-validation');
       if (!error) { error = document.createElement('p'); error.id = field.id + '-validation'; error.className = 'p81-field-error'; field.after(error); }
-      error.textContent = field.validationMessage;
+      error.textContent = text;
       field.setAttribute('aria-describedby', [...new Set((field.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean).concat(error.id))].join(' '));
-      const item = document.createElement('li'), link = document.createElement('a'); link.href = '#' + field.id; link.textContent = fieldLabel(field) + ': ' + field.validationMessage;
+      const item = document.createElement('li'), link = document.createElement('a'); link.href = '#' + field.id; link.textContent = fieldLabel(field) + ': ' + text;
       link.onclick = event => { event.preventDefault(); field.focus(); }; item.append(link); list.append(item);
     }
     return box;
@@ -103,7 +126,7 @@
   document.addEventListener('input', event => {
     const field = event.target, form = field.form;
     if (!form || !field.validity || !form.querySelector('.p81-error-summary')) return;
-    if (field.validity.valid) { field.removeAttribute('aria-invalid'); document.getElementById(field.id + '-validation')?.replaceChildren(); }
+    if (field.validity.valid) { field.removeAttribute('aria-invalid'); (errorSlot(field) || document.getElementById(field.id + '-validation'))?.replaceChildren(); }
     summary(form);
   });
   const errorText = new WeakMap();

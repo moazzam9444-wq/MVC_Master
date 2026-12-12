@@ -4,6 +4,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+@await Html.PartialAsync("_ThemeAssets")
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Player dashboard | KICKS</title>
@@ -30,13 +31,13 @@
 <script src="../../js/dashboard-messages.js?v=1" defer></script>
 <script src="../../js/jordan-places.js?v=1" defer></script>
 <script src="../../js/place-resolver.js?v=1" defer></script>
+<script src="/js/dashboard/owner-profile.js" asp-append-version="true" defer></script>
 <script src="/js/dashboard.js" asp-append-version="true" defer>
 </script>
 <link rel="stylesheet" href="../../css/account.css?v=accounts-8">
 
 
 
-<script src="../../js/theme.js?v=interactions-1"></script>
 <link rel="stylesheet" href="../../css/checkout.css?v=1">
 <script src="../../js/checkout.js?v=1" defer></script>
 <link rel="stylesheet" href="../../css/dialogs.css?v=1">

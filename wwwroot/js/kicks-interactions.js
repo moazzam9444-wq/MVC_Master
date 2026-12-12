@@ -100,3 +100,51 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once:true}); else init();
 })();
+
+// In Arabic (RTL) pages, isolate text that is still English so its punctuation stays in place
+// (".Your game" becomes "Your game."). Only plain text leaves are marked; CSS does the isolation.
+(() => {
+  // Number ranges ("19:00–20:00", "1–3") count too: in RTL their two ends swap places.
+  const latin = /[A-Za-z]|\d\s*[–—-]\s*\d/, arabic = /[؀-ۿݐ-ݿﭐ-﷿ﹰ-﻿]/;
+  const skip = 'script,style,svg,textarea,input,select,option,code,pre,[contenteditable]';
+  const rtl = () => document.documentElement.dir === 'rtl';
+  const leaf = el => [...el.children].every(child => child.tagName === 'BR' || child.tagName === 'WBR');
+  function mark(el) {
+    if (el.nodeType !== 1 || el.closest(skip)) return;
+    const owned = el.hasAttribute('data-kx-bidi');
+    if (el.hasAttribute('dir')) return;
+    const text = el.textContent;
+    const english = rtl() && leaf(el) && latin.test(text) && !arabic.test(text);
+    // Remember start/end alignment before isolating, so the text stays on the same side.
+    if (english && !owned) { const align = getComputedStyle(el).textAlign; el.setAttribute('data-kx-bidi', align === 'start' || align === 'end' ? align : ''); }
+    else if (!english && owned) el.removeAttribute('data-kx-bidi');
+  }
+  function scan(root) {
+    if (root.nodeType !== 1) return;
+    mark(root);
+    root.querySelectorAll('*').forEach(mark);
+  }
+  function clearAll() { document.querySelectorAll('[data-kx-bidi]').forEach(el => el.removeAttribute('data-kx-bidi')); }
+  function start() {
+    const pending = new Set();
+    let frame = 0;
+    const flush = () => {
+      frame = 0;
+      const nodes = [...pending]; pending.clear();
+      if (!rtl()) return;
+      nodes.filter(node => node.isConnected && !nodes.some(other => other !== node && other.contains(node))).forEach(scan);
+    };
+    const queue = node => { if (node) pending.add(node); if (!frame) frame = requestAnimationFrame(flush); };
+    new MutationObserver(records => {
+      if (!rtl()) return;
+      records.forEach(record => {
+        if (record.type === 'characterData') queue(record.target.parentElement);
+        else { queue(record.target.nodeType === 1 ? record.target : record.target.parentElement); record.addedNodes.forEach(node => queue(node.nodeType === 1 ? node : node.parentElement)); }
+      });
+    }).observe(document.body, {childList:true, subtree:true, characterData:true});
+    new MutationObserver(() => { if (rtl()) queue(document.body); else clearAll(); })
+      .observe(document.documentElement, {attributes:true, attributeFilter:['dir','lang']});
+    if (rtl()) queue(document.body);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, {once:true}); else start();
+})();

@@ -9,12 +9,17 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace KicksMvc.Controllers;
 
-[Authorize(Roles = KicksRoles.Owner)]
+[Authorize(Roles = "player,owner,admin")]
 [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
 public sealed class OwnerProfileController(UserManager<User> users, FieldImageStore images) : Controller
 {
-    [HttpGet("/api/owner/profile")]
-    public async Task<IActionResult> Get()
+    [Authorize(Roles = KicksRoles.Owner), HttpGet("/api/owner/profile")]
+    public Task<IActionResult> Get() => ReadProfile();
+
+    [HttpGet("/api/account/profile")]
+    public Task<IActionResult> Account() => ReadProfile();
+
+    private async Task<IActionResult> ReadProfile()
     {
         var account = await users.GetUserAsync(User);
         if (account is null || !await AccountAccess.IsActiveAsync(account, users)) return Forbid();
@@ -23,9 +28,15 @@ public sealed class OwnerProfileController(UserManager<User> users, FieldImageSt
             concurrencyStamp = account.ConcurrencyStamp });
     }
 
-    [HttpPost("/api/owner/profile")]
+    [Authorize(Roles = KicksRoles.Owner), HttpPost("/api/owner/profile")]
     [RequestSizeLimit(300000), RequestFormLimits(MultipartBodyLengthLimit = 280000)]
-    public async Task<IActionResult> Update([FromForm] OwnerProfileInput input)
+    public Task<IActionResult> Update([FromForm] OwnerProfileInput input) => UpdateProfile(input);
+
+    [HttpPost("/api/account/profile")]
+    [RequestSizeLimit(300000), RequestFormLimits(MultipartBodyLengthLimit = 280000)]
+    public Task<IActionResult> UpdateAccount([FromForm] OwnerProfileInput input) => UpdateProfile(input);
+
+    private async Task<IActionResult> UpdateProfile(OwnerProfileInput input)
     {
         // The cookie selects the account. Posted IDs and security/account fields are never bound.
         var account = await users.GetUserAsync(User);

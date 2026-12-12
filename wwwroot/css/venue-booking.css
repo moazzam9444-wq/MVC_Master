@@ -69,7 +69,7 @@ body.kicks-public-page #fieldContent.venue-booking-view #hourlyPrice { color:#b6
 body.kicks-public-page #fieldContent.venue-booking-view .kx-reservation-price :is(b,span) { color:#c0d1db; }
 body.kicks-public-page #fieldContent.venue-booking-view .kx-slot-field { margin-top:18px; }
 body.kicks-public-page #fieldContent.venue-booking-view #timeSlots { gap:6px; }
-body.kicks-public-page #fieldContent.venue-booking-view #timeSlots label span { background:var(--pub-surface);border:1px solid var(--pub-line);color:var(--pub-ink);min-height:44px;padding:6px 4px; }
+body.kicks-public-page #fieldContent.venue-booking-view #timeSlots label span { background:var(--pub-surface);border:1px solid var(--color-control-border);color:var(--pub-ink);min-height:44px;padding:6px 4px; }
 body.kicks-public-page #fieldContent.venue-booking-view #timeSlots input:checked+span { background:#07111f;border-color:#07111f;color:#b6ff48; }
 body.kicks-public-page #fieldContent.venue-booking-view #timeSlots input:disabled+span { background:var(--pub-soft);color:var(--pub-muted);opacity:.5;text-decoration:line-through; }
 body.kicks-public-page #fieldContent.venue-booking-view .kx-booking-summary { padding:12px 14px;margin-top:14px;background:var(--pub-soft);border:0;border-radius:8px; }
@@ -78,8 +78,8 @@ body.kicks-public-page #fieldContent.venue-booking-view .kx-reservation-help { m
 @media(min-width:851px){ body.kicks-public-page #fieldContent.venue-booking-view .venue-information { display:flex;flex-direction:column; } body.kicks-public-page #fieldContent.venue-booking-view .kx-venue-cover { height:380px; } body.kicks-public-page #fieldContent.venue-booking-view .kx-venue-story { flex:1; } }
 @media(max-width:850px){ body.kicks-public-page #fieldContent.venue-booking-view #reserve { height:auto; } }
 /* Readable typographic hierarchy with restrained semantic accents. */
-body.kicks-public-page #fieldContent.venue-booking-view #reserve { --booking-blue:#235b82;--booking-green:#276443;--booking-muted:#55676c; }
-html[data-theme=dark] body.kicks-public-page #fieldContent.venue-booking-view #reserve { --booking-blue:#9bcdf0;--booking-green:#b6ff48;--booking-muted:#bed0da; }
+body.kicks-public-page #fieldContent.venue-booking-view #reserve { --booking-blue:var(--color-info);--booking-green:var(--color-success);--booking-muted:var(--color-muted); }
+html[data-theme=dark] body.kicks-public-page #fieldContent.venue-booking-view #reserve { --booking-blue:var(--color-info);--booking-green:var(--color-success);--booking-muted:var(--color-muted); }
 body.kicks-public-page #fieldContent.venue-booking-view #bookingForm :is(label,legend) { color:var(--booking-blue);font-size:15px;font-weight:750;line-height:1.6; }
 body.kicks-public-page #fieldContent.venue-booking-view #bookingForm legend small { color:var(--booking-muted);font-size:12px;font-weight:500; }
 body.kicks-public-page #fieldContent.venue-booking-view .kx-reservation-head h2 { font-size:28px;letter-spacing:0; }
@@ -96,8 +96,8 @@ body.kicks-public-page #fieldContent.venue-booking-view .kx-reservation-help { c
 body.kicks-public-page #fieldContent.venue-booking-view .kx-reservation-help span { color:var(--booking-blue);font-weight:700; }
 body.kicks-public-page #fieldContent.venue-booking-view .kx-payment-caption { color:var(--booking-muted);font-size:12px;line-height:1.8; }
 /* Warm copper details complement the navy, blue and availability green. */
-body.kicks-public-page #fieldContent.venue-booking-view #reserve { --booking-copper:#965020;--booking-copper-soft:#fff3e8; }
-html[data-theme=dark] body.kicks-public-page #fieldContent.venue-booking-view #reserve { --booking-copper:#f2b581;--booking-copper-soft:#30251f; }
+body.kicks-public-page #fieldContent.venue-booking-view #reserve { --booking-copper:var(--color-warning);--booking-copper-soft:var(--color-warning-bg); }
+html[data-theme=dark] body.kicks-public-page #fieldContent.venue-booking-view #reserve { --booking-copper:var(--color-warning);--booking-copper-soft:var(--color-warning-bg); }
 body.kicks-public-page #fieldContent.venue-booking-view .kx-reservation-price :is(b,span) { color:#f2b581; }
 body.kicks-public-page #fieldContent.venue-booking-view #bookingDuration { color:var(--booking-copper);background-color:var(--booking-copper-soft);border-color:var(--booking-copper);font-weight:650; }
 body.kicks-public-page #fieldContent.venue-booking-view #selectedDuration { color:var(--booking-copper);font-weight:700; }

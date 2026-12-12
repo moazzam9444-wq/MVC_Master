@@ -8,3 +8,10 @@
 @await Html.PartialAsync("_InteractionAssets")
 <script defer src="/js/dashboard/chart.umd.min.js"></script>
 <script defer src="/js/dashboard/workspace.js" asp-append-version="true"></script>
+
+@if (!User.IsInRole("owner")) { <link rel="stylesheet" href="/css/dashboard/owner-profile.css" asp-append-version="true"> }
+<link rel="stylesheet" href="/css/dashboard/design.css" asp-append-version="true">
+
+<link rel="stylesheet" href="/css/dashboard/chrome.css" asp-append-version="true">
+<meta name="kicks-data-presentation" content="dashboard">
+@await Html.PartialAsync("_DataPresentationAssets")

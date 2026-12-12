@@ -1,8 +1,8 @@
 /* One football identity; existing page components and account handlers remain intact. */
 @font-face{font-family:KicksDisplay;src:url('../assets/opendesign-football/assets/fonts/barlow-condensed-700.woff2') format('woff2');font-weight:700;font-display:swap}
 @font-face{font-family:KicksBody;src:url('../assets/opendesign-football/assets/fonts/manrope-latin.woff2') format('woff2');font-weight:200 800;font-display:swap}
-:root{--kicks-navy:#07111f;--kicks-charcoal:#101d2b;--kicks-lime:#b6ff48;--kicks-paper:#f4f7f2;--kicks-bg:#f4f7f2;--kicks-surface:#fff;--kicks-soft:#eaf0e9;--kicks-ink:#13251e;--kicks-muted:#53665c;--kicks-line:#d5dfd6;--kicks-focus:#107348;--kicks-error:#b52e3e;--kicks-header:80px;--kicks-ease:cubic-bezier(.22,1,.36,1)}
-html[data-theme="dark"]{--kicks-bg:#07111f;--kicks-surface:#101d2b;--kicks-soft:#172838;--kicks-ink:#f4f7f2;--kicks-muted:#aabbbd;--kicks-line:#304250;--kicks-focus:#b6ff48;--kicks-error:#ffb1b9;--theme-bg:var(--kicks-bg);--theme-card:var(--kicks-surface);--theme-soft:var(--kicks-soft);--theme-text:var(--kicks-ink);--theme-muted:var(--kicks-muted);--theme-line:var(--kicks-line)}
+:root{--kicks-navy:var(--color-brand-night);--kicks-charcoal:var(--color-brand-deep);--kicks-lime:var(--color-accent);--kicks-paper:var(--color-section);--kicks-bg:var(--color-page);--kicks-surface:var(--color-card);--kicks-soft:var(--color-nested);--kicks-ink:var(--color-text);--kicks-muted:var(--color-muted);--kicks-line:var(--color-border);--kicks-focus:var(--color-focus);--kicks-error:var(--color-danger);--kicks-header:80px;--kicks-ease:cubic-bezier(.22,1,.36,1)}
+html[data-theme="dark"]{--kicks-bg:var(--color-page);--kicks-surface:var(--color-card);--kicks-soft:var(--color-nested);--kicks-ink:var(--color-text);--kicks-muted:var(--color-muted);--kicks-line:var(--color-border);--kicks-focus:var(--color-focus);--kicks-error:var(--color-danger);--theme-bg:var(--kicks-bg);--theme-card:var(--kicks-surface);--theme-soft:var(--kicks-soft);--theme-text:var(--kicks-ink);--theme-muted:var(--kicks-muted);--theme-line:var(--kicks-line)}
 .kicks-shell{--font-primary:KicksBody,Manrope,Arial,sans-serif;--font-heading:KicksDisplay,Barlow,Impact,sans-serif;font-family:var(--font-primary)}
 .premium-nav,.premium-nav *{box-sizing:border-box}
 .premium-nav{position:sticky;top:0;z-index:1050;width:100%;background:#07111fe8;border-bottom:1px solid #ffffff1f;color:#f4f7f2;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);transition:background .3s,box-shadow .3s;border-radius:0;isolation:isolate;font-family:KicksBody,Manrope,sans-serif;direction:ltr}
@@ -169,8 +169,8 @@ html[data-theme] .kicks-workspace .sidebar-profile small{color:#aabbbd}
 /* Native popup palette: pair option foreground/background, independent of the
    transparent closed control. Theme changes must not mix a light popup with
    inherited light text from a dark card or the homepage Hero. */
-:root {--kicks-option-bg:#fff;--kicks-option-fg:#13251e;--kicks-option-muted:#53665c;--kicks-option-scheme:light;}
-html[data-theme=dark] {--kicks-option-bg:#101d2b;--kicks-option-fg:#f4f7f2;--kicks-option-muted:#aabbbd;--kicks-option-scheme:dark;}
+:root {--kicks-option-bg:var(--color-input);--kicks-option-fg:var(--color-text);--kicks-option-muted:var(--color-muted);--kicks-option-scheme:light;}
+html[data-theme=dark] {--kicks-option-bg:var(--color-input);--kicks-option-fg:var(--color-text);--kicks-option-muted:var(--color-muted);--kicks-option-scheme:dark;}
 body.kicks-shell select {color-scheme:var(--kicks-option-scheme);}
 body.kicks-shell select :is(option,optgroup) {background-color:var(--kicks-option-bg);color:var(--kicks-option-fg);}
 body.kicks-shell select :is(option,optgroup):disabled {background-color:var(--kicks-option-bg);color:var(--kicks-option-muted);}
@@ -180,5 +180,5 @@ body.kicks-shell select option:checked {background-color:Highlight;color:Highlig
 
 /* Dashboard editor fields are deliberately white in the existing composition;
    keep their native menu/calendar light too, including in the dark workspace. */
-body.kicks-shell #editorDialog select {--kicks-option-bg:#fff;--kicks-option-fg:#13251e;--kicks-option-muted:#53665c;--kicks-option-scheme:light;}
-body.kicks-shell #editorDialog :is(input[type=date],input[type=datetime-local],input[type=time]) {color-scheme:light;}
+body.kicks-shell #editorDialog select {--kicks-option-bg:var(--color-input);--kicks-option-fg:var(--color-text);--kicks-option-muted:var(--color-muted);--kicks-option-scheme:var(--theme-native-scheme);}
+body.kicks-shell #editorDialog :is(input[type=date],input[type=datetime-local],input[type=time]) {color-scheme:var(--theme-native-scheme);}

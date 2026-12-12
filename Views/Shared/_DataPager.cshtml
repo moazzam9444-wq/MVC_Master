@@ -1,0 +1,26 @@
+@* Page, page size, total, existing event attribute, record label, optional payment review flag. *@
+@model Tuple<int, int, int, string, string, string>
+@{
+    var page = Model.Item1; var size = Model.Item2; var total = Model.Item3;
+    var count = Math.Max(1, (int)Math.Ceiling(total / (double)size));
+    var numbers = Enumerable.Range(Math.Max(1, page - 1), Math.Min(count, page + 1) - Math.Max(1, page - 1) + 1)
+        .Concat(page <= 3 ? new[]{2,3,4} : Array.Empty<int>())
+        .Concat(page >= count - 2 ? new[]{count-1,count-2,count-3} : Array.Empty<int>())
+        .Append(1).Append(count).Where(n => n > 0 && n <= count).Distinct().OrderBy(n => n);
+    var last = 0;
+    var attribute = Model.Item4;
+    if (!System.Text.RegularExpressions.Regex.IsMatch(attribute, "^data-[a-z][a-z0-9-]*$")) { throw new InvalidOperationException("Invalid pagination attribute."); }
+}
+<nav class="kicks-table-pagination" aria-label="@Model.Item5 pages" data-kx-pager data-page="@(page)" data-total="@total" data-size="@size" data-page-attribute="@(attribute)" data-record-label="@Model.Item5" data-review="@(string.IsNullOrEmpty(Model.Item6) ? null : Model.Item6)">
+    <span class="table-page-summary" role="status" aria-live="polite">Showing @(total == 0 ? 0 : (page-1)*size+1)–@Math.Min(page*size,total) of @total @Model.Item5</span>
+    <div class="table-page-buttons">
+        <button type="button" @Html.Raw(attribute)="@Math.Max(1,page-1)" data-review="@(string.IsNullOrEmpty(Model.Item6) ? null : Model.Item6)" aria-label="Previous page" disabled="@(page <= 1)">Previous</button>
+        @foreach (var n in numbers)
+        {
+            if (last > 0 && n-last > 1) { <span class="table-page-gap" aria-hidden="true">…</span> }
+            <button type="button" @Html.Raw(attribute)="@n" data-review="@(string.IsNullOrEmpty(Model.Item6) ? null : Model.Item6)" aria-label="Page @n" aria-current="@(n == page ? "page" : null)">@n</button>
+            last = n;
+        }
+        <button type="button" @Html.Raw(attribute)="@Math.Min(count,page+1)" data-review="@(string.IsNullOrEmpty(Model.Item6) ? null : Model.Item6)" aria-label="Next page" disabled="@(page >= count)">Next</button>
+    </div>
+</nav>

@@ -1,0 +1,612 @@
+/* Shared data components. Opt-in content roots exclude all approved site chrome/home. */
+@font-face{font-family:KicksData;src:url('/assets/opendesign-football/assets/fonts/manrope-latin.woff2') format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:KicksDataArabic;src:url('/assets/home-campaign/fonts/plex-arabic-500.woff2') format('woff2');font-weight:400 500;font-display:swap}
+@font-face{font-family:KicksDataArabic;src:url('/assets/home-campaign/fonts/plex-arabic-700.woff2') format('woff2');font-weight:600 800;font-display:swap}
+.kx-data-surface{--data-font:KicksData,KicksDataArabic,sans-serif;--data-surface:var(--color-card);--data-soft:var(--color-section);--data-ink:var(--color-text);--data-muted:var(--color-muted);--data-line:var(--color-border);--data-radius:20px;min-inline-size:0}
+:is(#dashboardView.kx-data-surface,main.kx-data-surface,dialog.kx-data-surface):lang(ar){--data-font:KicksDataArabic,KicksData,sans-serif}
+:is(html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface,main.kx-data-surface,dialog.kx-data-surface){
+  & .data-table-shell{max-inline-size:100%;max-block-size:none;overflow-x:auto;overflow-y:visible;border:1px solid var(--data-line);border-radius:var(--data-radius);background:var(--data-surface);scrollbar-width:thin;scrollbar-color:var(--data-line) transparent;overscroll-behavior-inline:contain;box-shadow:0 6px 24px color-mix(in srgb,var(--color-brand-night) 3%,transparent)}
+  & .data-table-shell:focus-visible{outline:2px solid var(--color-focus);outline-offset:3px}
+  & table.data-table{display:table;inline-size:100%;max-inline-size:none;min-inline-size:600px;margin:0;table-layout:auto;border:0;border-collapse:separate;border-spacing:0;font:500 14px/1.55 var(--data-font);font-variant-numeric:tabular-nums;color:var(--data-ink);background:var(--data-surface)}
+  & table.data-table thead{display:table-header-group;position:static;inline-size:auto;block-size:auto;width:auto;height:auto;margin:0;overflow:visible;clip-path:none}
+  & table.data-table tbody{display:table-row-group}
+  & table.data-table tr{display:table-row;margin:0;padding:0;box-shadow:none;border:0;border-radius:0;background:transparent}
+  & table.data-table th{display:table-cell;position:static;inset:auto;padding:17px 18px;text-align:start;vertical-align:middle;border:0;border-block-end:1px solid var(--data-line);background:var(--data-soft);color:var(--data-muted);font:750 11px/1.5 var(--data-font);letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+  & table.data-table th:lang(ar){letter-spacing:0;text-transform:none}
+  & table.data-table td{display:table-cell;float:none;padding:16px 18px;text-align:start;vertical-align:middle;border:0;border-block-end:1px solid var(--data-line);background:transparent;color:var(--data-ink);font:500 14px/1.55 var(--data-font);overflow-wrap:anywhere;min-inline-size:0;box-shadow:none}
+  & table.data-table td::before{content:none;display:none}
+  & table.data-table tbody tr{background:transparent;transition:background-color 160ms ease}
+  & table.data-table tbody tr:is(:hover,:focus-within){background:color-mix(in srgb,var(--color-hover) 55%,var(--data-surface))}
+  & table.data-table tbody tr:last-child td{border-block-end:0}
+  & table.data-table tbody tr[hidden]{display:none}
+  & table.data-table td :is(strong,.table-primary){font:750 14px/1.5 var(--data-font);color:var(--data-ink)}
+  & table.data-table td small{display:block;margin-block-start:4px;color:var(--data-muted);font:500 12px/1.55 var(--data-font)}
+  & table.data-table td a:not(.dash-btn):not(.ku-btn){color:var(--data-ink);text-decoration:none;transition:color 160ms}
+  & table.data-table td a:not(.dash-btn):not(.ku-btn):hover{color:var(--color-link)}
+  & table.data-table .data-amount{font-weight:700;white-space:nowrap;min-inline-size:110px}
+  & table.data-table .data-date{min-inline-size:155px}
+  & table.data-table .phase8-long-text{max-inline-size:42ch;min-inline-size:200px}
+  & table.data-table td[colspan]{padding:30px 22px;color:var(--data-muted);text-align:center}
+  & .data-person{display:flex;align-items:center;gap:12px;min-inline-size:210px;max-inline-size:36ch}
+  & .data-person>div{min-inline-size:0}
+  & .data-person-avatar{display:grid;place-items:center;flex:0 0 42px;inline-size:42px;block-size:42px;border-radius:14px;background:var(--color-nested);color:var(--data-ink);font:800 13px var(--data-font);overflow:hidden}
+  & .data-person-avatar img{inline-size:100%;block-size:100%;object-fit:cover}
+  & table.data-table td small.data-email{display:flex;gap:6px;align-items:baseline;direction:ltr;unicode-bidi:isolate;text-align:start;overflow-wrap:anywhere}
+  & .data-email svg{flex:0 0 14px;inline-size:14px;block-size:14px;align-self:center;color:var(--data-muted)}
+  & .data-role{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;color:var(--data-ink);background:var(--data-soft);font:650 12px/1.45 var(--data-font);white-space:nowrap}
+  & .account-review-controls{display:grid;gap:10px;min-inline-size:185px}
+  & .account-review-form{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px}
+  & .account-review-form label{display:grid;gap:5px;flex:1 0 120px;font-size:11px;color:var(--data-muted)}
+  & .account-document{padding:10px;border-radius:12px;background:var(--data-soft);border:1px solid var(--data-line)}
+  & .owner-field-identity{display:flex;align-items:center;gap:12px;min-inline-size:240px}
+  & .field-row-thumbnail{inline-size:68px;block-size:52px;flex:0 0 68px;border-radius:10px;object-fit:cover}
+  & .row-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-inline-size:130px}
+  & table.data-table :is(.dash-btn,.ku-btn){min-block-size:36px;min-inline-size:36px;padding:7px 12px;border-radius:11px!important;font:700 12px/1.5 var(--data-font)!important;white-space:nowrap;box-shadow:none}
+  & :is(.data-pagination,.kicks-table-pagination){display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin:18px 0 0;padding:0;border:0;border-radius:0;background:transparent;color:var(--data-muted);font:500 13px/1.5 var(--data-font)}
+  & .table-page-summary{flex:1 1 200px;color:var(--data-muted);font:500 13px/1.6 var(--data-font);font-variant-numeric:tabular-nums}
+  & .table-page-buttons{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+  & .data-pagination button{display:inline-flex;align-items:center;justify-content:center;flex:none;inline-size:auto;min-inline-size:40px;min-block-size:40px;margin:0;padding:8px 12px;border:1px solid var(--data-line);border-radius:12px!important;background:var(--color-input);color:var(--data-ink);font:700 13px/1.5 var(--data-font)!important;letter-spacing:0;text-transform:none;box-shadow:none;transform:none;cursor:pointer;transition:background-color 160ms,border-color 160ms}
+  & .data-pagination button::before{content:none}
+  & .data-pagination button:hover:not(:disabled){background:var(--data-soft);border-color:var(--color-link)}
+  & .data-pagination button[aria-current=page]{background:var(--color-action);border-color:var(--color-action);color:var(--color-on-action);box-shadow:inset 0 -2px var(--color-accent)}
+  & .data-pagination button:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+  & .data-pagination [hidden]{display:none}
+  & :is(.data-pagination button,a,input,select,textarea,button):focus-visible{outline:2px solid var(--color-focus);outline-offset:3px}
+  & .table-page-gap{padding-inline:2px;color:var(--data-muted)}
+  & .data-toolbar{display:flex;align-items:flex-end;flex-wrap:wrap;gap:12px;padding:16px;margin-block:16px 20px;border:1px solid var(--data-line);border-radius:16px;background:var(--data-soft)}
+  & .data-toolbar label{display:grid;gap:7px;flex:1 1 170px;min-inline-size:0;color:var(--data-muted);font:650 12px/1.5 var(--data-font)}
+  & .data-toolbar :is(input:not([type=checkbox]):not([type=radio]),select),& .form-grid :is(input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea),& .profile-form :is(input,select,textarea),& .form-field :is(input:not([type=file]),select,textarea){box-sizing:border-box;inline-size:100%;min-inline-size:0;min-block-size:44px;max-inline-size:100%;padding:10px 13px;border:1px solid var(--color-control-border);border-radius:12px;background:var(--color-input);color:var(--data-ink);font:500 14px/1.5 var(--data-font);box-shadow:none}
+  & .data-toolbar input::placeholder{color:var(--color-placeholder);opacity:1}
+  & .data-toolbar :is(.open-filter,.check-label){display:flex;align-items:center;flex:0 1 auto;gap:8px;min-block-size:44px}
+  & :is(.data-toolbar,.form-grid) :is(input[type=checkbox],input[type=radio]){inline-size:18px;block-size:18px;accent-color:var(--color-link);flex:none}
+  & :is(.act-btn,.tu-btn,.button,.dash-btn,.ku-btn){font-family:var(--data-font)}
+  & :is(.act-btn,.tu-btn,.button):not(.icon-button):not([aria-current]):not([data-page]):not([data-request-page]){min-block-size:44px;border-radius:12px;line-height:1.5;letter-spacing:0;text-transform:none;box-shadow:none}
+  & :is(.act-btn,.tu-btn,.button,.dash-btn):disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+  & .data-panel{border-radius:var(--data-radius);border-color:var(--data-line);box-shadow:0 6px 24px color-mix(in srgb,var(--color-brand-night) 3%,transparent)}
+  & :is(.data-panel,.data-toolbar,.data-table,.data-table-shell,.data-collection,.data-pagination)[hidden]{display:none!important}
+  & .data-controls :is(input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]),select,textarea){box-sizing:border-box;max-inline-size:100%;min-block-size:44px;border:1px solid var(--color-control-border);border-radius:12px;background:var(--color-input);color:var(--data-ink);padding:10px 13px;font:500 14px/1.5 var(--data-font);box-shadow:none}
+  & .form-grid input[type=file]{max-inline-size:100%;font:500 13px/1.5 var(--data-font);color:var(--data-muted)}
+  & .form-grid input[type=file]::file-selector-button{padding:9px 12px;margin-inline-end:10px;border:1px solid var(--data-line);border-radius:10px;background:var(--data-soft);color:var(--data-ink);font:650 12px var(--data-font);cursor:pointer}
+  & .data-panel :is(h2,h3){text-wrap:balance}
+  & .data-collection{gap:20px;align-items:stretch}
+  & .kx-results-bottom:has(#pagination[data-kx-pager]:not([data-total="0"]))>#resultsRange{display:none}
+  & .kx-results-bottom:has(#pagination[data-kx-pager]){display:block}
+  & :is(.roster-list>.member,.tu-entries>.tu-entry,.competition-roster>li)[hidden]{display:none!important}
+  & :is(.team-card,.game-match-card,.tu-card){overflow:hidden}
+  & :is(.team-card-body,.game-match-body,.tu-card-body){padding:22px}
+  & :is(.team-card-body,.game-match-body,.tu-card-body) :is(h2,h3){font:750 20px/1.4 var(--data-font);letter-spacing:-.025em;margin-block:0 10px;overflow-wrap:anywhere}
+  & :is(.game-match-venue,.team-card-body p,.tu-card-body p){font:500 13px/1.6 var(--data-font);color:var(--data-muted)}
+  & .game-match-price{font:750 16px/1.5 var(--data-font);color:var(--data-ink)}
+  & .data-feedback{padding:24px;border:1px dashed var(--data-line);border-radius:16px;background:var(--data-soft);color:var(--data-muted);font:500 14px/1.65 var(--data-font)}
+  & :is(.kx-status,.status-badge,.tu-status,.rival-status){display:inline-flex;align-items:center;gap:6px;max-inline-size:100%;min-block-size:28px;padding:4px 10px;border:1px solid transparent;border-radius:999px;font:700 11px/1.5 var(--data-font);white-space:nowrap;overflow-wrap:normal;background:var(--data-soft);color:var(--data-muted)}
+  & [data-status]:is([data-status=Active],[data-status=Confirmed],[data-status=Paid],[data-status=Published],[data-status=Registered],[data-status=Completed]){background:var(--color-success-bg);color:var(--color-success)}
+  & [data-status]:is([data-status=Pending],[data-status=AwaitingPayment],[data-status=FinancialReview]){background:var(--color-warning-bg);color:var(--color-warning)}
+  & [data-status]:is([data-status=Rejected],[data-status=Failed],[data-status=Cancelled]){background:var(--color-danger-bg);color:var(--color-danger)}
+  & [aria-invalid=true]{border-color:var(--color-danger)}
+  & :is(.field-validation-error,.editor-error,.error){color:var(--color-danger);font:600 12px/1.6 var(--data-font)}
+}
+@media(max-width:640px){
+  :is(html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface,main.kx-data-surface,dialog.kx-data-surface){
+    & table.data-table td,& table.data-table th{padding:13px 14px}
+    & .data-toolbar{padding:12px;gap:12px}
+    & .data-toolbar label{flex-basis:100%}
+    & .data-pagination{gap:10px;align-items:flex-start;flex-direction:column}
+    & .table-page-summary{flex:auto}
+    & .table-page-buttons{max-inline-size:100%;gap:4px}
+    & .data-pagination button{min-inline-size:36px;min-block-size:40px;padding:7px 9px}
+    & .data-panel{border-radius:16px}
+  }
+  /* The player's reservations card keeps its border and background on phones, so it needs inner
+     spacing (dashboard/design.css removes it at 560px for the owner ledger layout, which is untouched). */
+  html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView #sqlBookings.reservations-panel:not(.kx-ledger){padding:20px 16px}
+  /* Dashboard tables become one card per row on phones; labels come from data-presentation.js. */
+  html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface{
+    & .data-table-shell{overflow:visible;border:0;border-radius:0;background:transparent;box-shadow:none}
+    & table.data-table{display:block;min-inline-size:0;inline-size:100%;background:transparent}
+    & table.data-table caption{display:block}
+    & table.data-table thead{display:block;position:absolute;inline-size:1px;block-size:1px;margin:-1px;overflow:hidden;clip-path:inset(50%)}
+    & table.data-table tbody{display:grid;gap:12px}
+    & table.data-table tbody tr{display:block;padding:4px 16px;border:1px solid var(--data-line);border-radius:16px;background:var(--data-surface)}
+    & table.data-table tbody tr[hidden]{display:none}
+    & table.data-table td{display:block;inline-size:auto;min-inline-size:0;max-inline-size:none;padding:11px 0;border-block-end:1px solid var(--data-line);overflow-wrap:break-word}
+    & table.data-table tbody tr td:last-child{border-block-end:0}
+    & table.data-table td[data-label]:not(:first-child):not([colspan])::before{content:attr(data-label);display:block;margin-block-end:4px;color:var(--data-muted);font:650 11px/1.4 var(--data-font)}
+    & table.data-table td[colspan]{text-align:center}
+    & :is(.data-person,.owner-field-identity,.account-review-controls,.row-actions,.data-amount,.data-date,.phase8-long-text){min-inline-size:0;max-inline-size:none}
+  }
+}
+/* Dashboard data display: one rhythm for panels, readable status bars and clear numbers in both themes. */
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface{
+  /* Dashboard columns size to whole words: names and emails no longer break mid-word ("الرواشد ة", "gmail.c om"). */
+  & table.data-table td,& table.data-table td :is(a,bdi,span,strong,small,.table-primary,.table-secondary),& table.data-table td small.data-email{overflow-wrap:break-word}
+  /* The fields manager kept its card but lost its inner spacing, so its heading and pager touched the edge. */
+  & #sqlFields.kx-fields-manager{padding:clamp(16px,2vw,24px)}
+  /* Booking status: a donut (workspace.js) beside the semantic list, which stays the legend and the exact values. */
+  & .booking-distribution{display:grid;grid-template-columns:minmax(150px,188px) minmax(0,1fr);column-gap:clamp(18px,3vw,32px);align-items:center}
+  & .booking-distribution>:is(.panel-heading,.distribution-total){grid-column:1/-1}
+  & .booking-distribution>.distribution-total{display:none}
+  & .booking-distribution .distribution-plot{position:relative;display:block;inline-size:100%;max-inline-size:188px;aspect-ratio:1;margin:12px 0 0;justify-self:center}
+  & .booking-distribution .distribution-plot[hidden]{display:none}
+  & .booking-distribution .distribution-plot canvas{inline-size:100%!important;block-size:100%!important}
+  & .booking-distribution .kx-donut-center{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;margin:0;pointer-events:none;text-align:center}
+  & .booking-distribution .kx-donut-center strong{font:800 clamp(26px,3vw,34px)/1 var(--font-heading,var(--data-font));color:var(--data-ink);font-variant-numeric:tabular-nums}
+  & .booking-distribution .kx-donut-center span{margin-top:4px;font:600 12px/1.2 var(--data-font);color:var(--data-muted,var(--kf-label))}
+  & .booking-distribution .phase8-status-list li[data-label=Pending]{--bar:var(--ki-pending)}
+  & .booking-distribution .phase8-status-list li[data-label=Confirmed]{--bar:var(--ki-confirmed)}
+  & .booking-distribution .phase8-status-list li[data-label=Completed]{--bar:var(--ki-completed)}
+  & .booking-distribution .phase8-status-list li[data-label=Cancelled]{--bar:var(--ki-cancelled)}
+  & .booking-distribution .phase8-status-list{position:static;inline-size:auto;block-size:auto;margin:12px 0 0;padding:0;overflow:visible;clip-path:none;white-space:normal;display:grid;gap:14px}
+  & .booking-distribution .phase8-status-list li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 12px;--bar:var(--color-chart-1,var(--color-link))}
+  & .booking-distribution .phase8-status-list strong{font:750 16px/1.2 var(--data-font);color:var(--data-ink);font-variant-numeric:tabular-nums}
+  & .booking-distribution .phase8-status-list progress{display:block;grid-column:1/-1;appearance:none;-webkit-appearance:none;inline-size:100%;block-size:8px;margin:0;border:0;border-radius:999px;overflow:hidden;background:var(--data-soft);color:var(--bar)}
+  & .booking-distribution .phase8-status-list progress::-webkit-progress-bar{background:var(--data-soft);border-radius:999px}
+  & .booking-distribution .phase8-status-list progress::-webkit-progress-value{background:var(--bar);border-radius:999px}
+  & .booking-distribution .phase8-status-list progress::-moz-progress-bar{background:var(--bar);border-radius:999px}
+  /* Numbers line up digit by digit in cards and tables. */
+  & :is(.stat-card,.metric-card,.distribution-total,.commission-summary,.owner-earnings) :is(strong,dd,b){font-variant-numeric:tabular-nums}
+  /* Mixed Arabic/English cell text is isolated per segment by data-presentation.js. */
+  & table.data-table td>bdi{unicode-bidi:isolate}
+  /* An email reads as one token; the account column sizes to it instead of splitting at the hyphen. */
+  & table.data-table td .data-email{white-space:nowrap}
+  & table.data-table .data-person{max-inline-size:none}
+  /* Search fields with a leading magnifier keep the placeholder clear of the icon. */
+  & .data-toolbar .ledger-input:has(>.ledger-icon) input:is([type=search],[type=text]){padding-inline-start:40px}
+  /* The owner ledger has six columns; slightly tighter cells keep it inside the card. */
+  & #sqlBookings.kx-ledger table.data-table :is(th,td){padding-inline:14px}
+}
+@media(min-width:1200px){
+  /* Edit and Archive sit side by side in the fields table on wide screens instead of stacking into tall rows. */
+  html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface #sqlFields table.data-table .row-actions{flex-wrap:nowrap}
+}
+@media(min-width:641px){
+  /* A dashboard table that cannot fit its card (data-presentation.js measures it) becomes two-column cards,
+     so actions such as View or Review never scroll out of sight; it returns to a table once there is room. */
+  html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .data-table-shell.data-table-stacked{
+    &{overflow:visible;border:0;border-radius:0;background:transparent;box-shadow:none}
+    & table.data-table{display:block;min-inline-size:0;inline-size:100%;background:transparent}
+    & table.data-table thead{display:block;position:absolute;inline-size:1px;block-size:1px;margin:-1px;overflow:hidden;clip-path:inset(50%)}
+    & table.data-table tbody{display:grid;gap:12px}
+    & table.data-table tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;padding:6px 20px;border:1px solid var(--data-line);border-radius:16px;background:var(--data-surface)}
+    & table.data-table tbody tr[hidden]{display:none}
+    & table.data-table td{display:block;inline-size:auto;min-inline-size:0;max-inline-size:none;padding:12px 0;border-block-end:1px solid var(--data-line)}
+    & table.data-table td:is(:first-child,:last-child,[colspan]){grid-column:1/-1}
+    & table.data-table tbody tr td:last-child{border-block-end:0}
+    & table.data-table td[data-label]:not(:first-child):not([colspan])::before{content:attr(data-label);display:block;margin-block-end:4px;color:var(--data-muted);font:650 11px/1.4 var(--data-font);letter-spacing:.04em;text-transform:uppercase}
+    & table.data-table td[data-label]:lang(ar)::before{letter-spacing:0;text-transform:none}
+    & :is(.row-actions,.data-amount,.data-date){min-inline-size:0}
+  }
+}
+@media(max-width:1100px){
+  /* The section header stacks here; dashboard/design.css still centred it, leaving the title floating mid-card. */
+  html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain :is(#sectionMasthead,#sqlOverview .workspace-intro){align-items:flex-start;align-content:flex-start}
+}
+@media(max-width:1199px){
+  html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface{
+    & table.data-table td .data-email{white-space:normal}
+    /* Laptops and tablets: slightly tighter cells so four-column tables fit without sideways scrolling. */
+    & table.data-table :is(th,td){padding-inline:12px}
+    & table.data-table .data-person{min-inline-size:170px}
+    & table.data-table .account-review-controls{min-inline-size:160px}
+  }
+}
+@media(prefers-reduced-motion:reduce){.kx-data-surface :is(.data-table tr,.data-pagination button){transition:none!important}}
+@media print{.kx-data-surface table.data-table tbody tr[hidden]{display:table-row!important}.kx-data-surface .data-pagination{display:none!important}.kx-data-surface .data-table-shell{overflow:visible}}
+
+/* Stripe TEST booking allocation; scoped to the existing admin payment panel. */
+.kx-data-surface :is(#sqlPaymentHistory,#sqlBookings) .commission-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}
+.kx-data-surface :is(#sqlPaymentHistory,#sqlBookings) .commission-summary>div{padding:20px;border:1px solid var(--color-border);border-radius:16px;background:var(--color-section)}
+.kx-data-surface :is(#sqlPaymentHistory,#sqlBookings) .commission-summary dt{font-size:12px;color:var(--color-muted)}
+.kx-data-surface :is(#sqlPaymentHistory,#sqlBookings) .commission-summary dd{margin:8px 0 0;font-size:28px;font-weight:800;color:var(--color-text);font-variant-numeric:tabular-nums}
+.kx-data-surface :is(#sqlPaymentHistory,#sqlBookings) .commission-summary dd small{font-size:12px}
+@media(max-width:560px){.kx-data-surface :is(#sqlPaymentHistory,#sqlBookings) .commission-summary{grid-template-columns:1fr}}
+.kx-data-surface #sqlBookings .owner-earnings{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px){.kx-data-surface #sqlBookings .owner-earnings{grid-template-columns:1fr}}
+
+/* Active filters strip (data-presentation.js): shared by public listings and dashboards, light and dark. */
+html[data-theme] body .kx-applied{--kf-chip-bg:#E8F5D2;--kf-chip-text:#1E3F0D;--kf-chip-line:#B9DE8C;--kf-muted:#526174;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:12px 0 16px;padding:0}
+html[data-theme=dark] body .kx-applied{--kf-chip-bg:rgba(181,255,54,.12);--kf-chip-text:#D8FF9A;--kf-chip-line:rgba(181,255,54,.38);--kf-muted:#B0BECE}
+html[data-theme] body .kx-applied[hidden]{display:none}
+html[data-theme] body .kx-applied-title{font-size:13px;font-weight:600;color:var(--kf-muted)}
+html[data-theme] body .kx-applied-list{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+html[data-theme] body .kx-applied .kx-chip{display:inline-flex;align-items:center;gap:6px;min-block-size:36px;max-inline-size:min(320px,80vw);padding:6px 10px 6px 14px;border:1px solid var(--kf-chip-line);border-radius:999px;background:var(--kf-chip-bg);color:var(--kf-chip-text);font:600 13px/1.2 var(--font-primary,inherit);cursor:pointer;transition:background-color .15s,border-color .15s}
+html[dir=rtl] body .kx-applied .kx-chip{padding:6px 14px 6px 10px}
+html[data-theme] body .kx-applied .kx-chip:hover{border-color:currentColor}
+html[data-theme] body .kx-applied .kx-chip-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html[data-theme] body .kx-applied .kx-chip-x{flex:none;inline-size:16px;block-size:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+html[data-theme] body .kx-applied .kx-applied-clear{min-block-size:36px;padding:6px 10px;border:0;background:none;color:var(--kf-chip-text);font:600 13px/1.2 var(--font-primary,inherit);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+html[data-theme] body .kx-applied :is(.kx-chip,.kx-applied-clear):focus-visible{outline:2px solid var(--color-focus,#235DBA);outline-offset:2px}
+html[data-theme] body .kx-has-applied #activeFilters{display:none}
+@media (prefers-reduced-motion:reduce){html[data-theme] body .kx-applied .kx-chip{transition:none}}
+
+/* Shared filter controls: one look for every filter form (fields, teams, open games, challenges, tournaments
+   and the three dashboards). Each page keeps its own arrangement; only the controls' language is shared. */
+html[data-theme] body{--kf-field:#FFFFFF;--kf-line:#C9D3DE;--kf-line-strong:#8C9AAB;--kf-text:#101C2C;--kf-label:#3C4B5E;--kf-placeholder:#6A7889;--kf-focus:#235DBA;--kf-ring:rgba(35,93,186,.22);
+  --kf-chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23526174' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --kf-glass:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5' fill='none' stroke='%23526174' stroke-width='1.8'/%3E%3Cpath d='m16 16 5 5' stroke='%23526174' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E")}
+html[data-theme=dark] body{--kf-field:#0C1929;--kf-line:#2A3F58;--kf-line-strong:#4D6683;--kf-text:#F4F7FB;--kf-label:#C3CFDC;--kf-placeholder:#8E9DB0;--kf-focus:#8DB5FF;--kf-ring:rgba(141,181,255,.3);
+  --kf-chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23B0BECE' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --kf-glass:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5' fill='none' stroke='%23B0BECE' stroke-width='1.8'/%3E%3Cpath d='m16 16 5 5' stroke='%23B0BECE' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E")}
+html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) :is(#filterForm,#filters,#actFilters,#tuFilters,#sqlBookingFilters,#sqlAccountFilters,[data-workspace-filter],#searchForm) :is(select,input[type=search],input[type=text],input[type=number],input:not([type])){
+  box-sizing:border-box;min-block-size:46px;block-size:46px;inline-size:100%;margin:0;border:1px solid var(--kf-line);border-radius:12px;background-color:var(--kf-field);color:var(--kf-text);
+  font:500 14px/1.2 var(--font-primary,inherit);box-shadow:none;transition:border-color .15s ease,box-shadow .15s ease}
+html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) :is(#filterForm,#filters,#actFilters,#tuFilters,#sqlBookingFilters,#sqlAccountFilters,[data-workspace-filter]) :is(input[type=search],input[type=text],input[type=number],input:not([type])){padding-inline:14px}
+html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) :is(#filterForm,#filters,#actFilters,#tuFilters,#sqlBookingFilters,#sqlAccountFilters,[data-workspace-filter]) select{
+  appearance:none;-webkit-appearance:none;padding-block:0;padding-inline:14px 40px;background-image:var(--kf-chevron);background-repeat:no-repeat;background-size:16px;background-position:right 14px center;cursor:pointer;text-overflow:ellipsis}
+html[dir=rtl] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) :is(#filterForm,#filters,#actFilters,#tuFilters,#sqlBookingFilters,#sqlAccountFilters,[data-workspace-filter]) select{background-position:left 14px center}
+/* Search fields without their own icon get the magnifier inside the field, at the reading start. */
+html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) :is(#actFilters,#tuFilters,#sqlAccountFilters,[data-workspace-filter]) :is(#actSearch,#tuSearch,input[type=search]),
+html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) #sqlBookingFilters .reservation-search>input[type=search]{
+  padding-inline-start:42px;background-image:var(--kf-glass);background-repeat:no-repeat;background-size:18px;background-position:left 14px center}
+html[dir=rtl] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) :is(#actFilters,#tuFilters,#sqlAccountFilters,[data-workspace-filter]) :is(#actSearch,#tuSearch,input[type=search]),
+html[dir=rtl] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) #sqlBookingFilters .reservation-search>input[type=search]{background-position:right 14px center}
+html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) :is(#filterForm,#filters,#actFilters,#tuFilters,#sqlBookingFilters,#sqlAccountFilters,[data-workspace-filter],#searchForm) :is(select,input):hover:not(:focus){border-color:var(--kf-line-strong)}
+html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) :is(#filterForm,#filters,#actFilters,#tuFilters,#sqlBookingFilters,#sqlAccountFilters,[data-workspace-filter],#searchForm) :is(select,input[type=search],input[type=text],input[type=number],input:not([type])):focus-visible{
+  outline:none;border-color:var(--kf-focus);box-shadow:0 0 0 3px var(--kf-ring)}
+html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) :is(#filterForm,#filters,#actFilters,#tuFilters,#sqlBookingFilters,#sqlAccountFilters,[data-workspace-filter],#searchForm) input::placeholder{color:var(--kf-placeholder);opacity:1}
+html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) :is(#filterForm,#filters,#actFilters,#tuFilters,#sqlBookingFilters,#sqlAccountFilters,[data-workspace-filter]) input[type=number]{-moz-appearance:textfield}
+/* Labels: small, sentence case, above their control. */
+html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) :is(#actFilters,#tuFilters,#sqlBookingFilters,#sqlAccountFilters,[data-workspace-filter])>label,
+html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) #filters>label:not(.open-filter)>span,html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) #filterForm :is(.kx-label,legend){
+  color:var(--kf-label);font:600 12.5px/1.3 var(--font-primary,inherit);letter-spacing:0;text-transform:none}
+/* Compact filter rows: search takes the room, choices keep a readable width, the action sits on the same line. */
+html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) :is(#actFilters,#tuFilters,#sqlBookingFilters,#sqlAccountFilters,[data-workspace-filter]){
+  display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;margin:0}
+html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) :is(#actFilters,#tuFilters,#sqlBookingFilters,#sqlAccountFilters,[data-workspace-filter])>label{
+  display:grid;gap:6px;flex:1 1 200px;min-inline-size:0;margin:0}
+html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) :is(#actFilters,#tuFilters,#sqlBookingFilters,#sqlAccountFilters,[data-workspace-filter])>label:has(input[type=search],#actSearch,#tuSearch){flex:2 1 260px;order:-1}
+html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) :is(#actFilters,#tuFilters,#sqlBookingFilters,#sqlAccountFilters,[data-workspace-filter])>button{
+  flex:0 0 auto;min-block-size:46px;block-size:46px;padding-inline:20px;border-radius:12px;align-self:flex-end;white-space:nowrap}
+html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) :is(#actFilters,#tuFilters) .ka-near-note:empty{display:none}
+html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) :is(#actFilters,#tuFilters) .ka-near-note:not(:empty){flex-basis:100%;margin:0}
+@media (max-width:640px){
+  html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) :is(#actFilters,#tuFilters,#sqlBookingFilters,#sqlAccountFilters,[data-workspace-filter])>label{flex-basis:100%}
+  html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) :is(#actFilters,#tuFilters,#sqlBookingFilters,#sqlAccountFilters,[data-workspace-filter])>button{flex:1 1 0}
+}
+@media (prefers-reduced-motion:reduce){html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) :is(#filterForm,#filters,#actFilters,#tuFilters,#sqlBookingFilters,#sqlAccountFilters,[data-workspace-filter],#searchForm) :is(select,input){transition:none}}
+html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) #filters label.search input[type=search]{padding-inline-start:42px}
+html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) #sqlBookingFilters .ledger-input input[type=search]{padding-inline-start:40px}
+/* Sort menus sit beside the results count; they share the filter controls' look at a slightly smaller size. */
+html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) :is(#sort,#sortFields){box-sizing:border-box;min-block-size:42px;block-size:42px;inline-size:auto;min-inline-size:0;max-inline-size:100%;margin:0;padding-block:0;padding-inline:14px 40px;border:1px solid var(--kf-line);border-radius:12px;
+  background-color:var(--kf-field);background-image:var(--kf-chevron);background-repeat:no-repeat;background-size:16px;background-position:right 14px center;color:var(--kf-text);font:500 14px/1.2 var(--font-primary,inherit);appearance:none;-webkit-appearance:none;box-shadow:none;cursor:pointer}
+html[dir=rtl] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) :is(#sort,#sortFields){background-position:left 14px center}
+html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) :is(#sort,#sortFields):focus-visible{outline:none;border-color:var(--kf-focus);box-shadow:0 0 0 3px var(--kf-ring)}
+/* The owner ledger paints its controls with !important backgrounds; the select keeps its chevron on top. */
+html[data-theme] body.kx-dashboard #sqlBookings #sqlBookingFilters select{background-image:var(--kf-chevron)!important;background-repeat:no-repeat!important;background-size:16px!important;background-position:right 14px center!important;padding-inline-end:40px!important}
+html[dir=rtl] body.kx-dashboard #sqlBookings #sqlBookingFilters select{background-position:left 14px center!important}
+
+/* Overview insights (workspace.js): an analytics board in KICKS colours. Series colours validated for colour-blind
+   separation in both modes. Green is active reservations everywhere; Completed and Cancelled reuse the status colours. */
+html[data-theme] body.kx-dashboard{--ki-confirmed:#2E8B57;--ki-completed:#2F6FD0;--ki-pending:#C98A14;--ki-cancelled:#C2415A;
+  --ki-c1:#3F7A1C;--ki-c2:#C07F05;--ki-c3:#2F6FD0;--ki-c4:#0E8F7A;--ki-grid:rgba(16,28,44,.07);--ki-tick:#5A687A;--ki-surface:#FFFFFF;--ki-track:#E8EDF3;--ki-tip-bg:#101C2C;--ki-tip-text:#F4F7FB;
+  --ki-bar:#3F7A1C;--ki-bar-soft:rgba(63,122,28,.3)}
+html[data-theme=dark] body.kx-dashboard{--ki-confirmed:#36A872;--ki-completed:#5B8FE6;--ki-pending:#C4901F;--ki-cancelled:#DB5F76;
+  --ki-c1:#6FAE24;--ki-c2:#C98A1E;--ki-c3:#6A96E8;--ki-c4:#22A38D;--ki-grid:rgba(244,247,251,.07);--ki-tick:#A9B7C7;--ki-surface:#13233A;--ki-track:rgba(244,247,251,.08);--ki-tip-bg:#F4F7FB;--ki-tip-text:#101C2C;
+  --ki-bar:#B5FF36;--ki-bar-soft:rgba(181,255,54,.3)}
+html[data-theme] body.kx-dashboard #sqlOverview .kx-insights{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(14px,1.6vw,20px);margin:0}
+html[data-theme] body.kx-dashboard #sqlOverview .kx-insight{grid-column:span 12;display:flex;flex-direction:column;gap:14px;min-inline-size:0;margin:0;padding:clamp(18px,2vw,24px)}
+html[data-theme] body.kx-dashboard #sqlOverview .kx-insight-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+html[data-theme] body.kx-dashboard #sqlOverview .kx-insight-head h2{margin:0;font-size:clamp(16px,1.3vw,18px);line-height:1.25;letter-spacing:0}
+html[data-theme] body.kx-dashboard #sqlOverview .kx-insight-note{margin:4px 0 0;color:var(--ki-tick);font-size:12.5px;line-height:1.45}
+html[data-theme] body.kx-dashboard #sqlOverview .kx-insight-figure{display:grid;justify-items:end;margin:0;text-align:end;white-space:nowrap}
+html[data-theme] body.kx-dashboard #sqlOverview .kx-insight-figure strong{font:800 clamp(26px,2.6vw,34px)/1 var(--font-heading,inherit);font-variant-numeric:tabular-nums}
+html[data-theme] body.kx-dashboard #sqlOverview .kx-insight-figure span{margin-top:6px;color:var(--ki-tick);font-size:12px;font-weight:600}
+html[data-theme] body.kx-dashboard #sqlOverview .kx-insight-plot{position:relative;block-size:230px;min-inline-size:0}
+html[data-theme] body.kx-dashboard #sqlOverview .kx-insight-trend .kx-insight-plot{block-size:250px}
+html[data-theme] body.kx-dashboard #sqlOverview .kx-insight-rhythm .kx-insight-plot{block-size:250px}
+html[data-theme] body.kx-dashboard #sqlOverview .kx-insight-plot[hidden]{display:none}
+html[data-theme] body.kx-dashboard #sqlOverview .kx-insight-empty{margin:0;padding:28px 0;color:var(--ki-tick);font-size:14px;text-align:center}
+html[data-theme] body.kx-dashboard #sqlOverview .kx-insight-legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:-6px 0 0;padding:0;list-style:none;color:var(--ki-tick);font-size:12.5px;font-weight:600}
+html[data-theme] body.kx-dashboard #sqlOverview .kx-insight-legend li{display:inline-flex;align-items:center;gap:7px}
+html[data-theme] body.kx-dashboard #sqlOverview .kx-key{inline-size:10px;block-size:10px;border-radius:999px;background:var(--key)}
+html[data-theme] body.kx-dashboard #sqlOverview .kx-key--line{inline-size:16px;block-size:3px}
+/* Rings */
+html[data-theme] body.kx-dashboard #sqlOverview .kx-rings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:auto 0;padding:0;list-style:none}
+html[data-theme] body.kx-dashboard #sqlOverview .kx-ring{position:relative;display:grid;justify-items:center;align-content:start;gap:8px;text-align:center}
+html[data-theme] body.kx-dashboard #sqlOverview .kx-ring svg{inline-size:min(100%,96px);aspect-ratio:1;transform:rotate(-90deg)}
+html[dir=rtl] body.kx-dashboard #sqlOverview .kx-ring svg{transform:rotate(-90deg) scaleY(-1)}
+html[data-theme] body.kx-dashboard #sqlOverview .kx-ring circle{fill:none;stroke-width:8}
+html[data-theme] body.kx-dashboard #sqlOverview .kx-ring-track{stroke:var(--ki-track)}
+html[data-theme] body.kx-dashboard #sqlOverview .kx-ring-value{stroke:var(--ring);stroke-linecap:round;transition:stroke-dashoffset .9s cubic-bezier(.22,1,.36,1)}
+html[data-theme] body.kx-dashboard #sqlOverview .kx-rings.is-drawn .kx-ring-value{stroke-dashoffset:var(--ring-to)}
+html[data-theme] body.kx-dashboard #sqlOverview .kx-ring strong{position:absolute;inset-block-start:0;inline-size:min(100%,96px);aspect-ratio:1;display:grid;place-items:center;font:800 18px/1 var(--font-heading,inherit);font-variant-numeric:tabular-nums}
+html[data-theme] body.kx-dashboard #sqlOverview .kx-ring span{color:var(--ki-tick);font-size:12px;font-weight:600;line-height:1.3}
+/* Share bars */
+html[data-theme] body.kx-dashboard #sqlOverview .kx-share-list{display:grid;gap:16px;margin:4px 0 0;padding:0;list-style:none}
+html[data-theme] body.kx-dashboard #sqlOverview .kx-share-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px;font-size:13px}
+html[data-theme] body.kx-dashboard #sqlOverview .kx-share-name{min-inline-size:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+html[data-theme] body.kx-dashboard #sqlOverview .kx-share-value{flex:none;color:var(--ki-tick);font-weight:700;font-variant-numeric:tabular-nums}
+html[data-theme] body.kx-dashboard #sqlOverview .kx-share-track{block-size:8px;border-radius:999px;background:var(--ki-track);overflow:hidden}
+html[data-theme] body.kx-dashboard #sqlOverview .kx-share-bar{display:block;block-size:100%;inline-size:0;border-radius:inherit;background:var(--bar);transition:inline-size .9s cubic-bezier(.22,1,.36,1)}
+html[data-theme] body.kx-dashboard #sqlOverview .kx-share-list.is-drawn .kx-share-bar{inline-size:var(--share)}
+html[data-theme] body.kx-dashboard #sqlOverview .kx-insights-basis{grid-column:1/-1;margin:-4px 0 0;color:var(--ki-tick);font-size:12px;line-height:1.5}
+@media (min-width:1200px){
+  html[data-theme] body.kx-dashboard #sqlOverview .kx-insight-trend{grid-column:span 8}
+  html[data-theme] body.kx-dashboard #sqlOverview .kx-insight-mix{grid-column:span 4}
+  html[data-theme] body.kx-dashboard #sqlOverview :is(.kx-insight-rhythm,.kx-insight-hours,.kx-insight-fields){grid-column:span 4}
+  html[data-theme] body.kx-dashboard #sqlOverview .kx-rings{grid-template-columns:1fr;gap:16px}
+  html[data-theme] body.kx-dashboard #sqlOverview .kx-ring{grid-template-columns:76px 1fr;justify-items:start;align-items:center;text-align:start;column-gap:14px}
+  html[data-theme] body.kx-dashboard #sqlOverview .kx-ring svg{inline-size:76px}
+  html[data-theme] body.kx-dashboard #sqlOverview .kx-ring strong{inline-size:76px;font-size:16px}
+  html[data-theme] body.kx-dashboard #sqlOverview .kx-ring span{font-size:13px}
+}
+@media (min-width:720px) and (max-width:1199px){
+  html[data-theme] body.kx-dashboard #sqlOverview :is(.kx-insight-rhythm,.kx-insight-hours){grid-column:span 6}
+}
+@media (max-width:560px){
+  html[data-theme] body.kx-dashboard #sqlOverview .kx-insight-plot{block-size:200px}
+  html[data-theme] body.kx-dashboard #sqlOverview .kx-insight-rhythm .kx-insight-plot{block-size:240px}
+  html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .booking-distribution{grid-template-columns:1fr}
+  html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface .booking-distribution .distribution-plot{max-inline-size:170px}
+}
+@media (prefers-reduced-motion:reduce){
+  html[data-theme] body.kx-dashboard #sqlOverview :is(.kx-ring-value,.kx-share-bar){transition:none}
+}
+/* The Overview's "Upcoming activity" range is a filter too: same select language, compact. */
+html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) #sqlOverview .activity-range{display:inline-flex;align-items:center;gap:8px;color:var(--kf-label);font:600 12.5px/1.3 var(--font-primary,inherit)}
+html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) #sqlOverview .activity-range select{box-sizing:border-box;block-size:38px;min-block-size:38px;inline-size:auto;min-inline-size:132px;margin:0;padding-block:0;padding-inline:12px 36px;border:1px solid var(--kf-line);border-radius:10px;
+  background-color:var(--kf-field);background-image:var(--kf-chevron);background-repeat:no-repeat;background-size:14px;background-position:right 12px center;color:var(--kf-text);font:500 13px/1.2 var(--font-primary,inherit);appearance:none;-webkit-appearance:none;box-shadow:none;cursor:pointer}
+html[dir=rtl] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) #sqlOverview .activity-range select{background-position:left 12px center}
+html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) :is(#sqlOverview .activity-range select,#gameSearchForm input,#messageContactSearch input):focus-visible{outline:none;border-color:var(--kf-focus);box-shadow:0 0 0 3px var(--kf-ring)}
+/* Teams hides its filters on the "My team" tab; the active-filters strip goes with them. */
+html[data-theme] body form[hidden]+.kx-applied{display:none}
+/* Fields results bar on phones: the count gets its own line, sort and Near Me share the next. */
+@media (max-width:560px){
+  html[data-theme] body .kx-results-tools.results-toolbar{flex-wrap:wrap;row-gap:10px}
+  html[data-theme] body .kx-results-tools.results-toolbar>[role=status]{flex:1 1 100%}
+  html[data-theme] body .kx-results-tools.results-toolbar .kx-sort{flex:1 1 auto;min-inline-size:0;display:flex;align-items:center;gap:8px}
+  html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) .kx-results-tools #sortFields{flex:1 1 auto;inline-size:100%}
+}
+html[data-theme] body.kx-dashboard #sqlBookings #sqlBookingFilters .reservation-search>input[type=search]{background-image:var(--kf-glass)!important;background-repeat:no-repeat!important;background-size:18px!important;background-position:left 14px center!important}
+html[dir=rtl] body.kx-dashboard #sqlBookings #sqlBookingFilters .reservation-search>input[type=search]{background-position:right 14px center!important}
+
+/* Profile, redesigned (owner-profile.js): a pitch-side identity card, then details, profile strength and the
+   role's shortcuts. Shared by player, owner and admin. */
+html[data-theme] body.kx-dashboard{--kp-surface:#FFFFFF;--kp-raised:#F5F7FA;--kp-line:#E1E7EE;--kp-text:#101C2C;--kp-muted:#5A687A;--kp-accent:#3F7A1C;--kp-accent-soft:#EAF5DC;--kp-accent-ink:#1E3F0D;--kp-lime:#B5FF36;--kp-hero-ink:#F4F7FB;--kp-missing:#9A5B00;--kp-shadow:0 1px 2px rgba(16,28,44,.05),0 8px 24px rgba(16,28,44,.06)}
+html[data-theme=dark] body.kx-dashboard{--kp-surface:#13233A;--kp-raised:#0F1E32;--kp-line:#22364F;--kp-text:#F4F7FB;--kp-muted:#A9B7C7;--kp-accent:#B5FF36;--kp-accent-soft:rgba(181,255,54,.12);--kp-accent-ink:#D8FF9A;--kp-missing:#F2B95A;--kp-shadow:none}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile.kp{display:grid;gap:clamp(16px,1.8vw,22px);max-inline-size:1180px;margin:0;padding:0;background:none;border:0;box-shadow:none;color:var(--kp-text)}
+/* Hero */
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-hero{position:relative;display:block;overflow:hidden;margin:0;padding:0;border-radius:24px;background:#0B1A2C;color:var(--kp-hero-ink);box-shadow:var(--kp-shadow)}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-hero-pitch{position:absolute;inset:0}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-hero-pitch img{inline-size:100%;block-size:100%;object-fit:cover;opacity:.55;filter:saturate(.9)}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-hero-pitch::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(9,22,38,.97) 0%,rgba(9,22,38,.86) 45%,rgba(9,22,38,.35) 100%)}
+html[dir=rtl] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-hero-pitch::after{background:linear-gradient(260deg,rgba(9,22,38,.97) 0%,rgba(9,22,38,.86) 45%,rgba(9,22,38,.35) 100%)}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-hero-lines{position:absolute;inset:0;z-index:1;inline-size:100%;block-size:100%;fill:none;stroke:rgba(244,247,251,.14);stroke-width:1.2}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-hero-body{position:relative;z-index:2;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(16px,2.4vw,28px);padding:clamp(22px,3vw,36px)}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-avatar{position:static;inline-size:clamp(88px,9vw,120px);block-size:auto;aspect-ratio:1;margin:0;border-radius:50%;object-fit:cover;border:3px solid var(--kp-lime);box-shadow:0 0 0 6px rgba(181,255,54,.14);background:#13233A;transform:none}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-identity{display:grid;gap:10px;min-inline-size:0}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-role{display:inline-flex;align-items:center;gap:7px;justify-self:start;margin:0;padding:5px 12px;border-radius:999px;background:var(--kp-lime);color:#0B1A2C;font-size:12.5px;font-weight:700;line-height:1.2}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .owner-profile-name-block{margin:0}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .owner-profile-name-block dd{margin:0}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile #ownerProfileName{margin:0;color:#FFFFFF;font:800 clamp(28px,3.4vw,44px)/1.05 var(--font-heading,inherit);letter-spacing:0;overflow-wrap:anywhere}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-facts{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;padding:0;list-style:none;color:rgba(244,247,251,.82);font-size:13.5px}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-facts li{display:inline-flex;align-items:center;gap:7px;min-inline-size:0}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-facts bdi{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-facts svg{flex:none;color:var(--kp-lime)}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-edit{display:inline-flex;align-items:center;gap:8px;align-self:center;min-block-size:46px;margin:0;padding:0 20px;border:0;border-radius:999px;background:var(--kp-lime);color:#0B1A2C;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap;box-shadow:none;transition:transform .15s ease,box-shadow .15s ease}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-edit:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(181,255,54,.28)}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile :is(.kp-edit,.kp-add,.kp-complete-button,.kp-shortcuts a):focus-visible{outline:3px solid var(--kf-focus,#8DB5FF);outline-offset:3px}
+/* Cards */
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:clamp(16px,1.8vw,22px);align-items:start}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-card{display:grid;gap:18px;min-inline-size:0;margin:0;padding:clamp(18px,2vw,26px);border:1px solid var(--kp-line);border-radius:20px;background:var(--kp-surface);box-shadow:var(--kp-shadow)}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-details{grid-row:span 2}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-card-head h2{margin:0;color:var(--kp-text);font-size:clamp(17px,1.4vw,19px);line-height:1.25;letter-spacing:0}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-card-head p{margin:5px 0 0;color:var(--kp-muted);font-size:13px;line-height:1.5}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-groups{display:grid;gap:22px}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-group h3{margin:0 0 10px;color:var(--kp-muted);font-size:12.5px;font-weight:700;letter-spacing:0}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-entry{display:grid;gap:8px;min-inline-size:0;margin:0;padding:14px 16px;border:1px solid var(--kp-line);border-radius:14px;background:var(--kp-raised)}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-entry dt{display:flex;align-items:center;gap:9px;margin:0;color:var(--kp-muted);font-size:12.5px;font-weight:600}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-entry-icon{display:grid;place-items:center;inline-size:30px;block-size:30px;border-radius:9px;background:var(--kp-accent-soft);color:var(--kp-accent-ink)}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-entry dd{margin:0;color:var(--kp-text);font-size:15px;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-entry[data-profile-key=email] dd{text-align:start}
+html[dir=rtl] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-entry:is([data-profile-key=email],[data-profile-key=phone]) dd{text-align:end}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-entry.is-missing{border-style:dashed;background:transparent}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-add{display:inline-flex;align-items:center;min-block-size:32px;margin:0;padding:0;border:0;background:none;color:var(--kp-missing);font:inherit;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+/* Profile strength */
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-meter{display:grid;grid-template-columns:72px 1fr;grid-template-rows:auto auto;align-items:center;column-gap:16px;position:relative}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-meter svg{grid-row:span 2;inline-size:72px;block-size:72px;transform:rotate(-90deg)}
+html[dir=rtl] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-meter svg{transform:rotate(-90deg) scaleY(-1)}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-meter circle{fill:none;stroke-width:7}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-meter-track{stroke:var(--kp-line)}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-meter-value{stroke:var(--kp-accent);stroke-linecap:round}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-meter strong{align-self:end;color:var(--kp-text);font:800 30px/1 var(--font-heading,inherit);font-variant-numeric:tabular-nums}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-meter span{align-self:start;margin-top:4px;color:var(--kp-muted);font-size:13px;font-weight:600}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-checklist{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-checklist li{display:flex;align-items:center;gap:10px;color:var(--kp-muted);font-size:13.5px;font-weight:600}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-checklist li.is-done{color:var(--kp-text)}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-check{display:grid;place-items:center;flex:none;inline-size:24px;block-size:24px;border-radius:50%;border:1.5px dashed var(--kp-line);color:var(--kp-muted)}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .is-done .kp-check{border:0;background:var(--kp-accent);color:var(--kp-surface)}
+html[data-theme=dark] body.kx-dashboard #dashboardView #ownerAccountProfile .is-done .kp-check{color:#0B1A2C}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-complete-button{min-block-size:44px;margin:0;padding:0 18px;border:1.5px solid var(--kp-accent);border-radius:999px;background:transparent;color:var(--kp-accent-ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-complete-button:hover{background:var(--kp-accent-soft)}
+/* Shortcuts */
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-shortcuts ul{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-shortcuts a{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--kp-line);border-radius:14px;color:var(--kp-text);text-decoration:none;transition:border-color .15s ease,background .15s ease}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-shortcuts a:hover{border-color:var(--kp-accent);background:var(--kp-accent-soft)}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-shortcut-icon{display:grid;place-items:center;inline-size:40px;block-size:40px;border-radius:12px;background:var(--kp-accent-soft);color:var(--kp-accent-ink)}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-shortcut-text{display:grid;gap:2px;min-inline-size:0}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-shortcut-text strong{font-size:14.5px}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-shortcut-text small{color:var(--kp-muted);font-size:12.5px}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-shortcut-arrow{color:var(--kp-muted)}
+html[dir=rtl] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-shortcut-arrow svg{transform:scaleX(-1)}
+/* Privacy */
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-privacy{grid-column:1/-1;display:flex;align-items:flex-start;gap:14px;margin:0;padding:16px 18px;border:1px solid var(--kp-line);border-radius:16px;background:var(--kp-raised);color:var(--kp-muted)}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-privacy-icon{display:grid;place-items:center;flex:none;inline-size:38px;block-size:38px;border-radius:11px;background:var(--kp-accent-soft);color:var(--kp-accent-ink)}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-privacy h3{position:static;inline-size:auto;block-size:auto;margin:0 0 3px;clip:auto;overflow:visible;color:var(--kp-text);font-size:14.5px}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-privacy p{margin:0;font-size:13px;line-height:1.5}
+/* Responsive */
+@media (max-width:1100px){
+  html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-details{grid-column:1/-1;grid-row:auto}
+}
+@media (max-width:760px){
+  html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-hero-body{grid-template-columns:auto 1fr}
+  html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-edit{grid-column:1/-1;justify-self:start}
+  html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-grid{grid-template-columns:1fr}
+  html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-list{grid-template-columns:1fr}
+}
+@media (max-width:480px){
+  html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-hero-body{grid-template-columns:1fr;justify-items:start}
+  html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-edit{inline-size:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile :is(.kp-edit,.kp-shortcuts a){transition:none}
+  html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-edit:hover{transform:none}
+}
+
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile #ownerProfileName{text-align:left}
+html[dir=rtl] body.kx-dashboard #dashboardView #ownerAccountProfile #ownerProfileName{text-align:right}
+html[data-theme] body.kx-dashboard #dashboardView #ownerAccountProfile .kp-entry dd{padding:0;text-indent:0}
+/* Quick-pick filters (data-presentation.js): a segmented row that replaces short dropdowns on screen. */
+html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) .kx-seg-source{display:none!important}
+html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) .kx-seg-field{display:grid;gap:7px;min-inline-size:0;flex:1 1 auto;align-content:start}
+html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) .kx-seg-caption{color:var(--kf-label,var(--kf-muted,#5A687A));font-size:12.5px;font-weight:600;line-height:1.3}
+html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) .kx-seg{display:flex;gap:4px;min-block-size:46px;padding:4px;border:1px solid var(--kf-line);border-radius:12px;background:var(--kf-field);overflow-x:auto;scrollbar-width:none}
+html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) .kx-seg::-webkit-scrollbar{display:none}
+html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) .kx-seg>button{flex:1 0 auto;min-block-size:36px;min-inline-size:0;margin:0;padding:0 14px;border:0;border-radius:9px;background:transparent;color:var(--kf-muted,#5A687A);font:inherit;font-size:13.5px;font-weight:600;white-space:nowrap;cursor:pointer;box-shadow:none;transform:none}
+html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) .kx-seg>button:hover{color:var(--kf-text,#101C2C);background:rgba(16,28,44,.05)}
+html[data-theme=dark] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) .kx-seg>button:hover{color:#F4F7FB;background:rgba(244,247,251,.06)}
+html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) .kx-seg>button[aria-checked=true]{background:#101C2C;color:#FFFFFF}
+html[data-theme=dark] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) .kx-seg>button[aria-checked=true]{background:#B5FF36;color:#0B1A2C}
+html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) .kx-seg>button:focus-visible{outline:2px solid var(--kf-focus);outline-offset:1px}
+
+/* ===== Detail sheet (workspace.js) ===== */
+html[data-theme] body.kx-dashboard{--ks-surface:#FFFFFF;--ks-raised:#F5F7FA;--ks-line:#E1E7EE;--ks-text:#101C2C;--ks-muted:#5A687A;--ks-accent:#3F7A1C;--ks-accent-soft:#EAF5DC;--ks-accent-ink:#1E3F0D;--ks-danger:#B4233C;--ks-danger-soft:#FCE9EC;--ks-shadow:0 24px 60px rgba(16,28,44,.22)}
+html[data-theme=dark] body.kx-dashboard{--ks-surface:#13233A;--ks-raised:#0F1E32;--ks-line:#22364F;--ks-text:#F4F7FB;--ks-muted:#A9B7C7;--ks-accent:#B5FF36;--ks-accent-soft:rgba(181,255,54,.12);--ks-accent-ink:#D8FF9A;--ks-danger:#FF8A9C;--ks-danger-soft:rgba(219,95,118,.14);--ks-shadow:0 24px 60px rgba(0,0,0,.5)}
+html[data-theme] body dialog.kx-sheet{position:fixed;inset:0 0 0 auto;inline-size:min(480px,100vw);max-inline-size:100vw;block-size:100dvh;max-block-size:100dvh;margin:0;padding:0;border:0;border-start-start-radius:24px;border-end-start-radius:24px;background:var(--ks-surface);color:var(--ks-text);box-shadow:var(--ks-shadow);display:none;flex-direction:column;overflow:hidden}
+html[dir=rtl] body dialog.kx-sheet{inset:0 auto 0 0}
+html[data-theme] body dialog.kx-sheet[open]{display:flex;animation:kx-sheet-in .28s cubic-bezier(.22,1,.36,1)}
+html[data-theme] body dialog.kx-sheet::backdrop{background:rgba(6,14,24,.55);backdrop-filter:blur(3px)}
+@keyframes kx-sheet-in{from{transform:translateX(32px);opacity:0}to{transform:none;opacity:1}}
+html[dir=rtl] body dialog.kx-sheet[open]{animation-name:kx-sheet-in-rtl}
+@keyframes kx-sheet-in-rtl{from{transform:translateX(-32px);opacity:0}to{transform:none;opacity:1}}
+html[data-theme] body .kx-sheet .kx-sheet-top{position:relative;flex:none;block-size:200px;background:linear-gradient(135deg,#0B1A2C,#163257)}
+html[data-theme] body .kx-sheet .kx-sheet-top.is-plain{block-size:76px}
+html[data-theme] body .kx-sheet .kx-sheet-top img{inline-size:100%;block-size:100%;object-fit:cover}
+html[data-theme] body .kx-sheet .kx-sheet-top.is-plain img{display:none}
+html[data-theme] body .kx-sheet .kx-sheet-top::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,14,24,.15) 30%,rgba(6,14,24,.7))}
+html[data-theme] body .kx-sheet .kx-sheet-kind{position:absolute;z-index:1;inset-block-end:14px;inset-inline-start:24px;padding:5px 12px;border-radius:999px;background:#B5FF36;color:#0B1A2C;font-size:12.5px;font-weight:700}
+html[data-theme] body .kx-sheet .kx-sheet-close{position:absolute;z-index:1;inset-block-start:14px;inset-inline-end:14px;display:grid;place-items:center;inline-size:40px;block-size:40px;margin:0;padding:0;border:0;border-radius:50%;background:rgba(6,14,24,.55);color:#FFFFFF;cursor:pointer;backdrop-filter:blur(6px)}
+html[data-theme] body .kx-sheet .kx-sheet-close:hover{background:rgba(6,14,24,.8)}
+html[data-theme] body .kx-sheet :is(.kx-sheet-close,.kx-sheet-btn,.kx-sheet-mail):focus-visible{outline:3px solid #8DB5FF;outline-offset:2px}
+html[data-theme] body .kx-sheet .kx-sheet-body{flex:1;overflow-y:auto;overscroll-behavior:contain;display:grid;align-content:start;gap:22px;padding:22px 24px 28px}
+html[data-theme] body .kx-sheet .kx-sheet-head{display:grid;gap:8px;justify-items:start}
+html[data-theme] body .kx-sheet .kx-sheet-head h2{margin:0;color:var(--ks-text);font:800 clamp(22px,2.2vw,26px)/1.2 var(--font-heading,inherit);letter-spacing:0;overflow-wrap:anywhere}
+html[data-theme] body .kx-sheet .kx-sheet-head p{margin:0;color:var(--ks-muted);font-size:14px;line-height:1.5}
+html[data-theme] body .kx-sheet.is-loading .kx-sheet-head h2{color:var(--ks-muted)}
+html[data-theme] body .kx-sheet.is-loading .kx-sheet-top{animation:kx-sheet-pulse 1.2s ease-in-out infinite alternate}
+@keyframes kx-sheet-pulse{to{opacity:.6}}
+html[data-theme] body .kx-sheet .kx-sheet-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
+html[data-theme] body .kx-sheet .kx-fact{display:grid;gap:6px;min-inline-size:0;margin:0;padding:12px 14px;border:1px solid var(--ks-line);border-radius:14px;background:var(--ks-raised)}
+html[data-theme] body .kx-sheet .kx-fact--wide{grid-column:1/-1}
+html[data-theme] body .kx-sheet .kx-fact dt{display:flex;align-items:center;gap:7px;margin:0;color:var(--ks-muted);font-size:12px;font-weight:600}
+html[data-theme] body .kx-sheet .kx-fact dt svg{flex:none;color:var(--ks-accent-ink);inline-size:16px;block-size:16px}
+html[data-theme] body .kx-sheet .kx-fact dd{margin:0;color:var(--ks-text);font-size:14.5px;font-weight:700;line-height:1.35;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+html[data-theme] body .kx-sheet .kx-fact dd small{color:var(--ks-muted);font-weight:600;font-size:12px}
+html[data-theme] body .kx-sheet .kx-sheet-section{display:grid;gap:10px}
+html[data-theme] body .kx-sheet .kx-sheet-section h3{margin:0;color:var(--ks-text);font-size:14px;font-weight:700}
+html[data-theme] body .kx-sheet .kx-sheet-section p,.kx-sheet blockquote{margin:0;color:var(--ks-muted);font-size:14px;line-height:1.65}
+html[data-theme] body .kx-sheet blockquote{padding:14px 16px;border-inline-start:3px solid var(--ks-accent);border-radius:12px;background:var(--ks-raised);color:var(--ks-text)}
+html[data-theme] body .kx-sheet .kx-sheet-tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+html[data-theme] body .kx-sheet .kx-sheet-tags li{padding:6px 12px;border-radius:999px;background:var(--ks-accent-soft);color:var(--ks-accent-ink);font-size:13px;font-weight:600}
+html[data-theme] body .kx-sheet .kx-sheet-people{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+html[data-theme] body .kx-sheet .kx-sheet-people li{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--ks-line);border-radius:12px}
+html[data-theme] body .kx-sheet .kx-sheet-people li>span{display:grid;place-items:center;flex:none;inline-size:34px;block-size:34px;border-radius:50%;background:var(--ks-accent-soft);color:var(--ks-accent-ink);font-size:12.5px;font-weight:800}
+html[data-theme] body .kx-sheet .kx-sheet-people div{display:grid;min-inline-size:0}
+html[data-theme] body .kx-sheet .kx-sheet-people strong{font-size:14px}
+html[data-theme] body .kx-sheet .kx-sheet-people small{color:var(--ks-muted);font-size:12px}
+html[data-theme] body .kx-sheet .kx-sheet-lines{display:grid;gap:6px;margin:0;padding:12px 14px;border-radius:12px;background:var(--ks-raised);list-style:none;color:var(--ks-text);font-size:13.5px;font-variant-numeric:tabular-nums}
+html[data-theme] body .kx-sheet .kx-sheet-meter{display:grid;gap:8px}
+html[data-theme] body .kx-sheet .kx-sheet-meter-head{display:flex;justify-content:space-between;gap:12px;color:var(--ks-muted);font-size:13px;font-weight:600}
+html[data-theme] body .kx-sheet .kx-sheet-meter-head strong{color:var(--ks-text);font-variant-numeric:tabular-nums}
+html[data-theme] body .kx-sheet .kx-sheet-meter-track{block-size:8px;border-radius:999px;background:var(--ks-line);overflow:hidden}
+html[data-theme] body .kx-sheet .kx-sheet-meter-track span{display:block;block-size:100%;border-radius:inherit;background:var(--ks-accent)}
+html[data-theme] body .kx-sheet .kx-sheet-note{margin:0;padding:12px 14px;border-radius:12px;background:var(--ks-raised);color:var(--ks-muted);font-size:13px;line-height:1.5}
+html[data-theme] body .kx-sheet .kx-sheet-mail{display:inline-flex;align-items:center;gap:7px;color:var(--ks-accent-ink);font-weight:600;text-decoration:none}
+html[data-theme] body .kx-sheet .kx-sheet-mail:hover{text-decoration:underline}
+html[data-theme] body .kx-sheet .kx-sheet-foot{flex:none;display:flex;flex-wrap:wrap;gap:10px;padding:16px 24px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--ks-line);background:var(--ks-surface)}
+html[data-theme] body .kx-sheet .kx-sheet-btn{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-block-size:46px;margin:0;padding:0 18px;border:1.5px solid var(--ks-line);border-radius:14px;background:transparent;color:var(--ks-text);font:inherit;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer;transition:background .15s ease,border-color .15s ease,transform .15s ease}
+html[data-theme] body .kx-sheet .kx-sheet-btn:hover{border-color:var(--ks-accent);background:var(--ks-accent-soft)}
+html[data-theme] body .kx-sheet .kx-sheet-btn.is-primary{border-color:transparent;background:#B5FF36;color:#0B1A2C}
+html[data-theme] body .kx-sheet .kx-sheet-btn.is-primary:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(181,255,54,.3)}
+html[data-theme] body .kx-sheet .kx-sheet-btn.is-danger{border-color:transparent;background:var(--ks-danger-soft);color:var(--ks-danger)}
+html[data-theme] body .kx-sheet .kx-status.kx-sheet-status{margin:0}
+@media (max-width:640px){
+  html[data-theme] body dialog.kx-sheet,html[dir=rtl] body dialog.kx-sheet{inset:auto 0 0 0;inline-size:100vw;block-size:auto;max-block-size:92dvh;border-radius:24px 24px 0 0}
+  html[data-theme] body dialog.kx-sheet[open],html[dir=rtl] body dialog.kx-sheet[open]{animation-name:kx-sheet-up}
+  @keyframes kx-sheet-up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+  .kx-sheet .kx-sheet-top{block-size:160px}
+  .kx-sheet .kx-sheet-body{padding:18px 18px 22px}
+  .kx-sheet .kx-sheet-foot{padding-inline:18px}
+}
+@media (prefers-reduced-motion:reduce){html[data-theme] body dialog.kx-sheet[open]{animation:none}html[data-theme] body .kx-sheet.is-loading .kx-sheet-top{animation:none}.kx-sheet .kx-sheet-btn{transition:none}}
+
+html[data-theme] body dialog.kx-sheet{padding:0!important;margin:0!important;border:0!important;inline-size:min(480px,100vw)!important;max-inline-size:100vw!important;block-size:100dvh!important;max-block-size:100dvh!important;inset-block:0!important;inset-inline-start:auto!important;inset-inline-end:0!important;border-radius:24px 0 0 24px!important}
+html[dir=rtl] body dialog.kx-sheet{border-radius:0 24px 24px 0!important}
+html[data-theme] body .kx-sheet .kx-sheet-head{display:grid!important;flex-direction:initial;margin:0;padding:0;border:0;background:none}
+html[data-theme] body .kx-sheet .kx-sheet-foot{margin:0}
+@media (max-width:640px){html[data-theme] body dialog.kx-sheet{inset-block:auto 0!important;inset-inline:0!important;inline-size:100vw!important;block-size:auto!important;max-block-size:92dvh!important;border-radius:24px 24px 0 0!important}}
+/* ===== Tables across the three dashboards ===== */
+html[data-theme] body.kx-dashboard{--kt-head:#F3F6F9;--kt-line:#E6EBF1;--kt-hover:#F6F9F2;--kt-text:#101C2C;--kt-muted:#5A687A;--kt-accent:#3F7A1C}
+html[data-theme=dark] body.kx-dashboard{--kt-head:#0F1E32;--kt-line:#203349;--kt-hover:rgba(181,255,54,.05);--kt-text:#F4F7FB;--kt-muted:#A9B7C7;--kt-accent:#B5FF36}
+html[data-theme] body.kx-dashboard #dashboardView .table-wrap{border:1px solid var(--kt-line);border-radius:16px;overflow:hidden}
+html[data-theme] body.kx-dashboard #dashboardView .table-wrap>table{border-collapse:separate;border-spacing:0;inline-size:100%}
+html[data-theme] body.kx-dashboard #dashboardView .table-wrap>table>thead th{padding:12px 16px;border-block-end:1px solid var(--kt-line);background:var(--kt-head);color:var(--kt-muted);font-size:12px;font-weight:700;letter-spacing:.01em;text-transform:none;text-align:start;white-space:nowrap}
+html[data-theme] body.kx-dashboard #dashboardView .table-wrap>table>tbody>tr>td{padding:14px 16px;border-block-end:1px solid var(--kt-line);color:var(--kt-text);font-size:14px;line-height:1.45;vertical-align:middle;font-variant-numeric:tabular-nums}
+html[data-theme] body.kx-dashboard #dashboardView .table-wrap>table>tbody>tr:last-child>td{border-block-end:0}
+html[data-theme] body.kx-dashboard #dashboardView .table-wrap>table>tbody>tr>td small{display:block;margin-top:3px;color:var(--kt-muted);font-size:12.5px;font-weight:500}
+html[data-theme] body.kx-dashboard #dashboardView .table-wrap>table>tbody>tr.kx-row-link{cursor:pointer;transition:background .12s ease}
+html[data-theme] body.kx-dashboard #dashboardView .table-wrap>table>tbody>tr.kx-row-link:hover>td{background:var(--kt-hover)}
+html[data-theme] body.kx-dashboard #dashboardView button.kx-cell-button{display:block;margin:0;padding:0;border:0;background:none;color:var(--kt-text);font:inherit;font-weight:700;text-align:start;cursor:pointer}
+html[data-theme] body.kx-dashboard #dashboardView button.kx-cell-button:hover{color:var(--kt-accent)}
+html[data-theme] body.kx-dashboard #dashboardView button.kx-cell-button:focus-visible{outline:2px solid #8DB5FF;outline-offset:3px;border-radius:4px}
+/* The few links that still open a full page look like quiet buttons rather than underlined text. */
+html[data-theme] body.kx-dashboard #dashboardView a.kx-link-btn{display:inline-flex;align-items:center;gap:6px;min-block-size:36px;margin-top:6px;padding:0 14px;border:1.5px solid var(--kt-line);border-radius:12px;background:transparent;color:var(--kt-text);font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;transition:border-color .15s ease,background .15s ease}
+html[data-theme] body.kx-dashboard #dashboardView a.kx-link-btn:hover{border-color:var(--kt-accent);background:var(--kt-hover)}
+html[data-theme] body.kx-dashboard #dashboardView a.kx-link-btn:focus-visible{outline:3px solid #8DB5FF;outline-offset:2px}
+html[data-theme] body.kx-dashboard #dashboardView .competition-rows a.kx-sheet-link:not(.dash-btn){display:inline-flex;align-items:center;min-block-size:36px;margin-top:6px;padding:0 14px;border:1.5px solid var(--kt-line);border-radius:12px;font-size:13px}
+html[data-theme] body.kx-dashboard #dashboardView .competition-rows a.kx-sheet-link:not(.dash-btn):hover{border-color:var(--kt-accent);background:var(--kt-hover)}
+html[data-theme] body .kx-sheet .kx-sheet-top.is-logo img{object-fit:contain;padding:22px;background:radial-gradient(circle at 50% 40%,#1E3A5F,#0B1A2C)}
+/* Links that open a sheet read as names, not as underlined jumps to another page. */
+html[data-theme] body.kx-dashboard #dashboardView a.kx-sheet-link:not(.dash-btn){color:var(--kt-text);font-weight:700;text-decoration:none}
+html[data-theme] body.kx-dashboard #dashboardView a.kx-sheet-link:not(.dash-btn):hover{color:var(--kt-accent)}
+html[data-theme] body.kx-dashboard #dashboardView a.kx-sheet-link:not(.dash-btn):focus-visible{outline:2px solid #8DB5FF;outline-offset:2px;border-radius:4px}
+html[data-theme] body.kx-dashboard #dashboardView a.kx-sheet-link svg{display:none}
+html[data-theme] body.kx-dashboard #dashboardView #sqlWorkspaceRecords tbody td:first-child a{color:var(--kt-text);font-weight:700;text-decoration:none}
+html[data-theme] body.kx-dashboard #dashboardView #sqlWorkspaceRecords tbody td:last-child{white-space:nowrap}
+html[data-theme] body.kx-dashboard #dashboardView #sqlWorkspaceRecords .phase8-long-text{max-inline-size:44ch;color:var(--kt-muted)}
+html[data-theme] body.kx-dashboard #dashboardView #sqlWorkspaceRecords[data-kind=feedback] .phase8-long-text{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* Less noise: the all-caps workspace eyebrow and the owner's per-row accounting lines move into the sheet. */
+html[data-theme] body.kx-dashboard #dashboardView #sqlWorkspaceRecords .workspace-eyebrow{display:none}
+html[data-theme] body.kx-dashboard #dashboardView #sqlBookings.kx-ledger td[data-label=Price] small{display:none!important}
+html[data-theme] body.kx-dashboard #dashboardView #sqlBookings.kx-ledger td[data-label=Price] small:nth-of-type(2){display:block!important}
+
+/* ===== Buttons in the dashboards ===== */
+html[data-theme] body.kx-dashboard #dashboardView :is(.dash-btn,.row-actions button,.row-actions a){display:inline-flex;align-items:center;justify-content:center;gap:7px;min-block-size:40px;padding:0 16px;border-radius:12px;font-size:13.5px;font-weight:700;letter-spacing:0;text-decoration:none;white-space:nowrap;transition:background .15s ease,border-color .15s ease,color .15s ease,transform .15s ease,box-shadow .15s ease}
+html[data-theme] body.kx-dashboard #dashboardView :is(.dash-btn,.row-actions button,.row-actions a):not(:disabled):active{transform:translateY(1px)}
+html[data-theme] body.kx-dashboard #dashboardView :is(.dash-btn,.row-actions button,.row-actions a):focus-visible{outline:3px solid #8DB5FF;outline-offset:2px}
+html[data-theme] body.kx-dashboard #dashboardView .dash-btn:not(.secondary):not(.kx-btn-tone):hover{box-shadow:0 6px 16px rgba(181,255,54,.28)}
+html[data-theme] body.kx-dashboard #dashboardView .row-actions{display:flex;flex-wrap:wrap;gap:8px}
+html[data-theme] body.kx-dashboard #dashboardView .row-actions :is(button,a){min-block-size:36px;padding:0 14px;font-size:13px}
+html[data-theme] body.kx-dashboard #dashboardView button.kx-btn-tone{border:1.5px solid transparent!important;background-image:none!important;box-shadow:none!important}
+html[data-theme] body.kx-dashboard #dashboardView button.kx-btn-tone[data-tone=positive]{background:#E3F4E9!important;color:#1D6B3F!important}
+html[data-theme] body.kx-dashboard #dashboardView button.kx-btn-tone[data-tone=positive]:hover{background:#CDEBD8!important}
+html[data-theme] body.kx-dashboard #dashboardView button.kx-btn-tone[data-tone=danger]{background:#FCE9EC!important;color:#A61E36!important}
+html[data-theme] body.kx-dashboard #dashboardView button.kx-btn-tone[data-tone=danger]:hover{background:#F8D3DA!important}
+html[data-theme=dark] body.kx-dashboard #dashboardView button.kx-btn-tone[data-tone=positive]{background:rgba(54,168,114,.16)!important;color:#7FE0AE!important}
+html[data-theme=dark] body.kx-dashboard #dashboardView button.kx-btn-tone[data-tone=positive]:hover{background:rgba(54,168,114,.26)!important}
+html[data-theme=dark] body.kx-dashboard #dashboardView button.kx-btn-tone[data-tone=danger]{background:rgba(219,95,118,.14)!important;color:#FF9AAB!important}
+html[data-theme=dark] body.kx-dashboard #dashboardView button.kx-btn-tone[data-tone=danger]:hover{background:rgba(219,95,118,.24)!important}
+@media (prefers-reduced-motion:reduce){html[data-theme] body.kx-dashboard #dashboardView :is(.dash-btn,.row-actions button,.row-actions a,tr.kx-row-link){transition:none}}
+html[data-theme] body.kx-dashboard #dashboardView .table-wrap>table>thead th{text-transform:none!important;letter-spacing:0!important;font-size:12.5px!important}
+html[data-theme] body.kx-dashboard #dashboardView .kx-cell-primary{display:block;color:var(--kt-text);font-weight:700}
+/* Mixed-script names keep their own reading order but line up with their column. */
+html:not([dir=rtl]) body.kx-dashboard #dashboardView td [dir=auto]{text-align:left}
+html[dir=rtl] body.kx-dashboard #dashboardView td [dir=auto]{text-align:right}
+html[data-theme] body.kx-dashboard #dashboardView #sqlBookings.kx-ledger td[data-label=Price] small:nth-of-type(2){white-space:nowrap}
+html[data-theme] body .kx-sheet .kx-sheet-head :is(h2,p){text-align:start!important}
+html:not([dir=rtl]) body .kx-sheet [dir=auto]{text-align:left}
+html[dir=rtl] body .kx-sheet [dir=auto]{text-align:right}
+/* Payment review: the exchange-rate and allocation footnotes move into the sheet. */
+html[data-theme] body.kx-dashboard #dashboardView td[data-label="USD test amount"] small,
+html[data-theme] body.kx-dashboard #dashboardView td[data-label="Booking allocation"] small:nth-of-type(2){display:none!important}

@@ -1,14 +1,14 @@
 /* Public-only adaptation of the current Home Page. No application behavior. */
 html[data-theme] body.kicks-public-page {
- --pub-bg:#f4f6f8;--pub-surface:#fff;--pub-ink:#12222b;--pub-muted:#55676c;--pub-line:#dce3e7;--pub-soft:#edf3f6;
- --pub-night:#07111f;--pub-lime:#b6ff48;--pub-body:KicksPremiumBody,Manrope,Arial,sans-serif;--pub-display:KicksPremiumDisplay,'Arial Narrow',sans-serif;
+ --pub-bg:var(--color-page);--pub-surface:var(--color-card);--pub-ink:var(--color-text);--pub-muted:var(--color-muted);--pub-line:var(--color-border);--pub-soft:var(--color-nested);
+ --pub-night:var(--color-brand-night);--pub-lime:var(--color-accent);--pub-body:KicksPremiumBody,Manrope,Arial,sans-serif;--pub-display:KicksPremiumDisplay,'Arial Narrow',sans-serif;
  --kx-bg:var(--pub-bg);--kx-surface:var(--pub-surface);--kx-raised:var(--pub-soft);--kx-text:var(--pub-ink);--kx-muted:var(--pub-muted);--kx-line:var(--pub-line);
  --theme-bg:var(--pub-bg);--theme-card:var(--pub-surface);--theme-soft:var(--pub-soft);--theme-text:var(--pub-ink);--theme-muted:var(--pub-muted);--theme-line:var(--pub-line);
- --bg:var(--pub-bg);--white:var(--pub-surface);--text:var(--pub-ink);--ink:var(--pub-ink);--muted:var(--pub-muted);--line:var(--pub-line);--green:#245e3a;--lime:var(--pub-lime);--navy:var(--pub-night);
+ --bg:var(--pub-bg);--white:var(--pub-surface);--text:var(--pub-ink);--ink:var(--pub-ink);--muted:var(--pub-muted);--line:var(--pub-line);--green:var(--color-link);--lime:var(--pub-lime);--navy:var(--pub-night);
  --font-body:var(--pub-body);--font-primary:var(--pub-body);--font-heading:var(--pub-display);--heading:var(--pub-display);--body:var(--pub-body);--kx-display:var(--pub-display);--kx-body:var(--pub-body);
  margin:0;background:var(--pub-bg);color:var(--pub-ink);font:500 16px/1.75 var(--pub-body);-webkit-font-smoothing:antialiased;
 }
-html[data-theme=dark] body.kicks-public-page { --pub-bg:#0a131e;--pub-surface:#101d29;--pub-ink:#f2f5ef;--pub-muted:#bed0da;--pub-line:#365060;--pub-soft:#192a37;--green:#b6ff48; }
+html[data-theme=dark] body.kicks-public-page { --pub-bg:var(--color-page);--pub-surface:var(--color-card);--pub-ink:var(--color-text);--pub-muted:var(--color-muted);--pub-line:var(--color-border);--pub-soft:var(--color-nested);--green:var(--color-link); }
 body.kicks-public-page main { min-width:0; }
 body.kicks-public-page :is(main,dialog) :is(h1,h2,h3,h4) { font-family:var(--pub-display);font-weight:700;letter-spacing:-.02em;text-transform:none;overflow-wrap:break-word; }
 body.kicks-public-page main h1 { font-size:clamp(52px,6.5vw,96px);line-height:.98; }
@@ -40,7 +40,7 @@ html[data-theme=dark] body.kicks-public-page main :is(.button.primary,.kx-btn--p
 body.kicks-public-page main :is(.hero-actions,.games-hero,.cup-hero,.kx-finder-hero) :is(.primary,.kx-btn--primary,.button:not(.secondary)) { background:#b6ff48;color:#07111f;border-color:#b6ff48; }
 body.kicks-public-page main :is(.button.secondary,.kx-btn--secondary,.act-btn.secondary,.tu-btn.secondary) { background:var(--pub-surface);color:var(--pub-ink);border-color:var(--pub-line); }
 body.kicks-public-page :is(main,dialog) :is(.icon-button,.act-close,.tu-close,.kx-dialog-close) { min-width:44px;min-height:44px;border-radius:6px; }
-body.kicks-public-page :is(main,dialog) :is(input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]),select,textarea) { min-height:48px;max-width:100%;border:1px solid var(--pub-line);border-radius:6px;padding:11px 13px;background:var(--pub-surface);color:var(--pub-ink);font-size:16px;line-height:1.5;box-shadow:none; }
+body.kicks-public-page :is(main,dialog) :is(input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]),select,textarea) { min-height:48px;max-width:100%;border:1px solid var(--color-control-border);border-radius:6px;padding:11px 13px;background:var(--color-input);color:var(--pub-ink);font-size:16px;line-height:1.5;box-shadow:none; }
 body.kicks-public-page :is(main,dialog) textarea { min-height:120px; }
 body.kicks-public-page :is(main,dialog) label { font-size:14px;font-weight:650;line-height:1.5; }
 body.kicks-public-page :is(main,dialog) input::placeholder,body.kicks-public-page textarea::placeholder { color:var(--pub-muted);opacity:1; }

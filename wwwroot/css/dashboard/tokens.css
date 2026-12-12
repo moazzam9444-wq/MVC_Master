@@ -1,22 +1,8 @@
-.kx-dashboard {
-    --desk-page: var(--premium-page);
-    --desk-paper: var(--premium-surface);
-    --desk-ink: var(--premium-text);
-    --desk-muted: var(--premium-muted);
-    --desk-rule: var(--premium-line);
-    --desk-soft: var(--premium-soft);
-    --desk-accent: var(--kx-accent);
-    --desk-lime: var(--premium-lime);
-    --desk-rail: var(--premium-night);
-    --desk-active: #142438;
-    --desk-radius: 12px;
-    --desk-shadow: 0 2px 8px rgb(7 17 31 / 5%);
-    --desk-font: var(--premium-body);
-    --desk-display: var(--premium-display);
-    --desk-width: 240px;
-    --desk-gap: 24px;
-    --desk-ease: cubic-bezier(.22,1,.36,1);
-    --desk-fast: 180ms;
-    --desk-motion: 360ms;
-    --desk-hover-shadow: 0 8px 24px rgb(7 17 31 / 8%);
-}
+/* Dashboard component aliases: the global KICKS palette stays authoritative. */
+@font-face{font-family:KicksDeskBody;src:url('/assets/opendesign-football/assets/fonts/manrope-latin.woff2') format('woff2');font-weight:200 800;font-display:swap;}
+@font-face{font-family:KicksDeskArabic;src:url('/assets/home-campaign/fonts/plex-arabic-500.woff2') format('woff2');font-weight:400 500;font-display:swap;}
+@font-face{font-family:KicksDeskArabic;src:url('/assets/home-campaign/fonts/plex-arabic-700.woff2') format('woff2');font-weight:600 800;font-display:swap;}
+body.kx-dashboard[data-dashboard]{--desk-page:var(--color-page);--desk-paper:var(--color-card);--desk-ink:var(--color-text);--desk-muted:var(--color-muted);--desk-rule:var(--color-border);--desk-control:var(--color-control-border);--desk-soft:var(--color-section);--desk-raised:var(--color-elevated);--desk-accent:var(--color-link);--desk-lime:var(--color-accent);--desk-rail:var(--color-brand-night);--desk-active:var(--color-selected);--desk-radius:24px;--desk-radius-sm:14px;--desk-shadow:0 8px 32px #07111f08;--desk-hover-shadow:0 12px 32px #07111f12;--desk-font:KicksDeskBody,KicksDeskArabic,Tahoma,sans-serif;--desk-display:var(--desk-font);--desk-width:250px;--desk-gap:22px;--desk-ease:cubic-bezier(.2,.65,.3,1);--desk-fast:180ms;--desk-motion:240ms;--desk-action:var(--color-brand-deep);--desk-action-text:var(--color-on-brand);--desk-inset:10px;}
+html[data-theme=light] body.kx-dashboard[data-dashboard]{--desk-page:var(--color-section);--desk-paper:var(--color-elevated);--desk-soft:var(--color-page);}
+html[lang=ar] body.kx-dashboard[data-dashboard]{--desk-font:KicksDeskArabic,KicksDeskBody,Tahoma,sans-serif;}
+html[data-theme=dark] body.kx-dashboard[data-dashboard]{--desk-shadow:0 8px 32px #00000012;--desk-hover-shadow:0 12px 32px #00000024;}

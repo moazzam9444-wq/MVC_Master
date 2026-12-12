@@ -30,13 +30,20 @@ public sealed class StripePaymentService(KicksDbContext db, SandboxSettings sett
     public async Task<PaymentHistoryPage> History(int page,bool review)
     {
         var all=db.GatewayPayments.AsNoTracking();
-        if(demo?.Enabled==true)all=all.Where(p=>!db.CliqDemoPayments.Any(c=>c.PaymentId==p.Id));
+        all=all.Where(p=>!db.CliqDemoPayments.Any(c=>c.PaymentId==p.Id));
         var query=review?all.Where(p=>p.FinancialReview):all;
+        var credited=BookingCommission.EligibleStripePayments(db);
         var total=await query.CountAsync();page=Math.Min(page,Math.Max(1,(int)Math.Ceiling(total/20d)));
         var rows=await query.OrderByDescending(p=>p.CreatedAt).ThenBy(p=>p.Id).Skip((page-1)*20).Take(20)
             .Select(p=>new PaymentHistoryItem(p.Id,p.BookingId,p.RegistrationId,p.Booking!=null?p.Booking.Field.Name:p.GameParticipant!=null?p.GameParticipant.Game.Title:p.Registration!.Tournament.Name,
-                db.Users.Where(u=>u.Id==p.PayerId).Select(u=>u.FullName).First(),p.AmountJod,p.AmountUsdCents,p.UsdPerJod,p.Status,p.FinancialReview,p.CreatedAt)).ToListAsync();
-        return new(rows,total,page,20,await all.Where(p=>p.Status=="Paid").SumAsync(p=>(long?)p.AmountUsdCents)??0,await all.CountAsync(p=>p.FinancialReview),review);
+                db.Users.Where(u=>u.Id==p.PayerId).Select(u=>u.FullName).First(),p.AmountJod,p.AmountUsdCents,p.UsdPerJod,p.Status,p.FinancialReview,p.CreatedAt) {
+                CommissionRate=p.Booking==null?null:p.Booking.CommissionRate,Commission=p.Booking==null?null:p.Booking.Commission,OwnerNet=p.Booking==null?null:p.Booking.OwnerNet,
+                CommissionCredited=credited.Any(c=>c.Id==p.Id)
+            }).ToListAsync();
+        return new(rows,total,page,20,await all.Where(p=>p.Status=="Paid").SumAsync(p=>(long?)p.AmountUsdCents)??0,await all.CountAsync(p=>p.FinancialReview),review) {
+            PlatformCommissionJod=await credited.SumAsync(p=>(decimal?)p.Booking!.Commission)??0m,
+            VenueNetJod=await credited.SumAsync(p=>(decimal?)p.Booking!.OwnerNet)??0m
+        };
     }
 
     internal async Task<GatewayPayment> Gate(Guid id)

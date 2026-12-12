@@ -1,0 +1,7 @@
+Views/Shared/_DashboardAssets.cshtml
+Views/Shared/_DashboardHeader.cshtml
+Views/Shared/_DashboardSidebar.cshtml
+docs/dashboard-chrome-correction.md
+tests/dashboard-chrome.test.cjs
+wwwroot/css/dashboard/chrome.css
+wwwroot/js/dashboard/workspace.js

@@ -194,8 +194,8 @@
   align-items: start;
 }
 .filter-panel {
-  background: white;
-  border: 1px solid #e2e8f0;
+  background:var(--color-card);
+  border:1px solid var(--color-border);
   border-radius: 12px;
   padding: 22px 19px;
 }
@@ -240,10 +240,10 @@
 }
 .filter-group select, .sort-control select {
   width: 100%;
-  border: 1px solid #e2e8f0;
+  border:1px solid var(--color-control-border);
   border-radius: 6px;
-  background: #fff;
-  color: #475569;
+  background:var(--color-input);
+  color:var(--color-text);
   padding: 10px;
   font-size: 12px;
 }
@@ -405,8 +405,8 @@ input {
 }
 .catalog-card {
   min-width: 0;
-  background: white;
-  border: 1px solid #e2e8f0;
+  background:var(--color-card);
+  border:1px solid var(--color-border);
   border-radius: 11px;
   overflow: hidden;
   transition: border-color 0.2s, box-shadow 0.2s;
@@ -577,8 +577,8 @@ input {
 .empty-state {
   text-align: center;
   padding: 65px 25px;
-  background: white;
-  border: 1px dashed #cbd5e1;
+  background:var(--color-card);
+  border:1px dashed var(--color-border);
   border-radius: 12px;
 }
 .empty-state > i {
@@ -721,11 +721,11 @@ input {
   position: absolute;
   right: 12px;
   top: 12px;
-  border: 0;
+  border:0;
   border-radius: 50%;
   width: 36px;
   height: 36px;
-  background: white;
+  background:var(--color-card);
   font-size: 25px;
 }
 .dialog-body {
@@ -827,11 +827,11 @@ input {
   }
   .filter-toggle {
     display: block;
-    background: white;
-    border: 1px solid #dbe3e9;
+    background:var(--color-card);
+    border:1px solid var(--color-border);
     border-radius: 7px;
     padding: 11px 15px;
-    color: #15803d;
+    color:var(--color-text);
     font-size: 12px;
     margin-bottom: 18px;
   }

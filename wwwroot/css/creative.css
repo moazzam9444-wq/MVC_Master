@@ -1,8 +1,8 @@
 /* KICKS visual identity. Presentation only; existing data and page scripts stay independent. */ :root {
-  --creative-accent: #86efac;
-  --creative-ink: #11271d;
-  --creative-paper: #f8faf9;
-  --creative-line: #dce5dc;
+  --creative-accent:var(--color-link);
+  --creative-ink:var(--color-text);
+  --creative-paper:var(--color-section);
+  --creative-line:var(--color-border);
 }
 body {
   background: var(--creative-paper);

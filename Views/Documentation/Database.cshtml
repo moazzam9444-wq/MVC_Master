@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KICKS · Database design</title><link rel="stylesheet" href="database.css"><script src="database-data.js" defer></script><script src="database.js" defer></script>@await Html.PartialAsync("_Phase8Head")
+<html lang="en"><head>
+@await Html.PartialAsync("_ThemeAssets")<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KICKS · Database design</title><link rel="stylesheet" href="database.css"><script src="database-data.js" defer></script><script src="database.js" defer></script>@await Html.PartialAsync("_Phase8Head")
 </head>
 <body><header><a class="brand" href="../../index.html">KICKS<span>DATABASE / V2</span></a><span id="engine"></span></header>
 <main><section class="intro"><p class="eyebrow">THE STRUCTURE BEHIND MATCHDAY</p><h1>One connected game plan.</h1><p id="description"></p><div id="stats" class="stats"></div><p class="boundary">Historical schema reference. The MVC application uses SQL Server and ASP.NET Core Identity. Current mappings and EF Core migrations in the repository define the live schema; this explorer does not expose application records.</p></section>

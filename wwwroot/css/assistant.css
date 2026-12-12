@@ -11,8 +11,8 @@ button.ka-near-button:disabled{filter:saturate(.65);opacity:.72}
 @media(prefers-reduced-motion:reduce){button.ka-near-button{transition:none}}
 
 /* KICKS chatbot: one token system, isolated from the website palette. */
-.ka-panel,.ka-dock{--chat-navy:#07111f;--chat-deep:#142438;--chat-lime:#b6ff48;--chat-paper:#fff;--chat-bg:#f5f7fa;--chat-soft:#edf1f6;--chat-line:#dce3ec;--chat-ink:#142438;--chat-muted:#58697f;--chat-price:#142438;--chat-user:#142438;--chat-ease:cubic-bezier(.23,1,.32,1);font:400 14px/1.65 var(--premium-body,Manrope,Arial,sans-serif);color:var(--chat-ink)}
-html[data-theme=dark] :is(.ka-panel,.ka-dock){--chat-paper:#142438;--chat-bg:#0b1727;--chat-soft:#1c3048;--chat-line:#304258;--chat-ink:#f5f7fa;--chat-muted:#a5b4c8;--chat-price:#b6ff48;--chat-user:#243a54;color-scheme:dark}
+.ka-panel,.ka-dock{--chat-navy:var(--color-brand-night);--chat-deep:var(--color-brand-deep);--chat-lime:var(--color-accent);--chat-paper:var(--color-card);--chat-bg:var(--color-section);--chat-soft:var(--color-nested);--chat-line:var(--color-border);--chat-ink:var(--color-text);--chat-muted:var(--color-muted);--chat-price:var(--color-text);--chat-user:var(--color-action);--chat-ease:cubic-bezier(.23,1,.32,1);font:400 14px/1.65 var(--premium-body,Manrope,Arial,sans-serif);color:var(--chat-ink)}
+html[data-theme=dark] :is(.ka-panel,.ka-dock){--chat-paper:var(--color-card);--chat-bg:var(--color-section);--chat-soft:var(--color-nested);--chat-line:var(--color-border);--chat-ink:var(--color-text);--chat-muted:var(--color-muted);--chat-price:var(--color-accent);--chat-user:var(--color-action);color-scheme:dark}
 .ka-panel *,.ka-panel,.ka-dock *{box-sizing:border-box}.ka-panel button,.ka-dock button{font-family:inherit;cursor:pointer}.ka-panel [hidden],.ka-dock [hidden],.ka-backdrop[hidden],.ka-panel[hidden]{display:none!important}.ka-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .ka-dock{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:1053;display:flex;align-items:flex-end;gap:12px;pointer-events:none}.ka-dock>*{pointer-events:auto}.ka-launch{position:relative;display:flex;align-items:center;justify-content:flex-end;flex-direction:column;width:82px;height:98px;padding:0;border:0;background:transparent;color:var(--chat-navy);transition:transform .2s var(--chat-ease)}.ka-launch:hover{transform:translateY(-3px)}.ka-launch:active{transform:scale(.95)}.ka-character{display:block;width:82px;height:91px;overflow:visible;filter:drop-shadow(0 5px 8px #07111f30)}.ka-nameplate{position:absolute;bottom:0;background:var(--chat-navy);color:#f5f7fa;border:1px solid #40516a;border-radius:20px;padding:2px 12px;font-size:10px;font-weight:750;letter-spacing:.08em}.ka-float{animation:ka-float 4.2s ease-in-out infinite;transform-origin:44px 50px}.ka-shadow{animation:ka-shadow 4.2s ease-in-out infinite;transform-origin:44px 91px}.ka-eyes{animation:ka-blink 5.6s infinite;transform-origin:44px 41px}.ka-wave{animation:ka-wave 4.5s ease-in-out infinite;transform-origin:18px 54px}
 .ka-teaser{width:228px;max-width:calc(100vw - 112px);margin-bottom:12px;padding:12px 14px;background:var(--chat-navy);color:#f5f7fa;border:1px solid #3b4c65;border-radius:16px 16px 4px 16px;box-shadow:0 8px 25px #07111f24;transition:opacity .2s,transform .2s}.ka-teaser>div{display:flex;align-items:center;gap:7px}.ka-dot{width:6px;height:6px;border-radius:50%;background:var(--chat-lime)}.ka-teaser strong{font-size:11px;font-weight:650}.ka-dismiss{margin-inline-start:auto;width:26px;height:26px;display:grid;place-items:center;padding:5px;background:none;border:0;color:#adbbce;border-radius:6px}.ka-dismiss svg{width:14px;height:14px}.ka-teaser-copy{padding:4px 0 0;display:block;background:none;border:0;color:#f5f7fa;text-align:start;font-size:13px;line-height:1.5}.ka-dock.ka-active .ka-teaser{opacity:0;pointer-events:none;transform:translateY(5px)}
@@ -30,3 +30,17 @@ html[data-theme=dark] :is(.ka-panel,.ka-dock){--chat-paper:#142438;--chat-bg:#0b
 
 .ka-near-button:focus-visible{outline:3px solid var(--kx-accent,#245e3a);outline-offset:3px}
 @media(max-width:600px){.ka-form button[type=submit]{width:42px;height:42px;flex-basis:42px}}
+
+/* Reserve interaction space on application pages; approved campaign unchanged. */
+body:not(.p01) .ka-dock{right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));}
+body:not(.p01) .ka-launch{width:58px;height:76px;}
+body:not(.p01) .ka-launch img{max-width:58px;max-height:58px;object-fit:contain;}
+body.kicks-public-shell:not(.p01) main{padding-block-end:88px;}
+
+body:not(.p01) .ka-teaser{display:none;}
+body:not(.p01) .ka-launch .ka-character{width:58px;height:66px;}
+/* Arabic pages mirror their content to the right, so the assistant mirrors to the left and stops
+   covering right-aligned calls to action (approved homepage campaign unchanged). */
+html[dir=rtl] body:not(.p01) .ka-dock{right:auto;left:max(12px,env(safe-area-inset-left));}
+/* Keep the assistant above fixed booking bars so it never covers the main call to action. */
+@media(max-width:1023px){body:has(.kx-mobile-reserve) .ka-dock{bottom:calc(92px + env(safe-area-inset-bottom));}}

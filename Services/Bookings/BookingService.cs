@@ -90,13 +90,11 @@ public sealed class BookingService(KicksDbContext db, FieldService fields, IData
             StartsAt = payload.Start,
             DurationMinutes = payload.DurationMinutes,
             Price = payload.Price,
-            CommissionRate = 0,
-            Commission = 0,
-            OwnerNet = payload.Price,
             Status = payload.Price > 0 ? "Pending" : "Confirmed",
             PaymentDeadline = payload.Price > 0 ? payments.Deadline(payload.Start, payload.Price) : null,
             IsSplit = false
         };
+        await BookingCommission.Apply(db, booking);
         db.Bookings.Add(booking); await db.SaveChangesAsync(); await payments.Add(booking); await transaction.CommitAsync();
         return ((await GetAsync(booking.Id, playerId, false))!, false);
     }
@@ -107,14 +105,15 @@ public sealed class BookingService(KicksDbContext db, FieldService fields, IData
         (b.ChallengeId is null && b.Teams.Count==0 || b.ChallengeId is not null && b.Teams.Count==2 && b.PaymentDeadline is not null);
     private BookingDisplay Display(Booking b, bool owner) => new(b.Id, b.FieldId, b.Field.Name, b.Field.City, b.Field.Area, b.Player.FullName, b.StartsAt, b.EndsAt, b.DurationMinutes, b.Price, b.Status, b.EndsAt <= Now,
         Simple(b) && (owner ? (b.Status is "Pending" or "Confirmed") && b.StartsAt > Now : b.Status == "Confirmed" && b.StartsAt - Now >= TimeSpan.FromHours(3)),
-        Simple(b) && owner && b.Status == "Confirmed" && b.EndsAt <= Now, Version(b), b.CancellationReason, b.CancelledAt);
+        Simple(b) && owner && b.Status == "Confirmed" && b.EndsAt <= Now, Version(b), b.CancellationReason, b.CancelledAt) { CommissionRate=b.CommissionRate,Commission=b.Commission,OwnerNet=b.OwnerNet };
     public async Task<BookingDisplay?> GetAsync(int id, int userId, bool owner)
     {
         var booking = await Scoped(userId, owner).AsNoTracking().Include(b => b.Field).Include(b => b.Player).Include(b => b.Teams).Include(b => b.Shares).AsSplitQuery().SingleOrDefaultAsync(b => b.Id == id);
         if(booking is null)return null;
         var payment=await db.GatewayPayments.AsNoTracking().SingleOrDefaultAsync(p=>p.BookingId==id);
-        var cliq=demo?.Enabled==true&&payment!=null?await db.CliqDemoPayments.AsNoTracking().SingleOrDefaultAsync(c=>c.PaymentId==payment.Id):null;
-        return WithPayment(Display(booking,owner),payment,owner,cliq);
+        var cliq=(owner||demo?.Enabled==true)&&payment!=null?await db.CliqDemoPayments.AsNoTracking().SingleOrDefaultAsync(c=>c.PaymentId==payment.Id):null;
+        var included=owner && await BookingCommission.EligibleStripePayments(db).AnyAsync(p=>p.BookingId==id);
+        return WithPayment(Display(booking,owner),payment,owner,cliq,included);
     }
     public async Task<BookingPage> ListAsync(int userId, bool owner, BookingListInput input)
     {
@@ -126,15 +125,25 @@ public sealed class BookingService(KicksDbContext db, FieldService fields, IData
         var bookings = await query.AsNoTracking().Include(b => b.Field).Include(b => b.Player).Include(b => b.Teams).Include(b => b.Shares).AsSplitQuery().OrderByDescending(b => b.StartsAt).ThenByDescending(b => b.Id).Skip((page - 1) * size).Take(size).ToListAsync();
         var ids=bookings.Select(b=>b.Id).ToArray();var ledger=await db.GatewayPayments.AsNoTracking().Where(p=>p.BookingId!=null&&ids.Contains(p.BookingId.Value)).ToDictionaryAsync(p=>p.BookingId!.Value);
         var paymentIds=ledger.Values.Select(p=>p.Id).ToArray();
-        var cliq=demo?.Enabled==true?await db.CliqDemoPayments.AsNoTracking().Where(c=>paymentIds.Contains(c.PaymentId)).ToDictionaryAsync(c=>c.PaymentId):new Dictionary<Guid,CliqDemoPayment>();
-        return new(bookings.Select(b => {var p=ledger.GetValueOrDefault(b.Id);return WithPayment(Display(b,owner),p,owner,p==null?null:cliq.GetValueOrDefault(p.Id));}).ToArray(), total, page, size, input.Period);
+        var cliq=owner||demo?.Enabled==true?await db.CliqDemoPayments.AsNoTracking().Where(c=>paymentIds.Contains(c.PaymentId)).ToDictionaryAsync(c=>c.PaymentId):new Dictionary<Guid,CliqDemoPayment>();
+        BookingEarnings? earnings=null;var included=new HashSet<int>();
+        if(owner)
+        {
+            // All-time totals, scoped exactly like the owner's booking history, before list filters/paging.
+            var accessible=Scoped(userId,true).Select(b=>b.Id);
+            var paid=BookingCommission.EligibleStripePayments(db).Where(p=>accessible.Contains(p.BookingId!.Value));
+            earnings=await paid.GroupBy(p=>1).Select(g=>new BookingEarnings(g.Count(),g.Sum(p=>p.Booking!.Price),g.Sum(p=>p.Booking!.Commission),g.Sum(p=>p.Booking!.OwnerNet))).SingleOrDefaultAsync()??new(0,0,0,0);
+            included=await paid.Where(p=>ids.Contains(p.BookingId!.Value)).Select(p=>p.BookingId!.Value).ToHashSetAsync();
+        }
+        return new(bookings.Select(b => {var p=ledger.GetValueOrDefault(b.Id);return WithPayment(Display(b,owner),p,owner,p==null?null:cliq.GetValueOrDefault(p.Id),included.Contains(b.Id));}).ToArray(), total, page, size, input.Period) { OwnerEarnings=earnings };
     }
-    private BookingDisplay WithPayment(BookingDisplay b,GatewayPayment? p,bool owner,CliqDemoPayment? cliq=null)
+    private BookingDisplay WithPayment(BookingDisplay b,GatewayPayment? p,bool owner,CliqDemoPayment? cliq=null,bool included=false)
     {
         if(cliq!=null)cliq.Payment=p!;
         return b with {
         PaymentStatus=cliq!=null?CliqDemoPayment.Label(CliqDemoPaymentService.EffectiveStatus(cliq,Now)):p is null?(b.Price==0?"Free":"Legacy / deferred"):p.Status=="Pending"&&p.HoldExpiresAt<=Now?"Expired":p.Status,
         FinancialReview=p?.FinancialReview==true,
+        IncludedInOwnerRevenue=included,
         PaymentUrl=!owner&&cliq!=null?"/payments/cliq/"+cliq.PaymentId:!owner&&p?.Status=="Pending"&&p.HoldExpiresAt>Now?"/payments/"+p.Id:null
         };
     }

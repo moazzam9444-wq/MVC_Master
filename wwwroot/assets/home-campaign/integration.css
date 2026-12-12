@@ -1,0 +1,36 @@
+/* Integration-only chrome: every selector is restricted to the campaign homepage. */
+.p01 .campaign-navigation .campaign-links{display:flex;gap:26px;align-items:center;list-style:none;margin:0;padding:0;}
+.p01 .campaign-navigation .campaign-links li{list-style:none;margin:0;padding:0;}
+.p01 .campaign-navigation .campaign-links a{display:block;white-space:nowrap;}
+.p01 .campaign-navigation #mainNavbar[hidden],.p01 .campaign-navigation [hidden]{display:none!important;}
+.p01 .campaign-menu-toggle{display:none;}
+.p01 .campaign-navigation .navbar-account{position:relative;}
+.p01 .campaign-navigation .avatar-button{display:inline-flex;align-items:center;gap:10px;border:0;background:transparent;padding:4px;color:#f5f7fa;min-height:44px;max-width:210px;font:650 13px/1.4 PhaseBody,KicksGameArabic,sans-serif;}
+.p01 .campaign-navigation .ku-avatar{width:35px;height:35px;border-radius:50%;object-fit:cover;flex-shrink:0;background:#142438;}
+.p01 .campaign-navigation .ku-identity{overflow:hidden;min-width:0;}
+.p01 .campaign-navigation .ku-identity strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:650;}
+.p01 .campaign-navigation .ku-icon{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;flex-shrink:0;}
+.p01 .campaign-navigation .ku-chevron{width:13px;height:13px;}
+.p01 .campaign-navigation .avatar-menu{position:absolute;inset-inline-end:0;top:calc(100% + 14px);width:270px;padding:9px;border:1px solid #8b9eaf40;border-radius:17px;background:var(--color-elevated);color:var(--color-text);box-shadow:0 16px 50px #0004;z-index:20;font:500 14px/1.6 PhaseBody,KicksGameArabic,sans-serif;}
+[data-theme=dark] .p01 .campaign-navigation .avatar-menu{background:var(--color-elevated);color:var(--color-text);}
+.p01 .campaign-navigation .ku-menu-heading{display:flex;align-items:center;gap:11px;padding:10px 9px 15px;}
+.p01 .campaign-navigation .ku-menu-heading strong{font-size:14px;display:block;overflow-wrap:anywhere;}
+.p01 .campaign-navigation .ku-menu-heading small{display:block;opacity:.75;font-size:12px;}
+.p01 .campaign-navigation .ku-menu-item{display:flex;align-items:center;gap:11px;width:100%;padding:11px 12px;min-height:44px;border:0;border-radius:10px;background:transparent;color:inherit;text-align:start;font:600 14px/1.5 PhaseBody,KicksGameArabic,sans-serif;}
+.p01 .campaign-navigation .ku-menu-item:hover{background:var(--color-hover);}
+[data-theme=dark] .p01 .campaign-navigation .ku-menu-item:hover{background:var(--color-hover);}
+.p01 .campaign-navigation .ku-menu-divider{height:1px;background:#64748b40;margin:7px;}
+.p01 .campaign-navigation .ku-menu-item--danger{color:var(--color-danger);}
+[data-theme=dark] .p01 .campaign-navigation .ku-menu-item--danger{color:var(--color-danger);}
+.p01 .campaign-navigation .account{display:inline-flex;}
+.p01 .ka-panel,.p01 .ka-dock{font-family:PhaseBody,KicksGameArabic,Tahoma,sans-serif;}
+@media(max-width:1400px){.p01 .campaign-navigation .campaign-links{gap:16px;}.p01 .campaign-navigation #mainNavbar{font-size:12px;}.p01 .campaign-navigation .avatar-button{max-width:170px;}}
+@media(max-width:1100px){
+ .p01 .campaign-menu-toggle{display:inline-flex;min-width:44px;min-height:44px;padding:8px;font-size:12px;}
+ .p01 .campaign-navigation #mainNavbar{display:block;position:absolute;top:calc(100% + 8px);inset-inline:0;border:1px solid #8b9eaf55;border-radius:15px;padding:14px 18px;background:#07111f;color:#f5f7fa;max-height:calc(100svh - 100px);overflow-y:auto;box-shadow:0 14px 35px #0004;}
+ .p01 .campaign-navigation .campaign-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px;font-size:15px;}
+ .p01 .campaign-navigation .campaign-links a{min-height:46px;}
+ .p01 .campaign-navigation .ku-identity{max-width:120px;}
+}
+@media(max-width:600px){.p01 .campaign-navigation .ku-identity{display:none;}.p01 .campaign-navigation .avatar-button{gap:4px;}.p01 .campaign-navigation .avatar-menu{position:fixed;inset-inline:5vw;top:81px;width:auto;max-height:calc(100svh - 95px);overflow:auto;}.p01 .campaign-navigation .account{font-size:12px;min-width:0;padding:9px 12px;min-height:44px;}.p01 .campaign-navigation .controls{gap:3px;}}
+@media(max-width:380px){.p01 .campaign-navigation .brand{font-size:25px;gap:5px;}.p01 .campaign-navigation .brand>span{font-size:35px;}.p01 .campaign-navigation .controls{gap:0;}.p01 .campaign-navigation .account{max-width:62px;padding-inline:6px;white-space:normal;line-height:1.2;}}

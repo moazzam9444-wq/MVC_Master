@@ -4,19 +4,19 @@
   scroll-behavior: smooth;
 }
 :root {
-  /* Colors */ --primary-color: #16a34a;
-  --primary-hover: #15803d;
-  --dark-color: #0f172a;
-  --background-color: #f8fafc;
-  --surface-color: #ffffff;
-  --text-primary: #0f172a;
-  --text-secondary: #64748b;
-  --active-color: #dcfce7;
-  --soft-green: #f0fdf4;
-  --hero-color: #0f231d;
-  --accent-light: #4ade80;
-  --border-color: #e2e8f0;
-  --button-color: #15803d;
+  /* Colors */ --primary-color:var(--color-link);
+  --primary-hover:var(--color-link-hover);
+  --dark-color:var(--color-text);
+  --background-color:var(--color-page);
+  --surface-color:var(--color-card);
+  --text-primary:var(--color-text);
+  --text-secondary:var(--color-muted);
+  --active-color:var(--color-selected);
+  --soft-green:var(--color-section);
+  --hero-color:var(--color-brand-night);
+  --accent-light:var(--color-accent);
+  --border-color:var(--color-border);
+  --button-color:var(--color-action);
   /* Fonts */ --font-primary: "Inter", sans-serif;
   --font-heading: "Oswald", sans-serif;
   --font-sport: "Oswald", sans-serif;

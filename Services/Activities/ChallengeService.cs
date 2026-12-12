@@ -2,6 +2,7 @@ using KicksMvc.Data;
 using KicksMvc.Models.Entities;
 using KicksMvc.Services.Bookings;
 using KicksMvc.Services.Fields;
+using KicksMvc.Services.Payments;
 using KicksMvc.ViewModels;
 using Microsoft.EntityFrameworkCore;
 namespace KicksMvc.Services.Activities;
@@ -64,7 +65,7 @@ public sealed class ChallengeService(KicksDbContext db,FieldService fields,Activ
                 await FieldOccupancy.Lock(db,fieldId);var field=await fields.PublicFields.AsNoTracking().SingleOrDefaultAsync(f=>f.Id==fieldId)??throw new ActivityException("The field or its owner is unavailable.");
                 if(field.Format!=c.Format)throw new ActivityException("Field format changed. Send a new proposal.");var price=ActivityRules.Price(field.HourlyPrice,c.DurationMinutes);if(c.QuotedPrice!=price)throw new ActivityException("Field price changed. Send a new proposal with the current price.");
                 if(await FieldOccupancy.Occupied(db,fieldId,c.StartsAt,c.StartsAt.AddMinutes(c.DurationMinutes)))throw new ActivityException("The field interval was reserved. The challenge was not accepted or booked.");
-                var booking=new Booking{ChallengeId=c.Id,UserId=host.CaptainId,OwnerId=field.OwnerId,FieldId=field.Id,StartsAt=c.StartsAt,DurationMinutes=c.DurationMinutes,Price=price,OwnerNet=price,CommissionRate=0,Commission=0,IsSplit=false,Status=price>0?"Pending":"Confirmed",PaymentDeadline=price>0?payments.Deadline(c.StartsAt,price):null};c.OpponentTeamId=target.Id;db.Bookings.Add(booking);await db.SaveChangesAsync();await payments.Add(booking);db.BookingTeams.AddRange(new BookingTeam{BookingId=booking.Id,TeamId=host.Id,CaptainId=host.CaptainId,TeamNameSnapshot=host.Name},new BookingTeam{BookingId=booking.Id,TeamId=target.Id,CaptainId=target.CaptainId,TeamNameSnapshot=target.Name});c.Status=price>0?"Awaiting payment":"Booked";c.CostAgreement="Host team pays";
+                var booking=new Booking{ChallengeId=c.Id,UserId=host.CaptainId,OwnerId=field.OwnerId,FieldId=field.Id,StartsAt=c.StartsAt,DurationMinutes=c.DurationMinutes,Price=price,IsSplit=false,Status=price>0?"Pending":"Confirmed",PaymentDeadline=price>0?payments.Deadline(c.StartsAt,price):null};c.OpponentTeamId=target.Id;await BookingCommission.Apply(db,booking);db.Bookings.Add(booking);await db.SaveChangesAsync();await payments.Add(booking);db.BookingTeams.AddRange(new BookingTeam{BookingId=booking.Id,TeamId=host.Id,CaptainId=host.CaptainId,TeamNameSnapshot=host.Name},new BookingTeam{BookingId=booking.Id,TeamId=target.Id,CaptainId=target.CaptainId,TeamNameSnapshot=target.Name});c.Status=price>0?"Awaiting payment":"Booked";c.CostAgreement="Host team pays";
             }else {c.OpponentTeamId=target.Id;c.Status="Agreed";}
             request.Status="Accepted";
             foreach(var other in await db.ChallengeRequests.Where(r=>r.ChallengeId==id&&r.Id!=request.Id&&r.Status=="Pending").ToListAsync())other.Status="Declined";

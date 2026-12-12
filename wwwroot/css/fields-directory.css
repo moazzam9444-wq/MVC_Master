@@ -3,7 +3,7 @@ body.kicks-public-page .kx-fields-main>.kx-search-rail{margin:32px auto 0;paddin
 body.kicks-public-page .kx-fields-main .kx-search-command{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:18px;padding:22px 24px;border:1px solid var(--pub-line);border-radius:12px;background:var(--pub-surface);box-shadow:none}
 body.kicks-public-page .kx-search-command>div{min-width:0}
 body.kicks-public-page .kx-fields-main .kx-label{font:650 13px/1.6 var(--pub-body);color:var(--pub-muted);letter-spacing:0;text-transform:none}
-body.kicks-public-page .kx-search-command input{width:100%;min-height:48px;border:1px solid var(--pub-line);border-radius:7px;padding:11px 14px;background:var(--pub-bg);color:var(--pub-ink);font:500 16px/1.5 var(--pub-body)}
+body.kicks-public-page .kx-search-command input{width:100%;min-height:48px;border:1px solid var(--color-control-border);border-radius:7px;padding:11px 14px;background:var(--color-input);color:var(--pub-ink);font:500 16px/1.5 var(--pub-body)}
 body.kicks-public-page .kx-fields-main .kx-search-command>button{min-height:48px;background:#07111f;color:#f2f5ef;border:1px solid #07111f;border-radius:7px;padding:12px 22px;font:700 14px/1.5 var(--pub-body)}
 body.kicks-public-page .kx-fields-main .kx-refine-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0;margin:0}
 body.kicks-public-page .kx-fields-main .kx-refine-heading>p{font:650 15px/1.6 var(--pub-body);color:var(--pub-ink);margin:0}
@@ -14,9 +14,9 @@ body.kicks-public-page .kx-fields-main #filterPanel.is-open{display:block}
 body.kicks-public-page .kx-fields-main .kx-filter-layout{display:grid;grid-template-columns:1fr 1.2fr 1.2fr 1fr;gap:24px}
 body.kicks-public-page .kx-fields-main #filterPanel fieldset{min-width:0;border:0;padding:0;margin:0}
 body.kicks-public-page .kx-fields-main #filterPanel fieldset:has(input:disabled){display:none}
-body.kicks-public-page .kx-fields-main .kx-control{min-height:46px;padding:10px 12px;border:1px solid var(--pub-line);border-radius:6px;background:var(--pub-bg);color:var(--pub-ink);font:500 15px/1.5 var(--pub-body)}
+body.kicks-public-page .kx-fields-main .kx-control{min-height:46px;padding:10px 12px;border:1px solid var(--color-control-border);border-radius:6px;background:var(--color-input);color:var(--pub-ink);font:500 15px/1.5 var(--pub-body)}
 body.kicks-public-page .kx-fields-main .kx-type-options{display:flex;flex-wrap:wrap;gap:7px}
-body.kicks-public-page .kx-fields-main .kx-choice span{min-height:44px;padding:10px 12px;display:flex;align-items:center;justify-content:center;background:var(--pub-bg);border:1px solid var(--pub-line);border-radius:6px;font:650 13px/1.5 var(--pub-body);color:var(--pub-ink)}
+body.kicks-public-page .kx-fields-main .kx-choice span{min-height:44px;padding:10px 12px;display:flex;align-items:center;justify-content:center;background:var(--color-input);border:1px solid var(--color-control-border);border-radius:6px;font:650 13px/1.5 var(--pub-body);color:var(--pub-ink)}
 body.kicks-public-page .kx-fields-main .kx-choice input:checked+span{background:#07111f;color:#b6ff48;border-color:#07111f}
 body.kicks-public-page .kx-fields-main .kx-check{display:flex;align-items:center;gap:9px;min-height:36px;font:500 13px/1.6 var(--pub-body);color:var(--pub-ink)}
 body.kicks-public-page .kx-fields-main .kx-check input{width:17px;height:17px;accent-color:#32714f}

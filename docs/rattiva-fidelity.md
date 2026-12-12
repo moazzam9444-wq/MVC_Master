@@ -1,0 +1,23 @@
+# KICKS navbar and footer fidelity correction
+
+Preview: http://localhost:5621/index.html
+Before: refs/checkpoints/rattiva-fidelity-before (d97d390e646b539298492612bd9a1fcdb734b0e8). Final: refs/checkpoints/rattiva-fidelity-final. No remote push.
+
+## Reference fidelity
+- Adapted supplied public-navbar HTML/SCSS/scroll logic directly: 1280px maximum at top, 1120px compact; 60px to 52px height; hysteresis at 80px down / 24px up; 600ms source linear easing with source cubic-bezier fallback. Mobile source dimensions, breakpoints (1359/759/560), account/preferences grouping and original 76×76 brand-bridge SVG preserved. Removed improvised bridge and hide-on-scroll behavior.
+- Existing KICKS shared brand, fonts, navy/lime semantic palette, guest four links and authenticated role links/account handlers retained. One navigation controller handles homepage and public pages; existing theme controller/circular reveal unchanged.
+- Shared footer now follows complete reference structure: branded masthead/back-to-top, invitation + three navigation columns + 190px interactive city map; full-width original seeded tear geometry/curls/shadows; original detailed pin SVG, 480ms pin animation, 180ms paper lead +700ms morph, pointer spring (180/26), reduced-motion and visibility cleanup.
+- Lower paper contains tagline/contact, one centered KICKS signature, divider, copyright/attribution/existing relevant links. Removed inset rounded card and relocated oversized signature beneath the tear. Approved homepage final CTA and other sections remain untouched.
+- MapLibre 6.22.0 vendored locally with matching reference worker/license; only loads near footer. OpenFreeMap street/building data, attribution, rotate/zoom/reset and keyboard controls, lazy initialization, theme recoloring, reduced motion, failure/retry and cleanup. Amman is a geographic city view, not an invented business location. Only exact published field coordinates from the existing read-only fields API become venue pins; city-precision seeds are excluded. Map tiles require network/WebGL; external map link remains available. API follows the [official MapLibre 3D example](https://maplibre.org/maplibre-gl-js/docs/examples/display-buildings-in-3d/). No Angular/project package installation.
+
+## Coverage and validation
+- Shared Razor components cover homepage, About, Fields/details, Open Games/details, Teams, Challenges, Tournaments/details, Contact, public payment/demo/status and other existing public-shell views. Inventory: rattiva-fidelity-files.txt lists changed files; public-view inventory is recorded in local verification output. Dashboard and dedicated authentication layouts excluded.
+- Build: 0 warnings/errors. 46 linked assets/imports resolved without failures and five read-only data APIs returned 200. Current rebuilt application tests: 79 homepage assertions +52 field integration assertions =131 passed; isolated test database Kicks_BookingTest_20261204_c39f2026. Node baseline: 19 passed. Manual database Kicks_BookingTest_20261205_d50f2026 retained; no reseed, workflow transaction or schema changes.
+- Browser: top/compact/restore states (1280/1120,60/52), actual computed source easing/duration; guest and authenticated admin desktop navigation; dropdown eligibility links preserved by application regression for all three roles. Mobile 390/480 and tablet1024, desktop1371/1536 measured CSS widths: no horizontal overflow. English/LTR and Arabic/RTL menu/language controls, light/dark reveal and paper surfaces, keyboard Escape/replay, full-width tear and correctly ordered signature, back-to-top, live 3D buildings and rotate/zoom controls tested. No console errors in reviewed states. Header/footer screenshots reviewed against supplied comparisons; localized conflicts corrected during review.
+
+## Limitations
+- Browser URL security blocked opening the attached local MP4; no workaround attempted. Source values and supplied screenshots are the acceptance basis; no frame-accurate recording comparison claimed.
+- Not an exhaustive browser/device matrix. OS reduced-motion/unsupported-browser theme paths covered by existing unit tests; no physical OS setting change. Map failure/retry/WebGL loss paths implemented but not forced in browser. Current browser screenshot capture scales emulated mobile images inconsistently; responsive bounds/controls checked directly in addition to available visual captures.
+- Third-party map tiles may be unavailable offline; fallback/retry and attributed external map link retained. No paid service or API key.
+
+Backend, authentication/authorization, data, payment processing, AI, dashboards and approved homepage content/animation modules were not modified.

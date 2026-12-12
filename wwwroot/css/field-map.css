@@ -1,0 +1,12 @@
+.ka-map-editor,.ka-field-map{min-width:0;max-width:100%;padding:20px;border:1px solid var(--color-border);border-radius:18px;background:var(--color-section);color:var(--color-text)}
+.ka-map-editor legend,.ka-field-map h2{font-size:17px;font-weight:750;line-height:1.5}
+.ka-map-canvas{position:relative;isolation:isolate;width:100%;height:320px;min-height:240px;overflow:hidden;border:1px solid var(--color-border);border-radius:14px;background:var(--color-nested);margin-block:16px}
+.ka-map-canvas .maplibregl-ctrl-attrib{font-size:10px;color:#142438;background:#ffffffed}
+.ka-map-canvas .maplibregl-ctrl-attrib a{color:#142438}
+.ka-map-canvas button.field-map-pin{width:28px;height:28px;min-height:0;min-width:0;padding:0;border:4px solid #b5ff36;border-radius:50%;background:#142438;box-shadow:0 0 0 5px #14243844;cursor:grab}
+.ka-map-canvas button.field-map-pin:focus-visible{outline:3px solid var(--color-focus);outline-offset:6px}
+.ka-coordinate-inputs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ka-coordinate-inputs label{display:grid;gap:6px;font-size:12px;font-weight:650}
+.ka-coordinate-inputs input{width:100%;min-width:0;direction:ltr}
+html[data-theme=dark] .ka-map-canvas .maplibregl-canvas{filter:brightness(.8) saturate(.75)}
+@media(max-width:560px){.ka-map-editor,.ka-field-map{padding:14px}.ka-map-canvas{height:280px}.ka-coordinate-inputs{grid-template-columns:1fr}}

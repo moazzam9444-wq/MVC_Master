@@ -1,0 +1,12 @@
+Views/Dashboard/Owner.cshtml
+Views/Shared/_DashboardAssets.cshtml
+Views/Shared/_DashboardHeader.cshtml
+Views/Shared/_DashboardMetric.cshtml
+Views/Shared/_DashboardSidebar.cshtml
+docs/dashboard-design.md
+tests/Auth.Integration/DashboardDesignTests.cs
+tests/Auth.Integration/Program.cs
+wwwroot/css/dashboard/design.css
+wwwroot/css/dashboard/layout.css
+wwwroot/css/dashboard/tokens.css
+wwwroot/js/dashboard/workspace.js

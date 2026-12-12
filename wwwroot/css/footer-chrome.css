@@ -1,0 +1,70 @@
+/* Shared reference footer. The approved campaign closing section stays untouched. */
+html[data-theme] body:is(.p01,.kicks-public-shell) #kicks-site-footer[data-footer-chrome]{--footer-ink:var(--color-brand-deep);--footer-copy:var(--color-on-brand);--footer-muted:var(--color-brand-muted);--footer-paper:var(--color-page);--footer-print:var(--color-text);--footer-fibre:var(--color-control-border);--pin-body:var(--color-brand-deep);--pin-light:color-mix(in srgb,var(--color-brand-deep) 68%,white);--pin-shadow:var(--color-brand-night);--pin-steel:#7c7883;--pin-steel-light:#e4e5e8;--brand-white:#fff;--end-bg:var(--footer-ink);position:relative;box-sizing:border-box;isolation:isolate;width:100%;max-width:none;margin:0;padding:0;background:var(--footer-paper);color:var(--footer-print);border:0;border-radius:0;box-shadow:none;overflow:clip;text-align:start;font:500 14px/1.7 PhaseBody,KicksGameArabic,KicksShellBody,Tahoma,sans-serif;}
+#kicks-site-footer[data-footer-chrome] *{box-sizing:border-box;}
+#kicks-site-footer :is(p,h2,h3){margin:0;}
+#kicks-site-footer a{color:inherit;text-decoration:none;}
+#kicks-site-footer :is(a,button):focus-visible{outline:2px solid var(--color-focus);outline-offset:5px;}
+#kicks-site-footer .footer-poster{background:var(--footer-ink);color:var(--footer-copy);}
+#kicks-site-footer :is(.close-footer-inner,.footer-paper){width:100%;max-width:1440px;margin-inline:auto;padding-inline:clamp(24px,5vw,80px);}
+#kicks-site-footer .close-footer-inner{padding-block:20px 32px;}
+#kicks-site-footer :is(.footer-masthead,.footer-paper-heading,.close-footer-bottom){display:flex;align-items:center;justify-content:space-between;gap:24px;}
+#kicks-site-footer .footer-masthead{padding-bottom:16px;border-bottom:1px solid #ffffff2e;}
+#kicks-site-footer .close-small-brand{display:inline-flex;align-items:center;gap:4px;padding:10px 16px;background:var(--footer-paper);color:var(--footer-print);border-radius:8px;font:700 30px/1.2 PhaseDisplay,KicksShellDisplay,Impact,sans-serif;}
+#kicks-site-footer .close-small-brand>span{color:var(--color-link);font-size:40px;}
+#kicks-site-footer .footer-back-top{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:44px;padding:10px 16px;border:1px solid #ffffff4d;border-radius:999px;background:none;font:inherit;color:inherit;}
+#kicks-site-footer .footer-back-top:hover{background:#ffffff14;}
+#kicks-site-footer .footer-content-grid{display:grid;direction:ltr;grid-template-columns:minmax(0,1.3fr) minmax(0,2.4fr) minmax(220px,1.3fr);grid-template-areas:'invitation links map';gap:24px;padding-block:24px 8px;}
+html[dir=rtl] #kicks-site-footer .footer-content-grid>*{direction:rtl;}
+#kicks-site-footer .close-footer-intro{grid-area:invitation;display:block;padding-inline-end:20px;}
+#kicks-site-footer .close-footer-intro h2{font:650 clamp(24px,2.4vw,32px)/1.35 PhaseBody,KicksGameArabic,KicksShellBody,sans-serif;letter-spacing:-.025em;max-width:22ch;text-wrap:balance;color:var(--footer-copy);}
+#kicks-site-footer .close-footer-intro>p{color:var(--footer-muted);line-height:1.75;max-width:38ch;margin:12px 0 16px;font-size:14px;}
+#kicks-site-footer .footer-primary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border:0;border-radius:999px;background:var(--color-accent);color:#07111f;font-weight:700;transition:background-color 180ms;}
+#kicks-site-footer .footer-primary:hover{background:color-mix(in srgb,var(--color-accent) 80%,white);}
+/* Beats the generic public-shell footer link colour so the lime button keeps dark, readable text. */
+html[data-theme] body #kicks-site-footer a.footer-primary.footer-primary{color:#07111f;}
+#kicks-site-footer .footer-partner{display:block;width:fit-content;padding-block:8px;margin-top:8px;color:var(--footer-muted);}
+#kicks-site-footer .footer-link-columns{grid-area:links;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;}
+#kicks-site-footer .close-link-group{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;}
+#kicks-site-footer .close-link-group h3{font:500 12px/1.6 PhaseBody,KicksGameArabic,KicksShellBody,sans-serif;letter-spacing:0;color:var(--footer-muted);margin:4px 0 10px;}
+#kicks-site-footer .close-link-group a{display:inline-flex;align-items:center;min-height:36px;padding-block:6px;font:500 14px/1.6 PhaseBody,KicksGameArabic,KicksShellBody,sans-serif;}
+#kicks-site-footer :is(.close-link-group a,.footer-partner):hover{color:var(--color-accent);}
+#kicks-site-footer .kicks-tear{position:relative;height:clamp(112px,11vw,160px);margin:0;padding:0;border:0;border-radius:0;background:var(--footer-paper);}
+#kicks-site-footer .tear-art{display:block;width:100%;height:100%;overflow:visible;}
+#kicks-site-footer [data-rim]{fill:var(--footer-paper);filter:drop-shadow(0 3px 2px #26232b2b);}
+#kicks-site-footer [data-sheet]{fill:var(--footer-ink);}
+#kicks-site-footer [data-flap]{stroke:var(--footer-paper);stroke-width:.5;stroke-linejoin:round;filter:drop-shadow(2px 4px 3px #26232b33);}
+#kicks-site-footer .kicks-pin{position:absolute;inset-block-start:26%;inset-inline-start:calc(50% - 29px);width:58px;height:100px;min-height:0;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;color:var(--footer-copy);cursor:pointer;isolation:isolate;}
+#kicks-site-footer .pin-shadow{translate:var(--pin-shadow-x,0px) 0;position:absolute;width:78px;height:14px;left:calc(50% - 76px);bottom:4px;border-radius:50%;background:linear-gradient(90deg,transparent,var(--footer-print) 28%,var(--footer-print) 76%,transparent);opacity:.2;filter:blur(2.5px);transform:rotate(24deg);transform-origin:100% 50%;pointer-events:none;}
+#kicks-site-footer .kicks-pin::before{content:'';position:absolute;left:calc(50% - 1px);bottom:3px;width:3px;height:2px;border-radius:50%;background:var(--footer-print);opacity:.35;filter:blur(.7px);}
+#kicks-site-footer .kicks-pin svg{position:relative;display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(1px 1px .6px #26232b29);transform:rotate(2deg);transform-origin:50% 96%;}
+#kicks-site-footer .pin-tilt{display:block;width:100%;height:100%;transform-origin:50% 96%;pointer-events:none;}
+#kicks-site-footer .kicks-pin:active .pin-tilt{translate:0 2px;}
+#kicks-site-footer .kicks-pin:is(:hover,:focus-visible) .pin-glint{opacity:.9;}
+#kicks-site-footer .pin-glint{transition:opacity 180ms ease;}
+#kicks-site-footer .footer-paper{padding-block:0 12px;}
+#kicks-site-footer .footer-paper-heading{padding-block:0 2px;font-size:clamp(13px,1.2vw,15px);}
+#kicks-site-footer .close-contact{display:inline-flex;align-items:center;min-height:44px;margin:0;padding:0;border:0;background:none;color:var(--footer-print);font:inherit;white-space:nowrap;}
+#kicks-site-footer .close-contact:hover{color:var(--color-link);}
+#kicks-site-footer .close-wordmark{position:relative;display:flex;justify-content:center;align-items:center;gap:12px;direction:ltr;margin:0;padding:0 0 8px;overflow:clip;color:var(--footer-print);text-decoration:none;}
+#kicks-site-footer .close-brand-word{flex:0 0 auto;width:auto;display:flex;justify-content:center;gap:0;font:800 clamp(72px,10vw,144px)/1.1 PhaseDisplay,KicksShellDisplay,Impact,sans-serif;letter-spacing:-.025em;}
+#kicks-site-footer .close-brand-word>span{display:inline-block;}
+#kicks-site-footer .close-brand-slash{display:block;flex:0 0 auto;width:22px;height:100px;background:var(--color-link);clip-path:polygon(66% 0,100% 0,34% 100%,0 100%);}
+#kicks-site-footer .close-footer-bottom{border-top:1px solid color-mix(in srgb,var(--footer-print) 22%,transparent);padding:10px 64px 0 0;margin:0;background:none;color:var(--footer-print);font-size:12px;line-height:1.8;border-radius:0;}
+#kicks-site-footer .chrome-footer-meta{display:flex;flex-wrap:wrap;gap:16px;margin:4px 0 0;padding:0;font-size:11px;color:var(--color-muted);}
+#kicks-site-footer .chrome-footer-meta a{min-height:32px;display:inline-flex;align-items:center;}
+#kicks-site-footer .footer-map{grid-area:map;min-width:0;position:relative;direction:ltr;}
+#kicks-site-footer .footer-map-heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2px 8px;font-size:13px;line-height:1.6;}
+#kicks-site-footer .footer-map-heading>span{font-size:10px;color:var(--footer-muted);}
+#kicks-site-footer .footer-map-viewport{position:relative;width:100%;height:190px;overflow:hidden;border-radius:8px;touch-action:pan-y pinch-zoom;}
+#kicks-site-footer .footer-map-fallback{position:absolute;inset:0;display:grid;place-items:center;background:var(--color-nested);color:var(--color-text);font-size:13px;}
+#kicks-site-footer .footer-map[data-map-state=ready] .footer-map-fallback{visibility:hidden;}
+#kicks-site-footer .footer-map-controls{position:absolute;inset-inline-end:0;bottom:58px;display:flex;gap:2px;}
+#kicks-site-footer .footer-map-controls button{display:grid;place-items:center;width:32px;height:32px;min-width:32px;min-height:32px;padding:0;border:1px solid #ffffff44;border-radius:50%;background:var(--footer-ink);color:var(--footer-copy);font:500 22px/1 Arial,sans-serif;cursor:pointer;}
+#kicks-site-footer .footer-map-controls button:disabled{opacity:.4;cursor:default;}
+#kicks-site-footer .footer-map-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;padding-top:6px;min-height:20px;font-size:9px;line-height:1.5;color:var(--footer-muted);}
+#kicks-site-footer .footer-map-meta button{padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;}
+#kicks-site-footer .footer-map-attribution{font:400 9px/1.6 PhaseBody,KicksShellBody,sans-serif;color:var(--footer-muted);margin-top:2px;}
+#kicks-site-footer .footer-map canvas{outline:0;}
+@media(max-width:1000px){#kicks-site-footer .footer-content-grid{grid-template-columns:minmax(0,1fr) minmax(220px,1fr);grid-template-areas:'invitation map' 'links links';}#kicks-site-footer .close-footer-intro{padding:0;}}
+@media(max-width:560px){#kicks-site-footer .close-footer-inner{padding-block:18px 52px;}#kicks-site-footer .footer-content-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:'invitation' 'map' 'links';gap:20px 16px;padding-top:20px;}#kicks-site-footer .footer-map{max-width:300px;width:100%;justify-self:center;}#kicks-site-footer .footer-map-viewport{height:150px;}#kicks-site-footer .footer-link-columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px;}#kicks-site-footer .close-link-group:last-child{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));}#kicks-site-footer .close-link-group:last-child h3{grid-column:1/-1;}#kicks-site-footer .close-link-group a{min-height:44px;}#kicks-site-footer .kicks-pin{width:48px;height:84px;inset-inline-start:calc(50% - 24px);}#kicks-site-footer .pin-shadow{width:66px;left:calc(50% - 64px);height:12px;}#kicks-site-footer :is(.footer-paper-heading,.close-footer-bottom){flex-direction:column;align-items:flex-start;gap:8px;}#kicks-site-footer .close-brand-word{font-size:22vw;}#kicks-site-footer .close-brand-slash{height:16vw;width:14px;}#kicks-site-footer .footer-masthead{gap:16px;padding-bottom:24px;}}
+@media(prefers-reduced-motion:reduce){#kicks-site-footer .kicks-pin:active .pin-tilt{translate:none;}#kicks-site-footer *,#kicks-site-footer *::before,#kicks-site-footer *::after{animation:none!important;transition:none!important;}}

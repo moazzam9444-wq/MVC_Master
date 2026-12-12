@@ -2,9 +2,9 @@
 body[data-dashboard="owner"]:has(#sqlFields) {
     --field-paper:var(--desk-paper); --field-soft:var(--desk-soft); --field-ink:var(--desk-ink);
     --field-muted:var(--desk-muted); --field-line:var(--desk-rule); --field-focus:var(--desk-accent);
-    --field-head:#eaf0f2; --field-head-ink:#33464e; --field-danger:var(--kx-danger,#af2b3a);
+    --field-head:var(--color-nested); --field-head-ink:var(--color-text); --field-danger:var(--kx-danger,#af2b3a);
 }
-html[data-theme="dark"] body[data-dashboard="owner"]:has(#sqlFields) { --field-head:#1b2c39; --field-head-ink:#d9e5eb; }
+html[data-theme="dark"] body[data-dashboard="owner"]:has(#sqlFields) { --field-head:var(--color-nested); --field-head-ink:var(--color-text); }
 
 body.kx-dashboard #dashboardView #sqlFields.kx-fields-manager {
     padding:0; overflow:hidden; border:1px solid var(--field-line); border-radius:14px;
@@ -92,7 +92,7 @@ body[data-dashboard="owner"] #sqlFieldForm .p81-necessity { margin-inline-start:
 body[data-dashboard="owner"] #sqlFieldForm .form-field :is(input,select,textarea),
 body[data-dashboard="owner"] #sqlFieldForm .ka-coordinate-inputs input {
     display:block; width:100%; min-width:0; min-height:48px; margin:0; padding:11px 13px; box-sizing:border-box;
-    border:1px solid var(--field-line); border-radius:8px; background:var(--field-paper); color:var(--field-ink);
+    border:1px solid var(--color-control-border); border-radius:8px; background:var(--field-paper); color:var(--field-ink);
     box-shadow:none; font:500 15px/1.6 var(--desk-font); caret-color:var(--field-focus);
 }
 body[data-dashboard="owner"] #sqlFieldForm .form-field textarea { min-height:128px; max-height:280px; resize:vertical; }

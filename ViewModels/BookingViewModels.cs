@@ -32,5 +32,13 @@ public sealed record BookingDisplay(int Id, int FieldId, string FieldName, strin
     public string PaymentStatus {get;init;} = "Legacy / deferred";
     public bool FinancialReview {get;init;}
     public string? PaymentUrl {get;init;}
+    public decimal CommissionRate {get;init;}
+    public decimal Commission {get;init;}
+    public decimal OwnerNet {get;init;}
+    public bool IncludedInOwnerRevenue {get;init;}
 }
-public sealed record BookingPage(IReadOnlyList<BookingDisplay> Items, int Total, int Page, int PageSize, string Period);
+public sealed record BookingEarnings(int PaidBookings, decimal GrossJod, decimal CommissionJod, decimal NetJod);
+public sealed record BookingPage(IReadOnlyList<BookingDisplay> Items, int Total, int Page, int PageSize, string Period)
+{
+    public BookingEarnings? OwnerEarnings {get;init;}
+}

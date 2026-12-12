@@ -1,0 +1,21 @@
+/* Type polish is local to Open Games; all established layout metrics remain. */
+.p01 .crafted-games {font-family:PhaseBody,KicksGameArabic,Tahoma,sans-serif;font-synthesis:none;}
+.p01 .cg-content h3 {font-family:PhaseBody,KicksGameArabic,Tahoma,sans-serif;font-weight:700;letter-spacing:-.035em;}
+.p01 .cg-name {font-weight:500;line-height:1.6;}
+.p01 .cg-city,.p01 .cg-schedule {font-weight:700;}
+.p01 .cg-clock bdi {letter-spacing:0;font-feature-settings:'tnum';}
+.p01 .cg-fee strong {letter-spacing:-.025em;font-weight:750;}
+.p01 .cg-entry .k-control,.p01 .cg-heading .k-control {font-family:PhaseBody,KicksGameArabic,Tahoma,sans-serif;font-weight:750;letter-spacing:-.015em;}
+.p01 .cg-people g {stroke-width:1.2;stroke-linejoin:round;}
+.p01 .cg-people .cg-kit {fill:inherit;}
+.p01 .cg-people .cg-kit-detail {fill:none;stroke:var(--match-paper);stroke-width:1.15;stroke-dasharray:none;}
+.p01 .cg-people :is(.vacant,.held) .cg-kit-detail {stroke:var(--match-accent);}
+.p01 .cg-people .vacant {opacity:.65;}
+.p01 .cg-people .held .cg-kit {stroke-dasharray:2 2;}
+.p01 .cg-people .cg-kit-plus {stroke:var(--match-accent);fill:none;stroke-width:1.2;stroke-dasharray:none;}
+[lang=ar] .p01 .crafted-games {font-family:PhaseBody,KicksGameArabic,Tahoma,sans-serif;}
+[lang=ar] .p01 .cg-heading h2 {font-family:KicksGameArabic,PhaseBody,sans-serif;font-weight:700;}
+[lang=ar] .p01 .cg-content h3 {font-family:PhaseBody,KicksGameArabic,Tahoma,sans-serif;font-weight:600;letter-spacing:0;}
+[lang=ar] .p01 .cg-clock bdi {font-family:KicksGameArabic,PhaseBody,sans-serif;font-weight:700;}
+[lang=ar] .p01 .cg-name {line-height:1.8;}
+[lang=ar] .p01 .cg-entry .k-control,[lang=ar] .p01 .cg-heading .k-control {font-weight:600;letter-spacing:0;}

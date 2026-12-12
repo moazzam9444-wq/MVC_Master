@@ -5,6 +5,7 @@
 <!doctype html>
 <html lang="en">
   <head>
+@await Html.PartialAsync("_ThemeAssets")
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Owner dashboard | KICKS</title>
@@ -41,7 +42,6 @@
 
 
 
-<script src="../../js/theme.js?v=interactions-1"></script>
 <link rel="stylesheet" href="../../css/checkout.css?v=1">
 <script src="../../js/checkout.js?v=1" defer></script>
 <link rel="stylesheet" href="../../css/dialogs.css?v=1">
@@ -54,10 +54,11 @@
 <link rel="stylesheet" href="/css/kicks-secondary.css" asp-append-version="true">
 <script src="../../js/secondary-presentation.js?v=phase81-1" defer></script>
 <link rel="stylesheet" href="../../css/dashboard-workspace.css?v=phase81-1"><link rel="stylesheet" href="../../css/table-pagination.css?v=1"><script src="../../js/table-pagination.js?v=1" defer></script>@await Html.PartialAsync("_Phase8Head")
-@await Html.PartialAsync("_DashboardAssets")
+
 <link rel="stylesheet" href="/css/dashboard/owner-bookings.css" asp-append-version="true">
 <link rel="stylesheet" href="/css/dashboard/owner-fields.css" asp-append-version="true">
 <link rel="stylesheet" href="/css/dashboard/owner-profile.css" asp-append-version="true">
+@await Html.PartialAsync("_DashboardAssets")
 </head>
   <body class="account-loading kx-dashboard kx-page kx-secondary" data-dashboard="@Model.Role">
     <a class="dash-skip" href="#dashboardMain">Skip to dashboard</a>

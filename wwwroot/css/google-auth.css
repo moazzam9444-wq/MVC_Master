@@ -10,17 +10,17 @@ body.auth-page .google-start .google-sign-in {
 .google-divider { display: flex; align-items: center; gap: 12px; margin: 18px 0; color: var(--pub-muted,#55676c); font-size: 12px; }
 .google-divider::before, .google-divider::after { content: ''; height: 1px; flex: 1; background: #bbc5cb; }
 .google-help { margin: 8px 0; font-size: 12px; line-height: 1.6; color: var(--pub-muted,#55676c); }
-.google-completion { margin: 0; padding: 40px 20px; background: #f4f6f8; color: #12222b; font: 450 16px/1.6 KicksShellBody, Arial, sans-serif; }
-.google-completion-card { max-width: 520px; margin: 0 auto; padding: clamp(24px,5vw,40px); background: #fff; border: 1px solid #dce3e7; border-radius: 16px; }
-.google-home { font: 700 34px/1 KicksShellDisplay, sans-serif; color: #07111f; text-decoration: none; }
+.google-completion { margin: 0; padding: 40px 20px; background: var(--color-page); color: var(--color-text); font: 450 16px/1.6 KicksShellBody, Arial, sans-serif; }
+.google-completion-card { max-width: 520px; margin: 0 auto; padding: clamp(24px,5vw,40px); background: var(--color-card); border: 1px solid var(--color-border); border-radius: 16px; }
+.google-home { font: 700 34px/1 KicksShellDisplay, sans-serif; color: var(--color-text); text-decoration: none; }
 .google-completion h1 { font: 700 38px/1.1 KicksShellDisplay, sans-serif; margin: 26px 0 16px; }
-.google-identity { overflow-wrap: anywhere; padding-bottom: 20px; border-bottom: 1px solid #dce3e7; }
+.google-identity { overflow-wrap: anywhere; padding-bottom: 20px; border-bottom: 1px solid var(--color-border); }
 .google-identity strong { display: block; }
 .google-completion form { display: grid; gap: 10px; margin-top: 24px; }
 .google-completion label { font-weight: 650; font-size: 14px; }
-.google-completion input, .google-completion select { box-sizing: border-box; width: 100%; min-height: 48px; padding: 11px 12px; border: 1px solid #b0bec5; border-radius: 7px; font: inherit; background: #f4f6f8; color: #12222b; margin-bottom: 10px; }
+.google-completion input, .google-completion select { box-sizing: border-box; width: 100%; min-height: 48px; padding: 11px 12px; border: 1px solid var(--color-control-border); border-radius: 7px; font: inherit; background: var(--color-page); color: var(--color-text); margin-bottom: 10px; }
 .google-completion button { min-height: 48px; padding: 12px 16px; background: #b6ff48; color: #07111f; font: 750 15px/1.5 KicksShellBody, sans-serif; border: 0; border-radius: 7px; margin-top: 12px; }
 .google-completion :is(input,select,button,a):focus-visible, .google-sign-in:focus-visible { outline: 3px solid #568458; outline-offset: 3px; }
-.google-errors { color: #a73535; }
+.google-errors { color: var(--color-danger); }
 .google-errors.validation-summary-valid { display: none; }
-.google-back { display: inline-flex; align-items: center; min-height: 44px; margin-top: 20px; color: #12222b; }
+.google-back { display: inline-flex; align-items: center; min-height: 44px; margin-top: 20px; color: var(--color-text); }

@@ -1,0 +1,10 @@
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@if (!Context.Items.ContainsKey("KicksThemeAssets"))
+{
+    Context.Items["KicksThemeAssets"] = true;
+<link rel="stylesheet" href="/css/theme-tokens.css" asp-append-version="true">
+<link rel="stylesheet" href="/css/footer-chrome.css" asp-append-version="true">
+<script type="module" src="/js/footer-chrome.js" asp-append-version="true"></script>
+<script src="/js/theme.js" asp-append-version="true"></script>
+<script src="/js/avatar-fallback.js" asp-append-version="true" defer></script>
+}

@@ -1,0 +1,65 @@
+.p01 .how{--how-bg:var(--color-section);--how-ink:var(--color-text);--how-muted:var(--color-muted);--how-line:var(--color-border);position:relative;padding:105px 6vw 0;background:var(--how-bg);color:var(--how-ink);isolation:isolate}
+[data-theme=light] .p01 .how{--how-bg:var(--color-section);--how-ink:var(--color-text);--how-muted:var(--color-muted)}
+.p01 .how-heading{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:42px}
+.p01 .how-eyebrow{font-size:12px;margin:0 0 21px;color:var(--how-muted)}
+.p01 .how h2{font-size:clamp(46px,4.7vw,82px);line-height:.94;letter-spacing:-.025em}
+.p01 .how-mask{display:block;overflow:clip;padding-bottom:.07em;margin-bottom:-.07em}
+.p01 .how-mask>span{display:block}
+.p01 .how-intro{font-size:14px;line-height:1.7;color:var(--how-muted);max-width:24ch;margin:0 0 4px;white-space:pre-line}
+.p01 .how-grid{display:grid;grid-template-columns:1.12fr 1fr;grid-template-rows:246px 246px;gap:20px;list-style:none;padding:0;margin:0}
+.p01 .how-tile{position:relative;isolation:isolate;overflow:hidden;border-radius:20px;border:1px solid #ffffff17;padding:29px 32px;min-width:0;transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.p01 .how-tile:hover{transform:translateY(-4px);box-shadow:0 16px 35px #00000012}
+.p01 .how-book{grid-row:span 2;background:#142438;color:#f5f7fa;display:flex;flex-direction:column}
+.p01 .how-play{background:#b6ff48;color:#07111f;border-color:transparent}
+.p01 .how-connect{background:var(--color-nested);color:var(--color-text);border-color:transparent}
+.p01 .how-step-label{display:flex;align-items:center;gap:14px;position:relative;z-index:2;font-size:11px;font-weight:800;letter-spacing:.08em;direction:ltr}
+.p01 .how-step-label>span:first-child{font:800 28px/1 PhaseDisplay,Impact,sans-serif;letter-spacing:0}
+.p01 .how-book .how-step-label>span:first-child{color:#b6ff48}
+.p01 .how-art{display:block;pointer-events:none}
+.p01 .how-pitch{width:100%;height:280px;margin:7px auto 0;flex:1;min-height:100px}
+.p01 .how-copy{position:relative;z-index:1}
+.p01 .how-copy h3{font:800 clamp(25px,2.3vw,40px)/1.04 PhaseDisplay,Impact,sans-serif;letter-spacing:-.015em;margin:0 0 12px}
+.p01 .how-copy p{font-size:13px;line-height:1.7;margin:0;max-width:35ch;opacity:.78}
+
+
+
+
+.p01 .how-play .how-copy,.p01 .how-connect .how-copy{max-width:59%;padding-top:33px}
+.p01 .how-ball,.p01 .how-squad{position:absolute;right:12px;top:14px;width:39%;height:calc(100% - 30px)}
+.p01 .how-ball-shadow{fill:#07111f;opacity:.13}
+.p01 .how-link-line{fill:none;stroke:#8290a1;stroke-width:1.3;stroke-dasharray:4 5}
+.p01 .how-avatar-disc{fill:#f3f5f8;stroke:#bcc8d6;stroke-width:1}
+.p01 .how-avatar-player{fill:#64748b}
+.p01 .how-avatar-main .how-avatar-disc{fill:#142438;stroke:#142438}
+.p01 .how-avatar-main .how-avatar-player{fill:#b6ff48}
+.p01 .how-outro{display:flex;justify-content:space-between;align-items:center;gap:24px;border-top:1px solid var(--how-line);margin-top:52px;padding:30px 0 45px}
+.p01 .how-outro p{font:800 clamp(26px,2.7vw,44px)/1 PhaseDisplay,Impact,sans-serif;margin:0}
+
+
+[dir=rtl] .p01 .how-step-label{direction:rtl}
+[dir=rtl] .p01 .how-ball,[dir=rtl] .p01 .how-squad{right:auto;left:12px}
+[lang=ar] .p01 .how h2,[lang=ar] .p01 .how-copy h3,[lang=ar] .p01 .how-outro p{font-family:Tahoma,Arial,sans-serif;font-weight:800;letter-spacing:-.04em;line-height:1.3}
+[lang=ar] .p01 .how h2{font-size:clamp(35px,3.5vw,60px)}
+[lang=ar] .p01 .how-copy h3{font-size:clamp(21px,1.7vw,29px)}
+@media(max-width:900px){.p01 .how{padding-top:75px}.p01 .how-grid{gap:16px;grid-template-rows:240px 240px}.p01 .how-tile{padding:25px}.p01 .how-play .how-copy,.p01 .how-connect .how-copy{max-width:65%}.p01 .how-copy p{font-size:12px}}
+@media(max-width:600px){
+ .p01 .how{padding:65px 6vw 0}
+ .p01 .how-heading{display:block;margin-bottom:29px}
+ .p01 .how h2{font-size:12vw}
+ .p01 .how-eyebrow{font-size:11px;margin-bottom:18px}
+ .p01 .how-intro{font-size:13px;max-width:100%;margin-top:20px}
+ .p01 .how-grid{grid-template-columns:1fr;grid-template-rows:auto;gap:16px}
+ .p01 .how-book{grid-row:auto;min-height:445px}
+ .p01 .how-pitch{height:215px;flex:none;margin:10px 0}
+ .p01 .how-tile{padding:25px;border-radius:17px}
+ .p01 .how-play,.p01 .how-connect{min-height:255px}
+ .p01 .how-copy h3{font-size:29px}
+ .p01 .how-copy p{font-size:12px}
+ .p01 .how-play .how-copy,.p01 .how-connect .how-copy{max-width:60%;padding-top:34px}
+ .p01 .how-ball,.p01 .how-squad{width:39%;right:5px}
+ [dir=rtl] .p01 .how-ball,[dir=rtl] .p01 .how-squad{left:5px}
+ .p01 .how-outro{align-items:start;flex-direction:column;margin-top:35px;padding:25px 0 35px;gap:10px}
+ [lang=ar] .p01 .how h2{font-size:9.3vw}
+ [lang=ar] .p01 .how-copy h3{font-size:23px}
+}
+@media(prefers-reduced-motion:reduce){.p01 .how-tile,.p01 .how-tile:hover{transform:none}}

@@ -3,7 +3,8 @@
 var notice=status switch {"SimulatedPaid"=>"Simulation successful. Your place is confirmed for this demo. No real payment was made.","Failed"=>"Simulated payment declined. Your place is still held; retry before the timer ends.","Cancelled"=>"Demo payment cancelled. The reserved place has been released.","Expired"=>"This demo hold has expired. Choose a new available time to try again.",_=>"Choose an outcome below to try the payment flow. Your place is held until the timer ends."};
 var arabic=status switch {"SimulatedPaid"=>"نجحت المحاكاة وتم تأكيد مكانك بالتجربة. لم يتم دفع أي أموال حقيقية.","Failed"=>"تمت محاكاة رفض الدفع. مكانك ما زال محجوزًا مؤقتًا؛ جرّب مجددًا قبل انتهاء الوقت.","Cancelled"=>"تم إلغاء الدفع التجريبي وإتاحة المكان مجددًا.","Expired"=>"انتهت مهلة الحجز التجريبي. اختر موعدًا متاحًا جديدًا للمحاولة.",_=>"اختر نتيجة لتجربة الدفع. مكانك محجوز مؤقتًا حتى انتهاء المهلة."};}
 @if(status=="SimulatedPaid"&&(payment.Booking?.Status=="Cancelled"||payment.Registration?.Status=="Withdrawn"||payment.GameParticipant?.Status=="Left")){notice="The simulated payment is retained as history. This reservation has been cancelled; no real refund is needed.";arabic="تم الاحتفاظ بسجل الدفع التجريبي، لكن الحجز ملغى. لا توجد أموال حقيقية لاستردادها.";}
-<!doctype html><html lang="en"><head><meta charset="utf-8" />@await Html.PartialAsync("_PublicShellAssets")
+<!doctype html><html lang="en"><head>
+@await Html.PartialAsync("_ThemeAssets")<meta charset="utf-8" />@await Html.PartialAsync("_PublicShellAssets")
 <meta name="viewport" content="width=device-width,initial-scale=1" /><title>CliQ demo payment | KICKS</title>
 <link rel="stylesheet" href="/css/style.css" /><link rel="stylesheet" href="/css/cliq-demo.css" asp-append-version="true" />@await Html.PartialAsync("_Phase8Head")</head>
 <body class="kicks-shell kicks-public-shell"><!-- Academic simulation, never a verified bank payment. -->

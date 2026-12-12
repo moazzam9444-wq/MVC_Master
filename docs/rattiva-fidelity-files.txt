@@ -1,0 +1,17 @@
+Views/Home/Campaign/_Footer.cshtml
+Views/Home/Index.cshtml
+Views/Shared/_FooterMap.cshtml
+Views/Shared/_FooterTear.cshtml
+Views/Shared/_PublicBrand.cshtml
+Views/Shared/_PublicHeader.cshtml
+docs/rattiva-fidelity.md
+wwwroot/assets/home-campaign/integration.js
+wwwroot/css/footer-chrome.css
+wwwroot/css/public-navbar.css
+wwwroot/js/footer-chrome.js
+wwwroot/js/footer-map.js
+wwwroot/js/navigation.js
+wwwroot/vendor/maplibre/LICENSE.txt
+wwwroot/vendor/maplibre/maplibre-gl-worker.mjs
+wwwroot/vendor/maplibre/maplibre-gl.css
+wwwroot/vendor/maplibre/maplibre-gl.mjs

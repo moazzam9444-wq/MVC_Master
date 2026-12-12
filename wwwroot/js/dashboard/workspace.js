@@ -7,31 +7,41 @@
     const main = document.querySelector('#dashboardMain');
     const toggle = document.querySelector('.rail-toggle');
     const backdrop = document.querySelector('.drawer-backdrop');
-    const mobile = matchMedia('(max-width: 900px)');
+    const mobile = matchMedia('(max-width: 960px)');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    let compact = false;
+    const opener = document.querySelector('.drawer-open-control');
+    let compact = false, suppressPreview = false;
     try { compact = localStorage.getItem('kicks.dashboard.compact') === '1'; } catch {}
     function setNavigation(open) {
         const drawer = mobile.matches && open;
         body.classList.toggle('drawer-open', drawer);
         body.classList.toggle('rail-compact', compact && !mobile.matches);
+        if(mobile.matches)body.classList.remove('rail-preview');
         backdrop.hidden = !drawer;
         sidebar.inert = mobile.matches && !drawer;
         main.inert = drawer;
-        toggle.setAttribute('aria-expanded', String(mobile.matches ? drawer : !compact));
+        toggle.setAttribute('aria-expanded', String(mobile.matches ? drawer : !compact || body.classList.contains('rail-preview')));
+        opener?.setAttribute('aria-expanded',String(drawer));
         if (drawer) sidebar.querySelector('.drawer-close').focus();
     }
-    function closeDrawer() {
-        setNavigation(false);
-        toggle.focus();
+    function closeDrawer() { setNavigation(false);opener?.focus(); }
+    function previewRail(active) {
+        if(mobile.matches || suppressPreview)return;
+        body.classList.toggle('rail-preview',active && compact);
+        toggle.setAttribute('aria-expanded',String(!compact || active));
     }
+    sidebar.addEventListener('pointerenter',()=>previewRail(true));
+    sidebar.addEventListener('pointerleave',()=>{suppressPreview=false;if(!sidebar.contains(document.activeElement))previewRail(false);});
+    sidebar.addEventListener('focusin',()=>previewRail(true));
+    sidebar.addEventListener('focusout',e=>{if(!sidebar.contains(e.relatedTarget)){suppressPreview=false;previewRail(false);}});
     toggle.addEventListener('click', () => {
-        if (!mobile.matches) {
-            compact = !compact;
-            try { localStorage.setItem('kicks.dashboard.compact', compact ? '1' : '0'); } catch {}
-        }
-        setNavigation(mobile.matches);
+        if(mobile.matches){closeDrawer();return;}
+        compact = !compact;suppressPreview=compact;
+        body.classList.remove('rail-preview');
+        try { localStorage.setItem('kicks.dashboard.compact', compact ? '1' : '0'); } catch {}
+        setNavigation(false);
     });
+    opener?.addEventListener('click',()=>setNavigation(true));
     backdrop.addEventListener('click', closeDrawer);
     sidebar.querySelector('.drawer-close').addEventListener('click', closeDrawer);
     sidebar.addEventListener('click', event => {
@@ -41,17 +51,18 @@
         }
     });
     document.addEventListener('keydown', event => {
-        if (event.defaultPrevented) return;
-        if (!body.classList.contains('drawer-open')) return;
-        if (event.key === 'Escape') closeDrawer();
-        if (event.key === 'Tab') {
-            const links = [...sidebar.querySelectorAll('a, button, summary')].filter(el => el.getClientRects().length);
-            const first = links[0], last = links.at(-1);
-            if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-            if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+        if(event.defaultPrevented)return;
+        if(event.key==='Escape' && !mobile.matches && body.classList.contains('rail-preview')){suppressPreview=true;body.classList.remove('rail-preview');toggle.setAttribute('aria-expanded',String(!compact));return;}
+        if(!body.classList.contains('drawer-open'))return;
+        if(event.key==='Escape'){event.preventDefault();closeDrawer();return;}
+        if(event.key==='Tab'){
+            const links=[...sidebar.querySelectorAll('a,button,summary')].filter(el=>el.getClientRects().length&&!el.closest('[hidden]'));
+            const first=links[0],last=links.at(-1);
+            if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus();}
+            if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus();}
         }
     });
-    mobile.addEventListener('change', () => setNavigation(false));
+    mobile.addEventListener('change',()=>{suppressPreview=false;body.classList.remove('rail-preview');setNavigation(false);});
     setNavigation(false);
 
     const view = document.querySelector('#dashboardView');
@@ -69,25 +80,36 @@
         panel.querySelector('.activity-range-empty').hidden = visible > 0;
     });
     let chart;
+    // Booking status as a donut: the status list beside it stays the legend and the accessible values.
+    // Segment order (Confirmed, Completed, Pending, Cancelled) keeps neighbouring colours apart for colour-blind readers.
     function drawChart() {
         if (chart) { chart.destroy(); chart = null; }
         const panel = view.querySelector('.booking-distribution');
         if (!panel || !window.Chart) return;
-        const rows = [...panel.querySelectorAll('li[data-count]')];
-        const style = getComputedStyle(body);
+        const order = ['Confirmed', 'Completed', 'Pending', 'Cancelled'];
+        const rows = [...panel.querySelectorAll('li[data-count]')].sort((a, b) => order.indexOf(a.dataset.label) - order.indexOf(b.dataset.label));
+        const total = rows.reduce((sum, row) => sum + Number(row.dataset.count), 0);
+        const style = getComputedStyle(panel);
+        const color = label => style.getPropertyValue('--ki-' + label.toLowerCase()).trim() || style.getPropertyValue('--ki-bar').trim();
         const plot = panel.querySelector('.distribution-plot');
         plot.hidden = false;
-        chart = new Chart(plot.querySelector('canvas'), {
-            type: 'bar',
-            data: { labels: rows.map(row => row.dataset.label + " · " + row.dataset.count), datasets: [{
-                label: 'Reservations', data: rows.map(row => Number(row.dataset.count)),
-                backgroundColor: style.getPropertyValue('--kx-accent').trim(), borderRadius: 4, maxBarThickness: 12
+        const ar = document.documentElement.lang.startsWith('ar');
+        let center = plot.querySelector('.kx-donut-center');
+        if (!center) { center = document.createElement('p'); center.className = 'kx-donut-center'; center.setAttribute('aria-hidden', 'true'); plot.append(center); }
+        center.innerHTML = '<strong>' + total.toLocaleString('en-US') + '</strong><span>' + (ar ? 'حجز' : total === 1 ? 'reservation' : 'reservations') + '</span>';
+        const canvas = plot.querySelector('canvas');
+        canvas.setAttribute('role', 'img');
+        canvas.removeAttribute('aria-hidden');
+        canvas.setAttribute('aria-label', (ar ? 'حالة الحجوزات: ' : 'Booking status: ') + rows.map(row => row.dataset.label + ' ' + row.dataset.count).join(', '));
+        chart = new Chart(canvas, {
+            type: 'doughnut',
+            data: { labels: rows.map(row => row.dataset.label), datasets: [{
+                data: rows.map(row => Number(row.dataset.count)), backgroundColor: rows.map(row => color(row.dataset.label)),
+                borderColor: style.getPropertyValue('--ki-surface').trim() || style.backgroundColor, borderWidth: 2, hoverOffset: 4
             }] },
-            options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false,
-                animation: reduced.matches ? false : {duration: 240},
-                plugins: {legend: {display: false}},
-                scales: {x: {beginAtZero: true, display: false}, y: {border: {display:false}, grid: {display:false},
-                    ticks: {color: style.getPropertyValue('--premium-muted').trim()}}}
+            options: { responsive: true, maintainAspectRatio: true, cutout: '74%',
+                animation: reduced.matches ? false : {duration: 420},
+                plugins: {legend: {display: false}, tooltip: {rtl: ar, callbacks: {label: item => ' ' + item.label + ': ' + item.parsed + ' (' + Math.round(item.parsed / Math.max(1, total) * 100) + '%)'}}}
             }
         });
     }
@@ -154,7 +176,18 @@
             }
         }
     }
+
+    const arabicLabels={overview:'نظرة عامة',fields:'الملاعب',bookings:'الحجوزات',games:body.dataset.dashboard==='owner'?'المباريات واللاعبون':'المباريات المفتوحة',tournaments:'البطولات',users:'الحسابات',revenue:'مراجعة المدفوعات',feedback:'الآراء والتقييمات',memberships:'مبارياتي',registrations:'بطولاتي',teams:'فريقي',challenges:'التحديات',messages:'الرسائل',profile:'ملفي الشخصي',settings:'إعدادات الموقع'};
+    const language=document.querySelector('#dashboardLanguage');
+    function translateNavigation(){const ar=document.documentElement.lang.startsWith('ar');if(language){language.textContent=ar?'EN':'عربي';language.setAttribute('aria-label',ar?'Switch to English':'التبديل إلى العربية');}for(const a of nav.querySelectorAll('a')){const key=a.hash.slice(1),label=a.querySelector('.sidebar-link-label');if(label){if(!label.dataset.en)label.dataset.en=label.textContent;label.textContent=ar?(arabicLabels[key]||label.dataset.en):label.dataset.en;a.title=label.textContent;a.setAttribute('aria-label',label.textContent);}}const title=document.querySelector('#viewTitle');if(title){const key=location.hash.slice(1).split('?')[0]||'overview';if(!title.dataset.en||title.dataset.key!==key){title.dataset.en=title.textContent;title.dataset.key=key;}title.textContent=ar?(arabicLabels[key]||title.dataset.en):title.dataset.en;}}
+    language?.addEventListener('click',()=>{const next=document.documentElement.lang.startsWith('ar')?'en':'ar';document.documentElement.lang=next;document.documentElement.dir=next==='ar'?'rtl':'ltr';try{localStorage.setItem('kicks-lang',next)}catch{}translateNavigation();});
+    try{if(localStorage.getItem('kicks-lang')==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl';}}catch{}
+    const localeObserver=new MutationObserver(()=>{translateNavigation();const q=view.querySelector('.desk-quick-access');if(q){q.remove();polishComponents();}});localeObserver.observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+    function polishComponents(){translateNavigation();const overview=view.querySelector('#sqlOverview');if(overview&&!overview.querySelector('.desk-quick-access')){const section=document.createElement('section');section.className='desk-quick-access';const title=document.createElement('h3');title.textContent=document.documentElement.lang.startsWith('ar')?'وصول سريع':'Quick access';section.append(title);const links=document.createElement('nav');links.setAttribute('aria-label',title.textContent);for(const a of nav.querySelectorAll('a:not([href="#overview"])')){const copy=a.cloneNode(true);copy.removeAttribute('aria-current');copy.removeAttribute('title');copy.className='';links.append(copy);}section.append(links);overview.querySelector('.workspace-intro')?.after(section);}for(const td of view.querySelectorAll('#serverAccounts tbody tr td:first-child')){if(td.hasAttribute('data-desk-initial'))continue;const name=td.querySelector('strong')?.textContent?.trim();if(name)td.dataset.deskInitial=name.split(/\s+/).slice(0,2).map(p=>Array.from(p)[0]).join('').toUpperCase();}}
+    new MutationObserver(translateNavigation).observe(nav,{childList:true});
+
     function present() {
+        polishComponents();
         introduce();
         labelTables();
         drawChart();
@@ -187,6 +220,623 @@
         });
     }
     new MutationObserver(present).observe(view, {childList:true});
-    new MutationObserver(drawChart).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+    new MutationObserver(drawChart).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme','lang']});
     present();
+})();
+
+/* Overview insights: an analytics board under the statistics, built from the reservations the person can already
+   see (players and owners: /bookings/data, admin: the read-only reservation history). Read-only, capped at the
+   latest 120 reservations, all times in Amman. Five views of the same reservations:
+   trend (smooth area), reservation mix (rings), week rhythm (radar), kick-off times (gradient bars), top fields (bars). */
+(() => {
+    'use strict';
+    const body = document.body, role = body.dataset.dashboard;
+    const view = document.querySelector('#dashboardView');
+    if (!role || !view || !window.fetch) return;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const ar = () => document.documentElement.lang.startsWith('ar');
+    const words = () => ar() ? {
+        region: 'تحليلات الحجوزات', trend: 'نشاط الحجوزات', trendNote: 'كل الحجوزات الفعّالة والمكتملة منها، أسبوعياً',
+        active: 'حجوزات فعّالة', completed: 'مكتملة', inWeeks: n => 'خلال ' + n + ' أسابيع', thisWeek: 'هذا الأسبوع', weekOf: 'أسبوع',
+        mix: 'مزيج الحجوزات', mixNote: 'نسبة من جميع الحجوزات', rDone: 'مكتملة', rCancel: 'ملغاة', rLong: 'جلسات ساعتين',
+        rhythm: 'إيقاع الأسبوع', rhythmNote: 'الحجوزات الفعّالة حسب يوم الأسبوع', busiestDay: 'اليوم الأكثر حجزاً',
+        days: ['السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'],
+        hours: 'أوقات الذروة', hoursNote: 'حسب ساعة بداية الحجز', peak: 'الأكثر طلباً',
+        fields: role === 'player' ? 'ملاعبك المفضلة' : 'الملاعب الأكثر حجزاً', fieldsNote: 'حصة كل ملعب من الحجوزات الفعّالة',
+        bookings: n => n + ' حجز', share: p => p + '٪',
+        basis: (n, t, c) => 'مبني على ' + (n < t ? 'آخر ' + n + ' من ' + t : n) + ' حجز' + (c ? '، منها ' + c + ' ملغاة لا تدخل في رسوم النشاط' : '') + ' · بتوقيت عمّان',
+        empty: 'لا توجد حجوزات كافية لعرض هذا الرسم بعد.'
+    } : {
+        region: 'Reservation insights', trend: 'Reservation activity', trendNote: 'Active reservations and how many were completed, per week',
+        active: 'Active', completed: 'Completed', inWeeks: n => 'in ' + n + ' weeks', thisWeek: 'This week', weekOf: 'Week of',
+        mix: 'Reservation mix', mixNote: 'Share of all reservations', rDone: 'Completed', rCancel: 'Cancelled', rLong: '2-hour sessions',
+        rhythm: 'Weekly rhythm', rhythmNote: 'Active reservations by day of the week', busiestDay: 'Busiest day',
+        days: ['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
+        hours: 'Peak kick-off times', hoursNote: 'By the hour each reservation starts', peak: 'Busiest',
+        fields: role === 'player' ? 'Your most-booked pitches' : 'Most-booked fields', fieldsNote: 'Each field’s share of active reservations',
+        bookings: n => n + (n === 1 ? ' reservation' : ' reservations'), share: p => p + '%',
+        basis: (n, t, c) => 'Based on ' + (n < t ? 'the latest ' + n + ' of ' + t : n) + (t === 1 ? ' reservation' : ' reservations') + (c ? '; ' + c + ' cancelled are left out of the activity charts' : '') + ' · Amman time',
+        empty: 'Not enough reservations to chart yet.'
+    };
+    const amman = new Intl.DateTimeFormat('en-CA', {timeZone: 'Asia/Amman', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23'});
+    const parts = date => Object.fromEntries(amman.formatToParts(date).map(p => [p.type, p.value]));
+    const months = {Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
+    // Reservations as {day: UTC midnight of the Amman date, hour, minutes, status, field}.
+    async function fromApi() {
+        const page = async n => { const r = await fetch('/bookings/data?Period=all&Page=' + n, {credentials: 'same-origin', cache: 'no-store'}); if (!r.ok) throw Error('unavailable'); return r.json(); };
+        const first = await page(1), size = first.pageSize || 12, total = first.total || 0;
+        const pages = Math.min(Math.ceil(total / size), Math.ceil(120 / size));
+        const rest = await Promise.all(Array.from({length: Math.max(0, pages - 1)}, (_, i) => page(i + 2)));
+        const items = [first, ...rest].flatMap(p => p.items || []);
+        return {total, rows: items.map(b => { const p = parts(new Date(b.startsAt)); return {day: Date.UTC(+p.year, +p.month - 1, +p.day), hour: +p.hour, minutes: +b.durationMinutes || 60, status: b.status, field: b.fieldName}; })};
+    }
+    async function fromRecords() {
+        const page = async n => { const r = await fetch('/dashboard/records/bookings?page=' + n, {credentials: 'same-origin', cache: 'no-store'}); if (!r.ok) throw Error('unavailable'); return new DOMParser().parseFromString(await r.text(), 'text/html'); };
+        const first = await page(1), pager = first.querySelector('[data-kx-pager]');
+        const total = Number(pager?.dataset.total || 0), size = Number(pager?.dataset.size || 20);
+        const pages = Math.min(Math.ceil(total / size), Math.ceil(120 / size));
+        const rest = await Promise.all(Array.from({length: Math.max(0, pages - 1)}, (_, i) => page(i + 2)));
+        const rows = [first, ...rest].flatMap(doc => [...doc.querySelectorAll('#sqlWorkspaceRecords tbody tr')]).map(tr => {
+            const m = (tr.cells[2]?.textContent || '').match(/(\d{1,2}) (\w{3}) (\d{4}) · (\d{2}):/);
+            const minutes = Number((tr.cells[1]?.textContent || '').match(/(\d+) min/)?.[1] || 60);
+            return m ? {day: Date.UTC(+m[3], months[m[2]], +m[1]), hour: +m[4], minutes, status: tr.querySelector('[data-status]')?.dataset.status || '', field: (tr.cells[0]?.textContent || '').replace('↗', '').trim()} : null;
+        }).filter(Boolean);
+        return {total: total || rows.length, rows};
+    }
+    let cache = null;
+    const load = () => { if (!cache || Date.now() - cache.at > 60000) cache = {at: Date.now(), data: (role === 'admin' ? fromRecords() : fromApi()).catch(() => null)}; return cache.data; };
+    // Bilingual field names ("الحصن | Al Husn Pitch") show the half that matches the page language.
+    const fieldName = name => { const [a, b] = String(name).split('|').map(s => s.trim()); return b ? (ar() ? a : b) : a; };
+    const charts = [];
+    const destroy = () => { charts.splice(0).forEach(c => c.destroy()); };
+    function tokens(node) {
+        const s = getComputedStyle(node), v = n => s.getPropertyValue(n).trim();
+        return {c1: v('--ki-c1'), c2: v('--ki-c2'), c3: v('--ki-c3'), c4: v('--ki-c4'), done: v('--ki-completed'), cancelled: v('--ki-cancelled'), grid: v('--ki-grid'), tick: v('--ki-tick'), surface: v('--ki-surface'),
+            tipBg: v('--ki-tip-bg'), tipText: v('--ki-tip-text'), font: s.fontFamily};
+    }
+    const alpha = (hex, a) => { const n = parseInt(hex.replace('#', ''), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; };
+    // Vertical gradient from the series colour to transparent, sized to the plot area once it is known.
+    const fade = (color, top, bottom) => context => {
+        const {chart} = context, area = chart.chartArea;
+        if (!area) return alpha(color, top);
+        const g = chart.ctx.createLinearGradient(0, area.top, 0, area.bottom);
+        g.addColorStop(0, alpha(color, top)); g.addColorStop(1, alpha(color, bottom));
+        return g;
+    };
+    function panel(className, title, note) {
+        const section = document.createElement('section');
+        section.className = 'dash-panel kx-insight ' + className;
+        section.innerHTML = '<div class="kx-insight-head"><div><h2></h2><p class="kx-insight-note"></p></div><p class="kx-insight-figure" hidden></p></div><div class="kx-insight-plot"><canvas role="img"></canvas></div><p class="kx-insight-empty" hidden></p>';
+        section.querySelector('h2').textContent = title;
+        section.querySelector('.kx-insight-note').textContent = note;
+        return section;
+    }
+    const figure = (section, value, label) => { const f = section.querySelector('.kx-insight-figure'); f.hidden = false; f.innerHTML = '<strong></strong><span></span>'; f.firstChild.textContent = value; f.lastChild.textContent = label; };
+    function legend(section, items) {
+        const list = document.createElement('ul'); list.className = 'kx-insight-legend';
+        items.forEach(([label, color, line]) => { const li = document.createElement('li'); li.innerHTML = '<span class="kx-key' + (line ? ' kx-key--line' : '') + '"></span>'; li.firstChild.style.setProperty('--key', color); li.append(label); list.append(li); });
+        section.querySelector('.kx-insight-head').after(list);
+    }
+    function tooltip(t) {
+        const rtl = document.documentElement.dir === 'rtl';
+        return {rtl, textDirection: rtl ? 'rtl' : 'ltr', backgroundColor: t.tipBg, titleColor: t.tipText, bodyColor: t.tipText, borderWidth: 0,
+            padding: {x: 12, y: 8}, cornerRadius: 12, caretSize: 6, displayColors: true, boxWidth: 8, boxHeight: 8, boxPadding: 4, usePointStyle: true,
+            titleFont: {family: t.font, weight: '700', size: 12}, bodyFont: {family: t.font, size: 12}};
+    }
+    function axes(t, horizontal) {
+        const rtl = document.documentElement.dir === 'rtl';
+        const value = {beginAtZero: true, ticks: {precision: 0, color: t.tick, font: {family: t.font, size: 11}, maxTicksLimit: 5, padding: 6}, grid: {color: t.grid, drawTicks: false}, border: {display: false}};
+        const category = {ticks: {color: t.tick, font: {family: t.font, size: 11}, autoSkip: true, maxRotation: 0, padding: 6}, grid: {display: false}, border: {display: false}, reverse: rtl && !horizontal};
+        return horizontal ? {x: {...value, reverse: rtl}, y: {...category, position: rtl ? 'right' : 'left'}} : {x: category, y: {...value, position: rtl ? 'right' : 'left'}};
+    }
+    const base = () => ({responsive: true, maintainAspectRatio: false, animation: reduced.matches ? false : {duration: 600, easing: 'easeOutQuart'}, layout: {padding: {top: 6}}});
+    function draw(section, config, label) {
+        const canvas = section.querySelector('canvas');
+        canvas.setAttribute('aria-label', label);
+        charts.push(new Chart(canvas, config));
+    }
+    function empty(section) { section.querySelector('.kx-insight-plot').hidden = true; const p = section.querySelector('.kx-insight-empty'); p.hidden = false; p.textContent = words().empty; }
+    // Progress rings in SVG: a track, the share as an arc, the percentage in the middle and the label below.
+    function ring(label, share, color) {
+        const r = 34, c = 2 * Math.PI * r, item = document.createElement('li');
+        item.className = 'kx-ring';
+        item.innerHTML = `<svg viewBox="0 0 84 84" aria-hidden="true"><circle class="kx-ring-track" cx="42" cy="42" r="${r}"/><circle class="kx-ring-value" cx="42" cy="42" r="${r}" stroke-dasharray="${c}" stroke-dashoffset="${c}" style="--ring:${color};--ring-to:${c * (1 - share / 100)}"/></svg><strong></strong><span></span>`;
+        item.querySelector('strong').textContent = words().share(share);
+        item.querySelector('span').textContent = label;
+        item.setAttribute('aria-label', label + ' ' + words().share(share));
+        item.setAttribute('role', 'img');
+        return item;
+    }
+    let building = 0;
+    async function build() {
+        const overview = view.querySelector('#sqlOverview');
+        if (!overview || overview.classList.contains('workspace-quiet') || !window.Chart) return;
+        const token = ++building;
+        const data = await load();
+        if (token !== building || !overview.isConnected || !data) return;
+        destroy();
+        overview.querySelector('.kx-insights')?.remove();
+        const w = words(), all = data.rows, rows = all.filter(r => r.status !== 'Cancelled');
+        const wrap = document.createElement('section');
+        wrap.className = 'kx-insights';
+        wrap.setAttribute('aria-label', w.region);
+        const trend = panel('kx-insight-trend', w.trend, w.trendNote), mix = panel('kx-insight-mix', w.mix, w.mixNote),
+            rhythm = panel('kx-insight-rhythm', w.rhythm, w.rhythmNote), hours = panel('kx-insight-hours', w.hours, w.hoursNote),
+            fields = panel('kx-insight-fields', w.fields, w.fieldsNote);
+        const basis = document.createElement('p'); basis.className = 'kx-insights-basis'; basis.textContent = w.basis(all.length, data.total, all.length - rows.length);
+        wrap.append(trend, mix, rhythm, hours, fields, basis);
+        (overview.querySelector('.stats-grid') || overview.querySelector('.workspace-intro')).after(wrap);
+        const t = tokens(wrap), day = 86400000;
+
+        // 1. Activity trend: smooth area for active reservations, a line for completed ones.
+        const today = parts(new Date()), todayUtc = Date.UTC(+today.year, +today.month - 1, +today.day);
+        const weekStart = d => d - ((new Date(d).getUTCDay() + 1) % 7) * day; // Saturday, as the Jordanian week starts
+        const current = weekStart(todayUtc), earliest = rows.length ? weekStart(Math.min(...rows.map(r => r.day))) : current;
+        const back = Math.min(9, Math.max(5, Math.round((current - earliest) / (7 * day))));
+        const starts = Array.from({length: back + 3}, (_, i) => current + (i - back) * 7 * day);
+        const inWeek = (s, list) => list.filter(r => r.day >= s && r.day < s + 7 * day).length;
+        const perWeek = starts.map(s => inWeek(s, rows)), done = starts.map(s => inWeek(s, rows.filter(r => r.status === 'Completed')));
+        const fmt = new Intl.DateTimeFormat(ar() ? 'ar-JO-u-nu-latn' : 'en-GB', {day: 'numeric', month: 'short', timeZone: 'UTC'});
+        if (perWeek.some(Boolean)) {
+            legend(trend, [[w.active, t.c1], [w.completed, t.done, true]]);
+            figure(trend, String(perWeek.reduce((a, b) => a + b, 0)), w.inWeeks(starts.length));
+            draw(trend, {type: 'line', data: {labels: starts.map(s => s === current ? w.thisWeek : fmt.format(s)), datasets: [
+                {label: w.active, data: perWeek, borderColor: t.c1, backgroundColor: fade(t.c1, .42, 0), fill: 'origin', tension: .4, cubicInterpolationMode: 'monotone', borderWidth: 2.5, pointRadius: 0, pointHoverRadius: 6, pointHoverBorderWidth: 3, pointHoverBackgroundColor: t.surface, pointHoverBorderColor: t.c1},
+                {label: w.completed, data: done, borderColor: t.done, backgroundColor: t.done, fill: false, tension: .4, cubicInterpolationMode: 'monotone', borderWidth: 2, pointRadius: 0, pointHoverRadius: 5, pointHoverBorderWidth: 3, pointHoverBackgroundColor: t.surface, pointHoverBorderColor: t.done}]},
+                options: {...base(), interaction: {mode: 'index', intersect: false}, scales: axes(t, false),
+                    plugins: {legend: {display: false}, tooltip: {...tooltip(t), callbacks: {title: items => w.weekOf + ' ' + fmt.format(starts[items[0].dataIndex]), label: item => ' ' + item.dataset.label + ': ' + item.parsed.y}}}}},
+                w.trend + ': ' + starts.map((s, i) => fmt.format(s) + ' ' + perWeek[i] + '/' + done[i]).join(', '));
+        } else empty(trend);
+
+        // 2. Reservation mix: three rings, each a share of every reservation (cancelled included). Completed and
+        //    Cancelled wear the same status colours as the donut; 2-hour sessions take the one unused series colour.
+        mix.querySelector('.kx-insight-plot').remove();
+        if (all.length) {
+            const pct = n => Math.round(n / all.length * 100);
+            const list = document.createElement('ul'); list.className = 'kx-rings';
+            list.append(ring(w.rDone, pct(all.filter(r => r.status === 'Completed').length), t.done),
+                ring(w.rCancel, pct(all.filter(r => r.status === 'Cancelled').length), t.cancelled),
+                ring(w.rLong, pct(all.filter(r => r.minutes >= 120).length), t.c4));
+            mix.querySelector('.kx-insight-head').after(list);
+            requestAnimationFrame(() => list.classList.add('is-drawn'));
+        } else { const p = mix.querySelector('.kx-insight-empty'); p.hidden = false; p.textContent = w.empty; }
+
+        // 3. Weekly rhythm: radar of active reservations over the seven days, in the same green as Active.
+        const dayIndex = r => (new Date(r.day).getUTCDay() + 1) % 7; // 0 = Saturday
+        const perDay = w.days.map((_, i) => rows.filter(r => dayIndex(r) === i).length);
+        if (rows.length) {
+            figure(rhythm, w.days[perDay.indexOf(Math.max(...perDay))], w.busiestDay);
+            draw(rhythm, {type: 'radar', data: {labels: w.days, datasets: [
+                {label: w.active, data: perDay, borderColor: t.c1, backgroundColor: alpha(t.c1, .24), borderWidth: 2, pointRadius: 3.5, pointBackgroundColor: t.c1, pointBorderColor: t.surface, pointBorderWidth: 1.5, pointHoverRadius: 6}]},
+                options: {...base(), scales: {r: {beginAtZero: true, angleLines: {color: t.grid}, grid: {color: t.grid}, ticks: {display: false, precision: 0, maxTicksLimit: 4},
+                    pointLabels: {color: t.tick, font: {family: t.font, size: 11, weight: '600'}}}},
+                    plugins: {legend: {display: false}, tooltip: {...tooltip(t), callbacks: {label: item => ' ' + item.dataset.label + ': ' + item.parsed.r}}}}},
+                w.rhythm + ': ' + w.days.map((d, i) => d + ' ' + perDay[i]).join(', '));
+        } else empty(rhythm);
+
+        // 4. Kick-off times: gradient columns, the busiest hour called out.
+        const hourList = Array.from({length: 11}, (_, i) => 13 + i);
+        const perHour = hourList.map(h => rows.filter(r => r.hour === h).length);
+        if (perHour.some(Boolean)) {
+            const busiest = hourList[perHour.indexOf(Math.max(...perHour))];
+            figure(hours, String(busiest).padStart(2, '0') + ':00', w.peak);
+            draw(hours, {type: 'bar', data: {labels: hourList.map(h => h + ':00'), datasets: [{label: w.hours, data: perHour, backgroundColor: fade(t.c1, 1, .35), hoverBackgroundColor: t.c1, borderRadius: 6, borderSkipped: 'start', maxBarThickness: 22, categoryPercentage: .72}]},
+                options: {...base(), scales: axes(t, false), plugins: {legend: {display: false}, tooltip: {...tooltip(t), displayColors: false, callbacks: {label: item => w.bookings(item.parsed.y)}}}}},
+                w.hours + ': ' + hourList.map((h, i) => h + ':00 ' + perHour[i]).join(', '));
+        } else empty(hours);
+
+        // 5. Top fields: one-hue share bars (names are written beside each bar), values written out.
+        fields.querySelector('.kx-insight-plot').remove();
+        const counts = new Map();
+        rows.forEach(r => counts.set(r.field, (counts.get(r.field) || 0) + 1));
+        const leaders = [...counts].sort((a, b) => b[1] - a[1]).slice(0, 4);
+        if (leaders.length) {
+            const list = document.createElement('ol'); list.className = 'kx-share-list';
+            leaders.forEach(([name, count]) => {
+                const share = Math.round(count / rows.length * 100), li = document.createElement('li');
+                li.innerHTML = '<div class="kx-share-row"><span class="kx-share-name"><bdi></bdi></span><span class="kx-share-value"></span></div><div class="kx-share-track"><span class="kx-share-bar"></span></div>';
+                li.querySelector('bdi').textContent = fieldName(name);
+                li.querySelector('.kx-share-value').textContent = w.share(share) + ' · ' + count;
+                const bar = li.querySelector('.kx-share-bar'); bar.style.setProperty('--share', share + '%'); bar.style.setProperty('--bar', t.c1);
+                li.setAttribute('aria-label', fieldName(name) + ': ' + w.bookings(count) + ', ' + w.share(share));
+                list.append(li);
+            });
+            fields.querySelector('.kx-insight-head').after(list);
+            requestAnimationFrame(() => list.classList.add('is-drawn'));
+        } else { const p = fields.querySelector('.kx-insight-empty'); p.hidden = false; p.textContent = w.empty; }
+    }
+    let queued = false;
+    const schedule = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; const o = view.querySelector('#sqlOverview'); if (o && !o.querySelector('.kx-insights')) build(); }); };
+    new MutationObserver(schedule).observe(view, {childList: true});
+    new MutationObserver(() => { if (view.querySelector('#sqlOverview .kx-insights')) build(); }).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme', 'lang', 'dir']});
+    const start = () => window.Chart ? schedule() : setTimeout(start, 120);
+    start();
+})();
+
+/* Detail sheets: fields, open games, tournaments, reservations and feedback open in a side sheet (a bottom sheet on
+   phones) instead of leaving the dashboard. Read-only: data comes from the endpoints the pages already use
+   (/api/fields, /api/games, /api/tournaments, /bookings/{id}) or from the row itself. Actions that live on a full page
+   (join, register, manage, pay) stay one clear button away; row actions (cancel, complete) still run through the
+   existing handlers by pressing the row's own button. */
+(() => {
+    'use strict';
+    const body = document.body, role = body.dataset.dashboard;
+    if (!role || !document.querySelector('#dashboardView')) return;
+    const ar = () => document.documentElement.lang.startsWith('ar');
+    const L = (en, arText) => ar() ? arText : en;
+    const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+    const half = name => { const [a, b] = String(name ?? '').split('|').map(s => s.trim()); return b ? (ar() ? a : b) : a; };
+    const other = name => { const [a, b] = String(name ?? '').split('|').map(s => s.trim()); return b ? (ar() ? b : a) : ''; };
+    const amman = (iso, opts) => iso ? new Date(iso).toLocaleString(ar() ? 'ar-JO-u-nu-latn' : 'en-GB', {timeZone: 'Asia/Amman', ...opts}) : '';
+    const day = iso => amman(iso, {weekday: 'short', day: 'numeric', month: 'short', year: 'numeric'});
+    const time = iso => amman(iso, {hour: '2-digit', minute: '2-digit', hourCycle: 'h23'});
+    const money = (value, unit = 'JOD') => Number(value) > 0 ? Number(value).toFixed(2) + ' ' + L(unit, unit === 'JOD' ? 'د.أ' : unit) : L('Free', 'مجاني');
+    const svg = d => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+    const I = {
+        close: svg('<path d="m6 6 12 12M18 6 6 18"/>'),
+        pin: svg('<path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>'),
+        date: svg('<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4m8-4v4"/>'),
+        clock: svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+        users: svg('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/>'),
+        ball: svg('<circle cx="12" cy="12" r="9"/><path d="m12 7 4 3-1.5 4.5h-5L8 10Z"/>'),
+        money: svg('<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>'),
+        star: svg('<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z"/>'),
+        trophy: svg('<path d="M8 4h8v5a4 4 0 0 1-8 0V4ZM8 6H4.5a3.5 3.5 0 0 0 3.7 3.5M16 6h3.5a3.5 3.5 0 0 1-3.7 3.5M12 13v4m-4 4h8l-1-4H9Z"/>'),
+        user: svg('<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>'),
+        mail: svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/>'),
+        level: svg('<path d="M4 20V14M10 20V9M16 20V4"/>'),
+        card: svg('<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19"/>'),
+        hash: svg('<path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/>'),
+        external: svg('<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>')
+    };
+    let sheet = null, opener = null, version = 0;
+    function ensure() {
+        if (sheet?.isConnected) return sheet;
+        sheet = document.createElement('dialog');
+        sheet.className = 'kx-sheet';
+        sheet.setAttribute('aria-labelledby', 'kxSheetTitle');
+        // The close event arrives after a task; if another sheet opened meanwhile, leave it alone.
+        sheet.addEventListener('close', () => { if (sheet.open) return; version++; sheet.innerHTML = ''; if (opener?.isConnected) opener.focus({preventScroll: true}); opener = null; });
+        document.body.append(sheet);
+        return sheet;
+    }
+    const fact = (icon, label, value, wide) => value === '' || value == null ? '' : `<div class="kx-fact${wide ? ' kx-fact--wide' : ''}"><dt>${icon}<span>${esc(label)}</span></dt><dd dir="auto">${value}</dd></div>`;
+    const span = text => `<span dir="ltr">${esc(text)}</span>`;
+    const STATUS_AR = {Pending: 'معلّق', Confirmed: 'مؤكد', Cancelled: 'ملغى', Completed: 'مكتمل', Expired: 'منتهي الصلاحية', Paid: 'مدفوع', Unpaid: 'غير مدفوع',
+        Refunded: 'مُسترد', Failed: 'فشل', Archived: 'مؤرشف', Published: 'منشور', Open: 'مفتوحة', Full: 'مكتملة العدد', Upcoming: 'قادمة',
+        'Registration Open': 'التسجيل مفتوح', 'Registration Closed': 'التسجيل مغلق', 'In Progress': 'جارية', Draft: 'مسودة', 'Not required': 'غير مطلوب'};
+    const statusText = s => ar() ? (STATUS_AR[String(s ?? '').trim()] || s) : s;
+    const badge = status => status ? `<span class="kx-status kx-sheet-status" data-status="${esc(status)}">${esc(statusText(status))}</span>` : '';
+    const meter = (count, capacity, label) => capacity ? `<div class="kx-sheet-meter"><div class="kx-sheet-meter-head"><span>${esc(label)}</span><strong>${count} / ${capacity}</strong></div><div class="kx-sheet-meter-track"><span style="inline-size:${Math.min(100, Math.round(count / capacity * 100))}%"></span></div></div>` : '';
+    function frame({kind, image, title, subtitle, status, facts = '', extra = '', actions = []}) {
+        const s = ensure();
+        s.dataset.kind = kind;
+        s.innerHTML = `
+            <div class="kx-sheet-top${image ? '' : ' is-plain'}">
+                ${image ? `<img src="${esc(image)}" alt="" loading="eager">` : ''}
+                <span class="kx-sheet-kind">${esc(kind)}</span>
+                <button type="button" class="kx-sheet-close" aria-label="${L('Close details', 'إغلاق التفاصيل')}">${I.close}</button>
+            </div>
+            <div class="kx-sheet-body">
+                <header class="kx-sheet-head">${badge(status)}<h2 id="kxSheetTitle" dir="auto">${esc(title)}</h2>${subtitle ? `<p dir="auto">${subtitle}</p>` : ''}</header>
+                ${facts ? `<dl class="kx-sheet-facts">${facts}</dl>` : ''}
+                ${extra}
+            </div>
+            ${actions.length ? `<footer class="kx-sheet-foot">${actions.map((a, i) => a.href
+                ? `<a class="kx-sheet-btn ${a.primary ? 'is-primary' : ''}" href="${esc(a.href)}" data-sheet-full>${esc(a.label)}${a.primary ? '' : I.external}</a>`
+                : `<button type="button" class="kx-sheet-btn ${a.primary ? 'is-primary' : ''} ${a.danger ? 'is-danger' : ''}" data-sheet-action="${i}">${esc(a.label)}</button>`).join('')}</footer>` : ''}`;
+        s.querySelector('.kx-sheet-close').addEventListener('click', () => s.close());
+        s.querySelectorAll('[data-sheet-action]').forEach(b => b.addEventListener('click', () => { const a = actions[b.dataset.sheetAction]; s.close(); a.run?.(); }));
+        s.querySelector('.kx-sheet-top img')?.addEventListener('error', e => e.target.closest('.kx-sheet-top').classList.add('is-plain'), {once: true});
+        return s;
+    }
+    function loading(kind) {
+        const s = frame({kind, title: L('Loading…', 'جارٍ التحميل…')});
+        s.classList.add('is-loading');
+        if (!s.open) (window.KicksDialogs?.open || (d => d.showModal()))(s);
+        return ++version;
+    }
+    function failed(kind, message) {
+        frame({kind, title: L('Details unavailable', 'التفاصيل غير متاحة'), extra: `<p class="kx-sheet-note">${esc(message || L('These details could not be loaded. Close and try again.', 'تعذّر تحميل التفاصيل. أغلق النافذة وحاول مجدداً.'))}</p>`}).classList.remove('is-loading');
+    }
+    async function get(url) {
+        const r = await fetch(url, {credentials: 'same-origin', cache: 'no-store', headers: {Accept: 'application/json'}});
+        if (!r.ok || r.redirected || !(r.headers.get('content-type') || '').includes('json')) throw Error();
+        return r.json();
+    }
+    const done = s => { s.classList.remove('is-loading'); s.querySelector('.kx-sheet-close')?.focus({preventScroll: true}); };
+
+    // Row buttons (edit, archive, restore, cancel, complete) appear in the sheet and run the row's own handler.
+    function rowActions(row) {
+        const actions = [];
+        row?.querySelectorAll('.row-actions button:not([data-booking-view]), .row-actions a.dash-btn').forEach(control => {
+            const label = control.textContent.trim();
+            if (!label) return;
+            if (control.tagName === 'A') actions.push({label, href: control.getAttribute('href'), primary: true});
+            else actions.push({label, danger: /^(Archive|Cancel|Reject|Deactivate)$/.test(label) || control.dataset.bookingAction === 'cancel', run: () => control.click()});
+        });
+        return actions;
+    }
+    function fieldFromRow(row) {
+        const name = row.querySelector('a.table-primary')?.dataset.kxFull || row.querySelector('a.table-primary')?.textContent.trim() || '';
+        const price = row.querySelector('td[data-label^="Price"]')?.textContent.trim();
+        const status = row.querySelector('.kx-status')?.textContent.trim();
+        done(frame({kind: L('Field', 'ملعب'), image: row.querySelector('img')?.getAttribute('src'), title: half(name), status,
+            subtitle: esc(row.querySelector('.table-secondary')?.textContent.trim() || ''),
+            facts: fact(I.money, L('Price per hour', 'السعر للساعة'), esc(price)) + fact(I.ball, L('Status', 'الحالة'), esc(status)),
+            extra: `<p class="kx-sheet-note">${L('Archived fields keep their history but have no public page. Restore the field to publish it again.', 'تحتفظ الملاعب المؤرشفة بسجلها لكن ليست لها صفحة عامة. استعد الملعب لنشره من جديد.')}</p>`,
+            actions: rowActions(row)}));
+    }
+    async function showField(id, row) {
+        const kind = L('Field', 'ملعب'), v = loading(kind);
+        try {
+            const f = await get('/api/fields/' + id).catch(error => { if (row?.querySelector('a.table-primary')) return null; throw error; });
+            if (v !== version) return;
+            if (!f) return fieldFromRow(row);
+            const amenities = (f.amenities || []).map(a => `<li>${esc(a.name)}</li>`).join('');
+            done(frame({kind, image: f.photo || f.images?.[0], title: half(f.name), status: f.isArchived ? 'Archived' : null,
+                subtitle: [other(f.name), [f.area, f.city].filter(Boolean).join(', ')].filter(Boolean).map(esc).join(' · '),
+                facts: fact(I.ball, L('Format', 'نوع الملعب'), esc(f.type)) + fact(I.money, L('Price per hour', 'السعر للساعة'), esc(money(f.price))) +
+                    fact(I.star, L('Rating', 'التقييم'), f.rating ? esc(Number(f.rating).toFixed(1)) + ' / 5' : '') + fact(I.pin, L('City', 'المدينة'), esc(f.city)),
+                extra: (f.description ? `<section class="kx-sheet-section"><h3>${L('About this pitch', 'عن الملعب')}</h3><p dir="auto">${esc(f.description)}</p></section>` : '') +
+                    (amenities ? `<section class="kx-sheet-section"><h3>${L('Amenities', 'المرافق')}</h3><ul class="kx-sheet-tags">${amenities}</ul></section>` : ''),
+                actions: [...rowActions(row).map(a => ({...a, primary: false})), {label: role === 'player' ? L('Book this field', 'احجز هذا الملعب') : L('View public listing', 'عرض صفحة الملعب'), href: '/Pages/Fields/field-details.html?id=' + id, primary: role === 'player'}]}));
+        } catch { if (v === version) failed(kind); }
+    }
+    async function showGame(id) {
+        const kind = L('Open game', 'مباراة مفتوحة'), v = loading(kind);
+        try {
+            const g = await get('/api/games/' + id);
+            if (v !== version) return;
+            const roster = Array.isArray(g.participants) && g.participants.length ? `<section class="kx-sheet-section"><h3>${L('Players', 'اللاعبون')}</h3><ul class="kx-sheet-people">${g.participants.map(p => `<li><span aria-hidden="true">${esc(String(p.name || '').trim().split(/\s+/).slice(0, 2).map(w => Array.from(w)[0]).join(''))}</span><div><strong dir="auto">${esc(p.name)}</strong><small>${esc(p.position || '')}</small></div></li>`).join('')}</ul></section>` : '';
+            const actions = [];
+            if (g.canManage) actions.push({label: L('Manage game', 'إدارة المباراة'), href: '/Pages/OpenGames/game-details.html?id=' + id, primary: true});
+            else if (g.canJoin && role === 'player') actions.push({label: L('Join this game', 'انضم للمباراة'), href: '/Pages/OpenGames/game-details.html?id=' + id, primary: true});
+            else actions.push({label: L('Open game page', 'صفحة المباراة'), href: '/Pages/OpenGames/game-details.html?id=' + id});
+            done(frame({kind, image: g.image, title: g.title, status: g.status, subtitle: esc(half(g.field)) + (g.city ? ' · ' + esc(g.city) : ''),
+                facts: fact(I.date, L('Date', 'التاريخ'), esc(day(g.startsAt))) + fact(I.clock, L('Kick-off', 'وقت البداية'), span(time(g.startsAt) + '–' + time(g.endsAt)) + ` <small>${g.durationMinutes} ${L('min', 'دقيقة')}</small>`) +
+                    fact(I.ball, L('Format', 'النوع'), esc(g.format)) + fact(I.level, L('Level', 'المستوى'), esc(g.level)) + fact(I.money, L('Player fee', 'رسوم اللاعب'), esc(money(g.playerFee))),
+                extra: meter(g.count, g.capacity, L('Players joined', 'اللاعبون المنضمّون')) + roster, actions}));
+        } catch { if (v === version) failed(kind); }
+    }
+    async function showTournament(id) {
+        const kind = L('Tournament', 'بطولة'), v = loading(kind);
+        try {
+            const t = await get('/api/tournaments/' + id);
+            if (v !== version) return;
+            const entries = (t.entries || []).map(e => `<li><span aria-hidden="true">${esc(String(e.teamName || e.name || '').trim().slice(0, 2))}</span><div><strong dir="auto">${esc(e.teamName || e.name || '')}</strong><small>${esc(e.status || '')}</small></div></li>`).join('');
+            const actions = [];
+            if (t.canManage) actions.push({label: L('Manage tournament', 'إدارة البطولة'), href: '/Pages/Tournaments/tournament-details.html?id=' + id, primary: true});
+            else if (t.canRegister) actions.push({label: L('Register a team', 'سجّل فريقاً'), href: '/Pages/Tournaments/tournament-details.html?id=' + id, primary: true});
+            else actions.push({label: L('Open tournament page', 'صفحة البطولة'), href: '/Pages/Tournaments/tournament-details.html?id=' + id});
+            done(frame({kind, image: t.image, title: t.name, status: t.status, subtitle: esc(half(t.field)) + (t.city ? ' · ' + esc(t.city) : ''),
+                facts: fact(I.date, L('Starts', 'تبدأ'), esc(day(t.startsAt) + ' · ' + time(t.startsAt))) +
+                    fact(I.clock, L('Registration closes', 'إغلاق التسجيل'), esc(day(t.registrationClosesAt))) +
+                    fact(I.trophy, L('System', 'النظام'), esc(t.system)) + fact(I.ball, L('Format', 'النوع'), esc(t.format)) +
+                    fact(I.money, L('Entry fee', 'رسوم المشاركة'), esc(money(t.entryFee))) + fact(I.user, L('Organiser', 'المنظّم'), esc(t.organizer)) +
+                    fact(I.star, L('Prize', 'الجائزة'), esc(t.prize), true),
+                extra: meter(t.count, t.capacity, L('Teams registered', 'الفرق المسجّلة')) +
+                    (t.description ? `<section class="kx-sheet-section"><h3>${L('About', 'نبذة')}</h3><p dir="auto">${esc(t.description)}</p></section>` : '') +
+                    (entries ? `<section class="kx-sheet-section"><h3>${L('Teams', 'الفرق')}</h3><ul class="kx-sheet-people">${entries}</ul></section>` : ''),
+                actions}));
+        } catch { if (v === version) failed(kind); }
+    }
+    // Owner and player reservations: the /bookings/{id} record plus what the row already shows (player, money split).
+    async function showBooking(id, row) {
+        const kind = L('Reservation', 'حجز'), v = loading(kind);
+        try {
+            const b = await get('/bookings/' + id);
+            if (v !== version) return;
+            const cell = label => row?.querySelector(`td[data-label="${label}"]`);
+            const player = cell('Player')?.textContent.trim();
+            const smalls = [...(cell('Price')?.querySelectorAll('small') || [])].map(s => s.textContent.trim()).filter(Boolean);
+            const fieldId = row?.querySelector('a[href*="field-details"]')?.href.match(/id=(\d+)/)?.[1];
+            const field = fieldId ? await get('/api/fields/' + fieldId).catch(() => null) : null;
+            if (v !== version) return;
+            const actions = rowActions(row);
+            done(frame({kind, image: field?.photo, title: half(b.fieldName), status: b.status,
+                subtitle: esc([b.area, b.city].filter(Boolean).join(', ')),
+                facts: fact(I.hash, L('Reference', 'رقم الحجز'), '#' + esc(b.id)) + (player ? fact(I.user, L('Player', 'اللاعب'), esc(player)) : '') +
+                    fact(I.date, L('Date', 'التاريخ'), esc(day(b.startsAt))) + fact(I.clock, L('Session', 'الجلسة'), span(time(b.startsAt) + '–' + time(b.endsAt)) + ` <small>${b.durationMinutes} ${L('min', 'دقيقة')}</small>`) +
+                    fact(I.money, role === 'owner' ? L('Gross', 'الإجمالي') : L('Total', 'المجموع'), esc(Number(b.price).toFixed(2) + ' ' + L('JOD', 'د.أ'))) + fact(I.card, L('Payment', 'الدفع'), esc(statusText(b.paymentStatus || ''))),
+                extra: (role === 'owner' && smalls.length ? `<section class="kx-sheet-section"><h3>${L('Earnings breakdown', 'تفاصيل الأرباح')}</h3><ul class="kx-sheet-lines">${smalls.map(s => `<li>${esc(s)}</li>`).join('')}</ul></section>` : '') +
+                    (b.financialReview ? `<p class="kx-sheet-note">${L('This reservation is in manual financial review.', 'هذا الحجز قيد المراجعة المالية اليدوية.')}</p>` : '') +
+                    (b.cancelledAt ? `<p class="kx-sheet-note">${L('Cancelled', 'أُلغي في')} ${esc(day(b.cancelledAt) + ' · ' + time(b.cancelledAt))}</p>` : ''),
+                actions}));
+        } catch { if (v === version) failed(kind); }
+    }
+    // Admin ledgers (reservation history, field review, feedback) are read-only rows; the sheet is built from them.
+    function cells(row) { return [...row.cells].map(c => c.cloneNode(true)); }
+    async function showLedgerRow(row) {
+        const ledger = row.closest('#sqlWorkspaceRecords'), kindKey = ledger?.dataset.kind;
+        const [first, details, date, status] = cells(row);
+        first.querySelectorAll('small').forEach(s => s.remove());
+        const title = first.textContent.replace('↗', '').trim(), context = row.cells[0].querySelector('small')?.textContent.trim();
+        const link = row.cells[0].querySelector('a[href*="field-details"]'), fieldId = link?.href.match(/id=(\d+)/)?.[1];
+        const statusText = status?.textContent.trim();
+        if (kindKey === 'fields' && fieldId) return showField(fieldId);
+        if (kindKey === 'fields') {
+            frame({kind: L('Field', 'ملعب'), title: half(title), status: statusText, subtitle: esc(other(title)),
+                facts: fact(I.user, L('Owner', 'المالك'), esc(context)) + fact(I.ball, L('City · format · price', 'المدينة · النوع · السعر'), esc(details.textContent.trim()), true) + fact(I.date, L('Listed', 'تاريخ الإضافة'), esc(date.textContent.trim())),
+                extra: `<p class="kx-sheet-note">${L('This field is not public right now, so it has no public listing.', 'هذا الملعب غير منشور حالياً، لذلك لا توجد له صفحة عامة.')}</p>`});
+            (window.KicksDialogs?.open || (d => d.showModal()))(sheet); done(sheet); return;
+        }
+        if (kindKey === 'feedback') {
+            frame({kind: L('Feedback', 'رأي'), title, status: null, subtitle: context ? `<a class="kx-sheet-mail" href="mailto:${esc(context)}">${I.mail}<span dir="ltr">${esc(context)}</span></a>` : '',
+                facts: fact(I.star, L('Rating', 'التقييم'), esc(statusText)) + fact(I.date, L('Sent', 'أُرسل'), esc(date.textContent.trim())),
+                extra: `<section class="kx-sheet-section"><h3>${L('Message', 'الرسالة')}</h3><blockquote dir="auto">${esc(details.textContent.trim())}</blockquote></section>`});
+            (window.KicksDialogs?.open || (d => d.showModal()))(sheet); done(sheet); return;
+        }
+        const kind = L('Reservation', 'حجز'), v = loading(kind);
+        const split = details.dataset.kxSplit ? [details.querySelector('small')?.textContent.split('·')[0], details.querySelector('strong')?.textContent, details.querySelector('small')?.textContent.split('·')[1]] : details.textContent.split('·');
+        const [ref, player, minutes] = split.map(s => String(s || '').trim());
+        const field = fieldId ? await get('/api/fields/' + fieldId).catch(() => null) : null;
+        if (v !== version) return;
+        done(frame({kind, image: field?.photo, title: half(title), status: statusText, subtitle: esc([field?.area, field?.city].filter(Boolean).join(', ')),
+            facts: fact(I.hash, L('Reference', 'رقم الحجز'), esc(ref)) + fact(I.user, L('Player', 'اللاعب'), esc(player)) +
+                fact(I.date, L('Session · Amman', 'الجلسة · عمّان'), esc(date.textContent.trim())) + fact(I.clock, L('Duration', 'المدة'), esc(minutes)) +
+                (field ? fact(I.money, L('Field price per hour', 'سعر الملعب للساعة'), esc(money(field.price))) + fact(I.ball, L('Format', 'النوع'), esc(field.type)) : ''),
+            extra: `<p class="kx-sheet-note">${L('Read-only review. Players and owners manage their own reservations.', 'عرض للمراجعة فقط. يدير اللاعبون وأصحاب الملاعب حجوزاتهم بأنفسهم.')}</p>`,
+            actions: fieldId ? [{label: L('View public listing', 'عرض صفحة الملعب'), href: '/Pages/Fields/field-details.html?id=' + fieldId}] : []}));
+    }
+    // Admin payment review: one row per payment operation, shown in full in the sheet.
+    function showPayment(row) {
+        const cell = label => row.querySelector(`td[data-label="${label}"]`);
+        const op = cell('Operation'), smalls = [...op.querySelectorAll('small')].map(s => s.dataset.kxFull || s.textContent.trim());
+        const title = op.querySelector('.kx-cell-button')?.textContent.trim() || op.childNodes[0]?.textContent.trim();
+        const usd = cell('USD test amount'), alloc = cell('Booking allocation');
+        const lines = alloc ? [alloc.querySelector('strong')?.textContent.trim(), ...[...alloc.querySelectorAll('small')].map(s => s.textContent.trim())].filter(Boolean) : [];
+        const actions = [];
+        cell('Review')?.querySelectorAll('button, a[href]').forEach(control => {
+            const label = control.textContent.trim(); if (!label) return;
+            actions.push(control.tagName === 'A' ? {label, href: control.getAttribute('href'), primary: true} : {label, primary: true, run: () => control.click()});
+        });
+        frame({kind: L('Payment', 'دفعة'), title, status: cell('Status')?.textContent.trim(), subtitle: esc(half(smalls[0] || '')),
+            facts: fact(I.user, L('Paid by', 'دفع بواسطة'), esc(cell('Paid by')?.textContent.trim())) + fact(I.date, L('Created · Amman', 'التاريخ · عمّان'), esc((smalls[1] || '').replace(/\s*·\s*(Amman|عمّان|عمان)\s*$/, ''))) +
+                fact(I.money, L('Price', 'السعر'), esc(cell('JOD price')?.textContent.trim())) +
+                fact(I.card, L('Stripe TEST amount', 'مبلغ Stripe التجريبي'), esc(usd?.childNodes[0]?.textContent.trim() || '') + (usd?.querySelector('small') ? ` <small>${esc(usd.querySelector('small').textContent.trim())}</small>` : '')),
+            extra: lines.length ? `<section class="kx-sheet-section"><h3>${L('Booking allocation', 'توزيع مبلغ الحجز')}</h3><ul class="kx-sheet-lines">${lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul></section>` : '',
+            actions});
+        (window.KicksDialogs?.open || (d => d.showModal()))(sheet); done(sheet);
+    }
+    async function showTeam(id) {
+        const kind = L('Team', 'فريق'), v = loading(kind);
+        try {
+            const t = await get('/api/teams/' + id);
+            if (v !== version) return;
+            const members = (t.members || []).map(m => `<li><span aria-hidden="true">${esc(String(m.name || '').trim().split(/\s+/).slice(0, 2).map(w => Array.from(w)[0]).join(''))}</span><div><strong dir="auto">${esc(m.name)}</strong><small>${esc([m.position, m.role === 'Captain' ? L('Captain', 'القائد') : ''].filter(Boolean).join(' · '))}</small></div></li>`).join('');
+            const count = (t.members || []).length;
+            done(frame({kind, image: t.logo, title: t.name, status: t.open ? L('Open', 'مفتوح') : null, subtitle: esc([t.area, t.city].filter(Boolean).join(' · ')),
+                facts: fact(I.ball, L('Format', 'النوع'), esc(t.format)) + fact(I.level, L('Level', 'المستوى'), esc(t.level)) +
+                    fact(I.user, L('Captain', 'القائد'), esc(t.captain)) + fact(I.date, L('Usually plays', 'موعد اللعب المعتاد'), esc(t.schedule)),
+                extra: meter(count, t.capacity, L('Squad', 'التشكيلة')) +
+                    (t.bio ? `<section class="kx-sheet-section"><h3>${L('About', 'نبذة')}</h3><p dir="auto">${esc(t.bio)}</p></section>` : '') +
+                    (members ? `<section class="kx-sheet-section"><h3>${L('Players', 'اللاعبون')}</h3><ul class="kx-sheet-people">${members}</ul></section>` : ''),
+                actions: [{label: t.isCaptain ? L('Manage team', 'إدارة الفريق') : L('Open team page', 'صفحة الفريق'), href: '/Pages/Teams/teams.html?team=' + id, primary: !!t.isCaptain}]}));
+            sheet.querySelector('.kx-sheet-top')?.classList.add('is-logo');
+        } catch { if (v === version) failed(kind); }
+    }
+    const routes = [[/field-details\.html\?id=(\d+)/, showField], [/game-details\.html\?id=(\d+)/, showGame], [/tournament-details\.html\?id=(\d+)/, showTournament], [/teams\.html\?team=(\d+)/, showTeam]];
+    document.addEventListener('click', event => {
+        if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const view = document.querySelector('#dashboardView');
+        const target = event.target instanceof Element ? event.target : null;
+        if (!target || !view?.contains(target)) return;
+        const recent = target.closest('[data-kx-booking]');
+        if (recent) { event.preventDefault(); opener = recent; showBooking(recent.dataset.kxBooking, null); return; }
+        const viewButton = target.closest('[data-booking-view]');
+        if (viewButton) { event.preventDefault(); event.stopImmediatePropagation(); opener = viewButton; showBooking(viewButton.dataset.bookingView, viewButton.closest('tr')); return; }
+        const paymentRow = target.closest('tr[data-kx-sheet=payment]');
+        if (paymentRow && !target.closest('button:not(.kx-cell-button), a[href], input, select, textarea')) { event.preventDefault(); opener = paymentRow.querySelector('.kx-cell-button') || paymentRow; showPayment(paymentRow); return; }
+        const ledgerRow = target.closest('#sqlWorkspaceRecords tbody tr');
+        if (ledgerRow && ledgerRow.cells.length >= 4 && !target.closest('button:not(.kx-cell-button)')) { event.preventDefault(); opener = ledgerRow.querySelector('a, .kx-cell-button') || ledgerRow; showLedgerRow(ledgerRow); return; }
+        const link = target.closest('a[href]');
+        if (link) {
+            for (const [pattern, show] of routes) { const m = link.getAttribute('href').match(pattern); if (m) { event.preventDefault(); opener = link; show(m[1], link.closest('tr')); return; } }
+            return;
+        }
+        // A click anywhere on a row that has a details link opens that link's sheet.
+        const row = target.closest('tbody tr');
+        if (row && !target.closest('button, input, select, textarea, label')) {
+            const inner = row.querySelector('[data-booking-view]') || row.querySelector('[data-kx-booking]') || row.querySelector('a[href*="-details.html?id="], a[href*="teams.html?team="]');
+            if (inner) { event.preventDefault(); inner.click(); }
+        }
+    }, true);
+    // Sets text only when it differs, so the observer that calls enhance() never loops on its own writes.
+    const setText = (el, text) => { if (el.textContent !== text) el.textContent = text; };
+    function enhance() {
+        const view = document.querySelector('#dashboardView'); if (!view) return;
+        // Ledger rows without a link (feedback, unpublished fields): the first cell's name becomes a real button,
+        // so keyboard users reach it and screen readers keep the table's cell and header semantics.
+        view.querySelectorAll('#sqlWorkspaceRecords tbody tr').forEach(row => {
+            if (row.cells.length < 4) return;
+            row.classList.add('kx-row-link');
+            if (row.dataset.kxSheet || row.querySelector('a')) { row.dataset.kxSheet = 'ready'; return; }
+            row.dataset.kxSheet = 'ready';
+            const cell = row.cells[0], button = document.createElement('button');
+            button.type = 'button'; button.className = 'kx-cell-button';
+            [...cell.childNodes].filter(n => !(n.nodeType === 1 && n.matches('small, .workspace-eyebrow'))).forEach(n => button.append(n));
+            cell.prepend(button);
+        });
+        // Payment review rows: the operation name becomes the row's button; the venue line follows the page language.
+        view.querySelectorAll('tbody td[data-label=Operation]').forEach(cell => {
+            const row = cell.parentElement;
+            if (row.dataset.kxSheet) return;
+            row.dataset.kxSheet = 'payment'; row.classList.add('kx-row-link');
+            const button = document.createElement('button');
+            button.type = 'button'; button.className = 'kx-cell-button';
+            [...cell.childNodes].filter(n => !(n.nodeType === 1 && n.matches('small'))).forEach(n => button.append(n));
+            cell.prepend(button);
+            const venue = cell.querySelector('small');
+            if (venue && venue.textContent.includes('|')) venue.dataset.kxFull = venue.textContent.trim();
+        });
+        view.querySelectorAll('tbody td[data-label=Operation] small[data-kx-full]').forEach(s => setText(s, half(s.dataset.kxFull)));
+        view.querySelectorAll('tbody tr').forEach(row => { if (row.querySelector('a[href*="-details.html?id="], a[href*="teams.html?team="], [data-booking-view]')) row.classList.add('kx-row-link'); });
+        // Bilingual names ("عجلون | Community Ground") show the half in the page language; the full name stays as a tooltip.
+        view.querySelectorAll('#sqlWorkspaceRecords tbody td:first-child > a, #sqlWorkspaceRecords tbody td:first-child > button.kx-cell-button, tbody a.table-primary').forEach(link => {
+            const node = link.querySelector(':scope > span[dir=auto]') || link;
+            if (node !== link && link.dataset.kxFull && !node.dataset.kxFull) node.dataset.kxFull = link.dataset.kxFull;
+            const text = [...node.childNodes].find(n => n.nodeType === 3 && n.textContent.includes('|'));
+            if (!text && !node.dataset.kxFull) return;
+            const target = text || [...node.childNodes].find(n => n.nodeType === 3 && n.textContent.trim());
+            if (!node.dataset.kxFull) node.dataset.kxFull = text.textContent.replace('↗', '').trim();
+            const shown = half(node.dataset.kxFull) + (node === link && link.tagName === 'A' ? ' ' : '');
+            if (target && target.textContent !== shown) target.textContent = shown;
+            link.dataset.kxFull = node.dataset.kxFull;
+            link.title = node.dataset.kxFull;
+        });
+        // Overview "recent reservations": players and owners open the reservation in a sheet instead of jumping to Bookings.
+        if (role !== 'admin') view.querySelectorAll('#sqlOverview tbody tr').forEach(row => {
+            const id = row.dataset.kxBooking || row.querySelector('td[data-label=Reservation]')?.textContent.trim().match(/^#(\d+)/)?.[1];
+            if (!id) return;
+            row.dataset.kxBooking = id; row.classList.add('kx-row-link');
+            row.querySelectorAll('a[href="#bookings"]').forEach(a => {
+                a.dataset.kxBooking = id;
+                if (a.classList.contains('dash-btn')) { setText(a, L('View', 'عرض')); a.setAttribute('role', 'button'); }
+            });
+        });
+        // The owner's price column now shows gross and net only; the commission line lives in the details sheet.
+        view.querySelectorAll('#sqlBookings thead th').forEach(th => {
+            if (/^(Gross \/ commission \/ net|Gross \/ net|الإجمالي \/ الصافي)$/.test(th.textContent.trim())) th.textContent = L('Gross / net', 'الإجمالي / الصافي');
+        });
+        // Admin reservation history: "#81 · Player · 60 min" becomes the player's name with the reference and length below.
+        view.querySelectorAll('#sqlWorkspaceRecords[data-kind=bookings] tbody tr').forEach(row => {
+            const cell = row.cells[1];
+            if (!cell || cell.dataset.kxSplit || row.cells.length < 4) return;
+            const [ref, player, minutes] = cell.textContent.split('·').map(s => s.trim());
+            if (!player) return;
+            cell.dataset.kxSplit = 'done';
+            cell.innerHTML = `<strong class="kx-cell-primary"><bdi>${esc(player)}</bdi></strong><small>${esc(ref)} · ${esc(minutes || '')}</small>`;
+        });
+        // Review and row actions get a tone: approving is positive, rejecting, deactivating and cancelling are not.
+        view.querySelectorAll('button').forEach(b => {
+            if (b.dataset.tone) return;
+            const text = b.textContent.trim();
+            const tone = /^(Approve|Reactivate|Complete)$/.test(text) ? 'positive' : /^(Reject|Deactivate|Cancel)$/.test(text) && b.closest('td, .account-review, .row-actions') ? 'danger' : '';
+            if (tone) { b.dataset.tone = tone; b.classList.add('kx-btn-tone'); }
+        });
+        // No ↗ anywhere in the dashboards: links that open a sheet read as names or "View details", and the few links
+        // that still lead to a full page (book a field, manage challenges, payment history) read as clear buttons.
+        view.querySelectorAll('a, button').forEach(el => {
+            el.querySelectorAll('svg.ledger-icon').forEach(icon => icon.remove());
+            el.childNodes.forEach(n => { if (n.nodeType === 3 && n.textContent.includes('↗')) n.textContent = n.textContent.replace(/\s*↗\s*/g, ' ').trimEnd(); });
+        });
+        view.querySelectorAll('a[href]').forEach(a => {
+            const href = a.getAttribute('href');
+            const opensSheet = /(field|game|tournament)-details\.html\?id=\d+|teams\.html\?team=\d+/.test(href);
+            if (opensSheet) {
+                a.classList.add('kx-sheet-link');
+                if (a.dataset.kxLabel === 'details' || /^Open full details/.test(a.textContent.trim())) { a.dataset.kxLabel = 'details'; setText(a, L('View details', 'عرض التفاصيل')); }
+            } else if (!href.startsWith('#') && !href.startsWith('mailto:') && !a.classList.contains('dash-btn') && !a.classList.contains('account-document') && !a.closest('.kx-applied, nav, .kx-seg') && a.closest('.competition-rows, td, .kx-ledger, .data-panel')) {
+                a.classList.add('kx-link-btn');
+            }
+        });
+        // Rows given a button in the first cell keep an accessible name that follows the page language.
+        view.querySelectorAll('button.kx-cell-button').forEach(b => b.setAttribute('aria-label', L('Show details: ', 'عرض التفاصيل: ') + b.textContent.trim()));
+    }
+    const view = document.querySelector('#dashboardView');
+    let queued = false;
+    new MutationObserver(() => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; enhance(); }); }).observe(view, {childList: true, subtree: true});
+    new MutationObserver(enhance).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
+    enhance();
 })();

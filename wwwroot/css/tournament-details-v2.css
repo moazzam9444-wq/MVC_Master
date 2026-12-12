@@ -43,7 +43,7 @@ body.kicks-public-page #tuDetail .tu-team{font:650 15px/1.6 var(--pub-body);padd
 body.kicks-public-page #tuDetail .tu-match p{font:500 12px/1.8 var(--pub-body);color:var(--pub-muted)}
 body.kicks-public-page #tuDetail .tu-scroll{max-width:100%;overflow:auto}
 body.kicks-public-page #tuDetail .tu-table{width:100%;min-width:670px;border-collapse:collapse;font:500 14px/1.7 var(--pub-body);font-variant-numeric:tabular-nums}
-body.kicks-public-page #tuDetail .tu-table th{background:#07111f;color:#f2f5ef;padding:14px 16px;font-size:13px;white-space:nowrap}
+body.kicks-public-page #tuDetail .tu-table th{background:var(--color-card);color:var(--color-text);padding:14px 16px;font-size:13px;white-space:nowrap}
 body.kicks-public-page #tuDetail .tu-table td{padding:16px;border-bottom:1px solid var(--pub-line);color:var(--pub-ink)}
 body.kicks-public-page #tuDetail .tu-table tbody tr:nth-child(even){background:var(--pub-soft)}
 body.kicks-public-page #tuDetail>.record-notes{padding:20px 0;border-top:1px solid var(--pub-line)}

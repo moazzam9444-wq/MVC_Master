@@ -1,0 +1,13 @@
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@if (!Context.Items.ContainsKey("KicksDataPresentation"))
+{
+    Context.Items["KicksDataPresentation"] = true;
+    <link rel="stylesheet" href="/css/data-presentation.css" asp-append-version="true">
+    @* Small dependency must exist before the page's deferred renderers execute. *@
+    <script src="/js/data-pager.js" asp-append-version="true"></script>
+    <script defer src="/js/data-presentation.js" asp-append-version="true"></script>
+    @if (string.Equals(ViewContext.RouteData.Values["controller"]?.ToString(), "Payments", StringComparison.OrdinalIgnoreCase))
+    {
+        <script defer src="/js/table-pagination.js" asp-append-version="true"></script>
+    }
+}

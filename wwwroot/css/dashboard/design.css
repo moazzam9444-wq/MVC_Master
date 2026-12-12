@@ -1,0 +1,148 @@
+/* Dashboard-only component system. Native tables, disclosures, fields and event hooks stay intact. */
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain :is(#sectionMasthead,#sqlOverview .workspace-intro){display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;width:100%;max-width:none;margin:0 0 22px;padding:26px 30px;border:1px solid var(--desk-rule);border-radius:var(--desk-radius);background:var(--desk-paper);color:var(--desk-ink);box-shadow:var(--desk-shadow);overflow:visible;}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain :is(#sectionMasthead,#sqlOverview .workspace-intro)::after{content:none;}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain :is(#sectionMasthead,#sqlOverview .workspace-intro) h2{margin:0;color:var(--desk-ink);font:800 clamp(26px,3vw,38px)/1.2 var(--desk-font);letter-spacing:-.04em;text-transform:none;}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain :is(#sectionMasthead,#sqlOverview .workspace-intro) p{margin:9px 0 0;color:var(--desk-muted);font:500 14px/1.65 var(--desk-font);max-width:66ch;}
+body.kx-dashboard #sectionMasthead[hidden]{display:none!important;}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView{font:500 14px/1.65 var(--desk-font);color:var(--desk-ink);max-width:none;min-width:0;}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #sqlOverview{display:grid;gap:22px;max-width:none;}
+body.kx-dashboard #sqlOverview .workspace-intro{margin-bottom:0!important;}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView :is(.dash-panel,.analytics-card,.profile-view,#sqlFields,#serverBookings,#sqlWorkspaceRecords,#serverAccounts,#messagesPanel){border:1px solid var(--desk-rule);border-radius:var(--desk-radius);background:var(--desk-paper);color:var(--desk-ink);box-shadow:var(--desk-shadow);}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView .dash-panel{padding:24px;max-width:none;}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView :is(#sqlFields,#serverBookings,#messagesPanel){padding:0;}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView :is(.panel-heading,.competition-head,.view-heading,.reservations-heading){display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin:0 0 20px;padding:0 0 18px;border:0;border-bottom:1px solid var(--desk-rule);}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView :is(.panel-heading,.competition-head,.view-heading,.reservations-heading) h2{font:750 20px/1.35 var(--desk-font);letter-spacing:-.025em;color:var(--desk-ink);margin:0;}
+body.kx-dashboard #dashboardView :is(.panel-heading,.competition-head,.view-heading,.reservations-heading) p{color:var(--desk-muted);font:500 13px/1.6 var(--desk-font);margin:6px 0 0;}
+body.kx-dashboard #dashboardView .workspace-eyebrow{font:700 10px/1.5 var(--desk-font);letter-spacing:.1em;text-transform:uppercase;color:var(--desk-muted);}
+/* Real metrics only; icons and connected surfaces add hierarchy without fabricated trends. */
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #sqlOverview .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr));gap:0;border:1px solid var(--desk-rule);border-radius:var(--desk-radius);background:var(--desk-paper);overflow:hidden;}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #sqlOverview .stat-card{position:relative;display:grid;grid-template-columns:42px minmax(0,1fr);align-content:center;align-items:center;gap:5px 14px;min-height:152px;padding:22px;border:0;border-inline-end:1px solid var(--desk-rule);border-radius:0;background:var(--desk-paper);color:var(--desk-ink);box-shadow:none;text-align:start;text-decoration:none;transform:none;translate:none;}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #sqlOverview .stat-card:last-child{border-inline-end:0;}
+body.kx-dashboard #sqlOverview .metric-icon{grid-row:1/3;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:color-mix(in srgb,var(--desk-accent) 11%,var(--desk-paper));color:var(--desk-accent);}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #sqlOverview .stat-card .stat-top{grid-column:2;font:550 12px/1.5 var(--desk-font);color:var(--desk-muted);padding:0;}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #sqlOverview .stat-card strong{grid-column:2;font:800 32px/1.2 var(--desk-font);letter-spacing:-.04em;color:var(--desk-ink);margin:0;}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #sqlOverview .stat-card small{grid-column:1/-1;align-self:end;font:500 11px/1.5 var(--desk-font);color:var(--desk-muted);margin-top:10px;}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #sqlOverview .stat-card:hover{background:var(--desk-soft);box-shadow:none;}
+body.kx-dashboard .desk-quick-access{padding:20px 22px;border:1px solid var(--desk-rule);border-radius:var(--desk-radius);background:var(--desk-paper);}
+body.kx-dashboard .desk-quick-access h3{font:750 15px/1.5 var(--desk-font);margin:0 0 14px;color:var(--desk-ink);}
+body.kx-dashboard .desk-quick-access nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:10px;}
+body.kx-dashboard .desk-quick-access a{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 12px;border:1px solid var(--desk-rule);border-radius:14px;background:var(--desk-paper);color:var(--desk-ink);font:650 12px/1.5 var(--desk-font);text-decoration:none;transition:background-color var(--desk-fast),border-color var(--desk-fast);}
+body.kx-dashboard .desk-quick-access .sidebar-icon{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:11px;background:var(--desk-action);color:var(--desk-action-text);}
+body.kx-dashboard .desk-quick-access svg{width:18px;height:18px;}
+body.kx-dashboard .desk-quick-access a:hover{border-color:var(--desk-accent);background:var(--desk-soft);}
+/* Only action components receive button geometry. Never disclosures, row headers or tabs. */
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain :is(.dash-btn,.ku-btn,.msg-refresh,.msg-send),html[data-theme] body.kx-dashboard[data-dashboard] dialog :is(.dash-btn,.ku-btn){display:inline-flex;align-items:center;justify-content:center;gap:8px;width:auto;min-width:0;min-height:44px;height:auto;margin:0;padding:10px 18px;border:1px solid var(--desk-lime);border-radius:999px;background:var(--desk-lime);color:var(--desk-rail);box-shadow:none;font:700 13px/1.5 var(--desk-font);text-decoration:none;white-space:normal;cursor:pointer;transform:none;transition:background-color var(--desk-fast),border-color var(--desk-fast),box-shadow var(--desk-fast);}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain :is(.dash-btn.secondary,.ku-btn--outline,.ku-btn--quiet,.msg-refresh),html[data-theme] body.kx-dashboard[data-dashboard] dialog :is(.dash-btn.secondary,.ku-btn--outline){background:var(--desk-paper);color:var(--desk-ink);border-color:var(--desk-rule);}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain :is(.dash-btn.danger,.ku-btn--danger,[data-booking-action=cancel]),html[data-theme] body.kx-dashboard[data-dashboard] dialog :is(.dash-btn.danger,.ku-btn--danger){background:var(--color-danger-bg);color:var(--color-danger);border-color:color-mix(in srgb,var(--color-danger) 30%,var(--desk-rule));}
+body.kx-dashboard #dashboardMain .ku-btn::before,body.kx-dashboard dialog .ku-btn::before{content:none;}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain :is(.dash-btn,.ku-btn):hover:not(:disabled),html[data-theme] body.kx-dashboard[data-dashboard] dialog .dash-btn:hover:not(:disabled){box-shadow:0 0 0 3px color-mix(in srgb,var(--desk-accent) 10%,transparent);transform:none;border-color:var(--desk-accent);}
+body.kx-dashboard :is(.dash-btn,.ku-btn):disabled{opacity:.5;cursor:not-allowed;box-shadow:none;}
+body.kx-dashboard :is(.row-actions,.editor-actions,.workspace-actions,.profile-edit-actions){display:flex;align-items:center;flex-wrap:wrap;gap:8px;}
+/* Shared ledgers, compact toolbars, numbered pagination and attachment presentation. */
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView .table-wrap{max-width:100%;max-height:70vh;overflow:auto;border:0;border-radius:0;background:var(--desk-paper);scrollbar-width:thin;scrollbar-color:var(--desk-rule) transparent;}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView table{width:100%;border-collapse:separate;border-spacing:0;font:500 13px/1.65 var(--desk-font);font-variant-numeric:tabular-nums;table-layout:auto;}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView table thead th{position:sticky;top:0;z-index:2;padding:16px 18px;border:0;border-bottom:1px solid var(--desk-rule);background:var(--desk-paper);color:var(--desk-muted);font:750 11px/1.5 var(--desk-font);letter-spacing:.065em;text-transform:uppercase;text-align:start;white-space:normal;}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView table tbody td{padding:18px;border:0;border-bottom:1px solid var(--desk-rule);background:transparent;color:var(--desk-ink);font:500 13px/1.65 var(--desk-font);text-align:start;vertical-align:middle;overflow-wrap:anywhere;}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView table tbody tr{background:transparent;}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView table tbody tr:is(:hover,:focus-within){background:var(--desk-soft);}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView table tbody tr:last-child td{border-bottom:0;}
+body.kx-dashboard #dashboardView td :is(strong,.table-primary){font-weight:750;color:var(--desk-ink);}
+body.kx-dashboard #dashboardView td small{display:block;margin-top:4px;color:var(--desk-muted);font:500 11px/1.6 var(--desk-font);}
+body.kx-dashboard #dashboardView td[data-desk-initial]::before{content:attr(data-desk-initial);display:grid;place-items:center;float:inline-start;min-width:38px;height:38px;margin-inline-end:12px;border-radius:13px;background:color-mix(in srgb,var(--desk-accent) 10%,var(--desk-paper));color:var(--desk-accent);font-weight:750;}
+body.kx-dashboard #dashboardView :is(.phase8-filter,.reservations-tools,.competition-tools,#sqlAccountFilters){display:flex;align-items:flex-end;flex-wrap:wrap;gap:14px;margin-block:0 20px;padding:16px;border:1px solid var(--desk-rule);border-radius:18px;background:var(--desk-soft);}
+body.kx-dashboard #dashboardView :is(.phase8-filter,.reservations-tools,.competition-tools) label{display:grid;flex:1 1 170px;gap:7px;min-width:0;margin:0;color:var(--desk-muted);font:650 12px/1.5 var(--desk-font);}
+body.kx-dashboard .kicks-table-pagination,body.kx-dashboard .competition-pages{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin:0;padding:18px 0 0;border-top:1px solid var(--desk-rule);color:var(--desk-muted);font:500 12px/1.5 var(--desk-font);}
+body.kx-dashboard :is(.kicks-table-pagination,.competition-pages) button{min-width:38px;min-height:38px;padding:7px 12px;border:1px solid var(--desk-rule);border-radius:12px;background:var(--desk-paper);color:var(--desk-ink);font:650 12px var(--desk-font);cursor:pointer;}
+body.kx-dashboard :is(.kicks-table-pagination,.competition-pages) [aria-current=page]{background:var(--desk-action);color:var(--desk-action-text);border-color:var(--desk-action);}
+body.kx-dashboard .account-document{max-width:100%;padding:12px;border:1px solid var(--desk-rule);border-radius:14px;background:var(--desk-soft);}
+body.kx-dashboard .account-document-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+body.kx-dashboard .account-review-form{display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap;}
+/* One field language for create/edit/settings/profile/payment-review dialogs. */
+html[data-theme] body.kx-dashboard[data-dashboard] :is(#dashboardMain,dialog) :is(input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea){box-sizing:border-box;min-width:0;max-width:100%;min-height:46px;border:1px solid var(--desk-control);border-radius:14px;background:var(--color-input);color:var(--desk-ink);padding:11px 13px;font:500 14px/1.5 var(--desk-font);box-shadow:none;}
+body.kx-dashboard :is(input,textarea)::placeholder{color:var(--color-placeholder);opacity:1;}
+body.kx-dashboard :is(input[type=checkbox],input[type=radio]){width:18px;height:18px;accent-color:var(--desk-accent);}
+body.kx-dashboard input[type=file]{width:100%;font:500 13px/1.5 var(--desk-font);color:var(--desk-muted);}
+body.kx-dashboard input[type=file]::file-selector-button{margin-inline-end:12px;padding:9px 14px;border:1px solid var(--desk-rule);border-radius:12px;background:var(--desk-soft);color:var(--desk-ink);cursor:pointer;}
+body.kx-dashboard :is(input,select,textarea):focus-visible{outline:2px solid var(--color-focus);outline-offset:2px;}
+body.kx-dashboard :is(.form-field,label):has(>input,>select,>textarea){font-family:var(--desk-font);}
+body.kx-dashboard :is(.form-field,.editor-fields,.profile-form,.field-editor-section) label{font:650 12px/1.5 var(--desk-font);color:var(--desk-ink);}
+body.kx-dashboard :is(.form-grid,.editor-fields){gap:18px;}
+body.kx-dashboard fieldset{padding:18px;margin-block:16px;border:1px solid var(--desk-rule);border-radius:18px;background:var(--desk-soft);}
+body.kx-dashboard legend{padding-inline:6px;font:750 13px/1.6 var(--desk-font);color:var(--desk-ink);}
+body.kx-dashboard :is(.editor-error,[role=alert],.field-validation-error){color:var(--color-danger);font:600 13px/1.6 var(--desk-font);}
+body.kx-dashboard [aria-invalid=true]{border-color:var(--color-danger)!important;}
+html[data-theme] body.kx-dashboard[data-dashboard] dialog{box-sizing:border-box;width:min(800px,calc(100% - 32px));max-width:calc(100vw - 32px);max-height:calc(100dvh - 36px);margin:auto;padding:26px;border:1px solid var(--desk-rule);border-radius:26px;background:var(--desk-paper);color:var(--desk-ink);box-shadow:0 28px 90px #07111f40;font:500 14px/1.65 var(--desk-font);overflow:auto;}
+body.kx-dashboard dialog::backdrop{background:#07111f80;backdrop-filter:blur(3px);}
+body.kx-dashboard dialog :is(header,.dialog-heading){display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:0 0 18px;margin:0 0 18px;border-bottom:1px solid var(--desk-rule);background:var(--desk-paper);color:var(--desk-ink);}
+body.kx-dashboard dialog :is(h2,h3){font:750 23px/1.35 var(--desk-font);letter-spacing:-.025em;margin:0;}
+body.kx-dashboard dialog [data-close],body.kx-dashboard dialog .dialog-close{border-radius:12px;}
+body.kx-dashboard dialog .editor-actions{position:sticky;bottom:-26px;justify-content:flex-end;gap:10px;margin:20px -26px -26px;padding:18px 26px;background:var(--desk-paper);border-top:1px solid var(--desk-rule);z-index:3;}
+body.kx-dashboard #confirmDialog{max-width:480px;}
+body.kx-dashboard #confirmDialog>p{color:var(--desk-muted);margin-block:16px;}
+/* Expandable team/game/tournament records keep their own grid semantics. */
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView .competition-rows details{margin:12px 0;padding:0;border:1px solid var(--desk-rule);border-radius:18px;background:var(--desk-paper);overflow:hidden;}
+html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView .competition-rows summary{margin:0;padding:18px 20px;border:0;border-radius:0;background:transparent;color:var(--desk-ink);text-align:start;box-shadow:none;font-family:var(--desk-font);}
+body.kx-dashboard .competition-rows details[open]{border-color:var(--desk-accent)!important;}
+body.kx-dashboard .competition-rows details[open]>summary{background:var(--desk-soft)!important;}
+body.kx-dashboard .competition-rows details>:not(summary){margin:16px 20px;}
+body.kx-dashboard .competition-rows summary strong{font-size:16px;}
+body.kx-dashboard .competition-rows summary .competition-meta{font-size:12px;line-height:1.6;}
+body.kx-dashboard .competition-roster{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;padding:0;list-style:none;}
+body.kx-dashboard .competition-roster li{padding:10px 12px;border-radius:12px;background:var(--desk-soft);}
+body.kx-dashboard :is(.kx-status,.status-badge,.profile-role){display:inline-flex;align-items:center;gap:6px;padding:5px 10px;min-height:28px;max-width:100%;border-radius:999px;font:700 11px/1.5 var(--desk-font);white-space:normal;}
+body.kx-dashboard .phase8-activity-list{display:grid;gap:8px;padding:0;list-style:none;}
+body.kx-dashboard .phase8-activity-list li{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border:0;}
+body.kx-dashboard .phase8-activity-list a{color:var(--desk-ink);font:700 13px/1.6 var(--desk-font);text-decoration:none;}
+body.kx-dashboard .phase8-activity-list a:hover{color:var(--desk-accent);}
+body.kx-dashboard .phase8-date{display:grid;place-items:center;flex:0 0 48px;min-height:52px;padding:7px;border-radius:14px;background:var(--desk-soft);color:var(--desk-ink);}
+body.kx-dashboard .phase8-date strong{font:800 19px/1.1 var(--desk-font);}
+body.kx-dashboard .phase8-date span{font:650 10px/1.5 var(--desk-font);text-transform:uppercase;}
+body.kx-dashboard .phase8-activity-list small{font:500 11px/1.6 var(--desk-font);color:var(--desk-muted);}
+body.kx-dashboard .distribution-total strong{font:800 32px/1 var(--desk-font);color:var(--desk-ink);}
+body.kx-dashboard .distribution-plot{height:180px;}
+body.kx-dashboard #dashboardView .profile-view{display:grid;grid-template-columns:minmax(200px,.65fr) minmax(0,1.35fr);padding:0;overflow:hidden;}
+body.kx-dashboard #dashboardView .profile-view-heading{grid-row:1/3;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:18px;min-height:300px;padding:30px;background:var(--desk-soft);color:var(--desk-ink);border:0;}
+body.kx-dashboard #dashboardView .profile-view-heading h2{font:800 28px/1.25 var(--desk-font);color:var(--desk-ink);}
+body.kx-dashboard #dashboardView .profile-details-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding:30px;}
+body.kx-dashboard #dashboardView .profile-detail{padding:0 0 14px;border-bottom:1px solid var(--desk-rule);}
+body.kx-dashboard #dashboardView .profile-detail span{display:block;color:var(--desk-muted);font-size:11px;}
+body.kx-dashboard #dashboardView .profile-detail strong{display:block;margin-top:6px;color:var(--desk-ink);font:650 14px/1.6 var(--desk-font);overflow-wrap:anywhere;}
+body.kx-dashboard #dashboardView .profile-view-actions{padding:0 30px 30px;color:var(--desk-muted);font-size:12px;}
+/* Messaging and all existing read-only/report panels share the same surface language. */
+body.kx-dashboard #messagesPanel .msg-panel-heading{padding:22px 26px;}
+body.kx-dashboard #messagesPanel .msg-contacts{background:var(--desk-soft);border-color:var(--desk-rule);}
+body.kx-dashboard #messagesPanel .msg-contact{border-radius:16px;padding:12px;}
+body.kx-dashboard #messagesPanel .msg-contact[aria-current]{background:var(--desk-paper);box-shadow:var(--desk-shadow);}
+body.kx-dashboard #messagesPanel :is(.msg-search,.msg-compose textarea){border-radius:16px;}
+body.kx-dashboard #messagesPanel .msg-bubble{border-radius:18px;background:var(--desk-soft);color:var(--desk-ink);}
+body.kx-dashboard #messagesPanel .msg-outgoing .msg-bubble{background:var(--desk-action);color:var(--desk-action-text);}
+body.kx-dashboard :is(.phase8-empty,.empty-dashboard,.competition-empty,.reservations-empty,.p8-loading,.p8-error){padding:28px;border:1px dashed var(--desk-rule);border-radius:18px;background:var(--desk-soft);color:var(--desk-muted);font:500 14px/1.65 var(--desk-font);}
+body.kx-dashboard :is(.phase8-empty,.competition-empty,.reservations-empty) h3{font:750 20px/1.4 var(--desk-font);color:var(--desk-ink);margin:0 0 8px;}
+body.kx-dashboard .phase8-footnote{color:var(--desk-muted);font:500 11px/1.6 var(--desk-font);margin:0;}
+body.kx-dashboard .skeleton-grid i{height:96px;border-radius:18px;background:var(--desk-soft);}
+@media(max-width:1100px){body.kx-dashboard #sqlOverview .desk-quick-access nav{grid-template-columns:repeat(3,minmax(0,1fr));}body.kx-dashboard .phase8-overview-columns{grid-template-columns:1fr;}}
+@media(max-width:760px){html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain :is(#sectionMasthead,#sqlOverview .workspace-intro){padding:22px;gap:16px;}html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #sqlOverview .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));}html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #sqlOverview .stat-card{min-height:136px;padding:16px;grid-template-columns:32px minmax(0,1fr);gap:5px 10px;border-bottom:1px solid var(--desk-rule);}body.kx-dashboard .metric-icon{width:32px;height:32px;}body.kx-dashboard #sqlOverview .desk-quick-access nav{grid-template-columns:repeat(2,minmax(0,1fr));}body.kx-dashboard .desk-quick-access{padding:18px;}html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView .dash-panel{padding:18px;}body.kx-dashboard #dashboardView .profile-view{grid-template-columns:1fr;}body.kx-dashboard #dashboardView .profile-view-heading{grid-row:auto;min-height:0;padding:24px;}body.kx-dashboard #dashboardView .profile-details-grid{grid-template-columns:1fr;padding:24px;}body.kx-dashboard .competition-rows summary{padding:16px;}body.kx-dashboard dialog{padding:20px;}body.kx-dashboard dialog .editor-actions{bottom:-20px;margin:18px -20px -20px;padding:16px 20px;}body.kx-dashboard .row-actions{gap:6px;}}
+@media(prefers-reduced-motion:reduce){body.kx-dashboard .desk-quick-access *,body.kx-dashboard .stat-card{transition:none!important;}}
+
+/* Final dashboard ownership over legacy shared action/profile skins. */
+html body.kx-dashboard[data-dashboard] #workspaceSidebar #dashNav a :is(.sidebar-link-label,.sidebar-icon){color:inherit!important;}
+html body.kx-dashboard[data-dashboard] #dashboardMain .dash-top .ku-profile{border:0!important;background:transparent!important;padding:4px 8px!important;max-width:none!important;min-height:44px!important;box-shadow:none!important;}
+html body.kx-dashboard[data-dashboard] #dashboardMain .dash-top .ku-identity{min-width:110px;flex:none;}
+html body.kx-dashboard[data-dashboard] #dashboardMain .dash-top .ku-identity :is(strong,small){white-space:nowrap;overflow:hidden;text-overflow:ellipsis;word-break:normal;max-width:19ch;}
+html body.kx-dashboard[data-dashboard] #workspaceSidebar .workspace-account{display:flex!important;flex-direction:row!important;}
+html body.kx-dashboard[data-dashboard] #workspaceSidebar .workspace-account>details{width:auto;flex:1;min-width:0;position:static;}
+html body.kx-dashboard[data-dashboard] #workspaceSidebar .workspace-account #sidebarProfile{gap:8px!important;padding:4px!important;min-height:44px;border:0!important;border-radius:18px!important;background:none!important;color:var(--desk-ink)!important;}
+html body.kx-dashboard[data-dashboard] #workspaceSidebar .workspace-account .ku-account-menu{min-width:220px;border-radius:20px!important;background:var(--desk-paper)!important;}
+html body.kx-dashboard[data-dashboard] #dashboardMain :is(.dash-btn,.ku-btn),html body.kx-dashboard[data-dashboard] dialog :is(.dash-btn,.ku-btn){border-radius:999px!important;font-family:var(--desk-font)!important;}
+html body.kx-dashboard[data-dashboard] #dashboardMain :is(.rail-toggle,.desk-language){border-radius:14px!important;}
+body.kx-dashboard #dashboardMain .phase8-overview-columns{align-items:start;}
+body.kx-dashboard #dashboardMain :is(.competition-pages,.kicks-table-pagination) .ku-btn{border-radius:12px!important;}
+@media(min-width:901px){html body.kx-dashboard.rail-compact:not(.rail-preview) #workspaceSidebar #sidebarProfile :is(.ku-identity,.ku-chevron){display:none!important;}html body.kx-dashboard.rail-compact:not(.rail-preview) #workspaceSidebar .workspace-account .ku-account-menu{inset-inline-start:64px!important;inset-inline-end:auto!important;width:240px!important;}}
+@media(max-width:560px){html body.kx-dashboard[data-dashboard] #dashboardMain .dash-top .ku-identity{display:none!important;}html body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView :is(#sqlFields,#sqlBookings,#messagesPanel){padding:0;}body.kx-dashboard .desk-quick-access a{font-size:11px;}body.kx-dashboard #sqlOverview .metric-icon{width:32px;height:32px;}}
+
+body.kx-dashboard #messagesPanel .msg-bubble.outgoing{background:var(--desk-action);border-color:var(--desk-action);color:var(--desk-action-text);border-radius:18px 18px 4px 18px;}
+body.kx-dashboard #messagesPanel .msg-bubble.outgoing footer{color:var(--color-brand-muted);}
+body.kx-dashboard #dashboardMain .phase8-settings{display:grid;gap:18px;max-width:980px;}
+body.kx-dashboard #dashboardMain .phase8-policy{padding:20px;margin-top:24px;border:1px solid var(--desk-rule);border-radius:18px;background:var(--desk-soft);}
+body.kx-dashboard #dashboardMain .phase8-policy h3{font:750 15px/1.5 var(--desk-font);color:var(--desk-ink);}
+body.kx-dashboard #dashboardMain .phase8-policy p{font:500 13px/1.7 var(--desk-font);color:var(--desk-muted);}

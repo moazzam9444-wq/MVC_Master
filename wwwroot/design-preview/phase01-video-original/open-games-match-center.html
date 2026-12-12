@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#030b17">
+  <meta name="robots" content="noindex,nofollow">
+  <title>KICKS — Match Center static study</title>
+  <link rel="preload" href="/assets/home-v2/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="scene.css?v=touchline-1">
+  <script src="/assets/opendesign-football/js/vendor/gsap.min.js" defer></script>
+  <script src="/assets/opendesign-football/js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="scene.js?v=programme-1" defer></script>
+  <link rel="stylesheet" href="how.css?v=touchline-1">
+  <script src="how.js?v=touchline-1" defer></script>
+  <link rel="stylesheet" href="grounds.css?v=touchline-1">
+  <script src="grounds.js?v=touchline-1" defer></script>
+  <link rel="stylesheet" href="controls.css?v=touchline-1">
+  <link rel="stylesheet" href="match-center.css?v=1">
+  <script src="match-center.js?v=1" defer></script>
+</head>
+<body class="p01">
+  <a class="skip" href="#about" data-copy="skip">Skip to about KICKS</a>
+  <div class="opening" aria-hidden="true">
+    <div class="opening-brand"><img src="/assets/logo/kicks-logo.png" alt="" width="70" height="70"><span>KICKS</span></div>
+    <span class="opening-line"></span>
+  </div>
+  <header class="navigation">
+    <a class="brand" href="/index.html" aria-label="KICKS home"><span aria-hidden="true">/</span>KICKS</a>
+    <nav aria-label="Main navigation">
+      <a href="/Pages/Fields/fields.html" data-copy="fields">Fields</a>
+      <a href="/Pages/OpenGames/open-games.html" data-copy="games">Open games</a>
+      <a href="#about" data-copy="about">About KICKS</a>
+    </nav>
+    <div class="controls">
+      <button type="button" class="utility" id="language" aria-label="Switch to Arabic">عربي</button>
+      <button type="button" class="utility" id="theme" aria-label="Light mode" title="Light mode"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.1 14.3A8.6 8.6 0 0 1 9.7 3.9a8.6 8.6 0 1 0 10.4 10.4Z"/></svg></button>
+      <a class="account k-control k-nav" href="/Pages/Auth/login.html" data-copy="account">My KICKS</a>
+    </div>
+  </header>
+  <main id="main">
+    <div class="story" id="story">
+      <div class="scene">
+        <div class="film" aria-hidden="true">
+          <img class="poster" src="../cinematic-phase01/media/player-poster.png" width="1672" height="941" alt="" fetchpriority="high">
+          <video id="player" muted playsinline preload="metadata" poster="../cinematic-phase01/media/player-poster.png" width="1284" height="724" tabindex="-1" aria-hidden="true"></video>
+        </div>
+        <div class="scene-top"><span data-copy="eyebrow">Your pitch. Your people.</span><span class="preview-note">Phase 01 <span data-copy="preview">/ Preview</span></span></div>
+        <section class="hero-copy" aria-labelledby="hero-title">
+          <h1 id="hero-title"><span class="mask"><span data-copy="hero1">MAKE IT</span></span><span class="mask"><span class="lime" data-copy="hero2">MATCHDAY.</span></span></h1>
+          <p class="hero-description" data-copy="description">The pitch is waiting.<br>Find your people. Bring your game.</p>
+          <a class="action k-control k-primary" href="/Pages/Fields/fields.html"><span data-copy="find">Find your pitch</span></a>
+        </section>
+        <section class="about-copy" id="about" aria-labelledby="about-title">
+          <p class="section-label" data-copy="community">Football, together.</p>
+          <h2 id="about-title"><span class="mask"><span data-copy="about1">MORE FOOTBALL.</span></span><span class="mask"><span data-copy="about2">LESS ORGANISING.</span></span></h2>
+          <p class="about-description" data-copy="story">A pitch for your squad. A game when you're on your own. KICKS connects Jordan's football community, from the first booking to the next kick-off.</p>
+          <a class="text-link k-control k-outline" href="/Pages/About/about.html"><span data-copy="meet">Meet KICKS</span></a>
+        </section>
+        <div class="live-stats" aria-label="Current KICKS listings">
+          <div><strong id="field-count">—</strong><span data-copy="fieldsLabel">Football fields</span></div>
+          <div><strong id="game-count">—</strong><span data-copy="gamesLabel">Open game listings</span></div>
+          <div><strong id="team-count">—</strong><span data-copy="teamsLabel">Teams</span></div>
+          <p class="data-note" data-copy="live">From the KICKS community</p>
+        </div>
+        <div class="scene-bottom">
+          <a class="scroll-cue" href="#about"><span class="scroll-track" aria-hidden="true"><i></i></span><span data-copy="scroll">Scroll into the game</span></a>
+          <button id="motion" type="button" aria-pressed="false" data-copy="motion">Reduce motion</button>
+        </div>
+        <div class="progress" aria-hidden="true"><span></span></div>
+      </div>
+    </div>
+    <section class="how" id="how-it-works" aria-labelledby="how-title">
+      <header class="how-heading">
+        <div><p class="how-eyebrow" data-how="eyebrow">From the first click to kick-off.</p><h2 id="how-title"><span class="how-mask"><span data-how="heading1">LESS PLANNING.</span></span><span class="how-mask"><span data-how="heading2">MORE PLAYING.</span></span></h2></div>
+        <p class="how-intro" data-how="intro">Book. Play. Connect.<br>Your game, all in one place.</p>
+      </header>
+      <ol class="how-grid" role="list"><li class="how-tile how-book"><div class="how-step-label"><span>01</span><span data-how="book">BOOK.</span></div><svg class="how-art how-pitch" viewBox="0 0 520 300" aria-hidden="true"><g transform="translate(70 22)"><rect x="0" y="12" width="360" height="240" rx="10" fill="#07111f"/><rect width="360" height="240" rx="10" fill="#194436"/><rect x="0" y="0" width="60" height="240" fill="#b6ff48" opacity=".045"/><rect x="120" y="0" width="60" height="240" fill="#b6ff48" opacity=".045"/><rect x="240" y="0" width="60" height="240" fill="#b6ff48" opacity=".045"/><g class="how-pitch-lines" fill="none" stroke="#bdd5c5" stroke-width="1.6"><rect x="14" y="14" width="332" height="212" rx="2"/><path d="M180 14v212M14 66h54v108H14m332-108h-54v108h54M14 91h22v58H14m332-58h-22v58h22"/><circle cx="180" cy="120" r="38"/><circle cx="180" cy="120" r="2" fill="#bdd5c5"/></g></g><g transform="translate(335 73)"><g class="how-pin"><path d="M0 10C-7-1-21-15-21-28a21 21 0 0 1 42 0C21-15 7-1 0 10Z" fill="#b6ff48"/><circle cy="-28" r="7" fill="#142438"/><ellipse cy="15" rx="17" ry="4" fill="#b6ff48" opacity=".25"/></g></g><g transform="translate(91 218) rotate(-7)"><rect x="-28" y="-30" width="70" height="62" rx="9" fill="#edf2f7"/><path d="M-28-12h70M-11-35v12M24-35v12" stroke="#64748b" stroke-width="3" stroke-linecap="round"/><g class="how-calendar-check"><circle cx="8" cy="9" r="15" fill="#b6ff48"/><path d="m0 9 5 5 11-12" fill="none" stroke="#07111f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></g></svg><div class="how-copy"><h3 data-how="bookTitle">Choose your pitch.</h3><p data-how="bookBody">Explore local pitches, choose an available time and confirm your booking.</p><a class="k-control k-secondary" href="/Pages/Fields/fields.html"><span data-how="bookAction">Find a pitch</span></a></div></li>
+<li class="how-tile how-play"><div class="how-step-label"><span>02</span><span data-how="play">PLAY.</span></div><svg class="how-art how-ball" viewBox="0 0 220 200" aria-hidden="true"><path d="M22 175h184m-154-12h139" fill="none" stroke="#07111f" opacity=".15"/><ellipse class="how-ball-shadow" cx="133" cy="165" rx="60" ry="12"/><g transform="translate(132 102)"><g class="how-football"><circle r="54" fill="#f5f7fa" stroke="#142438" stroke-width="2"/><path d="m-14-18 27-1 10 26-22 17-23-16Zm-32-10 17-18 9 6-5 23-22 5Zm73-13 17 19-6 10-24-4-7-20ZM-41 27l21-5 15 18-7 12-24-11Zm57 22 5-24 23-7 9 12-16 18Z" fill="#142438"/><path d="m-22-9-16-4m51-6 8-16m2 42 20 11M1 24l-5 17M-22 8l-7 14" stroke="#64748b" stroke-width="1.5"/><path d="M-40-35c20-22 53-20 73-1" fill="none" stroke="#fff" stroke-width="4" opacity=".75"/></g></g></svg><div class="how-copy"><h3 data-how="playTitle">Bring your game.</h3><p data-how="playBody">Check your match details and meet your squad on the pitch.</p><a class="k-control k-secondary" href="/Pages/OpenGames/open-games.html"><span data-how="playAction">Explore open games</span></a></div></li>
+<li class="how-tile how-connect"><div class="how-step-label"><span>03</span><span data-how="connect">CONNECT.</span></div><svg class="how-art how-squad" viewBox="0 0 200 200" aria-hidden="true"><path class="how-link-line" d="M43 44 125 96 48 157M43 44l5 113"/><g transform="translate(43 44)"><g class="how-avatar"><circle class="how-avatar-disc" r="26"/><g class="how-avatar-player"><circle cy="-7" r="7"/><path d="M-16 18c0-18 32-18 32 0Z"/></g></g></g><g transform="translate(48 157)"><g class="how-avatar"><circle class="how-avatar-disc" r="26"/><g class="how-avatar-player"><circle cy="-7" r="7"/><path d="M-16 18c0-18 32-18 32 0Z"/></g></g></g><g transform="translate(125 96)"><g class="how-avatar how-avatar-main"><circle class="how-avatar-disc" r="32"/><g class="how-avatar-player"><circle cy="-7" r="9"/><path d="M-16 18c0-18 32-18 32 0Z"/></g></g></g><g transform="translate(149 120)"><circle r="12" fill="#b6ff48"/><path d="M-5 0h10M0-5v10" stroke="#07111f" stroke-width="2" stroke-linecap="round"/></g></svg><div class="how-copy"><h3 data-how="connectTitle">Keep the squad.</h3><p data-how="connectBody">Find teammates, build your squad and arrange your next match.</p><a class="k-control k-secondary" href="/Pages/Teams/teams.html"><span data-how="connectAction">Explore teams</span></a></div></li>      </ol>
+      <div class="how-outro"><p data-how="outro">Start with the right pitch.</p><a class="k-control k-outline" href="/Pages/Fields/fields.html"><span data-how="outroAction">Find your next ground</span></a></div>
+    </section>
+    <section class="grounds" id="featured-fields" aria-labelledby="grounds-title">
+      <header class="grounds-heading"><h2 id="grounds-title" data-ground="title">Good games<br>start here.</h2><a class="grounds-directory k-control k-outline" href="/Pages/Fields/fields.html"><span data-ground="all">View all fields</span></a></header>
+      <div id="grounds-content" aria-busy="true"></div>
+      <p class="grounds-status" role="status" data-ground="loading">Loading fields…</p>
+      <footer class="grounds-exit"><a class="k-control k-secondary" href="/Pages/OpenGames/open-games.html"><span data-ground="open">Explore open games</span></a></footer>
+    </section>
+
+
+    <section id="open-games" class="match-center" aria-labelledby="mc-title">
+      <header class="mc-heading"><div><h2 id="mc-title" data-mc="title">Open games.</h2><p data-mc="intro">Find your match. Join the line-up.</p></div><a class="k-control k-outline" href="/Pages/OpenGames/open-games.html" data-mc="all">View all open games</a></header>
+      <p class="mc-status" data-mc="loading" role="status">Loading upcoming matches…</p>
+      <ol class="mc-matches" role="list" aria-busy="true"></ol>
+      <p class="mc-zone" data-mc="zone">Kick-off times in Amman</p>
+    </section>
+  </main>
+  <noscript><style>.opening{display:none}.story{height:auto}.scene{position:relative}.about-copy{position:relative;inset:auto;padding:50px 6vw}.hero-copy{position:relative;inset:auto;padding:180px 6vw 100px}.live-stats{position:relative;inset:auto;padding:40px 6vw}.film{height:100vh}.scene-bottom{display:none}</style></noscript>
+</body>
+</html>

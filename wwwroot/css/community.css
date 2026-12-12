@@ -1,5 +1,5 @@
 /* Teams and Challenge Me share the catalogue pages' scale and KICKS identity. */
-.teams-page{--bg:var(--theme-bg,#f8faf9);--white:var(--theme-card,#fff);--line:var(--theme-line,#dce7df);--text:var(--text-primary,#0f172a);--muted:var(--theme-muted,#64748b);background:var(--bg);color:var(--text)}
+.teams-page{--bg:var(--color-page);--white:var(--color-card);--line:var(--color-border);--text:var(--color-text);--muted:var(--color-muted);background:var(--bg);color:var(--text)}
 .teams-page .shell{width:calc(100% - 48px);max-width:1296px;margin-inline:auto}
 .teams-page .community-hero{background:#11271d;color:#fff;overflow:hidden}
 .teams-page .community-hero .hero{grid-template-columns:1.15fr 1fr;gap:72px;align-items:center;min-height:0;margin-block:0;padding-block:60px;background:none;border-radius:0;overflow:visible}
@@ -123,7 +123,7 @@
  .teams-page :is(.team-card,.challenge-card):hover{border-color:#9ccbae;box-shadow:0 12px 32px #173c2910;transform:none}
  .teams-page .profile-link:hover{color:#166534;text-decoration:underline;text-underline-offset:4px}
 }
-html[data-theme=dark] .teams-page{--bg:var(--theme-bg);--white:var(--theme-card);--line:var(--theme-line);--text:var(--theme-text);--muted:var(--theme-muted)}
+html[data-theme=dark] .teams-page{--bg:var(--color-page);--white:var(--color-card);--line:var(--color-border);--text:var(--color-text);--muted:var(--color-muted)}
 html[data-theme=dark] .teams-page :is(.team-card-top,.challenge-top){background:linear-gradient(115deg,#213a2b,var(--white))}
 html[data-theme=dark] .teams-page .recruit-status{background:#213e29;color:#a6ecb8;border-color:#375e41}
 html[data-theme=dark] .teams-page :is(.profile-link,.directory-tabs [aria-selected=true],.section-heading .eyebrow){color:#86efac}

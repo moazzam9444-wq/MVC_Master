@@ -1,15 +1,15 @@
 /* Balanced sports editorial: standalone About page only. */
 body.ab-page {
- --ab-bg:#f5f7fa;--ab-surface:#fff;--ab-soft:#eaf0f5;--ab-play:#edf3e7;
- --ab-ink:#142438;--ab-muted:#526477;--ab-line:#d2dde5;--ab-accent:#436c17;
- --ab-navy:#07111f;--ab-lime:#b6ff48;--ab-body:KicksShellBody,Arial,sans-serif;
+ --ab-bg:var(--color-page);--ab-surface:var(--color-card);--ab-soft:var(--color-nested);--ab-play:var(--color-selected);
+ --ab-ink:var(--color-text);--ab-muted:var(--color-muted);--ab-line:var(--color-border);--ab-accent:var(--color-link);
+ --ab-navy:var(--color-brand-night);--ab-lime:var(--color-accent);--ab-body:KicksShellBody,Arial,sans-serif;
  --ab-display:KicksShellDisplay,'Arial Narrow',sans-serif;--ab-ease:cubic-bezier(.22,1,.36,1);
  margin:0;padding:0!important;background:var(--ab-bg);color:var(--ab-ink);
  font:500 16px/1.75 var(--ab-body);-webkit-font-smoothing:antialiased;
 }
 html[data-theme=dark] body.ab-page {
- --ab-bg:#0c1826;--ab-surface:#142438;--ab-soft:#172b3e;--ab-play:#1b302d;
- --ab-ink:#f5f7fa;--ab-muted:#b7c6d3;--ab-line:#354b5e;--ab-accent:#b6ff48;
+ --ab-bg:var(--color-page);--ab-surface:var(--color-card);--ab-soft:var(--color-nested);--ab-play:var(--color-selected);
+ --ab-ink:var(--color-text);--ab-muted:var(--color-muted);--ab-line:var(--color-border);--ab-accent:var(--color-link);
 }
 .ab-main,.ab-main *{box-sizing:border-box}
 .ab-main{padding:148px 0 72px;min-width:0;overflow:clip}

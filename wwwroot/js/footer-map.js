@@ -1,0 +1,33 @@
+/* Reference MapLibre city scene, loaded only near the shared footer. */
+const box=document.querySelector('[data-footer-map]');
+if(box){
+ const viewport=box.querySelector('[data-map-viewport]'),status=box.querySelector('[data-map-status]'),retry=box.querySelector('[data-map-retry]'),buttons=[...box.querySelectorAll('[data-map-action]')],reduced=matchMedia('(prefers-reduced-motion:reduce)');
+ const target={center:[35.93135,31.95197],zoom:15.8,pitch:58,bearing:-24};let map,started=false,visible=false,disposed=false,generation=0,timer,resizeObserver;
+ const ar=()=>document.documentElement.lang.startsWith('ar');
+ function state(value){box.dataset.mapState=value;buttons.forEach(b=>b.disabled=value!=='ready');retry.hidden=value!=='fallback';status.textContent=value==='ready'?'':value==='fallback'?(ar()?'الخريطة غير متاحة الآن':'Map unavailable right now'):(ar()?'جاري تحميل الخريطة…':'Loading map…');}
+ function motion(options){return {...options,duration:reduced.matches?0:options.duration,essential:false};}
+ function reveal(){if(visible&&map&&box.dataset.mapState==='ready'){if(reduced.matches)map.jumpTo(target);else map.flyTo(motion({...target,duration:2200}));}}
+ function labels(){const a=ar();viewport.setAttribute('aria-label',a?'الخريطة: الأسهم للتدوير، زائد وناقص للتقريب، Home لإعادة العرض':'Map: arrow keys rotate, plus and minus zoom, Home resets');const names=a?['تدوير الخريطة لليسار','تقريب الخريطة','إبعاد الخريطة','إعادة عرض الخريطة']:['Rotate map left','Zoom map in','Zoom map out','Reset map view'];buttons.forEach((b,i)=>b.setAttribute('aria-label',names[i]));state(box.dataset.mapState||'loading');}function colors(){if(map?.getLayer('kicks-buildings'))map.setPaintProperty('kicks-buildings','fill-extrusion-color',getComputedStyle(document.documentElement).getPropertyValue('--color-brand-muted').trim()||'#64748b');}
+ async function init(){if(disposed)return;started=true;const id=++generation;state('loading');try{
+  if(!document.querySelector('[data-maplibre-style]')){const css=document.createElement('link');css.rel='stylesheet';css.href='/vendor/maplibre/maplibre-gl.css';css.dataset.maplibreStyle='';document.head.append(css);}
+  const gl=await import('/vendor/maplibre/maplibre-gl.mjs');if(disposed||id!==generation)return;gl.setWorkerUrl('/vendor/maplibre/maplibre-gl-worker.mjs');
+  map=new gl.Map({container:viewport,style:'https://tiles.openfreemap.org/styles/bright',center:target.center,zoom:11.5,pitch:0,bearing:-8,attributionControl:false,scrollZoom:false,keyboard:false,minZoom:10,maxZoom:18,maxPitch:65,cooperativeGestures:true});
+  map.touchZoomRotate.disable();if(innerWidth<=760)map.dragPan.disable();map.getCanvas().style.touchAction='pan-y pinch-zoom';
+  timer=setTimeout(()=>fail(id),18000);
+  map.on('load',async()=>{if(disposed||id!==generation)return;clearTimeout(timer);const symbol=map.getStyle().layers.find(l=>l.type==='symbol')?.id;
+   if(map.getSource('openmaptiles'))map.addLayer({id:'kicks-buildings',type:'fill-extrusion',source:'openmaptiles','source-layer':'building',minzoom:13,paint:{'fill-extrusion-color':'#64748b','fill-extrusion-height':['coalesce',['get','render_height'],12],'fill-extrusion-base':['coalesce',['get','render_min_height'],0],'fill-extrusion-opacity':.94,'fill-extrusion-vertical-gradient':true}},symbol);
+   map.setLight({anchor:'viewport',color:'#ffffff',intensity:.55,position:[1.2,180,42]});colors();state('ready');reveal();
+   // Only exact, published coordinates are labeled as fields. City-level seed locations are not venue pins.
+   try{const response=await fetch('/api/fields?PageSize=50',{credentials:'same-origin'});if(!response.ok)return;const data=await response.json();if(disposed||id!==generation)return;for(const field of data.items||[]){if(field.locationPrecision!=='exact'||!Number.isFinite(field.latitude)||!Number.isFinite(field.longitude))continue;const link=document.createElement('a');link.href='/Pages/Fields/field-details.html?id='+encodeURIComponent(field.id);link.className='footer-field-marker';link.textContent='●';link.title=field.name;link.setAttribute('aria-label',field.name);new gl.Marker({element:link}).setLngLat([field.longitude,field.latitude]).addTo(map);}}catch{}
+  });
+  map.on('webglcontextlost',()=>fail(id));map.on('error',()=>{if(box.dataset.mapState!=='ready'&&!map?.getStyle())fail(id);});
+  resizeObserver=new ResizeObserver(()=>map?.resize());resizeObserver.observe(viewport);
+ }catch{fail(id);}}
+ function fail(id){if(disposed||id!==generation)return;clearTimeout(timer);generation++;resizeObserver?.disconnect();map?.remove();map=null;state('fallback');}
+ function action(kind){if(!map||box.dataset.mapState!=='ready')return;if(kind==='in'||kind==='out')map.easeTo(motion({zoom:Math.max(10,Math.min(18,map.getZoom()-Math.log2(kind==='in'?.88:1.12))),duration:240}));else if(kind==='reset')map.flyTo(motion({...target,duration:700}));else map.easeTo(motion({bearing:map.getBearing()+(kind==='left'?-1:1)*10.8,duration:240}));}
+ buttons.forEach(b=>b.addEventListener('click',()=>action(b.dataset.mapAction)));retry.addEventListener('click',()=>{map?.remove();map=null;init();});viewport.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const kind={ArrowLeft:'left',ArrowRight:'right','+':'in','=':'in','-':'out',Home:'reset','0':'reset'}[e.key];if(kind){e.preventDefault();action(kind);}else if(map&&box.dataset.mapState==='ready'&&['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();map.easeTo(motion({pitch:Math.max(0,Math.min(65,map.getPitch()+(e.key==='ArrowUp'?8:-8))),duration:240}));}});
+ const near=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)&&!started)init();},{rootMargin:'180px'}),actual=new IntersectionObserver(entries=>{const was=visible;visible=entries.some(e=>e.isIntersecting);if(!visible)map?.stop();else if(!was)reveal();},{threshold:.2});near.observe(viewport);actual.observe(viewport);
+ const theme=new MutationObserver(records=>{if(records.some(r=>r.attributeName==='lang'))labels();else colors();});theme.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','lang']});const reduce=()=>{map?.stop();if(map&&visible&&box.dataset.mapState==='ready')map.jumpTo(target);};reduced.addEventListener('change',reduce);labels();
+ const visibility=()=>{if(document.hidden)map?.stop();};document.addEventListener('visibilitychange',visibility);state('loading');
+ addEventListener('pagehide',e=>{map?.stop();if(e.persisted)return;disposed=true;generation++;clearTimeout(timer);near.disconnect();actual.disconnect();resizeObserver?.disconnect();theme.disconnect();document.removeEventListener('visibilitychange',visibility);reduced.removeEventListener('change',reduce);map?.remove();});
+}

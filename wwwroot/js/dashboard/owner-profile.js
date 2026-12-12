@@ -1,4 +1,4 @@
-/* Owner profile: authenticated presentation and self-service editing through Identity. */
+/* Shared player/owner/admin self-profile; existing owner component hooks retained. */
 (() => {
   'use strict';
   const esc = value => KicksStore.escape(String(value ?? ''));
@@ -10,45 +10,104 @@
   }
   window.KicksOwnerProfile = {
     render(data, avatar, roleName) {
+      const role = document.body.dataset.dashboard || 'player';
+      const t = (en, ar) => `<span data-ui-en="${esc(en)}" data-ui-ar="${esc(ar)}">${esc(document.documentElement.lang.startsWith('ar') ? ar : en)}</span>`;
+      const svg = (paths, size = 18) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
       const icons = {
         email: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/>',
         phone: '<path d="M7 3H4a1 1 0 0 0-1 1 17 17 0 0 0 17 17 1 1 0 0 0 1-1v-3l-5-2-2 2a12 12 0 0 1-7-7l2-2-2-5Z"/>',
         city: '<path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
-        address: '<path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-8h6v8"/>'
+        address: '<path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-8h6v8"/>',
+        photo: '<rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/>',
+        name: '<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',
+        check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+        lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+        arrow: '<path d="M5 12h14m-5-5 5 5-5 5"/>',
+        bookings: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4m8-4v4"/>',
+        team: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/>',
+        games: '<circle cx="12" cy="12" r="9"/><path d="m10 8.5 5.5 3.5-5.5 3.5Z"/>',
+        fields: '<rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M12 5v14"/><circle cx="12" cy="12" r="2.5"/>',
+        trophy: '<path d="M8 4h8v5a4 4 0 0 1-8 0V4ZM8 6H4.5a3.5 3.5 0 0 0 3.7 3.5M16 6h3.5a3.5 3.5 0 0 1-3.7 3.5M12 13v4m-4 4h8l-1-4H9Z"/>',
+        users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/>',
+        settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.9H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 2.9-1.2V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/>'
       };
-      const entry = (key, label, value) => `<div class="owner-profile-entry" data-profile-key="${key}"><dt><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[key]}</svg><span>${label}</span></dt><dd ${value ? '' : 'class="is-missing"'} dir="${key === 'email' ? 'ltr' : 'auto'}">${esc(value || 'Not added yet')}</dd></div>`;
+      const roles = {
+        player: {label: ['Player', 'لاعب'], links: [['bookings', 'bookings', 'My bookings', 'حجوزاتي', 'Upcoming and past sessions', 'الجلسات القادمة والسابقة'], ['teams', 'team', 'My team', 'فريقي', 'Squad, invites and requests', 'التشكيلة والدعوات والطلبات'], ['memberships', 'games', 'My games', 'مبارياتي', 'Open games you joined', 'المباريات المفتوحة التي انضممت إليها']]},
+        owner: {label: ['Field owner', 'صاحب ملعب'], links: [['fields', 'fields', 'My fields', 'ملاعبي', 'Listings, prices and photos', 'الملاعب والأسعار والصور'], ['bookings', 'bookings', 'Bookings', 'الحجوزات', 'Reservations on your fields', 'الحجوزات على ملاعبك'], ['tournaments', 'trophy', 'Tournaments', 'البطولات', 'Competitions you host', 'البطولات التي تستضيفها']]},
+        admin: {label: ['Administrator', 'مسؤول النظام'], links: [['users', 'users', 'Accounts', 'الحسابات', 'Approve and manage users', 'اعتماد المستخدمين وإدارتهم'], ['bookings', 'bookings', 'Reservations', 'الحجوزات', 'Every reservation on KICKS', 'كل حجوزات KICKS'], ['settings', 'settings', 'Site settings', 'إعدادات الموقع', 'Public details and contact', 'المعلومات العامة والتواصل']]}
+      };
+      const info = roles[role] || roles.player;
+      // [key, English, Arabic, filled?, the editor field to focus when adding it]
+      const checks = [
+        ['name', 'Full name', 'الاسم الكامل', !!data.name, 'Name'],
+        ['photo', 'Profile photo', 'صورة الملف', !!data.avatar, 'Avatar'],
+        ['phone', 'Phone number', 'رقم الهاتف', !!data.phone, 'Phone'],
+        ['city', 'City', 'المدينة', !!data.city, 'City'],
+        ['address', 'Address', 'العنوان', !!data.address, 'Address']
+      ];
+      const fieldFor = key => checks.find(c => c[0] === key)?.[4] || 'Name';
+      const filled = checks.filter(c => c[3]).length, percent = Math.round(filled / checks.length * 100);
+      const circumference = 2 * Math.PI * 30;
+      const entry = (key, en, ar, value, dir = 'auto') => `<div class="kp-entry${value ? '' : ' is-missing'}" data-profile-key="${key}"><dt><span class="kp-entry-icon">${svg(icons[key])}</span>${t(en, ar)}</dt><dd dir="${dir}">${value ? esc(value) : `<button type="button" class="kp-add" data-profile-add="${fieldFor(key)}">${t('Add ' + en.toLowerCase(), 'أضف ' + ar)}</button>`}</dd></div>`;
+      const missing = checks.filter(c => !c[3]);
       return `
-        <section id="ownerAccountProfile" class="kx-owner-profile" aria-label="Your profile">
-          <div class="owner-profile-cover"><img src="/assets/images/field1-home.webp" alt="" width="800" height="600" aria-hidden="true"></div>
-          <header class="owner-profile-identity" aria-labelledby="ownerProfileName">
-            <img class="owner-profile-avatar" src="${esc(avatar)}" alt="${esc(data.name || 'Your account')}'s profile picture" width="112" height="112">
-            <div class="owner-profile-intro">
-              <dl class="owner-profile-name-block"><div class="owner-profile-entry" data-profile-key="name"><dt class="profile-visually-hidden">Full name</dt><dd><h2 id="ownerProfileName" dir="auto">${esc(data.name || 'Not added yet')}</h2></dd></div></dl>
-              <p class="owner-profile-role">${esc(roleName)} account</p>
+        <section id="ownerAccountProfile" class="kx-owner-profile kp" data-role="${esc(role)}" aria-label="Your profile">
+          <header class="kp-hero" aria-labelledby="ownerProfileName">
+            <div class="kp-hero-pitch" aria-hidden="true"><img src="/assets/images/field1-home.webp" alt="" width="800" height="600"><svg class="kp-hero-lines" viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice"><rect x="8" y="8" width="384" height="144" rx="2"/><path d="M200 8v144"/><circle cx="200" cy="80" r="34"/><rect x="8" y="44" width="44" height="72"/><rect x="348" y="44" width="44" height="72"/></svg></div>
+            <div class="kp-hero-body">
+              <img class="owner-profile-avatar kp-avatar" data-avatar-name="${esc(data.name)}" src="${esc(avatar)}" alt="${esc(data.name || 'Your account')}'s profile picture" width="120" height="120">
+              <div class="kp-identity">
+                <p class="kp-role" data-role="${esc(role)}">${svg(role === 'admin' ? icons.lock : role === 'owner' ? icons.fields : icons.games, 15)}${t(info.label[0], info.label[1])}</p>
+                <dl class="owner-profile-name-block"><div class="owner-profile-entry" data-profile-key="name"><dt class="profile-visually-hidden">${t('Full name', 'الاسم الكامل')}</dt><dd><h2 id="ownerProfileName" dir="auto">${esc(data.name || 'Not added yet')}</h2></dd></div></dl>
+                <ul class="kp-facts">
+                  <li dir="ltr">${svg(icons.email, 15)}<bdi>${esc(data.email || '')}</bdi></li>
+                  ${data.city ? `<li>${svg(icons.city, 15)}<bdi>${esc(data.city)}</bdi></li>` : ''}
+                </ul>
+              </div>
+              <button type="button" class="owner-profile-edit-button kp-edit" id="editOwnerProfile">${pencil}${t('Edit profile', 'تعديل الملف')}</button>
             </div>
-            <button type="button" class="owner-profile-edit-button" id="editOwnerProfile">${pencil}<span>Edit profile</span></button>
           </header>
           ${savedNotice()}
-          <section class="owner-profile-information" aria-labelledby="ownerProfileDetailsTitle">
-            <h2 id="ownerProfileDetailsTitle">About</h2>
-            <div class="owner-profile-groups">
-              <section class="owner-profile-group" aria-labelledby="ownerProfileContactTitle"><h3 id="ownerProfileContactTitle">Contact</h3><dl class="owner-profile-data">${entry('email', 'Email address', data.email)}${entry('phone', 'Phone number', data.phone)}</dl></section>
-              <section class="owner-profile-group" aria-labelledby="ownerProfileLocationTitle"><h3 id="ownerProfileLocationTitle">Location</h3><dl class="owner-profile-data">${entry('city', 'City', data.city)}${entry('address', 'Address', data.address)}</dl></section>
-            </div>
-          </section>
-          <aside class="owner-profile-privacy" aria-labelledby="ownerProfilePrivacyTitle">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 4v5c0 5-8 9-8 9s-8-4-8-9V7l8-4Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
-            <div><h3 id="ownerProfilePrivacyTitle" class="profile-visually-hidden">Account privacy</h3><p>Your information is private to your account.</p><p>Use Edit profile to update your personal details. Contact the administrator for email or account access changes.</p></div>
-          </aside>
+          <div class="kp-grid">
+            <section class="kp-card kp-details owner-profile-information" aria-labelledby="ownerProfileDetailsTitle">
+              <div class="kp-card-head"><h2 id="ownerProfileDetailsTitle">${t('Personal details', 'المعلومات الشخصية')}</h2><p>${t('Your contact and location details.', 'بيانات التواصل والموقع الخاصة بك.')}</p></div>
+              <div class="kp-groups">
+                <section class="kp-group" aria-labelledby="ownerProfileContactTitle"><h3 id="ownerProfileContactTitle">${t('Contact', 'التواصل')}</h3><dl class="kp-list">${entry('email', 'Email address', 'البريد الإلكتروني', data.email, 'ltr')}${entry('phone', 'Phone number', 'رقم الهاتف', data.phone, 'ltr')}</dl></section>
+                <section class="kp-group" aria-labelledby="ownerProfileLocationTitle"><h3 id="ownerProfileLocationTitle">${t('Location', 'الموقع')}</h3><dl class="kp-list">${entry('city', 'City', 'المدينة', data.city)}${entry('address', 'Address', 'العنوان', data.address)}</dl></section>
+              </div>
+            </section>
+            <section class="kp-card kp-complete" aria-labelledby="kpCompleteTitle">
+              <div class="kp-card-head"><h2 id="kpCompleteTitle">${t('Profile strength', 'اكتمال الملف')}</h2><p>${percent === 100 ? t('All your details are filled in.', 'جميع بياناتك مكتملة.') : t('Keep your details complete and up to date.', 'احرص على أن تكون بياناتك مكتملة ومحدّثة.')}</p></div>
+              <div class="kp-meter" role="img" aria-label="${percent}%">
+                <svg viewBox="0 0 72 72" aria-hidden="true"><circle class="kp-meter-track" cx="36" cy="36" r="30"/><circle class="kp-meter-value" cx="36" cy="36" r="30" stroke-dasharray="${circumference}" stroke-dashoffset="${circumference * (1 - percent / 100)}"/></svg>
+                <strong>${percent}%</strong>
+                <span>${t(filled + ' of ' + checks.length + ' details', filled + ' من ' + checks.length + ' بيانات')}</span>
+              </div>
+              <ul class="kp-checklist">${checks.map(c => `<li class="${c[3] ? 'is-done' : ''}"><span class="kp-check">${svg(c[3] ? icons.check : icons[c[0]], 14)}</span>${t(c[1], c[2])}<span class="profile-visually-hidden">${c[3] ? t(' — done', ' — مكتمل') : t(' — missing', ' — ناقص')}</span></li>`).join('')}</ul>
+              ${missing.length ? `<button type="button" class="kp-complete-button" data-profile-add="${missing[0][4]}">${t('Complete your profile', 'أكمل ملفك')}</button>` : ''}
+            </section>
+            <nav class="kp-card kp-shortcuts" aria-labelledby="kpShortcutsTitle">
+              <div class="kp-card-head"><h2 id="kpShortcutsTitle">${t('Your workspace', 'مساحة عملك')}</h2></div>
+              <ul>${info.links.map(([hash, ic, en, ar, den, dar]) => `<li><a href="#${hash}"><span class="kp-shortcut-icon">${svg(icons[ic], 20)}</span><span class="kp-shortcut-text"><strong>${t(en, ar)}</strong><small>${t(den, dar)}</small></span><span class="kp-shortcut-arrow">${svg(icons.arrow, 16)}</span></a></li>`).join('')}</ul>
+            </nav>
+            <aside class="kp-privacy owner-profile-privacy" aria-labelledby="ownerProfilePrivacyTitle">
+              <span class="kp-privacy-icon">${svg('<path d="m12 3 8 4v5c0 5-8 9-8 9s-8-4-8-9V7l8-4Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>', 20)}</span>
+              <div><h3 id="ownerProfilePrivacyTitle">${t('Your information is private to your account', 'معلوماتك خاصة بحسابك')}</h3><p>${role === 'admin' ? t('Use Edit profile to update your personal details.', 'استخدم «تعديل الملف» لتحديث بياناتك الشخصية.') : t('Use Edit profile to update your personal details. Contact the administrator for email or account access changes.', 'استخدم «تعديل الملف» لتحديث بياناتك الشخصية. تواصل مع المسؤول لتغيير البريد الإلكتروني أو صلاحيات الحساب.')}</p></div>
+            </aside>
+          </div>
         </section>`;
     },
-    bind() { document.getElementById('editOwnerProfile')?.addEventListener('click', openEditor); }
+    bind() {
+      document.getElementById('editOwnerProfile')?.addEventListener('click', openEditor);
+      document.querySelectorAll('#ownerAccountProfile [data-profile-add]').forEach(button => button.addEventListener('click', openEditor));
+    }
   };
 
-  async function openEditor() {
+  async function openEditor(event) {
     if (opening || document.getElementById('ownerProfileEditor')) return;
+    const focusField = event?.currentTarget?.dataset?.profileAdd || 'Name';
     opening = true;
-    const opener = document.getElementById('editOwnerProfile');
+    const opener = event?.currentTarget instanceof HTMLElement ? event.currentTarget : document.getElementById('editOwnerProfile');
     const dialog = document.createElement('dialog');
     dialog.id = 'ownerProfileEditor';
     dialog.setAttribute('aria-labelledby', 'ownerProfileEditTitle');
@@ -69,13 +128,13 @@
     });
     KicksDialogs.open(dialog);
     try {
-      const response = await fetch('/api/owner/profile', {credentials:'same-origin',cache:'no-store',signal:controller.signal});
+      const response = await fetch('/api/account/profile', {credentials:'same-origin',cache:'no-store',signal:controller.signal});
       if (response.redirected || response.status === 401 || response.status === 403) throw Error('Your session has expired or access changed. Reload the page and sign in again.');
       if (!response.ok) throw Error('Your details could not be loaded. Close this window and try again.');
       const data = await response.json();
       if (!dialog.open) return;
-      const field = (key, label, max, type = 'text', autocomplete = '') => `<div class="profile-editor-field"><label for="ownerProfile-${key}">${label}${key === 'Name' ? ' <span aria-hidden="true">*</span>' : ''}</label><input id="ownerProfile-${key}" name="${key}" value="${esc(data[key.toLowerCase()] || '')}" type="${type}" maxlength="${max}" ${key === 'Name' ? 'required minlength="2"' : ''} ${autocomplete ? `autocomplete="${autocomplete}"` : ''} dir="${type === 'tel' ? 'ltr' : 'auto'}" aria-describedby="ownerProfileError-${key}"><span class="profile-editor-field-error" id="ownerProfileError-${key}"></span></div>`;
-      dialog.querySelector('.profile-editor-loading').outerHTML = `<form id="ownerProfileForm" data-async method="post" enctype="multipart/form-data"><div class="profile-editor-body"><div class="profile-editor-photo"><img id="ownerProfilePhotoPreview" src="${esc(data.avatar || '/assets/images/avatar.svg')}" alt="Your profile picture" width="72" height="72"><div><label class="profile-photo-label" for="ownerProfileAvatar">Profile photo</label><label class="profile-photo-upload" for="ownerProfileAvatar">${icon('<path d="M12 16V4m-4 4 4-4 4 4M4 16v4h16v-4"/>')}<span>Change photo</span><input type="file" name="Avatar" id="ownerProfileAvatar" accept="image/jpeg,image/png,image/webp"></label><p>JPG, PNG or WebP · up to 200 KB</p><label class="profile-photo-remove" ${data.avatar ? '' : 'hidden'}><input type="checkbox" name="RemoveAvatar" value="true">Remove current photo</label><span class="profile-editor-field-error" id="ownerProfileError-Avatar"></span><span id="ownerProfilePhotoStatus" role="status"></span></div></div>${field('Name','Full name',100,'text','name')}<div class="profile-editor-email"><span>Email address</span><p dir="ltr">${esc(data.email)}</p><small>Contact the administrator to change your sign-in email.</small></div><section class="profile-editor-section" aria-labelledby="profileEditContact"><h3 id="profileEditContact">Contact &amp; location</h3><div class="profile-editor-grid">${field('Phone','Phone number',30,'tel','tel')}${field('City','City',100,'text','address-level2')}<div class="profile-editor-field profile-editor-wide"><label for="ownerProfile-Address">Address</label><textarea id="ownerProfile-Address" name="Address" rows="2" maxlength="300" autocomplete="street-address" dir="auto" aria-describedby="ownerProfileError-Address">${esc(data.address || '')}</textarea><span class="profile-editor-field-error" id="ownerProfileError-Address"></span></div></div></section><p id="ownerProfileSaveError" class="profile-editor-error" role="alert" tabindex="-1" hidden></p></div><footer class="profile-editor-footer"><button type="button" class="profile-editor-cancel">Cancel</button><button type="submit" class="profile-editor-save">Save changes</button></footer></form>`;
+      const field = (key, label, max, type = 'text', autocomplete = '') => `<div class="profile-editor-field"><label for="ownerProfile-${key}">${label}${key === 'Name' ? ' <span aria-hidden="true">*</span>' : ''}</label><input id="ownerProfile-${key}" name="${key}" value="${esc(data[key.toLowerCase()] || '')}" type="${type}" maxlength="${max}" ${key === 'Name' ? 'required minlength="2"' : ''} ${type === 'tel' ? 'inputmode="tel" pattern="\\+?[0-9][0-9 \\(\\)\\-]{5,28}" data-pattern-en="Use digits only, for example +962 7X XXX XXXX." data-pattern-ar="استخدم أرقاماً فقط، مثل ‎+962 7X XXX XXXX."' : ''} ${autocomplete ? `autocomplete="${autocomplete}"` : ''} dir="${type === 'tel' ? 'ltr' : 'auto'}" aria-describedby="ownerProfileError-${key}"><span class="profile-editor-field-error" id="ownerProfileError-${key}"></span></div>`;
+      dialog.querySelector('.profile-editor-loading').outerHTML = `<form id="ownerProfileForm" data-async method="post" enctype="multipart/form-data"><div class="profile-editor-body"><div class="profile-editor-photo"><img id="ownerProfilePhotoPreview" data-avatar-name="${esc(data.name)}" src="${esc(data.avatar || KicksAvatar.url(data.name))}" alt="Your profile picture" width="72" height="72"><div><label class="profile-photo-label" for="ownerProfileAvatar">Profile photo</label><label class="profile-photo-upload" for="ownerProfileAvatar">${icon('<path d="M12 16V4m-4 4 4-4 4 4M4 16v4h16v-4"/>')}<span>Change photo</span><input type="file" name="Avatar" id="ownerProfileAvatar" accept="image/jpeg,image/png,image/webp"></label><p>JPG, PNG or WebP · up to 200 KB</p><label class="profile-photo-remove" ${data.avatar ? '' : 'hidden'}><input type="checkbox" name="RemoveAvatar" value="true">Remove current photo</label><span class="profile-editor-field-error" id="ownerProfileError-Avatar"></span><span id="ownerProfilePhotoStatus" role="status"></span></div></div>${field('Name','Full name',100,'text','name')}<div class="profile-editor-email"><span>Email address</span><p dir="ltr">${esc(data.email)}</p><small>Contact the administrator to change your sign-in email.</small></div><section class="profile-editor-section" aria-labelledby="profileEditContact"><h3 id="profileEditContact">Contact &amp; location</h3><div class="profile-editor-grid">${field('Phone','Phone number',30,'tel','tel')}${field('City','City',100,'text','address-level2')}<div class="profile-editor-field profile-editor-wide"><label for="ownerProfile-Address">Address</label><textarea id="ownerProfile-Address" name="Address" rows="2" maxlength="300" autocomplete="street-address" dir="auto" aria-describedby="ownerProfileError-Address">${esc(data.address || '')}</textarea><span class="profile-editor-field-error" id="ownerProfileError-Address"></span></div></div></section><p id="ownerProfileSaveError" class="profile-editor-error" role="alert" tabindex="-1" hidden></p></div><footer class="profile-editor-footer"><button type="button" class="profile-editor-cancel">Cancel</button><button type="submit" class="profile-editor-save">Save changes</button></footer></form>`;
       const form = dialog.querySelector('form'), photoInput = form.elements.Avatar;
       const photoError = document.getElementById('ownerProfileError-Avatar');
       const preview = document.getElementById('ownerProfilePhotoPreview');
@@ -83,7 +142,7 @@
       const remove = form.elements.RemoveAvatar;
       const errorBox = document.getElementById('ownerProfileSaveError');
       let photoLoading = false, photoVersion = 0;
-      const defaultPhoto = '/assets/images/avatar.svg';
+      const defaultPhoto = KicksAvatar.url(data.name);
       form.querySelector('.profile-editor-cancel').addEventListener('click', close);
       remove.addEventListener('change', () => {
         photoVersion++; photoLoading = false;
@@ -128,7 +187,7 @@
         dialog.querySelectorAll('button,input,textarea').forEach(el => { el.disabled = true; });
         save.textContent = 'Saving…';
         try {
-          const result = await fetch('/api/owner/profile',{method:'POST',body,credentials:'same-origin'});
+          const result = await fetch('/api/account/profile',{method:'POST',body,credentials:'same-origin'});
           if (result.redirected || result.status === 401 || result.status === 403) throw Error('Your session has expired or access changed. Reload the page and sign in again.');
           if (result.status === 400) throw Error('Your session could not be verified. Reload the page and try again.');
           const feedback = await result.json().catch(() => ({}));
@@ -153,7 +212,7 @@
           if (!dialog.open) KicksDialogs.open(dialog);
         }
       });
-      form.elements.Name.focus();
+      (form.elements[focusField] || form.elements.Name).focus();
     } catch (error) {
       if (error.name !== 'AbortError' && dialog.isConnected) {
         const status = dialog.querySelector('.profile-editor-loading');

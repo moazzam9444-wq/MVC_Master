@@ -1,0 +1,35 @@
+<section class="football-world" id="competitive-world" aria-labelledby="fw-title" data-location="overview" data-graphics="loading">
+ <svg class="fw-intake" viewBox="0 0 1440 104" preserveAspectRatio="none" aria-hidden="true"><path class="fw-route-main" d="M305 0v17q0 13 20 13h280q35 0 35 25v19h530"/><path class="fw-route-branch" d="M640 74H60m740 0v25m180-25V49h215m-710-19V12h150"/><circle cx="640" cy="74" r="4"/><circle cx="980" cy="74" r="4"/><circle cx="1170" cy="74" r="4"/></svg>
+ <header class="fw-heading"><h2 id="fw-title" data-fw="heading">Your people.
+Your next level.</h2><p data-fw="intro">Build a squad. Find your rivals.
+Make a run for the title.</p></header>
+ <div class="fw-experience">
+  <div class="fw-stage-tools"><p data-fw="illustration">An illustrative KICKS football campus</p><div><button type="button" class="fw-small" data-overview aria-pressed="true" data-fw="overview">Full campus</button><button type="button" class="fw-small" data-graphics-toggle aria-pressed="false" data-fw="flat">2D view</button></div></div>
+  <div class="fw-stage" data-render="waiting">
+   <svg class="fw-fallback" viewBox="180 -30 740 450" role="img" aria-labelledby="fw-map-title">
+    <title id="fw-map-title">Illustrative football campus: training ground, challenge arena and championship stadium</title>
+    <defs><pattern id="fw-turf" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M0 0h18v36H0Z" fill="#2d6550"/><path d="M18 0h18v36H18Z" fill="#38715c"/></pattern><g id="fw-pitch"><path d="M0 0h220v130H0Z" fill="url(#fw-turf)"/><g fill="none" stroke="#f5f7fa" stroke-width="1.5"><path d="M10 10h200v110H10ZM110 10v110M10 35h35v60H10m200-60h-35v60h35"/><circle cx="110" cy="65" r="20"/></g></g></defs>
+    <g transform="translate(550 20) scale(1 .58) rotate(45)">
+     <path class="fw-map-land" d="M-60 10H340Q365 10 365 35V410Q365 435 340 435H-60Q-85 435-85 410V35Q-85 10-60 10Z"/>
+     <path class="fw-map-route" d="M-38 324h160V117h80m-80 102h162"/>
+     <g data-map="teams" transform="translate(-65 270) scale(.9)"><path d="M-8-8h236v146H-8Z" fill="#a8b6b7"/><use href="#fw-pitch"/><g fill="#b6ff48" stroke="#102033"><circle cx="42" cy="65" r="6"/><circle cx="90" cy="35" r="6"/><circle cx="90" cy="95" r="6"/><circle cx="145" cy="65" r="6"/><circle cx="184" cy="65" r="6"/></g></g>
+     <g data-map="challenges" transform="translate(-65 65) scale(.9)"><path d="M-8-8h236v146H-8Z" fill="#a8b6b7"/><use href="#fw-pitch"/><path d="M5-16h210v10H5Zm0 152h210v10H5Z" fill="#142438"/><g fill="#b6ff48"><circle cx="45" cy="38" r="5"/><circle cx="45" cy="92" r="5"/><circle cx="80" cy="65" r="5"/></g><g fill="#f5f7fa"><circle cx="175" cy="38" r="5"/><circle cx="175" cy="92" r="5"/><circle cx="140" cy="65" r="5"/></g></g>
+     <g data-map="tournaments" transform="translate(165 200)"><ellipse cx="110" cy="78" rx="145" ry="110" fill="#142438"/><ellipse cx="110" cy="70" rx="143" ry="108" fill="#dce4e6"/><ellipse cx="110" cy="70" rx="120" ry="87" fill="#142438"/><g transform="translate(0 5)"><use href="#fw-pitch"/></g><ellipse cx="110" cy="70" rx="143" ry="108" fill="none" stroke="#b6ff48" stroke-width="3"/></g>
+    </g>
+   </svg>
+   <canvas class="fw-canvas" aria-hidden="true"></canvas>
+   <div class="fw-hotspots" role="group" aria-label="Explore campus locations"><button type="button" data-place="teams" aria-pressed="false"><span class="fw-pin-dot" aria-hidden="true"></span><span data-fw="place_teams">The training ground</span></button><button type="button" data-place="challenges" aria-pressed="false"><span class="fw-pin-dot" aria-hidden="true"></span><span data-fw="place_challenges">The challenge arena</span></button><button type="button" data-place="tournaments" aria-pressed="false"><span class="fw-pin-dot" aria-hidden="true"></span><span data-fw="place_tournaments">The championship</span></button></div>
+   <span class="fw-loading" data-fw="loading">Opening the campus…</span>
+  </div>
+  <div class="fw-controls" role="group" aria-label="Choose your football experience">
+   <button type="button" data-select="teams" aria-pressed="false"><span class="fw-control-no">01</span><span><strong data-fw="teams">Teams</strong><small data-fw="short_teams">Build your squad</small></span><svg viewBox="0 0 34 34" aria-hidden="true"><path d="m10 5-6 4-3 7 6 3 3-4v14h14V15l3 4 6-3-3-7-6-4q-7 8-14 0Z"/></svg></button>
+   <button type="button" data-select="challenges" aria-pressed="false"><span class="fw-control-no">02</span><span><strong data-fw="challenges">Challenges</strong><small data-fw="short_challenges">Find your rivals</small></span><span class="fw-control-vs" aria-hidden="true">VS</span></button>
+   <button type="button" data-select="tournaments" aria-pressed="false"><span class="fw-control-no">03</span><span><strong data-fw="tournaments">Tournaments</strong><small data-fw="short_tournaments">Play for the title</small></span><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M8 3h18l-2 12q-1 6-7 8-6-2-7-8Zm0 2H3v4q0 7 8 7m15-11h5v4q0 7-8 7M17 23v7m-7 1h14"/></svg></button>
+  </div>
+  <div class="fw-dock"><div class="fw-copy"><p class="fw-chapter" data-fw="chapter_overview">Football, together</p><h3 data-fw="title_overview">A place for your ambition.</h3></div><div class="fw-description"><p data-fw="body_overview">Every journey starts with people. Explore the campus, build your team and discover your next challenge.</p></div><a class="fw-action k-control k-primary" href="/Pages/Teams/teams.html" data-fw="cta_teams">Explore teams</a><div class="fw-live" aria-live="polite" aria-atomic="true"></div></div>
+ </div>
+ <p class="fw-status" role="status"></p>
+ <div class="fw-exit" aria-hidden="true"><svg viewBox="0 0 800 45"><path d="M0 0h180l70 22h300l70-22h180M0 44h180l70-22m300 0 70 22h180"/><circle cx="400" cy="22" r="5"/></svg></div>
+ <noscript><p><a href="/Pages/Teams/teams.html">Teams / الفرق</a> · <a href="/Pages/Challenges/challenges.html">Challenges / التحديات</a> · <a href="/Pages/Tournaments/tournaments.html">Tournaments / البطولات</a></p></noscript>
+</section>
+

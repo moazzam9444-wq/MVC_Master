@@ -1,7 +1,8 @@
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 @model KicksMvc.Models.Entities.GatewayPayment
 @{var active=ViewData["HoldActive"] is true;}
-<!doctype html><html lang="en"><head><meta charset="utf-8" />
+<!doctype html><html lang="en"><head>
+@await Html.PartialAsync("_ThemeAssets")<meta charset="utf-8" />
 @await Html.PartialAsync("_PublicShellAssets")<meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Payment | KICKS</title><link rel="stylesheet" href="/css/account.css" /><link rel="stylesheet" href="/css/server-payments.css" asp-append-version="true" />@await Html.PartialAsync("_Phase8Head")
 </head><body class="kicks-shell kicks-public-shell auth-page">

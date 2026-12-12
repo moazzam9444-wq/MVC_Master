@@ -35,8 +35,9 @@
     select(id).src = `${KicksAuth.fieldImage(field)}`;
     select(id).alt = `Football pitch at ${field.name}`;
   }
-  select("mapLink").href =
-    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place + ", Jordan")}`;
+  const exact=field.locationPrecision==='exact'&&Number.isFinite(field.latitude)&&Number.isFinite(field.longitude);
+  select("mapLink").href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(exact?field.latitude+','+field.longitude:place+", Jordan")}`;
+  if(exact){const block=document.querySelector('.kx-location-block');block.querySelector('p').textContent='Exact venue location selected by the field owner · الموقع الذي حدده صاحب الملعب';select('mapLink').textContent='Open exact field location · افتح موقع الملعب';}
 
   for(const [selector,text] of [['[data-kx-location]',place],['[data-kx-format]',field.type]])document.querySelector(selector).textContent=text;
   document.querySelector('[data-kx-owner]').closest('dl>div').hidden=true;

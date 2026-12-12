@@ -2,22 +2,22 @@
 @font-face{font-family:KicksPremiumDisplay;src:url('../assets/opendesign-football/assets/fonts/barlow-condensed-700.woff2') format('woff2');font-weight:700;font-display:swap}
 @font-face{font-family:KicksPremiumBody;src:url('../assets/opendesign-football/assets/fonts/manrope-latin.woff2') format('woff2');font-weight:200 800;font-display:swap}
 :root{
- --premium-night:#07111f;--premium-lime:#b6ff48;--premium-page:#f4f6f8;
- --premium-surface:#fff;--premium-text:#12222b;--premium-muted:#55676c;--premium-line:#dce3e7;
- --premium-soft:#edf2f3;--premium-display:KicksPremiumDisplay,'Arial Narrow',sans-serif;
+ --premium-night:var(--color-brand-night);--premium-lime:var(--color-accent);--premium-page:var(--color-page);
+ --premium-surface:var(--color-card);--premium-text:var(--color-text);--premium-muted:var(--color-muted);--premium-line:var(--color-border);
+ --premium-soft:var(--color-nested);--premium-display:KicksPremiumDisplay,'Arial Narrow',sans-serif;
  --premium-body:KicksPremiumBody,Manrope,Arial,sans-serif;--premium-ease:cubic-bezier(.22,1,.36,1);
  --kx-bg:var(--premium-page);--kx-raised:var(--premium-soft);--kx-line:var(--premium-line);
  --ed-bg:var(--premium-page);--ed-soft:var(--premium-soft);--ed-line:var(--premium-line);
  --kicks-paper:var(--premium-page);--kicks-line:var(--premium-line);
 }
 html[data-theme=dark]{
- --premium-page:#0a131e;--premium-surface:#101d29;--premium-text:#f2f5ef;
- --premium-muted:#b1c1ca;--premium-line:#2a3e4a;--premium-soft:#192a37;
+ --premium-page:var(--color-page);--premium-surface:var(--color-card);--premium-text:var(--color-text);
+ --premium-muted:var(--color-muted);--premium-line:var(--color-border);--premium-soft:var(--color-nested);
  --kx-bg:var(--premium-page);--kx-raised:var(--premium-soft);--kx-line:var(--premium-line);
  --ed-bg:var(--premium-page);--ed-soft:var(--premium-soft);--ed-line:var(--premium-line);
 }
 html{scroll-padding-top:104px;scrollbar-color:#82949b var(--premium-page)}
-body.kicks-shell{background:var(--premium-page);color:var(--premium-text);font-family:var(--premium-body);-webkit-font-smoothing:antialiased}
+body.kicks-shell{background:var(--premium-page);color:var(--premium-text);font-family:var(--premium-body);-webkit-font-smoothing:antialiased;--bs-body-bg:var(--color-page);--bs-body-color:var(--color-text);--bs-secondary-color:var(--color-muted);--bs-border-color:var(--color-border);--bs-secondary-bg:var(--color-nested);--bs-tertiary-bg:var(--color-section)}
 html[data-theme] body.kicks-shell{background:var(--premium-page);color:var(--premium-text)}
 ::selection{background:var(--premium-lime);color:var(--premium-night)}
 input,textarea{caret-color:var(--kx-accent,#245e3a)}
@@ -304,11 +304,11 @@ html[data-theme] body[data-dashboard] .dash-sidebar{background:var(--premium-nig
 body[data-dashboard] .dash-brand{padding-inline:12px;margin-bottom:28px}
 body[data-dashboard] #roleLabel{font-size:11px;letter-spacing:.1em;color:#a7bbc7;padding-inline:12px;margin-bottom:16px}
 body[data-dashboard] #dashNav{gap:5px}
-body[data-dashboard] #dashNav a{border-radius:8px;padding:12px 14px;min-height:46px;color:#c3d1da;border:1px solid transparent}
+body[data-dashboard] #dashNav a{border-radius:8px;padding:12px 14px;min-height:46px;color:var(--color-muted);border:1px solid transparent}
 body[data-dashboard] #dashNav a .sidebar-link-label{font-size:13px;letter-spacing:0}
-body[data-dashboard] #dashNav a[aria-current]{background:#b6ff48;color:#07111f;border-color:#b6ff48}
+body[data-dashboard] #dashNav a[aria-current]{background:var(--color-selected);color:var(--color-selected-text);border-color:var(--color-selected)}
 body[data-dashboard] #dashNav a[aria-current]::after{display:none}
-.kicks-shell.kx-secondary[data-dashboard] #dashNav a[aria-current] :is(.sidebar-link-label,.sidebar-icon){color:#07111f}
+.kicks-shell.kx-secondary[data-dashboard] #dashNav a[aria-current] :is(.sidebar-link-label,.sidebar-icon){color:var(--color-selected-text)}
 body[data-dashboard] .side-bottom{border-color:#ffffff26;padding:18px 12px}
 body[data-dashboard] .side-bottom p{color:#a7bbc7;font-size:12px}
 body[data-dashboard] .sidebar-profile{border-radius:10px}
@@ -579,3 +579,10 @@ html[data-theme=dark] body>.theme-toggle .theme-sun{display:none}
  .opendesign-home .btn,.kx-page .kx-btn,.opendesign-home #fields .pitch-editorial,.opendesign-home #fields .pitch-editorial .venue-media img,body[data-dashboard] .stat-card{transition-property:background-color,color,border-color;transform:none!important}
  .kicks-shell .p8-loading::before{animation:none}
 }
+
+/* Application scrollbars follow the semantic palette; campaign untouched. */
+html:has(body:not(.p01)){scrollbar-color:var(--color-control-border) var(--color-section);}
+body:not(.p01) :is(.table-wrap,#dashNav,dialog){scrollbar-color:var(--color-control-border) transparent;}
+body:not(.p01) ::-webkit-scrollbar{width:9px;height:9px;}
+body:not(.p01) ::-webkit-scrollbar-track{background:var(--color-section);}
+body:not(.p01) ::-webkit-scrollbar-thumb{background:var(--color-control-border);border:2px solid var(--color-section);border-radius:8px;}

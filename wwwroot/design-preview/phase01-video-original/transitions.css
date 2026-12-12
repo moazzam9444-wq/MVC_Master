@@ -1,0 +1,32 @@
+/* Boundary choreography for this isolated prototype only. */
+.p01 .flow-layer {display:none;position:absolute;pointer-events:none;user-select:none;}
+.p01.flow-enabled .how::before {content:none;}
+.p01.flow-enabled[data-flow-motion=on] .flow-layer {display:block;}
+.p01 .flow-gate {inset:0 0 auto;height:clamp(220px,23vw,340px);overflow:clip;z-index:4;contain:paint;}
+.p01 .flow-wing {position:absolute;inset:0 auto 0 0;width:54%;background:#030b17;}
+.p01 .flow-wing:first-child {clip-path:polygon(0 0,100% 0,88% 100%,0 100%);}
+.p01 .flow-wing:last-child {inset-inline-start:auto;right:0;clip-path:polygon(12% 0,100% 0,100% 100%,0 100%);}
+.p01 .flow-wing::after {content:'';position:absolute;top:0;right:10%;height:100%;width:1px;background:#b6ff48;opacity:.38;rotate:7deg;}
+.p01 .flow-wing:last-child::after {right:auto;left:10%;rotate:7deg;}
+.p01 .flow-blueprint {inset:0;z-index:3;width:100%;height:100%;background:#142438;overflow:clip;}
+.p01 .flow-blueprint svg {display:block;width:100%;height:100%;padding:6%;fill:none;stroke:#c5dbc8;stroke-width:1.15;}
+.p01 .flow-blueprint .flow-centre {stroke:#b6ff48;}
+.p01 .flow-midfield {top:0;inset-inline:max(6vw,calc((100% - 1520px)/2));height:42px;overflow:hidden;}
+.p01 .flow-midfield svg {display:block;width:100%;height:100%;fill:none;stroke:var(--cg-ink);stroke-width:1;opacity:.25;}
+.p01 .flow-midfield .flow-pass {stroke:#6b972c;stroke-width:2;opacity:1;}
+[data-theme=dark] .p01 .flow-midfield .flow-pass {stroke:#b6ff48;}
+.p01.flow-enabled .cg-handoff {visibility:hidden;}
+.p01.flow-enabled .cg-zone::before {content:none;}
+.p01 .flow-formation {bottom:16px;inset-inline-start:max(6vw,calc((100% - 1520px)/2));width:min(34%,330px);height:38px;overflow:visible;}
+.p01 .flow-formation svg {width:100%;height:100%;display:block;fill:none;stroke:var(--cg-ink);stroke-width:1;opacity:.32;}
+.p01 .flow-formation circle {fill:var(--cg-bg);}
+.p01 .flow-formation .flow-forward {stroke:#6b972c;stroke-width:1.7;}
+[data-theme=dark] .p01 .flow-formation .flow-forward {stroke:#b6ff48;}
+[dir=rtl] .p01 :is(.flow-midfield,.flow-formation) {scale:-1 1;}
+@media(max-width:600px) {
+ .p01 .flow-gate {height:285px;}
+ .p01 .flow-midfield {height:29px;}
+ .p01 .flow-midfield svg {width:160%;max-width:none;}
+ .p01 .flow-formation {width:29%;bottom:21px;height:24px;}
+}
+@media(prefers-reduced-motion:reduce) {.p01 .flow-layer {display:none!important;}}

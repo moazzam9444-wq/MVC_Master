@@ -75,7 +75,8 @@ f.addEventListener('submit',e=>{
 },R.matches?0:750);
 });
 f.addEventListener('animationend',e=>e.target.classList.remove('shake'));
-$('themeBtn').addEventListener('click',()=>{const v=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=v;try{localStorage.setItem('kicks-theme',v)}catch(e){}ui()});
+addEventListener('kicks-theme-change',ui);
+$('themeBtn').addEventListener('click',()=>{const v=d.dataset.theme==='dark'?'light':'dark';window.KicksTheme.toggleFrom($('themeBtn'));ui()});
 $('langBtn').addEventListener('click',()=>{lang=lang==='ar'?'en':'ar';d.lang=lang;d.dir=lang==='ar'?'rtl':'ltr';try{localStorage.setItem('kicks-lang',lang)}catch(e){}ui()});
 if(!R.matches&&matchMedia('(pointer:fine)').matches)addEventListener('pointermove',e=>{sc.style.setProperty('--px',(e.clientX/innerWidth-.5)*2);sc.style.setProperty('--py',(e.clientY/innerHeight-.5)*2)},{passive:true});
 ui();

@@ -6,7 +6,7 @@
 .kx-dashboard #dashboardView table { width:100%; border-spacing:0; border-collapse:separate; font-variant-numeric:tabular-nums; }
 .kx-dashboard #dashboardView table thead th {
     position:sticky; top:0; z-index:1; padding:13px 16px; vertical-align:middle; text-align:start;
-    background:var(--desk-active); color:#f2f5ef; border:0; font:650 13px/1.4 var(--desk-font);
+    background:var(--desk-active); color:var(--color-text); border:0; font:650 13px/1.4 var(--desk-font);
     letter-spacing:.015em; text-transform:none;
 }
 .kx-dashboard #dashboardView table tbody td {
@@ -29,7 +29,7 @@
     border:1px solid var(--desk-rule); border-radius:10px; background:var(--desk-soft);
 }
 .kx-dashboard #dashboardView :is(.phase8-filter,.reservations-tools) label { display:grid; gap:6px; min-width:0; flex:1 1 140px; font:600 14px/1.45 var(--desk-font); color:var(--desk-muted); }
-.kx-dashboard #dashboardView :is(.phase8-filter,.reservations-tools) :is(input,select) { width:100%; min-width:0; min-height:44px; padding:8px 12px; color:var(--desk-ink); background:var(--desk-paper); border:1px solid var(--desk-rule); border-radius:7px; font:500 16px/1.5 var(--desk-font); }
+.kx-dashboard #dashboardView :is(.phase8-filter,.reservations-tools) :is(input,select) { width:100%; min-width:0; min-height:44px; padding:8px 12px; color:var(--desk-ink); background:var(--color-input); border:1px solid var(--color-control-border); border-radius:7px; font:500 16px/1.5 var(--desk-font); }
 .kx-dashboard #dashboardView :is(.workspace-actions,.panel-heading,.view-heading,.reservations-heading,.competition-tools,.phase8-filter,.reservations-tools) .dash-btn {
     width:auto; min-height:44px; padding:10px 16px; display:inline-flex; align-items:center; justify-content:center; font:650 15px/1.4 var(--desk-font); border-radius:8px;
 }
@@ -77,7 +77,7 @@ html[data-theme=dark] .kx-dashboard #dashboardView #serverAccounts .kicks-table-
 }
 
 /* Ink surfaces give actions and column headings a consistent place in each theme. */
-.kx-dashboard #dashboardView table thead th { background:var(--desk-rail); color:#f2f5ef; }
+.kx-dashboard #dashboardView table thead th { background:var(--color-nested); color:var(--color-text); }
 .kx-dashboard #dashboardView :is(.phase8-filter,.reservations-tools,.competition-tools) {
     border-block-start:3px solid var(--desk-rail);
 }
@@ -99,3 +99,10 @@ html[data-theme=dark] .kx-dashboard #dashboardView :is(.phase8-filter,.reservati
     .kx-dashboard #dashboardView :is(.reservations-tools,.phase8-filter,.competition-tools) button { justify-self:start; }
     .kx-dashboard #dashboardView .table-wrap,.kx-dashboard #dashboardView .table-wrap table,.kx-dashboard #dashboardView .table-wrap tbody { margin-inline:0; padding:0; max-width:100%; }
 }
+
+.kx-dashboard #dashboardView table :is(th,td) a:not([class]){color:var(--color-link);font-weight:650;}
+.kx-dashboard #dashboardView table :is(th,td) a:not([class]):hover{color:var(--color-link-hover);}
+.kx-dashboard #dashboardView table tbody td{background:transparent;}
+.kx-dashboard #dashboardView table tbody tr{background:var(--color-card);}
+.kx-dashboard #dashboardView table tbody tr:nth-child(even){background:color-mix(in srgb,var(--color-nested) 35%,var(--color-card));}
+.kx-dashboard #dashboardView table tbody tr:hover{background:var(--color-hover);}

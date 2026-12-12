@@ -103,7 +103,7 @@
       return;
     }
     const profileUrl = dashboard(account) + "#profile";
-    const avatar = account.avatar || url("assets/images/avatar.svg");
+    const avatar = account.avatar || KicksAvatar.url(account.name);
     const icon = name => `<svg class="ku-icon" aria-hidden="true"><use href="/assets/icons/kicks-ui.svg#${name}"></use></svg>`;
     const roleName = account.role === 'owner' ? ['Field owner','صاحب ملعب'] : account.role === 'admin' ? ['Administrator','مدير النظام'] : ['Player account','حساب لاعب'];
     slot.dataset.kicksAccount = '';

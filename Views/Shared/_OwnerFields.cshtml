@@ -10,9 +10,5 @@
  <button class="dash-btn secondary" data-field-state="@field.Id" data-archived="@field.IsArchived.ToString().ToLowerInvariant()" data-version="@field.Version">@(field.IsArchived?"Restore":"Archive")</button></div></td></tr>
  }
  </tbody></table></div>
- <nav class="kicks-table-pagination" aria-label="My fields pages">
- @if(Model.Page>1){<button data-field-page="@(Model.Page-1)">Previous</button>}
- <span>Page @Model.Page of @Math.Max(1,(int)Math.Ceiling(Model.Total/(double)Model.PageSize))</span>
- @if(Model.Page*Model.PageSize<Model.Total){<button data-field-page="@(Model.Page+1)">Next</button>}
- </nav>
+ @await Html.PartialAsync("_DataPager", Tuple.Create(Model.Page,Model.PageSize,Model.Total,"data-field-page","fields",""))
 </section>

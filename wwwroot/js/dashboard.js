@@ -131,7 +131,7 @@
     if(role!=='player'&&view==='memberships')view='games';
     if(role!=='player'&&view==='registrations')view='tournaments';
     if(view==='meetings'){view='messages';history.replaceState(null,'',location.pathname+location.search+'#messages');}
-    if (!views.includes(view)) view = "overview";
+    if (!views.includes(view)) { view = "overview"; history.replaceState(null, '', location.pathname + location.search + '#overview'); }
     if (view !== "profile") profileEditing = false;
     const u = getCurrentUser();
     getElement("roleLabel").textContent = role + " workspace";
@@ -142,14 +142,7 @@
     getElement('accountRole').dataset.uiEn = uiRole[0];
     getElement('accountRole').dataset.uiAr = uiRole[1];
     getElement('accountRole').textContent = document.documentElement.lang.startsWith('ar') ? uiRole[1] : uiRole[0];
-    getElement("avatarLetters").textContent = u.name
-      .split(" ")
-      .map((n) => n[0])
-      .slice(0, 2)
-      .join("");
-    if (u.avatar)
-      getElement("avatarLetters").innerHTML =
-        '<img src="' + escapeHtml(u.avatar) + '" alt="">';
+    getElement("avatarLetters").innerHTML='<img src="'+escapeHtml(u.avatar||KicksAvatar.url(u.name))+'" data-avatar-name="'+escapeHtml(u.name)+'" alt="">';
     getElement("viewTitle").textContent = labels[view];
     updateSectionBanner();
     // نبني روابط السايدبار بالتسلسل حتى تبقى سهلة القراءة.
@@ -164,7 +157,7 @@
     getElement('dashNav').innerHTML = navigation;
     const sidebarProfile = getElement('sidebarProfile');
     if (sidebarProfile) {
-      const photo = u.avatar ? '<img src="'+escapeHtml(u.avatar)+'" alt="">' : '<span class="sidebar-initial" aria-hidden="true">'+escapeHtml(u.name.charAt(0).toUpperCase())+'</span>';
+      const photo = '<img src="'+escapeHtml(u.avatar||KicksAvatar.url(u.name))+'" data-avatar-name="'+escapeHtml(u.name)+'" alt="">';
       sidebarProfile.innerHTML = photo + '<span class="ku-identity"><strong dir="auto">'+escapeHtml(u.name)+'</strong><small data-ui-en="'+uiRole[0]+'" data-ui-ar="'+uiRole[1]+'">'+(document.documentElement.lang.startsWith('ar')?uiRole[1]:uiRole[0])+'</small></span><svg class="ku-icon ku-chevron" aria-hidden="true"><use href="/assets/icons/kicks-ui.svg#chevron"></use></svg>';
     }
     getElement("storageWarning").hidden = store.persistent();
@@ -226,7 +219,8 @@
       settings:["Manage the site's public information and contact details.", "#profile"]
     };
     const [description,related] = sections[view];
-    banner.innerHTML = '<div><h2>'+labels[view]+'</h2><p>'+description+'</p></div><div class="workspace-actions"><a class="dash-btn" href="'+related+'">'+labels[related.slice(1)]+'</a><a class="dash-btn secondary" href="#overview">Overview</a></div>';
+    // The page h1 (#viewTitle) already names the section, so this large title is visual only.
+    banner.innerHTML = '<div><h2 aria-hidden="true">'+labels[view]+'</h2><p>'+description+'</p></div><div class="workspace-actions"><a class="dash-btn" href="'+related+'">'+labels[related.slice(1)]+'</a><a class="dash-btn secondary" href="#overview">Overview</a></div>';
   }
 
   // Sidebar destinations keep the role workspace mounted. Full workflows have explicit links.
@@ -342,7 +336,8 @@
           }
           rows.append(empty);
         }
-        const count=Math.max(1,Math.ceil(data.total/data.pageSize));let last=0;for(let n=1;n<=count;n++){if(count>7&&n!==1&&n!==count&&Math.abs(n-data.page)>2)continue;if(last&&n>last+1){const gap=document.createElement("span");gap.textContent="…";pages.append(gap);}pageButton(String(n),n);const current=pages.lastElementChild;current.setAttribute("aria-label","Page "+n);if(n===data.page)current.setAttribute("aria-current","page");last=n;}
+        KicksPager.mount(pages,{page:data.page,total:data.total,size:data.pageSize,attribute:'data-competition-page',label:kind});
+        pages.onclick=event=>{const button=event.target.closest('[data-competition-page]');if(button&&!button.disabled)load(Number(button.dataset.competitionPage));};
 
       } catch {
         if (!panel.isConnected || current !== version) return;
@@ -1143,9 +1138,9 @@
     const settings = view === "settings";
     const data = settings ? store.settings() : getCurrentUser();
     if (!settings && !profileEditing) {
-      const avatar = data.avatar || KicksAuth.url("assets/images/avatar.svg");
-      const roleName = role === "owner" ? "Field owner" : role;
-      if (role === "owner" && window.KicksOwnerProfile) {
+      const avatar = data.avatar || KicksAvatar.url(data.name);
+      const roleName = role === "owner" ? "Field owner" : role === "admin" ? "Administrator" : "Player";
+      if (window.KicksOwnerProfile) {
         getElement("dashboardView").innerHTML = window.KicksOwnerProfile.render(data, avatar, roleName);
         window.KicksOwnerProfile.bind();
         return;
@@ -1177,7 +1172,7 @@
     const keys = settings
       ? ["title", "description", "contact", "city", "commissionRate", "listingFee"]
       : ["name", "email", "phone", "city", "address"];
-    const avatar = data.avatar || KicksAuth.url("assets/images/avatar.svg");
+    const avatar = data.avatar || KicksAvatar.url(data.name);
     const photoEditor = settings
       ? ""
       : `<div class="profile-avatar-editor"><img id="profilePhoto" src="${escapeHtml(avatar)}" alt="Your profile picture"><div><label for="avatarUpload">Profile picture</label><input id="avatarUpload" type="file" accept="image/png,image/jpeg,image/webp"><small>JPG, PNG or WebP · up to 200 KB</small></div></div>`;

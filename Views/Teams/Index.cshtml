@@ -1,7 +1,8 @@
 @addTagHelper Microsoft.AspNetCore.Mvc.TagHelpers.LinkTagHelper, Microsoft.AspNetCore.Mvc.TagHelpers
 @addTagHelper Microsoft.AspNetCore.Mvc.TagHelpers.ScriptTagHelper, Microsoft.AspNetCore.Mvc.TagHelpers
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en"><head>
+@await Html.PartialAsync("_ThemeAssets")<meta charset="utf-8">
 @await Html.PartialAsync("_PublicShellAssets")<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Find your football team in Jordan. Build a squad, meet your teammates and make matchday happen with KICKS."><title>Teams | KICKS</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@@400;500;600;700&family=Oswald:wght@@400;500;600;700&display=swap" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/bootstrap@@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="../../css/style.css"><link rel="stylesheet" href="../../css/account.css"><link rel="stylesheet" href="../../css/footer.css"><link rel="stylesheet" href="../../css/teams.css?v=teams-1"><link rel="stylesheet" href="../../css/server-teams.css?v=1">
 <script src="../../js/dialogs.js?v=1" defer></script>
 

@@ -24,7 +24,7 @@ async function render() {
   const pages = Math.ceil(total / pageSize);
   page = Math.min(page, pages || 1);
   document.querySelector("#resultsCount").textContent =
-    `${total} fields found`;
+    `${total} ${total === 1 ? "field" : "fields"} found`;
   document.querySelector("#resultsRange").textContent = results.length
     ? `Showing ${(page - 1) * pageSize + 1}–${Math.min(page * pageSize, total)} of ${total} fields`
     : "Try a different search or clear your filters.";
@@ -62,39 +62,7 @@ async function render() {
   }
   grid.innerHTML = fieldCards;
   document.querySelector("#emptyState").hidden = results.length > 0;
-  // نبني أزرار الصفحات بالتسلسل بدل تعبير واحد طويل.
-  let pageButtons = "";
-  if (pages > 1) {
-    let previousDisabled = "";
-    if (page === 1) previousDisabled = "disabled";
-    pageButtons +=
-      '<button data-page="' +
-      (page - 1) +
-      '" ' +
-      previousDisabled +
-      ' aria-label="Previous page">←</button>';
-    for (let pageNumber = Math.max(1,page-2); pageNumber <= Math.min(pages,page+2); pageNumber++) {
-      let currentPage = "";
-      if (page === pageNumber) currentPage = 'aria-current="page"';
-      pageButtons +=
-        '<button data-page="' +
-        pageNumber +
-        '" ' +
-        currentPage +
-        ">" +
-        pageNumber +
-        "</button>";
-    }
-    let nextDisabled = "";
-    if (page === pages) nextDisabled = "disabled";
-    pageButtons +=
-      '<button data-page="' +
-      (page + 1) +
-      '" ' +
-      nextDisabled +
-      ' aria-label="Next page">→</button>';
-  }
-  pagination.innerHTML = pageButtons;
+  KicksPager.mount(pagination,{page,total,size:pageSize,attribute:'data-page',label:'fields'});
 
   let hasFilters = false;
   for (const value of Object.values(applied)) {

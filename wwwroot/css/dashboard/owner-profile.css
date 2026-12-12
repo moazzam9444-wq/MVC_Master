@@ -1,12 +1,12 @@
 /* Owner profile only: one coherent account surface, with existing data and behaviour. */
-body[data-dashboard="owner"]:has(#ownerAccountProfile) {
+body[data-dashboard]:has(#ownerAccountProfile) {
     --profile-paper:var(--desk-paper);
     --profile-soft:var(--desk-soft);
     --profile-ink:var(--desk-ink);
     --profile-muted:var(--desk-muted);
     --profile-line:var(--desk-rule)
 }
-body[data-dashboard="owner"]:has(#ownerAccountProfile) #sectionMasthead {
+body[data-dashboard]:has(#ownerAccountProfile) #sectionMasthead {
     display:flex;
     align-items:center;
     justify-content:space-between;
@@ -20,27 +20,27 @@ body[data-dashboard="owner"]:has(#ownerAccountProfile) #sectionMasthead {
     background:transparent;
     box-shadow:none
 }
-body[data-dashboard="owner"]:has(#ownerAccountProfile) #sectionMasthead::before,body[data-dashboard="owner"]:has(#ownerAccountProfile) #sectionMasthead::after {
+body[data-dashboard]:has(#ownerAccountProfile) #sectionMasthead::before,body[data-dashboard]:has(#ownerAccountProfile) #sectionMasthead::after {
     display:none
 }
-body[data-dashboard="owner"]:has(#ownerAccountProfile) #sectionMasthead h2 {
+body[data-dashboard]:has(#ownerAccountProfile) #sectionMasthead h2 {
     margin:0 0 8px;
     color:var(--profile-ink);
     font:700 38px/1.1 var(--desk-display);
     text-transform:none;
     letter-spacing:-.02em
 }
-body[data-dashboard="owner"]:has(#ownerAccountProfile) #sectionMasthead p {
+body[data-dashboard]:has(#ownerAccountProfile) #sectionMasthead p {
     margin:0;
     color:var(--profile-muted);
     font:500 14px/1.6 var(--desk-font)
 }
-body[data-dashboard="owner"]:has(#ownerAccountProfile) #sectionMasthead .workspace-actions {
+body[data-dashboard]:has(#ownerAccountProfile) #sectionMasthead .workspace-actions {
     display:flex;
     flex-wrap:wrap;
     gap:10px
 }
-body[data-dashboard="owner"]:has(#ownerAccountProfile) #sectionMasthead .dash-btn {
+body[data-dashboard]:has(#ownerAccountProfile) #sectionMasthead .dash-btn {
     display:inline-flex;
     align-items:center;
     justify-content:center;
@@ -52,12 +52,12 @@ body[data-dashboard="owner"]:has(#ownerAccountProfile) #sectionMasthead .dash-bt
     color:var(--desk-rail);
     font:700 13px/1.4 var(--desk-font)
 }
-body[data-dashboard="owner"]:has(#ownerAccountProfile) #sectionMasthead .dash-btn.secondary {
+body[data-dashboard]:has(#ownerAccountProfile) #sectionMasthead .dash-btn.secondary {
     background:var(--profile-paper);
     border-color:var(--profile-line);
     color:var(--profile-ink)
 }
-body[data-dashboard="owner"]:has(#ownerAccountProfile) #sectionMasthead .dash-btn:focus-visible {
+body[data-dashboard]:has(#ownerAccountProfile) #sectionMasthead .dash-btn:focus-visible {
     outline:3px solid var(--desk-accent);
     outline-offset:3px
 }
@@ -98,63 +98,63 @@ body.kx-dashboard #dashboardView #ownerAccountProfile .owner-profile-edit-button
 body.kx-dashboard #dashboardView #ownerAccountProfile .owner-profile-saved {margin:0;padding:14px 32px;border-block-start:1px solid var(--profile-line);background:var(--profile-soft);color:var(--desk-accent);font:650 14px/1.6 var(--desk-font)}
 
 /* A single, bounded editor. Its body scrolls while its actions stay in view. */
-body[data-dashboard="owner"] #ownerProfileEditor {width:620px;max-width:calc(100vw - 32px);max-height:calc(100dvh - 40px);margin:auto;padding:0;overflow:hidden;border:1px solid var(--desk-rule);border-radius:16px;background:var(--desk-paper);color:var(--desk-ink);box-shadow:none;font:500 14px/1.6 var(--desk-font);scrollbar-gutter:auto}
-body[data-dashboard="owner"] #ownerProfileEditor[open] {display:flex;flex-direction:column}
-body[data-dashboard="owner"] #ownerProfileEditor::backdrop {background:rgb(7 17 31 / .65);backdrop-filter:none}
-body[data-dashboard="owner"] #ownerProfileEditor * {box-sizing:border-box}
-body[data-dashboard="owner"] #ownerProfileEditor [hidden] {display:none!important}
-body[data-dashboard="owner"] #ownerProfileEditor .profile-editor-header {display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex:0 0 auto;margin:0;padding:24px 28px 20px;border:0;border-block-end:1px solid var(--desk-rule);border-radius:0;background:var(--desk-paper);color:var(--desk-ink)}
-body[data-dashboard="owner"] #ownerProfileEditor .profile-editor-header h2 {margin:0 0 6px;padding:0;color:var(--desk-ink);font:800 24px/1.3 var(--desk-font);letter-spacing:-.025em;text-transform:none}
-body[data-dashboard="owner"] #ownerProfileEditor .profile-editor-header p {margin:0;color:var(--desk-muted);font:500 14px/1.6 var(--desk-font)}
-body[data-dashboard="owner"] #ownerProfileEditor .profile-editor-close {display:inline-flex;align-items:center;justify-content:center;flex:0 0 40px;width:40px;height:40px;min-height:40px;margin:-4px -8px 0 0;padding:10px;border:0;border-radius:8px;background:transparent;color:var(--desk-muted);cursor:pointer}
-body[data-dashboard="owner"] #ownerProfileEditor .profile-editor-close svg {width:20px;height:20px}
-body[data-dashboard="owner"] #ownerProfileEditor .profile-editor-loading {padding:28px;color:var(--desk-muted)}
-body[data-dashboard="owner"] #ownerProfileEditor form {display:flex;flex-direction:column;min-height:0;overflow:hidden;margin:0;padding:0}
-body[data-dashboard="owner"] #ownerProfileEditor .profile-editor-body {min-height:0;padding:24px 28px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--desk-rule) var(--desk-paper)}
-body[data-dashboard="owner"] #ownerProfileEditor .profile-editor-photo {display:flex;align-items:center;gap:18px;margin:0 0 24px;padding:0 0 24px;border-block-end:1px solid var(--desk-rule)}
-body[data-dashboard="owner"] #ownerProfileEditor .profile-editor-photo>img {flex:0 0 72px;display:block;width:72px;height:72px;margin:0;border:0;border-radius:50%;background:var(--desk-soft);object-fit:cover}
-body[data-dashboard="owner"] #ownerProfileEditor .profile-editor-photo>div {min-width:0}
-body[data-dashboard="owner"] #ownerProfileEditor .profile-photo-label {display:block;margin:0 0 6px;color:var(--desk-ink);font:700 14px/1.5 var(--desk-font)}
-body[data-dashboard="owner"] #ownerProfileEditor .profile-photo-upload {position:relative;display:inline-flex;align-items:center;gap:7px;margin:0;padding:7px 10px;min-height:40px;overflow:hidden;border:1px solid var(--desk-rule);border-radius:8px;background:var(--desk-paper);color:var(--desk-ink);font:650 13px/1.5 var(--desk-font);cursor:pointer}
-body[data-dashboard="owner"] #ownerProfileEditor .profile-photo-upload input {position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
-body[data-dashboard="owner"] #ownerProfileEditor .profile-photo-upload:focus-within {outline:3px solid var(--desk-accent);outline-offset:3px}
-body[data-dashboard="owner"] #ownerProfileEditor .profile-editor-photo p,body[data-dashboard="owner"] #ownerProfileEditor #ownerProfilePhotoStatus {display:block;margin:7px 0 0;color:var(--desk-muted);font:500 12px/1.6 var(--desk-font)}
-body[data-dashboard="owner"] #ownerProfileEditor #ownerProfilePhotoStatus:empty {display:none}
-body[data-dashboard="owner"] #ownerProfileEditor .profile-photo-remove {display:flex;align-items:center;gap:8px;margin:10px 0 0;color:var(--desk-muted);font:500 12px/1.6 var(--desk-font)}
-body[data-dashboard="owner"] #ownerProfileEditor .profile-photo-remove input {width:16px;height:16px;min-height:0;margin:0;padding:0;accent-color:var(--desk-accent)}
-body[data-dashboard="owner"] #ownerProfileEditor .profile-editor-field {display:flex;flex-direction:column;gap:7px;min-width:0;margin:0}
-body[data-dashboard="owner"] #ownerProfileEditor .profile-editor-field>label {margin:0;color:var(--desk-ink);font:650 13px/1.5 var(--desk-font)}
-body[data-dashboard="owner"] #ownerProfileEditor .profile-editor-field input,body[data-dashboard="owner"] #ownerProfileEditor .profile-editor-field textarea {display:block;width:100%;max-width:100%;min-height:44px;margin:0;padding:10px 12px;border:1px solid var(--desk-rule);border-radius:8px;background:var(--desk-paper);color:var(--desk-ink);font:500 15px/1.6 var(--desk-font);box-shadow:none;caret-color:var(--desk-accent);transition:border-color .16s ease}
-body[data-dashboard="owner"] #ownerProfileEditor .profile-editor-field textarea {min-height:76px;resize:vertical;max-height:240px}
-body[data-dashboard="owner"] #ownerProfileEditor .profile-editor-field-error {display:block;color:var(--kx-danger,#af2b3a);font:600 12px/1.6 var(--desk-font)}
-body[data-dashboard="owner"] #ownerProfileEditor .profile-editor-field-error:empty {display:none}
-body[data-dashboard="owner"] #ownerProfileEditor .profile-editor-field [aria-invalid=true] {border-color:var(--kx-danger,#af2b3a)}
-body[data-dashboard="owner"] #ownerProfileEditor .profile-editor-email {margin:18px 0 0;padding:0 0 24px;border-block-end:1px solid var(--desk-rule);overflow-wrap:anywhere}
-body[data-dashboard="owner"] #ownerProfileEditor .profile-editor-email>span {color:var(--desk-muted);font:500 12px/1.5 var(--desk-font)}
-body[data-dashboard="owner"] #ownerProfileEditor .profile-editor-email p {margin:4px 0;color:var(--desk-ink);font:600 14px/1.7 var(--desk-font)}
-body[data-dashboard="owner"] #ownerProfileEditor .profile-editor-email small {color:var(--desk-muted);font:500 12px/1.6 var(--desk-font)}
-body[data-dashboard="owner"] #ownerProfileEditor .profile-editor-section {margin:24px 0 0;padding:0;border:0;background:transparent}
-body[data-dashboard="owner"] #ownerProfileEditor .profile-editor-section h3 {margin:0 0 16px;color:var(--desk-ink);font:750 16px/1.5 var(--desk-font)}
-body[data-dashboard="owner"] #ownerProfileEditor .profile-editor-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-body[data-dashboard="owner"] #ownerProfileEditor .profile-editor-wide {grid-column:1/-1}
-body[data-dashboard="owner"] #ownerProfileEditor .profile-editor-error {margin:20px 0 0;padding:12px 14px;border-radius:8px;background:var(--kx-danger-bg,#fff0f1);color:var(--kx-danger,#af2b3a);font:600 13px/1.6 var(--desk-font)}
-body[data-dashboard="owner"] #ownerProfileEditor .profile-editor-footer {display:flex;justify-content:flex-end;gap:10px;flex:0 0 auto;margin:0;padding:18px 28px;border-block-start:1px solid var(--desk-rule);background:var(--desk-paper)}
-body[data-dashboard="owner"] #ownerProfileEditor .profile-editor-footer button {display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:100px;margin:0;padding:10px 16px;border:1px solid var(--desk-rule);border-radius:8px;background:var(--desk-paper);color:var(--desk-ink);font:750 14px/1.5 var(--desk-font);cursor:pointer}
-body[data-dashboard="owner"] #ownerProfileEditor .profile-editor-footer .profile-editor-save {background:var(--desk-lime);border-color:var(--desk-lime);color:var(--desk-rail)}
-body[data-dashboard="owner"] #ownerProfileEditor button:hover,body[data-dashboard="owner"] #ownerProfileEditor .profile-photo-upload:hover {background:var(--desk-soft)}
-body[data-dashboard="owner"] #ownerProfileEditor .profile-editor-save:hover {background:#cdff7f;border-color:#cdff7f}
-body[data-dashboard="owner"] #ownerProfileEditor :is(button,input,textarea):focus-visible {outline:3px solid var(--desk-accent);outline-offset:3px}
-body[data-dashboard="owner"] #ownerProfileEditor :disabled {opacity:.6;cursor:wait}
-body[data-dashboard="owner"] #ownerProfileEditor ::selection {background:var(--desk-lime);color:var(--desk-rail)}
-html[data-theme="dark"] body[data-dashboard="owner"] #ownerProfileEditor .profile-editor-field-error {color:#ffb0b8}
-html[data-theme="dark"] body[data-dashboard="owner"] #ownerProfileEditor .profile-editor-error {background:#342028;color:#ffb0b8}
+body[data-dashboard] #ownerProfileEditor {width:620px;max-width:calc(100vw - 32px);max-height:calc(100dvh - 40px);margin:auto;padding:0;overflow:hidden;border:1px solid var(--desk-rule);border-radius:16px;background:var(--desk-paper);color:var(--desk-ink);box-shadow:none;font:500 14px/1.6 var(--desk-font);scrollbar-gutter:auto}
+body[data-dashboard] #ownerProfileEditor[open] {display:flex;flex-direction:column}
+body[data-dashboard] #ownerProfileEditor::backdrop {background:rgb(7 17 31 / .65);backdrop-filter:none}
+body[data-dashboard] #ownerProfileEditor * {box-sizing:border-box}
+body[data-dashboard] #ownerProfileEditor [hidden] {display:none!important}
+body[data-dashboard] #ownerProfileEditor .profile-editor-header {display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex:0 0 auto;margin:0;padding:24px 28px 20px;border:0;border-block-end:1px solid var(--desk-rule);border-radius:0;background:var(--desk-paper);color:var(--desk-ink)}
+body[data-dashboard] #ownerProfileEditor .profile-editor-header h2 {margin:0 0 6px;padding:0;color:var(--desk-ink);font:800 24px/1.3 var(--desk-font);letter-spacing:-.025em;text-transform:none}
+body[data-dashboard] #ownerProfileEditor .profile-editor-header p {margin:0;color:var(--desk-muted);font:500 14px/1.6 var(--desk-font)}
+body[data-dashboard] #ownerProfileEditor .profile-editor-close {display:inline-flex;align-items:center;justify-content:center;flex:0 0 40px;width:40px;height:40px;min-height:40px;margin:-4px -8px 0 0;padding:10px;border:0;border-radius:8px;background:transparent;color:var(--desk-muted);cursor:pointer}
+body[data-dashboard] #ownerProfileEditor .profile-editor-close svg {width:20px;height:20px}
+body[data-dashboard] #ownerProfileEditor .profile-editor-loading {padding:28px;color:var(--desk-muted)}
+body[data-dashboard] #ownerProfileEditor form {display:flex;flex-direction:column;min-height:0;overflow:hidden;margin:0;padding:0}
+body[data-dashboard] #ownerProfileEditor .profile-editor-body {min-height:0;padding:24px 28px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--desk-rule) var(--desk-paper)}
+body[data-dashboard] #ownerProfileEditor .profile-editor-photo {display:flex;align-items:center;gap:18px;margin:0 0 24px;padding:0 0 24px;border-block-end:1px solid var(--desk-rule)}
+body[data-dashboard] #ownerProfileEditor .profile-editor-photo>img {flex:0 0 72px;display:block;width:72px;height:72px;margin:0;border:0;border-radius:50%;background:var(--desk-soft);object-fit:cover}
+body[data-dashboard] #ownerProfileEditor .profile-editor-photo>div {min-width:0}
+body[data-dashboard] #ownerProfileEditor .profile-photo-label {display:block;margin:0 0 6px;color:var(--desk-ink);font:700 14px/1.5 var(--desk-font)}
+body[data-dashboard] #ownerProfileEditor .profile-photo-upload {position:relative;display:inline-flex;align-items:center;gap:7px;margin:0;padding:7px 10px;min-height:40px;overflow:hidden;border:1px solid var(--desk-rule);border-radius:8px;background:var(--desk-paper);color:var(--desk-ink);font:650 13px/1.5 var(--desk-font);cursor:pointer}
+body[data-dashboard] #ownerProfileEditor .profile-photo-upload input {position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+body[data-dashboard] #ownerProfileEditor .profile-photo-upload:focus-within {outline:3px solid var(--desk-accent);outline-offset:3px}
+body[data-dashboard] #ownerProfileEditor .profile-editor-photo p,body[data-dashboard] #ownerProfileEditor #ownerProfilePhotoStatus {display:block;margin:7px 0 0;color:var(--desk-muted);font:500 12px/1.6 var(--desk-font)}
+body[data-dashboard] #ownerProfileEditor #ownerProfilePhotoStatus:empty {display:none}
+body[data-dashboard] #ownerProfileEditor .profile-photo-remove {display:flex;align-items:center;gap:8px;margin:10px 0 0;color:var(--desk-muted);font:500 12px/1.6 var(--desk-font)}
+body[data-dashboard] #ownerProfileEditor .profile-photo-remove input {width:16px;height:16px;min-height:0;margin:0;padding:0;accent-color:var(--desk-accent)}
+body[data-dashboard] #ownerProfileEditor .profile-editor-field {display:flex;flex-direction:column;gap:7px;min-width:0;margin:0}
+body[data-dashboard] #ownerProfileEditor .profile-editor-field>label {margin:0;color:var(--desk-ink);font:650 13px/1.5 var(--desk-font)}
+body[data-dashboard] #ownerProfileEditor .profile-editor-field input,body[data-dashboard] #ownerProfileEditor .profile-editor-field textarea {display:block;width:100%;max-width:100%;min-height:44px;margin:0;padding:10px 12px;border:1px solid var(--desk-rule);border-radius:8px;background:var(--desk-paper);color:var(--desk-ink);font:500 15px/1.6 var(--desk-font);box-shadow:none;caret-color:var(--desk-accent);transition:border-color .16s ease}
+body[data-dashboard] #ownerProfileEditor .profile-editor-field textarea {min-height:76px;resize:vertical;max-height:240px}
+body[data-dashboard] #ownerProfileEditor .profile-editor-field-error {display:block;color:var(--kx-danger,#af2b3a);font:600 12px/1.6 var(--desk-font)}
+body[data-dashboard] #ownerProfileEditor .profile-editor-field-error:empty {display:none}
+body[data-dashboard] #ownerProfileEditor .profile-editor-field [aria-invalid=true] {border-color:var(--kx-danger,#af2b3a)}
+body[data-dashboard] #ownerProfileEditor .profile-editor-email {margin:18px 0 0;padding:0 0 24px;border-block-end:1px solid var(--desk-rule);overflow-wrap:anywhere}
+body[data-dashboard] #ownerProfileEditor .profile-editor-email>span {color:var(--desk-muted);font:500 12px/1.5 var(--desk-font)}
+body[data-dashboard] #ownerProfileEditor .profile-editor-email p {margin:4px 0;color:var(--desk-ink);font:600 14px/1.7 var(--desk-font)}
+body[data-dashboard] #ownerProfileEditor .profile-editor-email small {color:var(--desk-muted);font:500 12px/1.6 var(--desk-font)}
+body[data-dashboard] #ownerProfileEditor .profile-editor-section {margin:24px 0 0;padding:0;border:0;background:transparent}
+body[data-dashboard] #ownerProfileEditor .profile-editor-section h3 {margin:0 0 16px;color:var(--desk-ink);font:750 16px/1.5 var(--desk-font)}
+body[data-dashboard] #ownerProfileEditor .profile-editor-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+body[data-dashboard] #ownerProfileEditor .profile-editor-wide {grid-column:1/-1}
+body[data-dashboard] #ownerProfileEditor .profile-editor-error {margin:20px 0 0;padding:12px 14px;border-radius:8px;background:var(--kx-danger-bg,#fff0f1);color:var(--kx-danger,#af2b3a);font:600 13px/1.6 var(--desk-font)}
+body[data-dashboard] #ownerProfileEditor .profile-editor-footer {display:flex;justify-content:flex-end;gap:10px;flex:0 0 auto;margin:0;padding:18px 28px;border-block-start:1px solid var(--desk-rule);background:var(--desk-paper)}
+body[data-dashboard] #ownerProfileEditor .profile-editor-footer button {display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:100px;margin:0;padding:10px 16px;border:1px solid var(--desk-rule);border-radius:8px;background:var(--desk-paper);color:var(--desk-ink);font:750 14px/1.5 var(--desk-font);cursor:pointer}
+body[data-dashboard] #ownerProfileEditor .profile-editor-footer .profile-editor-save {background:var(--desk-lime);border-color:var(--desk-lime);color:var(--desk-rail)}
+body[data-dashboard] #ownerProfileEditor button:hover,body[data-dashboard] #ownerProfileEditor .profile-photo-upload:hover {background:var(--desk-soft)}
+body[data-dashboard] #ownerProfileEditor .profile-editor-save:hover {background:#cdff7f;border-color:#cdff7f}
+body[data-dashboard] #ownerProfileEditor :is(button,input,textarea):focus-visible {outline:3px solid var(--desk-accent);outline-offset:3px}
+body[data-dashboard] #ownerProfileEditor :disabled {opacity:.6;cursor:wait}
+body[data-dashboard] #ownerProfileEditor ::selection {background:var(--desk-lime);color:var(--desk-rail)}
+html[data-theme="dark"] body[data-dashboard] #ownerProfileEditor .profile-editor-field-error {color:#ffb0b8}
+html[data-theme="dark"] body[data-dashboard] #ownerProfileEditor .profile-editor-error {background:#342028;color:#ffb0b8}
 @media(hover:hover) {
- body[data-dashboard="owner"]:has(#ownerAccountProfile) #sectionMasthead .dash-btn:hover {background:#cdff7f;border-color:#cdff7f;color:var(--desk-rail)}
- body[data-dashboard="owner"]:has(#ownerAccountProfile) #sectionMasthead .dash-btn.secondary:hover {background:var(--profile-soft);border-color:var(--desk-accent);color:var(--profile-ink)}
+ body[data-dashboard]:has(#ownerAccountProfile) #sectionMasthead .dash-btn:hover {background:#cdff7f;border-color:#cdff7f;color:var(--desk-rail)}
+ body[data-dashboard]:has(#ownerAccountProfile) #sectionMasthead .dash-btn.secondary:hover {background:var(--profile-soft);border-color:var(--desk-accent);color:var(--profile-ink)}
 }
 @media(max-width:760px) {
- body[data-dashboard="owner"]:has(#ownerAccountProfile) #sectionMasthead {flex-direction:column;align-items:flex-start;gap:18px;padding-block:8px 24px}
- body[data-dashboard="owner"]:has(#ownerAccountProfile) #dashboardMain {padding-block-end:112px}
+ body[data-dashboard]:has(#ownerAccountProfile) #sectionMasthead {flex-direction:column;align-items:flex-start;gap:18px;padding-block:8px 24px}
+ body[data-dashboard]:has(#ownerAccountProfile) #dashboardMain {padding-block-end:112px}
  body.kx-dashboard #dashboardView #ownerAccountProfile .owner-profile-cover {height:148px}
  body.kx-dashboard #dashboardView #ownerAccountProfile .owner-profile-identity {grid-template-columns:96px minmax(0,1fr);gap:16px;padding:0 20px 20px}
  body.kx-dashboard #dashboardView #ownerAccountProfile .owner-profile-avatar {width:96px;height:96px;margin-block-start:-40px;border-width:4px}
@@ -168,14 +168,14 @@ html[data-theme="dark"] body[data-dashboard="owner"] #ownerProfileEditor .profil
  body.kx-dashboard #dashboardView #ownerAccountProfile .owner-profile-privacy {padding:16px 20px}
 }
 @media(max-width:600px) {
- body[data-dashboard="owner"] #ownerProfileEditor {max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px)}
- body[data-dashboard="owner"] #ownerProfileEditor .profile-editor-header {padding:20px 20px 18px}
- body[data-dashboard="owner"] #ownerProfileEditor .profile-editor-header h2 {font-size:22px}
- body[data-dashboard="owner"] #ownerProfileEditor .profile-editor-body {padding:20px}
- body[data-dashboard="owner"] #ownerProfileEditor .profile-editor-grid {grid-template-columns:minmax(0,1fr)}
- body[data-dashboard="owner"] #ownerProfileEditor .profile-editor-field input,body[data-dashboard="owner"] #ownerProfileEditor .profile-editor-field textarea {font-size:16px}
- body[data-dashboard="owner"] #ownerProfileEditor .profile-editor-footer {padding:16px 20px}
- body[data-dashboard="owner"] #ownerProfileEditor .profile-editor-footer button {flex:1;min-width:0}
+ body[data-dashboard] #ownerProfileEditor {max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px)}
+ body[data-dashboard] #ownerProfileEditor .profile-editor-header {padding:20px 20px 18px}
+ body[data-dashboard] #ownerProfileEditor .profile-editor-header h2 {font-size:22px}
+ body[data-dashboard] #ownerProfileEditor .profile-editor-body {padding:20px}
+ body[data-dashboard] #ownerProfileEditor .profile-editor-grid {grid-template-columns:minmax(0,1fr)}
+ body[data-dashboard] #ownerProfileEditor .profile-editor-field input,body[data-dashboard] #ownerProfileEditor .profile-editor-field textarea {font-size:16px}
+ body[data-dashboard] #ownerProfileEditor .profile-editor-footer {padding:16px 20px}
+ body[data-dashboard] #ownerProfileEditor .profile-editor-footer button {flex:1;min-width:0}
 }
 @media(max-width:359px) {
  body.kx-dashboard #dashboardView #ownerAccountProfile .owner-profile-identity {grid-template-columns:80px minmax(0,1fr);gap:12px;padding-inline:16px}

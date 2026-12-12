@@ -1,0 +1,95 @@
+
+/* Static approval composition. Only the proposed Open Games section is styled. */
+.p01 .open-static {
+  --os-paper:#f3f5f8;--os-ink:#102033;--os-soft:#516473;--os-rule:#b8c4cd;
+  background:var(--os-paper);color:var(--os-ink);padding:45px 6vw 35px;
+}
+[data-theme=dark] .p01 .open-static {--os-paper:#080f1c;--os-ink:#f3f6f9;--os-soft:#b3c2cf;--os-rule:#415465;}
+.p01 .os-heading {display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:34px;}
+.p01 .os-heading h2 {font:800 clamp(52px,5.8vw,90px)/.98 PhaseDisplay,Tahoma,sans-serif;letter-spacing:-.02em;margin:0;}
+.p01 .os-heading p {font-size:16px;line-height:1.6;color:var(--os-soft);margin:14px 0 0;}
+.p01 .os-heading .k-control {--control-edge:var(--os-rule);min-height:52px;padding-inline:25px;flex:none;}
+.p01 .os-layout {display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.4fr);gap:clamp(30px,4.4vw,74px);align-items:stretch;}
+.p01 .os-photograph {position:relative;isolation:isolate;overflow:hidden;margin:0;min-height:480px;background:#142438;border-radius:16px;}
+.p01 .os-photograph img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;}
+.p01 .os-photograph::after {content:'';position:absolute;inset:50% 0 0;background:linear-gradient(transparent,#07111fc9);pointer-events:none;z-index:0;}
+.p01 .os-photograph figcaption {position:absolute;inset:auto 28px 27px;z-index:1;display:grid;gap:5px;color:#f5f7fa;}
+.p01 .os-photograph figcaption strong {font-size:25px;font-weight:750;}
+.p01 .os-photograph figcaption span {font-size:14px;color:#d9e3eb;}
+.p01 .os-games {list-style:none;padding:0;margin:0;display:grid;gap:0;}
+.p01 .os-games[aria-busy=true] {min-height:480px;}
+.p01 .os-match {display:grid;grid-template-columns:minmax(0,1fr) 142px;gap:22px;padding:26px 0;align-items:center;}
+.p01 .os-match:first-child {padding-top:0;}
+.p01 .os-match:last-child {padding-bottom:0;}
+.p01 .os-match + .os-match {border-top:1px solid var(--os-rule);}
+.p01 .os-schedule {display:flex;align-items:center;gap:13px;flex-wrap:wrap;font-size:13px;color:var(--os-soft);}
+.p01 .os-schedule time {font-weight:650;}
+.p01 .os-time {font-size:15px;font-weight:800;color:var(--os-ink);direction:ltr;}
+.p01 .os-open {display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--os-soft);}
+.p01 .os-open::before {content:'';height:5px;width:5px;background:#4a762a;border-radius:50%;}
+[data-theme=dark] .p01 .os-open::before {background:#b6ff48;}
+.p01 .os-main h3 {font:750 clamp(25px,2.4vw,37px)/1.18 PhaseBody,Tahoma,sans-serif;letter-spacing:-.03em;margin:12px 0 8px;overflow-wrap:anywhere;}
+.p01 .os-location {font-size:12px;color:var(--os-soft);line-height:1.7;margin:0;}
+.p01 .os-match-name {font-size:13px;line-height:1.6;margin:8px 0 0;color:var(--os-ink);overflow-wrap:anywhere;}
+.p01 .os-participation {display:flex;gap:7px 14px;align-items:center;flex-wrap:wrap;margin:13px 0 0;}
+.p01 .os-participation strong {font-size:13px;color:#345d24;font-weight:750;}
+[data-theme=dark] .p01 .os-participation strong {color:#c4ff73;}
+.p01 .os-participation span {font-size:11px;color:var(--os-soft);}
+.p01 .os-entry {display:grid;justify-items:stretch;gap:16px;}
+.p01 .os-price {margin:0;display:flex;align-items:baseline;justify-content:end;gap:5px;flex-wrap:wrap;}
+.p01 .os-price strong {font-size:23px;font-weight:750;line-height:1.1;white-space:nowrap;}
+.p01 .os-price span {font-size:11px;color:var(--os-soft);}
+.p01 .os-entry .k-control {min-height:50px;min-width:0;width:100%;padding:12px 16px;font-size:14px;}
+.p01 .os-zone {font-size:12px;color:var(--os-soft);text-align:end;margin:20px 0 0;}
+.p01 .os-status {padding:25px;color:var(--os-soft);}
+.p01 .os-status[hidden],.p01 .os-photograph[hidden] {display:none;}
+.p01 .open-static :is(a,button) {transition:none;translate:none;}
+[lang=ar] .p01 .os-heading h2 {font:800 clamp(35px,4vw,62px)/1.3 Tahoma,sans-serif;letter-spacing:0;}
+[lang=ar] .p01 .os-main h3 {font-family:Tahoma,sans-serif;font-size:clamp(23px,2.1vw,32px);letter-spacing:0;}
+@media(max-width:1100px) {
+ .p01 .os-layout {grid-template-columns:.75fr 1.3fr;gap:30px;}
+ .p01 .os-match {grid-template-columns:minmax(0,1fr) 125px;gap:18px;}
+ .p01 .os-main h3 {font-size:25px;}
+ .p01 .os-schedule {gap:10px;}
+}
+@media(max-width:800px) {
+ .p01 .os-layout {grid-template-columns:1fr;}
+ .p01 .os-photograph {min-height:0;aspect-ratio:2.5;}
+ .p01 .os-heading {align-items:start;}
+ .p01 .os-games {margin-top:3px;}
+ .p01 .os-match {padding:25px 0;grid-template-columns:minmax(0,1fr) 150px;gap:25px;}
+ .p01 .os-photograph figcaption {inset:auto 22px 20px;}
+}
+@media(max-width:560px) {
+ .p01 .open-static {padding-top:25px;}
+ .p01 .os-heading {display:block;margin-bottom:25px;}
+ .p01 .os-heading h2 {font-size:14vw;}
+ .p01 .os-heading p {font-size:14px;margin-top:12px;}
+ .p01 .os-heading .k-control {margin-top:20px;min-height:48px;}
+ .p01 .os-layout {gap:25px;}
+ .p01 .os-photograph {aspect-ratio:1.75;}
+ .p01 .os-photograph figcaption strong {font-size:22px;}
+ .p01 .os-photograph figcaption span {font-size:12px;}
+ .p01 .os-match {grid-template-columns:minmax(0,1fr);gap:18px;padding-block:25px;}
+ .p01 .os-main h3 {font-size:29px;}
+ .p01 .os-entry {display:flex;align-items:center;justify-content:space-between;gap:20px;}
+ .p01 .os-price {justify-content:start;max-width:45%;}
+ .p01 .os-price strong {font-size:23px;}
+ .p01 .os-entry .k-control {width:auto;min-width:145px;}
+ .p01 .os-zone {text-align:start;}
+ [lang=ar] .p01 .os-heading h2 {font-size:10vw;}
+ [lang=ar] .p01 .os-main h3 {font-size:26px;}
+}
+
+.p01 .os-layout:not(:has(.os-photograph:not([hidden]))) {grid-template-columns:1fr;}
+.p01 .os-heading .k-control {--control-edge:var(--os-soft);}
+
+/* Reading detail remains comfortable at normal desktop scale. */
+.p01 .os-location {font-size:14px;line-height:1.65;}
+.p01 .os-match-name {font-size:14px;}
+.p01 .os-participation strong {font-size:14px;}
+.p01 .os-participation span {font-size:12px;}
+.p01 .os-schedule {font-size:14px;}
+.p01 .os-main h3 {margin-top:13px;margin-bottom:9px;}
+.p01 .os-price span {font-size:12px;}
+.p01 .os-zone {margin-top:18px;}

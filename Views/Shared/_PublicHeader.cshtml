@@ -1,13 +1,14 @@
-<header class="premium-nav public-nav" id="site-header" data-public-header>
-  <div class="premium-nav-inner">
-    @await Html.PartialAsync("_PublicBrand")
-    <div class="premium-menu" id="mobile-menu">
-      <nav class="premium-panel" id="mainNavbar" aria-label="Main navigation">
-        <ul class="premium-links">@await Html.PartialAsync("_PublicLinks", "primary")</ul>
-      </nav>
-    </div>
-    <div class="premium-tools">
-        <div id="navbarAccount" class="navbar-account"><a class="account-login" href="/Pages/Auth/login.html">Log in <span aria-hidden="true">↗</span></a></div>
-      <div data-theme-control></div><button class="navbar-toggler premium-menu-toggle" id="menu-toggle" type="button" aria-controls="mainNavbar" aria-expanded="false" aria-label="Open navigation"><span data-shell-en="Menu" data-shell-ar="القائمة">Menu</span><span class="premium-menu-lines" aria-hidden="true"><i></i><i></i></span></button></div>
-  </div>
-</header>
+@{ var campaign = Context.Request.Path == "/" || Context.Request.Path == "/index.html"; }
+<header class="@(campaign ? "navigation campaign-navigation " : "")premium-nav public-nav kicks-nav" id="site-header" data-public-header>
+ <div class="premium-nav-inner">
+ @await Html.PartialAsync("_PublicBrand")
+ <div class="premium-bar">
+ <a class="chrome-mobile-name" href="/index.html" tabindex="-1" aria-hidden="true">KICKS</a>
+ <div class="premium-menu" id="mobile-menu"><nav class="premium-panel" id="mainNavbar" aria-label="Main navigation"><ul class="premium-links campaign-links">@await Html.PartialAsync("_PublicLinks", "primary")</ul></nav></div>
+ <div id="navbarAccount" class="navbar-account"><a class="account-login" href="/Pages/Auth/login.html" data-shell-en="Log in" data-shell-ar="تسجيل الدخول">Log in</a><a class="account-register" href="/Pages/Auth/register.html" data-shell-en="Sign up" data-shell-ar="إنشاء حساب">Sign up</a></div>
+ <button type="button" class="navbar-toggler premium-menu-toggle utility campaign-menu-toggle" id="menu-toggle" data-menu-toggle aria-controls="mobile-menu" aria-expanded="false" aria-label="Open navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="chrome-sr" data-shell-en="Menu" data-shell-ar="القائمة">Menu</span></button>
+ </div>
+ <div class="premium-tools controls"><button type="button" class="utility chrome-language" id="@(campaign ? "language" : "publicLanguage")" aria-label="Switch language">عربي</button>
+ @if(campaign){<button type="button" class="utility" id="theme" aria-label="Switch theme"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.4A8.4 8.4 0 0 1 8.6 4a8.4 8.4 0 1 0 11.4 11.4Z"/></svg></button>}
+ else{<div data-theme-control></div>}
+ </div></div></header>

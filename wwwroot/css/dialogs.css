@@ -2,7 +2,7 @@
 html:has(dialog[open]),body:has(dialog[open]){overflow:hidden;overscroll-behavior:none}
 html:has(dialog[open]){scrollbar-gutter:stable}
 body dialog{box-sizing:border-box;margin:auto;max-width:calc(100vw - 32px);max-height:calc(100dvh - 40px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;border:1px solid var(--theme-line,#dce7df);background:var(--theme-card,#fff);color:var(--theme-text,#173a29);border-radius:20px;box-shadow:0 24px 90px #08201838}
-body dialog::backdrop{background:#0a2117a6;backdrop-filter:blur(4px)}
+body dialog::backdrop{background:var(--color-overlay);backdrop-filter:blur(4px)}
 body dialog :is(h2,h3,p,strong,label){overflow-wrap:anywhere}
 body dialog :is(input,select,textarea){max-width:100%;min-width:0}
 body dialog :is(.modal-actions,.editor-actions,.checkout-actions,.meeting-actions){display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:flex-end}

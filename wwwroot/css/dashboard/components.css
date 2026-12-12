@@ -16,7 +16,7 @@
 .kx-dashboard #dashboardView .competition-match .competition-match-info{margin:0;padding:0 20px;font:600 14px/1.6 var(--desk-font);color:var(--desk-muted)}
 .kx-dashboard #dashboardView .competition-match .competition-roster{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;list-style:none;margin:16px 20px;padding:0}
 .kx-dashboard #dashboardView .competition-roster li{display:flex;align-items:center;gap:11px;min-width:0;padding:12px;border-radius:8px;background:var(--desk-soft)}
-.kx-dashboard #dashboardView .competition-player-mark{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;border:1px solid var(--desk-rule);border-radius:50%;background:var(--desk-rail);color:var(--desk-lime);font:700 13px var(--desk-font)}
+.kx-dashboard #dashboardView .competition-player-mark{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;border:1px solid var(--desk-rule);border-radius:50%;background:var(--color-selected);color:var(--color-selected-text);font:700 13px var(--desk-font)}
 .kx-dashboard #dashboardView .competition-roster li>div{display:grid;gap:3px;min-width:0}
 .kx-dashboard #dashboardView .competition-roster strong{font:650 14px/1.5 var(--desk-font);color:var(--desk-ink);overflow-wrap:anywhere}
 .kx-dashboard #dashboardView .competition-roster li>div>span{font:500 12px/1.5 var(--desk-font);color:var(--desk-muted)}
@@ -196,3 +196,28 @@ body.kx-dashboard[data-dashboard] .stat-card.statistic-link { translate:none; }
 @media(max-width:540px) {
     .kx-dashboard .dash-top .theme-label { display:none; }
 }
+
+/* Light workspaces retain the pitch image with a calm editorial surface. */
+html[data-theme=light] .kx-dashboard :is(#sqlOverview .workspace-intro,#sectionMasthead){background:var(--color-card);color:var(--color-text);border:1px solid var(--color-border);}
+html[data-theme=light] .kx-dashboard :is(#sqlOverview .workspace-intro,#sectionMasthead) h2{color:var(--color-text);}
+html[data-theme=light] .kx-dashboard :is(#sqlOverview .workspace-intro,#sectionMasthead) p{color:var(--color-muted);}
+html[data-theme=light] .kx-dashboard :is(#sqlOverview .workspace-intro,#sectionMasthead) .secondary{background:var(--color-input);color:var(--color-text);border-color:var(--color-control-border);}
+html[data-theme=light] .kx-dashboard #sqlOverview .stat-card:first-child{background:var(--color-nested);color:var(--color-text);}
+html[data-theme=light] .kx-dashboard #sqlOverview .stat-card:first-child :is(.stat-top,small){color:var(--color-secondary);}
+html[data-theme=light] .kx-dashboard #sqlOverview .stat-card:first-child :is(strong,.metric-arrow){color:var(--color-link);}
+.kx-dashboard #dashboardView :is(.phase8-filter,.reservations-tools,.competition-tools){border-block-start:1px solid var(--color-border);gap:14px;}
+.kx-dashboard #dashboardView .dash-panel{background:var(--color-card);}
+.kx-dashboard #dashboardView .profile-view{width:100%;max-width:1120px;grid-template-columns:minmax(220px,.65fr) minmax(0,1.35fr);}
+.kx-dashboard #dashboardView .profile-view-heading{min-height:280px;padding:28px;gap:22px;background:var(--color-nested);color:var(--color-text);}
+.kx-dashboard #dashboardView .profile-view-heading h2{font-size:38px;color:var(--color-text);}
+.kx-dashboard #dashboardView .profile-view-heading p{color:var(--color-muted);}
+.kx-dashboard #dashboardView .profile-details-grid{padding:28px;gap:22px;}
+.kx-dashboard #dashboardView .profile-view-actions{padding:0 28px 28px;gap:12px;}
+@media(max-width:700px){.kx-dashboard #dashboardView .profile-view{grid-template-columns:minmax(0,1fr);}.kx-dashboard #dashboardView .profile-view-heading{grid-row:auto;min-height:0;}.kx-dashboard #dashboardView .profile-details-grid{grid-template-columns:minmax(0,1fr);}}
+
+.kx-dashboard #sqlOverview .stat-card{background:var(--color-card);}
+
+.kx-dashboard #dashboardView .profile-detail span{font-size:13px;line-height:1.6;color:var(--color-muted);}
+.kx-dashboard #dashboardView .profile-detail strong{font-size:15px;line-height:1.6;color:var(--color-text);}
+.kx-dashboard #dashboardView :is(.profile-view-heading,.profile-view-actions){border-color:var(--color-border);}
+.kx-dashboard #dashboardView input::placeholder{color:var(--color-placeholder);opacity:1;}

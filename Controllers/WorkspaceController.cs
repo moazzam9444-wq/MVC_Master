@@ -30,6 +30,7 @@ public sealed class WorkspaceController(KicksDbContext db,WorkspaceService works
     public async Task<IActionResult> Settings()
     {
         var s=await db.Settings.AsNoTracking().SingleOrDefaultAsync(s=>s.Id==1);
+        ViewData["CommissionRate"] = s?.CommissionRate ?? 10m;
         return PartialView("_SitePresentation",new SitePresentationInput{Title=s?.Title??"Football brings us together.",Description=s?.Description??"Find your pitch, meet your team and make your next match happen.",City=s?.City??"Jordan",Contact=s?.Contact});
     }
     [Authorize(Roles="admin"),HttpPost("/dashboard/settings")]
@@ -41,6 +42,16 @@ public sealed class WorkspaceController(KicksDbContext db,WorkspaceService works
         s.Title=input.Title.Trim();s.Description=input.Description.Trim();s.Contact=input.Contact?.Trim();s.City=input.City.Trim();
         // Existing legacy financial fields are deliberately never assigned here.
         await db.SaveChangesAsync();return Ok(new{message="Site presentation saved."});
+    }
+    [Authorize(Roles="admin"),HttpPost("/dashboard/settings/commission")]
+    public async Task<IActionResult> SaveCommission(CommissionSettingsInput input)
+    {
+        if(!ModelState.IsValid || input.CommissionRate is not decimal rate || input.PreviousRate is not decimal previous || decimal.Round(rate,2)!=rate)
+            return BadRequest(new{message="Enter a commission from 0 to 100%, with up to two decimal places."});
+        var changed=await db.Settings.Where(s=>s.Id==1 && s.CommissionRate==previous)
+            .ExecuteUpdateAsync(set=>set.SetProperty(s=>s.CommissionRate,rate));
+        if(changed!=1)return Conflict(new{message="Settings changed. Reload the page before saving again."});
+        return Ok(new{message="Booking commission saved. Applies to new reservations only.",commissionRate=rate});
     }
     [Authorize(Roles="player,owner,admin"),HttpGet("/api/messages/contacts")]
     public async Task<IActionResult> Contacts(int page=1,string? search=null)

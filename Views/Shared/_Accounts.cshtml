@@ -10,9 +10,9 @@
         <tbody>
         @foreach (var account in Model)
         {
-            <tr data-account-id="@account.Id"><td><strong class="table-primary">@account.Name</strong><small class="table-secondary">@account.Email</small>
+            <tr data-account-id="@account.Id"><td><div class="data-person"><span class="data-person-avatar" aria-hidden="true">@string.Concat(account.Name.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(p => System.Globalization.StringInfo.GetNextTextElement(p))).ToUpperInvariant()</span><div><strong class="table-primary" dir="auto">@account.Name</strong><small class="data-email">@await Html.PartialAsync("_LedgerIcon", "email")<bdi>@account.Email</bdi></small></div></div>
                 @if (account.ReviewedAt is not null) { <small class="table-secondary">Reviewed @account.ReviewedAt.Value.ToOffset(TimeSpan.FromHours(3)).ToString("dd MMM yyyy HH:mm") Amman by #@account.ReviewedBy</small> }
-            </td><td>@(account.Role ?? "Unassigned")<br /><small>Requested: @account.RequestedRole</small></td><td>@await Html.PartialAsync("_DashboardStatus", account.Status)</td><td class="account-review-cell"><div class="account-review-controls">
+            </td><td><span class="data-role">@(account.Role ?? "Unassigned")</span><small>Requested: @account.RequestedRole</small></td><td>@await Html.PartialAsync("_DashboardStatus", account.Status)</td><td class="account-review-cell"><div class="account-review-controls">
                 @foreach (var document in account.Documents)
                 {
                     <a class="account-document" href="/Pages/Auth/accounts/documents/@document.Id" download title="@document.FileName" aria-label="Download @document.FileName">
@@ -45,20 +45,5 @@
         }
         </tbody>
     </table></div>
-    @{
-        var pageCount = Math.Max(1, (total + 19) / 20);
-        var pageNumbers = Enumerable.Range(Math.Max(1, page - 2), Math.Min(pageCount, page + 2) - Math.Max(1, page - 2) + 1).Append(1).Append(pageCount).Distinct().OrderBy(number => number);
-        var previousNumber = 0;
-    }
-    <nav class="kicks-table-pagination" aria-label="Account pages">
-        <span class="table-page-summary">Page @(page) of @pageCount · @total @(total == 1 ? "account" : "accounts")</span>
-        <div class="table-page-buttons">
-            @foreach (var number in pageNumbers)
-            {
-                if (previousNumber > 0 && number > previousNumber + 1) { <span class="table-page-gap" aria-hidden="true">…</span> }
-                <button type="button" data-account-page="@number" aria-label="Page @number" aria-current="@(number == page ? "page" : null)">@number</button>
-                previousNumber = number;
-            }
-        </div>
-    </nav>
+    @await Html.PartialAsync("_DataPager", Tuple.Create(page,20,total,"data-account-page","accounts",""))
 </section>

@@ -717,8 +717,7 @@
 .kx-secondary .dash-brand {
   padding:0 10px;
   font:700 30px/1 var(--kx-display);
-  color:#f5f8ef
-}
+  color:var(--color-text)}
 .kx-secondary .dash-brand img {
   width:36px;
   height:36px;
@@ -764,19 +763,17 @@
   border-left:3px solid transparent;
   border-radius:2px;
   font-size:12px;
-  color:#acbcc5;
+  color:var(--color-muted);
   background:transparent;
   text-decoration:none
 }
 .kx-secondary #dashNav a:hover {
-  color:#fff;
-  background:#192c38
-}
+  color:var(--color-text);
+  background:var(--color-hover)}
 .kx-secondary #dashNav a[aria-current=page] {
-  color:#c5ff4f;
-  background:#223726;
-  border-left-color:#c5ff4f
-}
+  color:var(--color-link);
+  background:var(--color-selected);
+  border-left-color:var(--color-link)}
 .kx-secondary #dashNav a[data-kx-group=account] {
   border-top:1px solid #263a46;
   margin-top:8px
@@ -2077,8 +2074,7 @@ html[data-theme=dark] .kx-secondary :is(.story-grid p,.feedback-actions small){c
 }
 .kx-secondary .sidebar-profile small {
   font-size:10px;
-  color:#b9cbd2
-}
+  color:var(--color-muted)}
 .kx-secondary .sidebar-profile .sidebar-avatar {
   display:grid;
   place-items:center;
@@ -2436,8 +2432,8 @@ html[dir=rtl] .kx-secondary :is(.toolbar,.steps) {
 }
 .kx-secondary .checkout-card {
   border-radius:3px;
-  background:#112936;
-  border:1px solid #3d5665;
+  background:var(--color-card);
+  border:1px solid var(--color-border);
   box-shadow:none
 }
 .kx-secondary .checkout-card:before {
@@ -2472,8 +2468,7 @@ html[dir=rtl] .kx-secondary :is(.toolbar,.steps) {
   white-space:normal
 }
 .kx-secondary[data-dashboard] #dashNav a[aria-current] :is(.sidebar-link-label,.sidebar-icon) {
-  color:#c5ff4f
-}
+  color:var(--color-link)}
 .kx-secondary[data-dashboard] #dashNav a[aria-current]::after {
   display:none
 }
@@ -2695,9 +2690,9 @@ html[dir=rtl] .kx-secondary :is(.toolbar,.steps) {
   }
 }
 .kx-secondary .join-card .game-position-options label>span {
-  background:#1b303d;
-  color:#edf4eb;
-  border:1px solid #435965;
+  background:var(--color-card);
+  color:var(--color-text);
+  border:1px solid var(--color-border);
   border-radius:2px
 }
 .kx-secondary .join-card .game-position-options input:checked+span {

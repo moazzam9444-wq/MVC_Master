@@ -26,3 +26,9 @@ public sealed class SitePresentationInput
     [StringLength(254)] public string? Contact { get; set; }
     [Required, StringLength(100)] public string City { get; set; } = "";
 }
+
+public sealed class CommissionSettingsInput
+{
+    [Required, Range(typeof(decimal), "0", "100")] public decimal? CommissionRate { get; set; }
+    [Required, Range(typeof(decimal), "0", "100")] public decimal? PreviousRate { get; set; }
+}
