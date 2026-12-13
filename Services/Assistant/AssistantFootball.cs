@@ -10,6 +10,8 @@ public static class AssistantFootball
     const RegexOptions Opt = RegexOptions.CultureInvariant;
 
     // Words that tie a question to the site itself (bookings, the user's own team, joining games), so the planner handles it.
+    static readonly Regex RuleWords = new(@"offside|تسلل|penalt|(?:ركله|ضربه) (?:ال)?جزاء|corner|ركنيه|yellow card|red card|بطاقه صفراء|بطاقه حمراء|انذار|طرد|handball|لمسه (?:ال)?يد|free kick|(?:ركله|ضربه) (?:ال)?حره", Opt);
+    static readonly Regex BookingWords = new(@"حجز|احجز|حجوز|\bbook|reserv|سعر|اسعار|\bprice|\bcost|متاح|available|فاضي", Opt);
     static readonly Regex SiteWords = new(@"kicks|كيكس|ملعب|ملاعب|حجز|حجوز|احجز|\bbook|reserv|\bpitch|\bfields?\b|venue|سعر|اسعار|\bprice|\bcost|عندكم|بالموقع|\bwebsite|\bsite\b|account|حساب|تسجيل|دخول|cancel|الغاء|refund|استرداد|فريقي|\bmy team|حجزي|\bpay|دفع|ادفع|فيزا|visa|credit|بنك|\bjoin|انضم|open game|مباراه مفتوحه|تحدي|challenge|captain|كابتن|بدي العب|ابغى العب|بدنا نلعب|\bplay near", Opt);
 
     record Entry(string Pattern, string Ar, string En, string? Visual = null);
@@ -260,15 +262,26 @@ public static class AssistantFootball
     public static string? Visual(string message)
     {
         var q = AssistantSmallTalk.Normalize(message);
-        if (q.Length == 0 || SiteWords.IsMatch(q)) return null;
+        if (q.Length == 0) return null;
+        if (SiteWords.IsMatch(q) && !(RuleWords.IsMatch(q) && !BookingWords.IsMatch(q))) return null;
         return Entries.FirstOrDefault(e => Regex.IsMatch(q, e.Pattern, Opt))?.Visual;
     }
 
     // A reply for a general football question, or null when the message is not one (or concerns the site itself).
+    // Site facts the planner keeps misreading as off-topic. KICKS has no discount or promo codes.
+    public static string? SiteFact(string message)
+    {
+        if (!Regex.IsMatch(message, @"كود (?:ال)?خصم|اكواد (?:ال)?خصم|أكواد (?:ال)?خصم|خصومات|كوبون|عروض خصم|promo|coupon|discount|voucher", Opt | RegexOptions.IgnoreCase)) return null;
+        return Regex.IsMatch(message, @"[؀-ۿ]")
+            ? "ما في أكواد خصم أو كوبونات على KICKS حالياً، والسعر اللي بتشوفه على صفحة الملعب هو السعر النهائي للساعة.\nبقدر أساعدك تلاقي ملعب بسعر مناسب: احكيلي المدينة والميزانية."
+            : "KICKS has no discount or promo codes at the moment. The price on a pitch's page is the final hourly price.\nI can help you find a pitch that fits your budget: tell me the city and how much you'd like to spend.";
+    }
+
     public static string? Answer(string message)
     {
         var q = AssistantSmallTalk.Normalize(message);
-        if (q.Length == 0 || SiteWords.IsMatch(q)) return null;
+        if (q.Length == 0) return null;
+        if (SiteWords.IsMatch(q) && !(RuleWords.IsMatch(q) && !BookingWords.IsMatch(q))) return null;
         var ar = Regex.IsMatch(message, @"[؀-ۿ]");
         var entry = Entries.FirstOrDefault(e => Regex.IsMatch(q, e.Pattern, Opt));
         if (entry != null)
