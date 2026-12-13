@@ -144,7 +144,7 @@ public sealed class AssistantDecisionPolicy(AssistantKnowledgeService knowledge)
    var records=action.Type==AssistantOperation.Search||action.Type==AssistantOperation.Recommend&&action.Target=="records";
    var priceRequested=Regex.IsMatch(Q(clause),@"ميزاني|\bbudget\b|\bunder\b|\bbelow\b|\bover\b|\babove\b|less than|more than|اقل من|اكثر من");
    if(records&&priceRequested&&!Removal("maxPrice",q)&&!Removal("minPrice",q)&&(f.MinPrice==null&&f.MaxPrice==null||Regex.IsMatch(Q(clause),@"\b(?:hundred|thousand|million)\b|الف|مئه|مائه|مليون")))missing.Add("budget");
-   if(records&&plan.Source=="fallback"&&f.Kind is "fields" or "games" or "teams" or "tournaments"&&f.City==null&&!Removal("city",q))missing.Add("location");
+   if(records&&plan.Source=="fallback"&&f.Kind is "fields" or "games" or "teams" or "tournaments"&&f.City==null&&!Removal("city",q)&&!Regex.IsMatch(q,"ببلاش|بلاش|مجان|\\bfree\\b|ويكند|ويك اند|الويك|نهايه الاسبوع|اخر الاسبوع|weekend"))missing.Add("location");
    if((action.Type==AssistantOperation.Search||action.Type==AssistantOperation.Recommend&&action.Target=="records")&&rejected.Any(r=>r.Contains(":invalid")||r.Contains(":evidence_mismatch")&&!accepted.Contains(r.Split(':')[0])))missing.Add("constraints");
    if(action.Type==AssistantOperation.Search&&f.Kind=="teams"&&(f.MinPrice!=null||f.MaxPrice!=null||f.After!=null||f.Date!=null||f.MinPlayers!=null))missing.Add("unsupportedTeamConstraints");
    if(action.Type==AssistantOperation.Search&&f.Kind==null){missing.Add("kind");if(f.City==null)missing.Add("location");}

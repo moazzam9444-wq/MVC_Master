@@ -36,6 +36,16 @@ public sealed class AssistantConversationService(AssistantTurnPlanner planner,As
         var local=fallback.Local(new(){Message=request.Message});var refused=local.Intent=="refuse";
         // Greetings and clearly unrelated questions are answered by fixed, polite replies without asking the model.
         var smallTalk=!refused&&AssistantSmallTalk.IsSmallTalk(request.Message);var footballReply=!refused&&!smallTalk?AssistantFootball.SiteFact(request.Message)??AssistantFootball.Answer(request.Message):null;
+        if(!refused&&!smallTalk&&footballReply==null&&Regex.IsMatch(request.Message,@"ملعب|ملاعب|مباراه|مباراة|مباريات|بطول|فريق|فرق|احجز|\bpitch|\bfield|\bgame|\bmatch|\bteam|tournament|\bbook",RegexOptions.IgnoreCase))
+        {
+            var arabicAsk=Regex.IsMatch(request.Message,"[\u0600-\u06FF]");
+            // Cities in Jordan that have no pitch on the site yet: say so and name the nearest ones that do.
+            var noPitches=new[]{("الطفيلة|الطفيله|tafil[ae]h","Tafilah","الطفيلة","Karak","الكرك"),("معان|ma'?an\\b","Ma'an","معان","Karak and Aqaba","الكرك والعقبة"),("البحر الميت|dead sea","the Dead Sea","البحر الميت","Madaba and Salt","مادبا والسلط")};
+            foreach(var(pattern,en,arName,nearEn,nearAr) in noPitches)
+                if(Regex.IsMatch(request.Message,pattern,RegexOptions.IgnoreCase)){footballReply=arabicAsk?$"ما في ملاعب ب{arName} على KICKS حالياً.\nأقرب مدن فيها ملاعب: {nearAr}. جرّب تسأل مثلاً: «ملاعب ب{nearAr.Split(' ')[0]}».":$"There are no pitches in {en} on KICKS yet.\nThe nearest cities with pitches are {nearEn}. Try asking for pitches in {nearEn.Split(' ')[0]}.";break;}
+            if(footballReply==null&&request.Location==null&&Regex.IsMatch(request.Message,@"قريب|قريبه|قريبة|اقرب|أقرب|حولي|جنبي|near me|nearby|nearest|close to me|closest",RegexOptions.IgnoreCase))
+                footballReply=arabicAsk?"حتى ألاقيلك أقرب الملاعب، اضغط زر «قريب مني» تحت خانة الكتابة واسمح للمتصفح يعرف موقعك.\nبنستعمل موقعك للبحث بس، وما بنحفظه.":"To find the nearest pitches, tap \"Near me\" under the message box and allow your browser to share your location.\nYour location is only used for this search and isn't saved.";
+        }
         // "How much is the Capital Cup?" names one tournament: answer with its own fee instead of listing every tournament.
         if(!refused&&!smallTalk&&footballReply==null&&Regex.IsMatch(request.Message,"رسوم|رسم|اشتراك|سعر|بكم|(?:^|\\s)كم(?:\\s|$)|\\bfee|\\bcost|\\bprice|entry",RegexOptions.IgnoreCase)&&Regex.IsMatch(request.Message,"كاس|كأس|درع|دوري|بطول|\\bcup\\b|league|shield|tournament",RegexOptions.IgnoreCase))
         {
@@ -55,9 +65,10 @@ public sealed class AssistantConversationService(AssistantTurnPlanner planner,As
         var ownRecords=!refused&&!smallTalk&&footballReply==null&&local.Intent=="private"&&!howTo;
         var cancelGuide=!refused&&!smallTalk&&footballReply==null&&!ownRecords&&(AssistantIntentPolicy.Topic(AssistantKnowledgeService.Normalize(request.Message))=="cancel-booking"||Regex.IsMatch(request.Message,"cancel(?!led)|(?<!م)لغي|الغاء|إلغاء|ألغي",RegexOptions.IgnoreCase)&&Regex.IsMatch(request.Message,"booking|reservation|حجز",RegexOptions.IgnoreCase));
         var ruleTopic=cancelGuide?"cancel-booking":!refused&&!smallTalk&&footballReply==null&&!ownRecords&&howTo?(HowToTopic(request.Message)??(AssistantIntentPolicy.Topic(AssistantKnowledgeService.Normalize(request.Message))=="booking"?"booking":knowledge.Retrieve(request.Message,1).Where(h=>h.Score>=3).Select(h=>h.Entry.Id).FirstOrDefault())):null;
-        var priceSearch=!refused&&!smallTalk&&footballReply==null&&!ownRecords&&ruleTopic==null&&local.Intent=="search"&&Regex.IsMatch(request.Message,@"how much|\bcost|\bprice|\bcheap|(?:^|\s)كم(?:\s|$)|سعر|اسعار|أسعار|بكم|تكلف|رخيص",RegexOptions.IgnoreCase);
+        var priceSearch=!refused&&!smallTalk&&footballReply==null&&!ownRecords&&ruleTopic==null&&local.Intent=="search"&&Regex.IsMatch(request.Message,@"ببلاش|بلاش|مجان|\bfree\b|ويكند|ويك اند|الويك|نهاية الاسبوع|نهاية الأسبوع|اخر الاسبوع|آخر الأسبوع|weekend|how much|\bcost|\bprice|\bcheap|(?:^|\s)كم(?:\s|$)|سعر|اسعار|أسعار|بكم|تكلف|رخيص",RegexOptions.IgnoreCase);
         var offTopic=!refused&&!smallTalk&&footballReply==null&&!ownRecords&&ruleTopic==null&&AssistantSmallTalk.IsOutsideScope(request.Message);
-        var plan=ownRecords?new AssistantActionPlan{Context="reset",Source="policy",Actions=[new(){Type=AssistantOperation.Private,Topics=[local.Topic]}]}:ruleTopic!=null?new AssistantActionPlan{Context="reset",Source="policy",Actions=[new(){Type=AssistantOperation.Guide,RequestQuote=request.Message,Topics=[ruleTopic]}]}:refused||offTopic||footballReply!=null?new AssistantActionPlan{Context="reset",Source="policy",Actions=[new(){Type=AssistantOperation.Outside}]}:smallTalk?new AssistantActionPlan{Context="reset",Source="policy",Actions=[new(){Type=AssistantOperation.Greet}]}:priceSearch?new AssistantActionPlan{Source="fallback"}:await planner.PlanActions(request,state,ct);
+        var teamList=!refused&&!smallTalk&&footballReply==null&&!ownRecords&&ruleTopic==null&&local.Filters.City==null&&Regex.IsMatch(request.Message,@"(?:شو|ايش|إيش|وين|مين|اعرض|اعرضلي|عرض|ورجيني|فرجيني|شوفني|show|list|which|what|see)\s.{0,20}(?:الفرق|فرق|الفرقة|\bteams\b)",RegexOptions.IgnoreCase)&&!Regex.IsMatch(request.Message,@"(?:ال)?فرق بين|difference|فريقي|my team|كيف|\bhow\b",RegexOptions.IgnoreCase);
+        var plan=teamList?new AssistantActionPlan{Context="reset",Source="policy",Actions=[new(){Type=AssistantOperation.Search,Target="records",Kind="teams",RequestQuote=request.Message}]}:ownRecords?new AssistantActionPlan{Context="reset",Source="policy",Actions=[new(){Type=AssistantOperation.Private,Topics=[local.Topic]}]}:ruleTopic!=null?new AssistantActionPlan{Context="reset",Source="policy",Actions=[new(){Type=AssistantOperation.Guide,RequestQuote=request.Message,Topics=[ruleTopic]}]}:refused||offTopic||footballReply!=null?new AssistantActionPlan{Context="reset",Source="policy",Actions=[new(){Type=AssistantOperation.Outside}]}:smallTalk?new AssistantActionPlan{Context="reset",Source="policy",Actions=[new(){Type=AssistantOperation.Greet}]}:priceSearch?new AssistantActionPlan{Source="fallback"}:await planner.PlanActions(request,state,ct);
         if(plan.Source=="fallback")
         {
             // Offline parsing proposes the SAME typed plan and passes through the SAME validator.
@@ -127,16 +138,36 @@ public sealed class AssistantConversationService(AssistantTurnPlanner planner,As
                 case AssistantOperation.Search:
                     if(f.Kind=="tournaments"&&f.Status=="eligible"&&!user.IsInRole("player")){message=T("Sign in with your player captain account to check registration eligibility.","سجّل دخول بحساب اللاعب الكابتن لفحص أهلية التسجيل.");break;}
                     var lookup=Clone(f);lookup.Limit=null;if(Regex.IsMatch(request.Message,"افضل|أفضل|احسن|أحسن|اعلى تقييم|أعلى تقييم|الاعلى تقييم|تقييم|\\bbest\\b|top.?rated|highest.?rated|rating",RegexOptions.IgnoreCase))lookup.Sort="rating";
+                    var free=lookup.Kind is "fields" or "games" or "tournaments"&&Regex.IsMatch(request.Message,@"ببلاش|بلاش|مجان|\bfree\b|no fee|without paying",RegexOptions.IgnoreCase);
+                    if(free){lookup.MaxPrice=0;lookup.MinPrice=null;lookup.MaxPriceExclusive=false;}
+                    // The weekend in Jordan is Friday and Saturday.
+                    var weekendDays=Array.Empty<DateOnly>();
+                    if(lookup.Kind is "games" or "tournaments"&&lookup.Date==null&&Regex.IsMatch(request.Message,@"ويكند|ويك اند|ويك إند|الويك|نهاية الاسبوع|نهايه الاسبوع|نهاية الأسبوع|اخر الاسبوع|آخر الأسبوع|weekend",RegexOptions.IgnoreCase))
+                    {
+                        var today=DateOnly.FromDateTime(DateTimeOffset.UtcNow.ToOffset(TimeSpan.FromHours(3)).DateTime);
+                        var friday=today.AddDays(((int)DayOfWeek.Friday-(int)today.DayOfWeek+7)%7);
+                        weekendDays=today.DayOfWeek==DayOfWeek.Saturday?[today]:[friday,friday.AddDays(1)];
+                    }
                     var refs=action.Selection switch{"first"=>state.Previous.Take(1).ToArray(),"second"=>state.Previous.Skip(1).Take(1).ToArray(),"selected"=>state.Selected,_=>Array.Empty<AssistantEntity>()};
                     if(action.Attributes.Length>0&&refs.Length==0&&plan.Context=="continue")refs=state.Selected.Length>0?state.Selected:state.Previous;
                     if(refs.Length>0){var items=new List<AssistantItem>();foreach(var r in refs){var one=Clone(f);one.Kind=r.Kind;one.RecordId=r.Id;items.AddRange((await Query(one,user,request,ct)).Items);}results=new(items,items.Count,1,0);}
+                    else if(weekendDays.Length>0)
+                    {
+                        var items=new List<AssistantItem>();
+                        foreach(var day in weekendDays){var one=Clone(lookup);one.Date=day;items.AddRange((await Read(one,request.Location!=null)).Items);}
+                        var unique=items.DistinctBy(x=>(x.Kind,x.Id)).OrderBy(x=>x.StartsAt).ToList();results=new(unique,unique.Count,1,0);
+                    }
                     else results=await Read(lookup,request.Location!=null);
                     var selected=results.Items.ToArray();
                     if(action.Selection=="closestCompletion"){selected=selected.Where(x=>x.Facts?.Status=="Registration Open"&&Remaining(x)>0).ToArray();if(selected.Length>0){var min=selected.Min(Remaining);selected=selected.Where(x=>Remaining(x)==min).ToArray();}}
                     if(action.Selection=="cheapest")selected=selected.Where(x=>x.PriceKnown).OrderBy(x=>x.Price).ThenBy(x=>x.Id).ToArray();
                     selected=selected.Take(f.Limit??6).ToArray();
                     message=await Describe(selected,action.Attributes.Where(a=>a is "price" or "registered" or "remaining" or "registrationCloses" or "start" or "status").ToHashSet(),action.Selection,results.Total,f,user,ar,ct);
-                    var constraints=Constraints(f,ar);if(constraints.Length>0)message+="\n"+T("Applied: ","الشروط المستخدمة: ")+constraints+".";
+                    var constraints=Constraints(f,ar);
+                    var extra=new List<string>();if(free)extra.Add(T("free","مجاني"));
+                    if(weekendDays.Length>0){var culture=System.Globalization.CultureInfo.GetCultureInfo(ar?"ar-JO":"en-GB");extra.Add(T("this weekend","الويكند")+" ("+string.Join(ar?" و":" and ",weekendDays.Select(d=>d.ToString("dddd d MMMM",culture)))+")");}
+                    if(extra.Count>0)constraints=string.Join(ar?"، ":", ",extra.Concat(constraints.Length>0?[constraints]:[]));
+                    if(constraints.Length>0)message+="\n"+T("Applied: ","الشروط المستخدمة: ")+constraints+".";
                     if(f.Kind=="fields")message+="\n"+T($"{f.DurationMinutes}-minute sessions. Prices are per hour; confirm the session total and live availability on the field page.",$"الجلسة {f.DurationMinutes} دقيقة. السعر للساعة؛ تأكد من إجمالي الجلسة والتوفر المباشر بصفحة الملعب.");
                     results=new(selected,action.Selection is "cheapest" or "closestCompletion"?selected.Length:results.Total,1,results.MissingCoordinates);liveActions++;
                     state.Filters=Clone(f);state.Provenance=decision.Provenance;state.Previous=selected.Select(x=>new AssistantEntity(x.Kind,x.Id)).Take(6).ToArray();state.Selected=selected.Length==1||action.Selection is "first" or "second" or "cheapest"?state.Previous:[];state.PendingRequest=null;break;
