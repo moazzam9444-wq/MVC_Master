@@ -13,7 +13,7 @@
 <dl class="payment-status-summary"><dt>Status</dt><dd id="paymentStatus">@Model.Status</dd>
 <dt>Held until · Amman</dt><dd>@Model.HoldExpiresAt.ToOffset(TimeSpan.FromHours(3)).ToString("dd MMM yyyy HH:mm")</dd>
 @if(!active){<dt>Total</dt><dd>@Model.AmountJod.ToString("0.00") JOD</dd>}</dl>
-<p id="paymentNotice" role="status">@(Model.FinancialReview?"Payment received; manual financial review is required. No automatic refund.":Model.Status=="Paid"?"Payment verified. Your place is confirmed.":active?"Complete payment before your hold expires to confirm your place.":"This hold is closed. No new payment can be started.")</p>
+<p id="paymentNotice" role="status">@(Model.Status=="Refunded"?"This payment was refunded to you through Stripe test mode.":Model.FinancialReview?"Payment received; an administrator will review it and can refund it.":Model.Status=="Paid"?"Payment verified. Your place is confirmed.":active?"Complete payment before your hold expires to confirm your place.":"This hold is closed. No new payment can be started.")</p>
 @if(active){<div id="paymentActions"><div data-payment-selection="@System.Text.Json.JsonSerializer.Serialize(ViewData["PaymentSelection"],new System.Text.Json.JsonSerializerOptions(System.Text.Json.JsonSerializerDefaults.Web))"></div>
 <form class="payment-cancel-form" method="post" action="/payments/@Model.Id/cancel">@Html.AntiForgeryToken()<button class="kp-cancel" id="cancelStripeHold">Cancel unpaid hold</button></form></div>}
 <nav class="payment-return-links" aria-label="Return to your activity">

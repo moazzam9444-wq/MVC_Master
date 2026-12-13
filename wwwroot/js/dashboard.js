@@ -616,6 +616,16 @@
     try{const r=await fetch('/payments/history?'+new URLSearchParams({page,review}),{credentials:'same-origin',cache:'no-store'});if(!r.ok||r.redirected)throw Error('Administrator access is required.');const html=await r.text();if(view==='revenue'){target.innerHTML=html;window.KicksPanelFocus?.complete(restore);}}catch(e){if(view==='revenue'){target.textContent=e.message;window.KicksPanelFocus?.complete(restore);}}
   }
   document.addEventListener('click',e=>{const b=e.target.closest('[data-payment-page]');if(b&&view==='revenue')renderRevenue(Number(b.dataset.paymentPage),b.dataset.review.toLowerCase()==='true');});
+  // Refund a payment that needs review. Capture phase, so the click does not also open the row details.
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-payment-refund]');if(!b||view!=='revenue')return;e.preventDefault();e.stopPropagation();
+   const ar=document.documentElement.lang.startsWith('ar'),amount=escapeHtml(b.dataset.amount),payer=escapeHtml(b.dataset.payer||'');document.getElementById('sqlPaymentRefund')?.remove();
+   const d=document.createElement('dialog');d.id='sqlPaymentRefund';d.setAttribute('aria-labelledby','sqlPaymentRefundTitle');
+   d.innerHTML='<h2 id="sqlPaymentRefundTitle">'+(ar?'استرجاع هذه الدفعة؟':'Refund this payment?')+'</h2><p>'+(ar?'سيرجع مبلغ '+amount+' دينار إلى '+payer+' عبر Stripe في وضع الاختبار. لا يمكن التراجع عن هذه الخطوة.':amount+' JOD goes back to '+payer+' through Stripe in test mode. This cannot be undone.')+'</p><p class="editor-error" role="alert"></p><div class="editor-actions"><button type="button" class="dash-btn secondary" data-close>'+(ar?'إلغاء':'Cancel')+'</button><button type="button" class="dash-btn" data-confirm>'+(ar?'استرجاع':'Refund')+'</button></div>';
+   document.body.append(d);d.addEventListener('close',()=>d.remove());d.querySelector('[data-close]').onclick=()=>d.close();
+   const ok=d.querySelector('[data-confirm]');ok.onclick=async()=>{ok.disabled=true;try{const form=new FormData();form.set('__RequestVerificationToken',JSON.parse(document.getElementById('kicks-auth-state').textContent).token);
+    const r=await fetch('/payments/'+b.dataset.paymentRefund+'/refund',{method:'POST',body:form,credentials:'same-origin',headers:{Accept:'application/json'}});const data=await r.json().catch(()=>({}));
+    if(!r.ok)throw Error(data.message||(ar?'تعذّر الاسترجاع. حاول مرة أخرى.':'The refund did not go through. Try again.'));d.close();window.KicksAuth?.notify?.(ar?'تم استرجاع الدفعة.':(data.message||'Refund issued.'));renderRevenue(1,false);
+   }catch(error){d.querySelector('[role=alert]').textContent=error.message;ok.disabled=false;}};d.showModal();},true);
   function renderTable(collectionName) {
     const records = getVisibleRecords(collectionName);
     if (["player", "owner"].includes(role) && collectionName === "bookings") {

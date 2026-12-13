@@ -13,6 +13,7 @@ public static class PaymentLabel
         ["Expired"] = new("Payment expired", "انتهت مهلة الدفع", "failed"),
         ["Cancelled"] = new("Payment cancelled", "أُلغي الدفع", "failed"),
         ["Failed"] = new("Payment failed", "فشل الدفع", "failed"),
+        ["Refunded"] = new("Refunded", "تم الاسترجاع", "none"),
         ["Free"] = new("Free", "مجاني", "none"),
         // No gateway payment record exists for the booking; say only that, not how it will be paid.
         ["Legacy / deferred"] = new("No online payment", "بدون دفع إلكتروني", "none"),

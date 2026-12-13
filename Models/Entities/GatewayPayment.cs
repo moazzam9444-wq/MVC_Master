@@ -17,6 +17,9 @@ public sealed class GatewayPayment
     public DateTimeOffset CreatedAt { get; set; }
     public DateTimeOffset? PaidAt { get; set; }
     public bool FinancialReview { get; set; }
+    // Set when an administrator refunds a payment flagged for review (Stripe TEST refund id, or "simulated" for CliQ demo).
+    public DateTimeOffset? RefundedAt { get; set; }
+    public string? RefundId { get; set; }
     public Booking? Booking { get; set; }
     public TournamentRegistration? Registration { get; set; }
     public GameParticipant? GameParticipant { get; set; }

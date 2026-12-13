@@ -15,6 +15,8 @@ public sealed class PaymentsController(StripePaymentService payments,SandboxSett
     public Task<IActionResult> Selection([FromQuery]PaymentReference input)=>Run(async()=>!ModelState.IsValid?BadRequest():Json(await selection.Describe(Actor,await selection.Resolve(Actor,input))));
     [Authorize(Roles="player"),HttpPost("/payments/continue")]
     public Task<IActionResult> Continue(PaymentReference input)=>Run(async()=>!ModelState.IsValid?BadRequest():Json(new{redirectUrl=await selection.Start(Actor,await selection.Resolve(Actor,input),input.Method)}));
+    [Authorize(Roles="admin"),HttpPost("/payments/{id:guid}/refund")]
+    public Task<IActionResult> Refund(Guid id)=>Run(async()=>Json(new{message=await payments.Refund(id)=="simulated"?"Simulated CliQ payment marked as refunded.":"Refund issued in Stripe TEST mode."}));
     [Authorize(Roles="admin"),HttpGet("/payments/history")]
     public async Task<IActionResult> History(int page=1,bool review=false)=>page is <1 or >100000?BadRequest():PartialView("_PaymentHistory",await payments.History(page,review));
     [Authorize(Roles="admin"),HttpGet("/api/payments/history")]

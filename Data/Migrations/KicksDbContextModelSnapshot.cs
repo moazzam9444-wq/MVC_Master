@@ -793,6 +793,14 @@ namespace KicksMvc.Data.Migrations
                     b.Property<int>("PayerId")
                         .HasColumnType("int");
 
+                    b.Property<string>("RefundId")
+                        .HasMaxLength(64)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(64)");
+
+                    b.Property<DateTimeOffset?>("RefundedAt")
+                        .HasColumnType("datetimeoffset");
+
                     b.Property<int?>("RegistrationId")
                         .HasColumnType("int");
 
@@ -828,7 +836,7 @@ namespace KicksMvc.Data.Migrations
                         {
                             t.HasCheckConstraint("CK_gateway_amount", "[AmountJod]>0 AND [UsdPerJod]>0 AND [AmountUsdCents] BETWEEN 50 AND 99999999 AND [Currency]='usd'");
 
-                            t.HasCheckConstraint("CK_gateway_status", "[Status] IN ('Pending','Paid','Expired','Cancelled')");
+                            t.HasCheckConstraint("CK_gateway_status", "[Status] IN ('Pending','Paid','Expired','Cancelled','Refunded')");
 
                             t.HasCheckConstraint("CK_gateway_target", "CASE WHEN [BookingId] IS NULL THEN 0 ELSE 1 END + CASE WHEN [RegistrationId] IS NULL THEN 0 ELSE 1 END + CASE WHEN [GameParticipantId] IS NULL THEN 0 ELSE 1 END = 1");
                         });

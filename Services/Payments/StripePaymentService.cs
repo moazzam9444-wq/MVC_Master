@@ -93,6 +93,28 @@ public sealed class StripePaymentService(KicksDbContext db, SandboxSettings sett
             if(r.Status=="Pending"&&r.PaymentDeadline==p.HoldExpiresAt){r.Status="Withdrawn";r.WithdrawnAt=Now;if(!expired)r.WithdrawnBy=p.PayerId;}
         }
     }
+    // Administrator resolves a payment flagged for review by refunding it. Stripe TEST keys only (SandboxSettings),
+    // and the idempotency key makes a repeated click return the same refund instead of paying out twice.
+    public async Task<string> Refund(Guid id)
+    {
+        await using var tx=await db.Database.BeginTransactionAsync();
+        var p=await db.GatewayPayments.FromSqlInterpolated($"SELECT * FROM dbo.gateway_payments WITH(UPDLOCK,HOLDLOCK) WHERE Id={id}").SingleOrDefaultAsync()??throw new ActivityException("Payment not found.",404);
+        if(p.Status=="Refunded")throw new ActivityException("This payment was already refunded.");
+        if(p.Status!="Paid"||!p.FinancialReview)throw new ActivityException("Only paid payments that need review can be refunded here.");
+        string refundId;
+        if(await db.CliqDemoPayments.AnyAsync(d=>d.PaymentId==p.Id))refundId="simulated";
+        else
+        {
+            var intent=await db.StripeCheckoutAttempts.Where(a=>a.PaymentId==p.Id&&a.Status=="Paid"&&a.PaymentIntentId!=null).Select(a=>a.PaymentIntentId).FirstOrDefaultAsync()
+                ??throw new ActivityException("No Stripe payment was found for this record. Check it in the Stripe TEST dashboard.");
+            var refund=await settings.Client().V1.Refunds.CreateAsync(new RefundCreateOptions{PaymentIntent=intent,Metadata=new(){["kicks_payment_id"]=p.Id.ToString()}},
+                new RequestOptions{IdempotencyKey="kicks-refund-"+p.Id.ToString("N")});
+            if(refund.Status is "failed" or "canceled")throw new ActivityException("Stripe did not complete this refund. Check it in the Stripe TEST dashboard.");
+            refundId=refund.Id;
+        }
+        p.Status="Refunded";p.FinancialReview=false;p.RefundedAt=Now;p.RefundId=refundId;await db.SaveChangesAsync();await tx.CommitAsync();
+        return refundId;
+    }
     public async Task CancelUnpaid(int actor,Guid id)
     {
         await using var tx=await db.Database.BeginTransactionAsync();var p=await Gate(id);

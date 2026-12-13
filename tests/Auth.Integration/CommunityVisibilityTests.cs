@@ -32,7 +32,9 @@ static class CommunityVisibilityTests
     foreach(var path in new[]{"/Pages/Teams/teams.html","/Pages/Challenges/challenges.html"}){var r=await client.GetAsync(path);Check(r.StatusCode==HttpStatusCode.OK,role+" opens "+path);var html=await r.Content.ReadAsStringAsync();File.WriteAllText(".local/community-visibility/responses/"+role+(path.Contains("Teams")?"-teams.html":"-challenges.html"),html);Check(html.Contains(role=="player"?"data-kind=\"challenges\"":"data-kind=\"challenges\"")||path.Contains("Teams")&&html.Contains("team-results"),role+" gets full page content");}
     var listText=await client.GetStringAsync("/api/teams");File.WriteAllText(".local/community-visibility/responses/"+role+"-teams.json",listText);var list=JsonDocument.Parse(listText).RootElement;Check(list.GetProperty("items").GetArrayLength()>0,role+" sees teams");
     var teamText=await client.GetStringAsync("/api/teams/"+players[0].Id);File.WriteAllText(".local/community-visibility/responses/"+role+"-team.json",teamText);var team=JsonDocument.Parse(teamText).RootElement;Check(team.GetProperty("members").GetArrayLength()>0,role+" sees members");
-    var challengeText=await client.GetStringAsync("/api/challenges?Mode=browse");File.WriteAllText(".local/community-visibility/responses/"+role+"-challenges.json",challengeText);var challenges=JsonDocument.Parse(challengeText).RootElement;Check(challenges.GetProperty("items").EnumerateArray().Any(x=>x.GetProperty("id").GetInt32()==fixture.Id),role+" sees challenge");
+    var challengeText=await client.GetStringAsync("/api/challenges?Mode=browse");File.WriteAllText(".local/community-visibility/responses/"+role+"-challenges.json",challengeText);var challenges=JsonDocument.Parse(challengeText).RootElement;var listed=challenges.GetProperty("items").EnumerateArray().Any(x=>x.GetProperty("id").GetInt32()==fixture.Id);
+    if(role=="owner"){Check(!listed,"owner does not see a challenge aimed at another team");using(var hidden=await client.GetAsync("/api/challenges/"+fixture.Id))Check(hidden.StatusCode==HttpStatusCode.NotFound,"owner cannot open a challenge aimed at another team");Check(!team.GetProperty("isCaptain").GetBoolean()&&!team.GetProperty("isMember").GetBoolean()&&team.GetProperty("requests").GetArrayLength()==0,role+" has no captain controls/private requests");continue;}
+    Check(listed,role+" sees challenge");
     var detailText=await client.GetStringAsync("/api/challenges/"+fixture.Id);File.WriteAllText(".local/community-visibility/responses/"+role+"-challenge.json",detailText);var detail=JsonDocument.Parse(detailText).RootElement;Check(detail.GetProperty("id").GetInt32()==fixture.Id,role+" opens challenge details");
     if(role=="player"){Check(detail.GetProperty("canWithdraw").GetBoolean(),"player captain retains Withdraw permission");Check(team.GetProperty("isCaptain").GetBoolean(),"player captain retains team controls");continue;}
     Check(!team.GetProperty("isCaptain").GetBoolean()&&!team.GetProperty("isMember").GetBoolean()&&team.GetProperty("requests").GetArrayLength()==0,role+" has no captain controls/private requests");
@@ -44,15 +46,14 @@ static class CommunityVisibilityTests
    }
    using(var guest=factory.CreateClient(new WebApplicationFactoryClientOptions{AllowAutoRedirect=false}))
    {
-    foreach(var path in new[]{"/Pages/Teams/teams.html","/Pages/Challenges/challenges.html","/api/teams","/api/challenges","/api/challenges/"+fixtureId})
+    foreach(var path in new[]{"/Pages/Teams/teams.html","/Pages/Challenges/challenges.html","/api/teams","/api/challenges"})
     {using var response=await guest.GetAsync(path);Check(response.StatusCode==HttpStatusCode.OK,"guest can browse "+path);}
     var team=JsonDocument.Parse(await guest.GetStringAsync("/api/teams/"+players[0].Id)).RootElement;
     Check(!team.TryGetProperty("version",out _)&&!team.TryGetProperty("captainId",out _),"guest receives no team action token or captain ID");
     Check(team.GetProperty("requests").GetArrayLength()==0&&!team.GetProperty("isCaptain").GetBoolean()&&!team.GetProperty("isMember").GetBoolean(),"guest receives no membership requests or management rights");
     Check(team.GetProperty("members").EnumerateArray().All(m=>!m.TryGetProperty("id",out _)),"public roster omits account IDs");
-    var challenge=JsonDocument.Parse(await guest.GetStringAsync("/api/challenges/"+fixtureId)).RootElement;
-    Check(challenge.GetProperty("readOnly").GetBoolean()&&!challenge.GetProperty("canRespond").GetBoolean()&&!challenge.GetProperty("canWithdraw").GetBoolean(),"guest challenge is read-only");
-    Check(!challenge.TryGetProperty("note",out _)&&!challenge.TryGetProperty("paymentUrl",out _)&&!challenge.TryGetProperty("payment",out _)&&!challenge.TryGetProperty("version",out _),"guest cannot read private challenge messages/payments/tokens");
+    Check(!JsonDocument.Parse(await guest.GetStringAsync("/api/challenges")).RootElement.GetProperty("items").EnumerateArray().Any(x=>x.GetProperty("id").GetInt32()==fixtureId),"guest list omits a challenge aimed at another team");
+    using(var hidden=await guest.GetAsync("/api/challenges/"+fixtureId))Check(hidden.StatusCode==HttpStatusCode.NotFound,"guest cannot open a challenge aimed at another team");
     var catalogue=JsonDocument.Parse(await guest.GetStringAsync("/api/teams?Tab=requests")).RootElement;
     Check(catalogue.GetProperty("myTeam").ValueKind==JsonValueKind.Null&&catalogue.GetProperty("pendingRequests").GetInt32()==0,"guest cannot request personal team data");
     var html=await guest.GetStringAsync("/index.html");var match=System.Text.RegularExpressions.Regex.Match(html,"<script id=\"kicks-auth-state\"[^>]*>(.*?)</script>",System.Text.RegularExpressions.RegexOptions.Singleline);var token=JsonDocument.Parse(match.Groups[1].Value).RootElement.GetProperty("token").GetString()!;

@@ -26,13 +26,14 @@ internal static class GatewayPaymentMapping
             {
                 t.HasCheckConstraint("CK_gateway_target", "CASE WHEN [BookingId] IS NULL THEN 0 ELSE 1 END + CASE WHEN [RegistrationId] IS NULL THEN 0 ELSE 1 END + CASE WHEN [GameParticipantId] IS NULL THEN 0 ELSE 1 END = 1");
                 t.HasCheckConstraint("CK_gateway_amount", "[AmountJod]>0 AND [UsdPerJod]>0 AND [AmountUsdCents] BETWEEN 50 AND 99999999 AND [Currency]='usd'");
-                t.HasCheckConstraint("CK_gateway_status", "[Status] IN ('Pending','Paid','Expired','Cancelled')");
+                t.HasCheckConstraint("CK_gateway_status", "[Status] IN ('Pending','Paid','Expired','Cancelled','Refunded')");
             });
             e.HasKey(p => p.Id);
             e.Property(p => p.AmountJod).HasPrecision(12,2);
             e.Property(p => p.UsdPerJod).HasPrecision(12,6);
             e.Property(p => p.Currency).HasMaxLength(3).IsUnicode(false);
             e.Property(p => p.Status).HasMaxLength(16).IsUnicode(false);
+            e.Property(p => p.RefundId).HasMaxLength(64).IsUnicode(false);
             e.HasOne<User>().WithMany().HasForeignKey(p => p.PayerId).OnDelete(DeleteBehavior.NoAction);
             e.HasOne(p => p.Booking).WithMany().HasForeignKey(p => p.BookingId).OnDelete(DeleteBehavior.NoAction);
             e.HasOne(p => p.Registration).WithMany().HasForeignKey(p => p.RegistrationId).OnDelete(DeleteBehavior.NoAction);

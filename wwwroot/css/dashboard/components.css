@@ -221,3 +221,14 @@ html[data-theme=light] .kx-dashboard #sqlOverview .stat-card:first-child :is(str
 .kx-dashboard #dashboardView .profile-detail strong{font-size:15px;line-height:1.6;color:var(--color-text);}
 .kx-dashboard #dashboardView :is(.profile-view-heading,.profile-view-actions){border-color:var(--color-border);}
 .kx-dashboard #dashboardView input::placeholder{color:var(--color-placeholder);opacity:1;}
+
+/* Admin refund confirmation: same look as the owner's archive dialog. */
+body[data-dashboard="admin"] #sqlPaymentRefund { width:min(480px,calc(100vw - 32px)); max-height:calc(100dvh - 32px); overflow:auto; padding:28px; border:1px solid var(--desk-rule); border-radius:14px; background:var(--desk-paper); color:var(--desk-ink); font:500 14px/1.7 var(--desk-font); }
+body[data-dashboard="admin"] #sqlPaymentRefund::backdrop { background:#07111f99; backdrop-filter:blur(3px); }
+body[data-dashboard="admin"] #sqlPaymentRefund h2 { margin:0 0 12px; font:750 21px/1.4 var(--desk-font); color:var(--desk-ink); }
+body[data-dashboard="admin"] #sqlPaymentRefund .editor-error:not(:empty) { margin:12px 0 0; color:#d9534f; font-weight:650; }
+body[data-dashboard="admin"] #sqlPaymentRefund .editor-actions { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:10px; margin:24px 0 0; }
+body[data-dashboard="admin"] #sqlPaymentRefund .dash-btn { display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:11px 20px; border:1px solid var(--desk-lime); border-radius:8px; background:var(--desk-lime); color:var(--desk-rail); font:750 13px/1.5 var(--desk-font); cursor:pointer; }
+body[data-dashboard="admin"] #sqlPaymentRefund .dash-btn.secondary { border-color:var(--desk-rule); background:var(--desk-paper); color:var(--desk-ink); }
+body[data-dashboard="admin"] #sqlPaymentRefund .dash-btn:disabled { opacity:.6; cursor:progress; }
+.kx-col-actions .kx-refund-btn { margin-inline-end:6px; }

@@ -28,7 +28,7 @@ dialog::backdrop{background:#07111fb8;backdrop-filter:blur(3px)}
 .kx-status::before{content:"";flex:0 0 5px;width:5px;height:5px;background:currentColor;border-radius:50%}
 .kx-status:is([data-status=Confirmed],[data-status=Paid],[data-status=Active],[data-status=Published],[data-status=Registered],[data-status=Completed]){background:var(--kx-positive-bg,#e6f2df);color:var(--kx-positive,#245c37);border-color:transparent}
 .kx-status:is([data-status=Pending],[data-status=FinancialReview]){background:var(--kx-warning-bg,#fff0ce);color:var(--kx-warning,#76500b);border-color:transparent}
-.kx-status:is([data-status=Cancelled],[data-status=Rejected],[data-status=Inactive],[data-status=Expired],[data-status=Archived],[data-status=Withdrawn]){background:var(--kx-danger-bg,#fff0f1);color:var(--kx-danger,#af2b3a);border-color:transparent}
+.kx-status:is([data-status=Cancelled],[data-status=Rejected],[data-status=Inactive],[data-status=Expired],[data-status=Archived],[data-status=Withdrawn],[data-status=Refunded]){background:var(--kx-danger-bg,#fff0f1);color:var(--kx-danger,#af2b3a);border-color:transparent}
 /* Every dashboard table has the same visual rhythm. Labels retain all mobile data. */
 body[data-dashboard] .dash-main{min-width:0}
 body[data-dashboard] .dash-panel{min-width:0;border-radius:12px;padding:clamp(18px,2vw,28px);box-shadow:0 3px 16px #07111f04}
