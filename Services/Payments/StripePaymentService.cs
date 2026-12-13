@@ -200,6 +200,7 @@ public sealed class StripePaymentService(KicksDbContext db, SandboxSettings sett
             if(a.SessionId is null&&Matches(supplied,p,a,Scope)&&Matches(latest,p,a,Scope))a.SessionId=latest.Id;
             if(!Matches(supplied,p,a,Scope)||!Matches(latest,p,a,Scope))outcome="RejectedReferencesOrAmount";
             else if(p.Status=="Paid")outcome="AlreadyPaid";
+            else if(p.Status=="Refunded")outcome="AlreadyRefunded";
             else if(stripeEvent.Type is "checkout.session.completed" or "checkout.session.async_payment_succeeded" && latest.Status=="complete"&&latest.PaymentStatus=="paid"&&!string.IsNullOrWhiteSpace(latest.PaymentIntentId))
             {
                 var valid=await CanFulfil(p);
