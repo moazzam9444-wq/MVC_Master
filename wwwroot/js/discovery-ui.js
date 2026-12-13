@@ -1,7 +1,7 @@
 (() => {
   if(window.KicksAssistantMounted)return;
   window.KicksAssistantMounted=true;
-  const css=document.createElement('link');css.rel='stylesheet';css.href='/css/assistant.css?v=chat-diagram-4';document.head.append(css);
+  const css=document.createElement('link');css.rel='stylesheet';css.href='/css/assistant.css?v=chat-portrait-1';document.head.append(css);
   const el=(tag,value,cls)=>{const x=document.createElement(tag);if(value)x.textContent=value;if(cls)x.className=cls;return x;};
   // Presentation only. The existing request, storage and result rendering contracts stay intact.
   // The mascot: a football-headed robot whose eyes, mouth, head and arms react to the conversation (see setMood).

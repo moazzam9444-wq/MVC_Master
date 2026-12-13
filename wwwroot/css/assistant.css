@@ -174,3 +174,24 @@ html[dir=rtl] body:not(.p01) .ka-dock{right:auto;left:max(12px,env(safe-area-ins
 .ka-diagram svg{display:block;width:100%;height:auto;font-family:inherit;direction:ltr}
 .ka-diagram text{letter-spacing:0}
 @media (max-width:600px){.ka-diagram{width:calc(100% + 16px);margin-inline:-8px;border-radius:12px}}
+/* Portrait window on wider screens: taller than wide, so the conversation reads like a chat column. */
+@media(min-width:601px){
+.ka-panel:not(.ka-expanded){width:min(440px,calc(100vw - 32px));height:min(820px,calc(var(--ka-viewport,100dvh) - 124px))}
+.ka-panel:not(.ka-expanded) .ka-suggestions{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ka-panel:not(.ka-expanded) .ka-suggestions button{min-height:98px}
+}
+@media(min-width:601px) and (min-height:601px){.p01 .ka-panel:not(.ka-expanded){height:min(820px,calc(var(--ka-viewport,100dvh) - 142px))}}
+/* Header sized for the narrow portrait window: title and badge on one line, subtitle clear of the stadium art. */
+@media(min-width:601px){
+.ka-panel:not(.ka-expanded) .ka-head{min-height:112px;padding:14px 16px 18px}
+.ka-panel:not(.ka-expanded) .ka-mark{flex-basis:72px;width:72px;height:80px}
+.ka-panel:not(.ka-expanded) .ka-mark .ka-character{width:72px;height:80px}
+.ka-panel:not(.ka-expanded) .ka-title-row{flex-wrap:nowrap}
+.ka-panel:not(.ka-expanded) .ka-head h2{font-size:18px;white-space:nowrap}
+.ka-panel:not(.ka-expanded) .ka-ai{height:22px;min-width:26px;padding:0 6px;font-size:11px}
+.ka-panel:not(.ka-expanded) .ka-head :is(.ka-expand,.ka-reset,.ka-close){width:34px;height:34px;padding:8px}
+.ka-panel:not(.ka-expanded) .ka-head-actions{top:12px;inset-inline-end:12px;gap:5px}
+.ka-panel:not(.ka-expanded) .ka-status{font-size:12px}
+.ka-panel:not(.ka-expanded) .ka-head-art::before{width:28%;height:40%;opacity:.4}
+.ka-panel:not(.ka-expanded) .ka-head-art::after{bottom:-80px;right:56%;border-top-width:4px}
+}
