@@ -221,4 +221,5 @@ html[dir=rtl] body:not(.p01) .ka-dock{right:auto;left:max(12px,env(safe-area-ins
 .ka-quick button:focus-visible{outline:3px solid #9be22d;outline-offset:2px}
 .ka-panel[aria-busy] .ka-quick button{opacity:.5;pointer-events:none}
 html[dir=rtl] .ka-quick button,.ka-quick[dir=rtl] button{font-family:Tahoma,Arial,sans-serif}
-@media(min-width:601px){.ka-panel:not(.ka-expanded) .ka-status-row{padding-inline-end:104px}}
+@media(min-width:601px){.ka-panel:not(.ka-expanded) .ka-status-row{padding-inline-end:46px;gap:6px}.ka-panel:not(.ka-expanded) .ka-head-art::before{width:15%;height:52%}}
+@media(max-width:600px){.ka-quick{padding:8px 12px 2px}.ka-quick button{min-height:40px;padding:8px 14px}}
