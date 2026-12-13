@@ -11,6 +11,8 @@ public sealed class AssistantDecisionPolicy(AssistantKnowledgeService knowledge)
  static readonly JsonSerializerOptions Json=new(){PropertyNameCaseInsensitive=true};
  static AssistantFilters Copy(AssistantFilters f)=>JsonSerializer.Deserialize<AssistantFilters>(JsonSerializer.Serialize(f))!;
  public static bool Quoted(string text,string? quote)=>!string.IsNullOrWhiteSpace(quote)&&Regex.Replace(Q(text),@"\s+","").Contains(Regex.Replace(Q(quote),@"\s+",""),StringComparison.Ordinal);
+ // Lower case and one alef form only, without typo correction, for matching fixed phrases.
+ static string Plain(string s)=>s.ToLowerInvariant().Replace('أ','ا').Replace('إ','ا').Replace('آ','ا');
  static string Q(string s)=>AssistantKnowledgeService.Normalize(AssistantAiService.NormalizeNumbers(s));
  static readonly string[] Allowed=["city","excludeCity","search","minPrice","maxPrice","minPriceExclusive","maxPriceExclusive","format","date","after","exactTime","durationMinutes","status","direction","limit"];
  public static string? Kind(AssistantKnowledgeEntry? e)=>(e?.Entity??e?.Id) switch {"field" or "field-catalogue" or "booking"=>"fields","game"=>"games","teams" or "team"=>"teams","challenge"=>"challenges","tournament"=>"tournaments",_=>null};
@@ -63,6 +65,10 @@ public sealed class AssistantDecisionPolicy(AssistantKnowledgeService knowledge)
    // "What do you suggest?" with no type and no city: ask, instead of keeping a type the model guessed.
    if(action.Type is AssistantOperation.Search or AssistantOperation.Recommend&&original.Kind==null&&explicitFilters.Kind==null&&explicitFilters.City==null&&Regex.IsMatch(Q(clause),"تقترح|اقترح|تنصح|انصح|suggest|recommend"))action.Kind=null;
    var provenance=new Dictionary<string,AssistantPreference>(priorProvenance);var f=Copy(original);f.RecordId=null;var rejected=new List<string>();var accepted=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+   // "I'm new and don't know anyone, I want to play without organising a game. What do you suggest?"
+   // is a request for advice about joining others, not a pitch search.
+   if(explicitFilters.Kind is null or "games"&&Regex.IsMatch(Plain(raw),"تنصح|تقترح|اقترح|انصح|suggest|recommend|advise")&&Regex.IsMatch(Plain(raw),@"ما بعرف حدا|ما بعرف حد|اتعرف على ناس|اتعرف ع ناس|بدون ما (?:انظم|نظم)|don'?t know anyone|meet (?:new )?people|without organi[sz]ing"))
+   {action.Type=AssistantOperation.Recommend;action.Target="features";action.Kind=null;action.Goal=AssistantGoal.PlayWithExistingPlayers;action.Topics=["game"];action.Missing=[];}
    if((action.Type==AssistantOperation.Guide||!requested.Results&&action.Type is AssistantOperation.Recommend or AssistantOperation.Search)&&AssistantKnowledgeService.IsComparison(plan.Actions.Length==1?raw:action.RequestQuote)&&knowledge.GuidanceTopics(raw,action.Topics).Count>=2)action.Type=AssistantOperation.Compare;
    if(action.Type==AssistantOperation.Recommend&&shared.MinPlayers!=null&&(requested.Results||requested.Compare)){action.Target="records";action.Kind=shared.MinPlayers>=10&&!AssistantRequestConstraints.Avoids("fields",raw)?"fields":action.Kind??"games";}
    if(action.Type==AssistantOperation.Search&&requested.Recommend&&shared.MinPlayers>=10&&!AssistantRequestConstraints.Avoids("fields",raw))action.Kind="fields";

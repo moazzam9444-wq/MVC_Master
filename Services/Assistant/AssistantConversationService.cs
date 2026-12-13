@@ -180,7 +180,7 @@ public sealed class AssistantConversationService(AssistantTurnPlanner planner,As
                 default:message=Questions(["kind","location"],f,ar);intent="clarify";state.Filters=Clone(f);state.Provenance=decision.Provenance;state.PendingRequest=AssistantPlanner.Redact(request.Message);break;
             }
             if(action.Type==AssistantOperation.Search&&receipts.Any(r=>r.Type=="Recommend"&&r.Kind==f.Kind&&JsonSerializer.Serialize(r.Filters)==JsonSerializer.Serialize(f))&&results.Items.Count>0)message="";
-            if(!string.IsNullOrWhiteSpace(message))messages.Add(AssistantGroundedWriter.Friendly(message,ar));batches.Add(results);receipts.Add(new(action.Type.ToString(),f.Kind,Clone(f),results.Items.Count,evidence,rejected.ToArray(),decision.Missing.Length>0?"clarified":"executed"));finalIntent=intent;state.Intent=intent;
+            if(!string.IsNullOrWhiteSpace(message)){var friendly=AssistantGroundedWriter.Friendly(message,ar);if(!messages.Contains(friendly))messages.Add(friendly);}batches.Add(results);receipts.Add(new(action.Type.ToString(),f.Kind,Clone(f),results.Items.Count,evidence,rejected.ToArray(),decision.Missing.Length>0?"clarified":"executed"));finalIntent=intent;state.Intent=intent;
         }
         var required=AssistantRequestConstraints.Goals(request.Message);
         if(finalIntent is not("outside" or "greeting" or "private")){

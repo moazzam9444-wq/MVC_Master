@@ -35,7 +35,7 @@ public sealed class AssistantGroundedWriter(HttpClient http,IConfiguration confi
   var ar=Regex.IsMatch(question,@"[\u0600-\u06ff]");var entries=action.Topics.Select(knowledge.Find).Where(e=>e!=null).Select(e=>e!).DistinctBy(e=>e.Id).ToArray();
   var evidence=entries.SelectMany(e=>Facts(e,ar).Select((f,i)=>new{Id=e.Id+":"+i,Topic=e.Id,Fact=f})).ToArray();
   var overview=AssistantKnowledgeService.IsOverview(question)&&!AssistantKnowledgeService.IsComparison(question);
-  if(overview){entries=new[]{"overview","field-catalogue","game","teams","challenge","tournament","navigation"}.Select(knowledge.Find).Where(e=>e!=null).Select(e=>e!).ToArray();return new(string.Join("\n\n",entries.Select(e=>Section(e,ar,brief:true))),entries.Select(e=>e.Id).ToArray(),"kb-evidence",null);}
+  if(overview){entries=new[]{"overview","field-catalogue","game","teams","challenge","tournament","contact","navigation"}.Select(knowledge.Find).Where(e=>e!=null).Select(e=>e!).ToArray();return new(string.Join("\n\n",entries.Select(e=>Section(e,ar,brief:true))),entries.Select(e=>e.Id).ToArray(),"kb-evidence",null);}
   string Extract()=>string.Join("\n\n",entries.Select(e=>Section(e,ar)));
   if(action.Type is AssistantOperation.Guide or AssistantOperation.Compare&&entries.Length>0){
    var instructions=Regex.IsMatch(question,@"(?i)\bhow\b|كيف|خطوات|طريقه|طريقة");
@@ -44,7 +44,15 @@ public sealed class AssistantGroundedWriter(HttpClient http,IConfiguration confi
     if(instructions&&steps.Length>0)return AssistantKnowledgeService.Title(e.Id,ar)+"\n"+Friendly(string.Join("\n",steps.Take(4).Select((step,i)=>(i+1)+". "+step)),ar);
     return Section(e,ar);
    });
-   return new(string.Join("\n\n",sections),entries.Select(e=>e.Id).ToArray(),"kb-evidence",null);
+   var text=string.Join("\n\n",sections);
+   // A comparison ends with one short line per feature, so the differences are easy to scan.
+   if(entries.Length>=2&&(action.Type==AssistantOperation.Compare||AssistantKnowledgeService.IsComparison(question)))
+    text+="\n\n"+(ar?"أهم الفروقات":"Key differences")+"\n"+string.Join("\n",entries.Select(e=>{
+     var title=AssistantKnowledgeService.Title(e.Id,ar);var first=Regex.Split(ar?e.Ar:e.En,@"(?<=[.!؟])\s+").First().TrimEnd('.',' ');
+     // "Open Games: Open Games are…" reads better as "Open Games: are…"; drop the repeated name.
+     if(first.StartsWith(title,StringComparison.OrdinalIgnoreCase))first=first[title.Length..].TrimStart(' ',':','،');
+     return "• "+title+": "+Friendly(first,ar);}));
+   return new(text,entries.Select(e=>e.Id).ToArray(),"kb-evidence",null);
   }
   if(action.Type==AssistantOperation.Recommend&&action.Goal!=AssistantGoal.None&&entries.Length>0)return new(Extract(),entries.Select(e=>e.Id).ToArray(),"kb-evidence",null);
   if(entries.Length==0)return new(ar?"شو حاب تعرف عن KICKS؟":"What would you like to know about KICKS?",[],"fallback","no_evidence");
