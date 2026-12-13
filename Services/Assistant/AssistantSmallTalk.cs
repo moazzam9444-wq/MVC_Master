@@ -31,9 +31,9 @@ public static class AssistantSmallTalk
 
     // Clear signs of a question about something else: programming, weather, general knowledge, news, entertainment and the like.
     static readonly Regex Outside = new(string.Join("|",
-        @"برمج|كود|بايثون|python|javascript|typescript|\bjava\b|جافا|c\+\+|c#|سي شارب|\bhtml\b|\bcss\b|\breact\b|angular|algorithm|خوارزم|coding|\bcode\b|programming|developer|linux|\bgit\b|لغه برمجه",
-        @"طقس|حال الجو|كيف الجو|درجه الحراره|حراره|مطر|امطار|ثلج|weather|temperature|forecast|\brain\b|snow|humid",
-        @"(?<!ال)عاصمه|capital of|president|رئيس (?:الدوله|الوزراء|امريكا)|\bnews\b|اخبار|سياس|politic|stock|اسهم|بورص|bitcoin|crypto|بيتكوين|عملات رقميه|exchange rate|سعر الصرف",
+        @"برمج|بايثون|python|javascript|typescript|\bjava\b|جافا|c\+\+|c#|سي شارب|\bhtml\b|\bcss\b|\breact\b|angular|algorithm|خوارزم|coding|programming|developer|linux|\bgit\b|لغه برمجه",
+        @"طقس|حال الجو|كيف الجو|درجه الحراره|weather|temperature|forecast",
+        @"(?<!ال)عاصمه|capital of|president|رئيس (?:الدوله|الوزراء|امريكا)|سياس|politic|stock|اسهم|بورص|bitcoin|crypto|بيتكوين|عملات رقميه|exchange rate|سعر الصرف",
         @"recipe|وصفه|طبخ|\bcook|translate|ترجم|poem|قصيده|\bشعر\b|joke|نكته|نكت|movie|فيلم|افلام|\bsong|اغنيه|اغاني|\bmath|رياضيات|equation|معادله|homework|واجب|essay|\bمقال",
         @"doctor|طبيب|دواء|medicine|symptom|اعراض|diet|ريجيم|رجيم|horoscope|abraj|ابراج|فتوى|travel|\bسفر|flight|طيران|hotel|فندق",
         @"world cup|كاس العالم|premier league|الدوري الانجليزي|الدوري الاسباني|champions league|دوري الابطال|\bfifa|فيفا|messi|ميسي|ronaldo|رونالدو|real madrid|ريال مدريد|barcelona|برشلونه|offside|تسلل|ركله جزاء|قوانين كره القدم|football rules|rules of football",
@@ -55,7 +55,7 @@ public static class AssistantSmallTalk
     public static bool IsOutsideScope(string message)
     {
         var q = Normalize(message);
-        return q.Length > 0 && !Domain.IsMatch(q) && Outside.IsMatch(q);
+        return q.Length > 0 && !Domain.IsMatch(q) && Outside.IsMatch(q) && AssistantIntentPolicy.Topic(AssistantKnowledgeService.Normalize(message)) == null;
     }
 
     // A reply that answers the greeting itself first, then says briefly what the assistant can do.
@@ -86,6 +86,21 @@ public static class AssistantSmallTalk
         return first + "\n" + T(
             "I'm the KICKS assistant, and I can help you:\n• find and book a pitch\n• join an open game\n• explore teams, challenges and tournaments\nWhat would you like to start with?",
             "أنا مساعد KICKS، وبقدر أساعدك في:\n• إيجاد ملعب وحجزه\n• الانضمام لمباراة مفتوحة\n• الفرق والتحديات والبطولات\nشو حابب نبدأ فيه؟");
+    }
+
+    static readonly Regex Leading = new(@"^(?:" + string.Join("|", Phrases.Where(p => p.Kind is "salam" or "morning" or "evening" or "hello").Select(p => p.Pattern)) + @")(?:\s|$)", Opt);
+
+    // The greeting line for a message that opens with a greeting and then asks something, or null.
+    public static string? Opening(string message)
+    {
+        var q = Normalize(message);
+        if (!Leading.IsMatch(q) || IsSmallTalk(message)) return null;
+        var ar = Regex.IsMatch(message, @"[\u0600-\u06ff]");
+        bool Starts(string kind) => Regex.IsMatch(q, @"^(?:" + Phrases.First(p => p.Kind == kind).Pattern + @")(?:\s|$)", Opt);
+        return Starts("salam") ? (ar ? "وعليكم السلام ورحمة الله!" : "Wa alaikum assalam!")
+            : Starts("morning") ? (ar ? "صباح النور!" : "Good morning!")
+            : Starts("evening") ? (ar ? "مساء النور!" : "Good evening!")
+            : (ar ? "أهلاً فيك!" : "Hello!");
     }
 
     public static string Decline(bool ar) => ar

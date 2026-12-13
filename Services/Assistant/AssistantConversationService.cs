@@ -119,6 +119,7 @@ public sealed class AssistantConversationService(AssistantTurnPlanner planner,As
         var combined=new AssistantResults(cards,liveActions==1&&batches.Count==1?batches[0].Total:cards.Count,1,batches.Sum(b=>b.MissingCoordinates));
         logger?.LogInformation("Assistant model={Model} source={Source} intent={Intent} actions={Actions} embedding={Embedding} fallback={Fallback} latencyMs={Latency}",planner.Model,mode,finalIntent,receipts.Count,retrieval?.Status,failure,timer.ElapsedMilliseconds);
         var finalFilters=privateReply?new AssistantFilters():Clone(state.Filters);
+        var opening=finalIntent is "greeting"?null:AssistantSmallTalk.Opening(request.Message);if(opening!=null&&messages.Count>0)messages[0]=opening+"\n"+messages[0];
         return new(string.Join("\n\n",messages),finalFilters,combined,mode,false,state.Topic,links.DistinctBy(l=>l.Url).ToArray(),privateReply?"private":finalIntent,new(mode,finalIntent,finalFilters,failure,timer.ElapsedMilliseconds),ConversationToken:store.Write(state),Execution:new(planner.Model,retrieval?.Status??"lexical",mode,timer.ElapsedMilliseconds,proposed,receipts.ToArray()));
     }
     static string Questions(string[] missing,AssistantFilters f,bool ar)
