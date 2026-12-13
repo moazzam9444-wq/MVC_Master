@@ -36,6 +36,7 @@ public sealed class AssistantConversationService(AssistantTurnPlanner planner,As
         var local=fallback.Local(new(){Message=request.Message});var refused=local.Intent=="refuse";
         // Greetings and clearly unrelated questions are answered by fixed, polite replies without asking the model.
         var smallTalk=!refused&&AssistantSmallTalk.IsSmallTalk(request.Message);var footballReply=!refused&&!smallTalk?AssistantFootball.SiteFact(request.Message)??AssistantFootball.Answer(request.Message):null;
+        if(!refused&&!smallTalk&&footballReply==null&&AssistantSmallTalk.IsGibberish(request.Message))footballReply=Regex.IsMatch(request.Message,"[\u0600-\u06FF]")?"ما فهمت قصدك. ممكن توضّح سؤالك؟\nمثلاً: «بدي ملعب بعمان» أو «شو هو التسلل؟»":"I didn't catch that. Could you rephrase your question?\nFor example: \"a pitch in Amman\" or \"what is offside?\"";
         if(!refused&&!smallTalk&&footballReply==null&&Regex.IsMatch(request.Message,@"ملعب|ملاعب|مباراه|مباراة|مباريات|بطول|فريق|فرق|احجز|\bpitch|\bfield|\bgame|\bmatch|\bteam|tournament|\bbook",RegexOptions.IgnoreCase))
         {
             var arabicAsk=Regex.IsMatch(request.Message,"[\u0600-\u06FF]");
@@ -67,8 +68,11 @@ public sealed class AssistantConversationService(AssistantTurnPlanner planner,As
         var ruleTopic=cancelGuide?"cancel-booking":!refused&&!smallTalk&&footballReply==null&&!ownRecords&&howTo?(HowToTopic(request.Message)??(AssistantIntentPolicy.Topic(AssistantKnowledgeService.Normalize(request.Message))=="booking"?"booking":knowledge.Retrieve(request.Message,1).Where(h=>h.Score>=3).Select(h=>h.Entry.Id).FirstOrDefault())):null;
         var priceSearch=!refused&&!smallTalk&&footballReply==null&&!ownRecords&&ruleTopic==null&&local.Intent=="search"&&Regex.IsMatch(request.Message,@"ببلاش|بلاش|مجان|\bfree\b|ويكند|ويك اند|الويك|نهاية الاسبوع|نهاية الأسبوع|اخر الاسبوع|آخر الأسبوع|weekend|how much|\bcost|\bprice|\bcheap|(?:^|\s)كم(?:\s|$)|سعر|اسعار|أسعار|بكم|تكلف|رخيص",RegexOptions.IgnoreCase);
         var offTopic=!refused&&!smallTalk&&footballReply==null&&!ownRecords&&ruleTopic==null&&AssistantSmallTalk.IsOutsideScope(request.Message);
+        // A short, plain search that names what and where ("بدي ملعب بعمان") is parsed by the fixed rules: the model adds 10–20 seconds and nothing more.
+        var simpleSearch=!refused&&!smallTalk&&footballReply==null&&!ownRecords&&ruleTopic==null&&local.Intent=="search"&&local.Filters.City!=null&&local.Filters.Kind is "fields" or "games" or "tournaments"&&request.Message.Trim().Length<=60
+            &&!Regex.IsMatch(request.Message,@"(?:^|\s)(?:او|أو|or|and|vs|مش|غير|بدل|except|not|without|بدون)(?:\s|$)|مقارن|compare|افضل|أفضل|احسن|أحسن|best|recommend|انصح|نصيح|ميزاني|budget|لاعب|players|شخص|people|اشخاص|أشخاص|شباب|\d|ساع|بكرا|بكره|اليوم|today|tomorrow|الليل|المسا|night|evening|يوم|day",RegexOptions.IgnoreCase);
         var teamList=!refused&&!smallTalk&&footballReply==null&&!ownRecords&&ruleTopic==null&&local.Filters.City==null&&Regex.IsMatch(request.Message,@"(?:شو|ايش|إيش|وين|مين|اعرض|اعرضلي|عرض|ورجيني|فرجيني|شوفني|show|list|which|what|see)\s.{0,20}(?:الفرق|فرق|الفرقة|\bteams\b)",RegexOptions.IgnoreCase)&&!Regex.IsMatch(request.Message,@"(?:ال)?فرق بين|difference|فريقي|my team|كيف|\bhow\b",RegexOptions.IgnoreCase);
-        var plan=teamList?new AssistantActionPlan{Context="reset",Source="policy",Actions=[new(){Type=AssistantOperation.Search,Target="records",Kind="teams",RequestQuote=request.Message}]}:ownRecords?new AssistantActionPlan{Context="reset",Source="policy",Actions=[new(){Type=AssistantOperation.Private,Topics=[local.Topic]}]}:ruleTopic!=null?new AssistantActionPlan{Context="reset",Source="policy",Actions=[new(){Type=AssistantOperation.Guide,RequestQuote=request.Message,Topics=[ruleTopic]}]}:refused||offTopic||footballReply!=null?new AssistantActionPlan{Context="reset",Source="policy",Actions=[new(){Type=AssistantOperation.Outside}]}:smallTalk?new AssistantActionPlan{Context="reset",Source="policy",Actions=[new(){Type=AssistantOperation.Greet}]}:priceSearch?new AssistantActionPlan{Source="fallback"}:await planner.PlanActions(request,state,ct);
+        var plan=teamList?new AssistantActionPlan{Context="reset",Source="policy",Actions=[new(){Type=AssistantOperation.Search,Target="records",Kind="teams",RequestQuote=request.Message}]}:ownRecords?new AssistantActionPlan{Context="reset",Source="policy",Actions=[new(){Type=AssistantOperation.Private,Topics=[local.Topic]}]}:ruleTopic!=null?new AssistantActionPlan{Context="reset",Source="policy",Actions=[new(){Type=AssistantOperation.Guide,RequestQuote=request.Message,Topics=[ruleTopic]}]}:refused||offTopic||footballReply!=null?new AssistantActionPlan{Context="reset",Source="policy",Actions=[new(){Type=AssistantOperation.Outside}]}:smallTalk?new AssistantActionPlan{Context="reset",Source="policy",Actions=[new(){Type=AssistantOperation.Greet}]}:priceSearch||simpleSearch?new AssistantActionPlan{Source="fallback"}:await planner.PlanActions(request,state,ct);
         if(plan.Source=="fallback")
         {
             // Offline parsing proposes the SAME typed plan and passes through the SAME validator.
@@ -164,7 +168,7 @@ public sealed class AssistantConversationService(AssistantTurnPlanner planner,As
                     selected=selected.Take(f.Limit??6).ToArray();
                     message=await Describe(selected,action.Attributes.Where(a=>a is "price" or "registered" or "remaining" or "registrationCloses" or "start" or "status").ToHashSet(),action.Selection,results.Total,f,user,ar,ct);
                     var constraints=Constraints(f,ar);
-                    var extra=new List<string>();if(free)extra.Add(T("free","مجاني"));
+                    var extra=new List<string>();if(free)extra.Add(T("free","مجاني"));if(lookup.Sort=="rating")extra.Add(T("highest rated first","الأعلى تقييماً أولاً"));
                     if(weekendDays.Length>0){var culture=System.Globalization.CultureInfo.GetCultureInfo(ar?"ar-JO":"en-GB");extra.Add(T("this weekend","الويكند")+" ("+string.Join(ar?" و":" and ",weekendDays.Select(d=>d.ToString("dddd d MMMM",culture)))+")");}
                     if(extra.Count>0)constraints=string.Join(ar?"، ":", ",extra.Concat(constraints.Length>0?[constraints]:[]));
                     if(constraints.Length>0)message+="\n"+T("Applied: ","الشروط المستخدمة: ")+constraints+".";
@@ -222,7 +226,7 @@ public sealed class AssistantConversationService(AssistantTurnPlanner planner,As
             if(!user.IsInRole("player"))return T("You are signed in as an owner or administrator. Only the team's player captain can read and respond to its proposals.","أنت داخل بحساب مالك أو مشرف. مقترحات الفريق وقراراتها متاحة لحساب اللاعب الكابتن فقط.");
             return await website.ChallengeExplanation(int.Parse(user.FindFirstValue(ClaimTypes.NameIdentifier)!),f,ar,ct);
         }
-        if(rows.Length==0)return T("No matches for these conditions. Try a different budget or time.","ما في خيارات مطابقة لهالشروط. جرّب تغيّر الميزانية أو الموعد.");
+        if(rows.Length==0)return f.MinPrice==null&&f.MaxPrice==null&&f.Date==null&&f.After==null&&f.Format==null&&f.City!=null?T("Nothing in this city right now. Try another city, or ask without one.","ما في نتائج بهاي المدينة حالياً. جرّب مدينة ثانية، أو اسأل بدون مدينة."):T("No matches for these conditions. Try a different budget or time.","ما في خيارات مطابقة لهالشروط. جرّب تغيّر الميزانية أو الموعد.");
         if(attrs.Count>0)
         {
             var lines=new List<string>();foreach(var r in rows)
@@ -236,15 +240,40 @@ public sealed class AssistantConversationService(AssistantTurnPlanner planner,As
                 if(attrs.Contains("status"))parts.Add(Status(facts?.Status??r.Availability,ar));
                 lines.Add(Label(r)+": "+string.Join(T("; ","؛ "),parts)+".");
             }
-            var lead=selection=="cheapest"?T($"Lowest price: {rows[0].Price:0.##} JOD{(rows.Length>1?" (tied)":"")}.\n",$"أقل سعر {rows[0].Price:0.##} دينار{(rows.Length>1?" (خيارات متساوية)":"")}.\n"):selection=="closestCompletion"?T("Closest to filling, among registration-open tournaments with places remaining:\n","الأقرب للاكتمال بين البطولات المفتوحة اللي فيها أماكن متاحة:\n"):"";
+            var lead=selection=="cheapest"?(rows[0].Price==0?T("The cheapest option is free.\n","أرخص خيار مجاني.\n"):T($"Lowest price: {rows[0].Price:0.##} JOD{(rows.Length>1?" (tied)":"")}.\n",$"أقل سعر {rows[0].Price:0.##} دينار{(rows.Length>1?" (خيارات متساوية)":"")}.\n")):selection=="closestCompletion"?T("Closest to filling, among registration-open tournaments with places remaining:\n","الأقرب للاكتمال بين البطولات المفتوحة اللي فيها أماكن متاحة:\n"):"";
             return lead+string.Join("\n",lines);
         }
         var noun=f.Kind switch{"tournaments"=>T("tournaments","بطولات"),"games"=>T("open games","مباريات مفتوحة"),"teams"=>T("teams","فرق"),"challenges"=>T("authorized team proposals","مقترحات لفريقك حسب صلاحياتك"),_=>T("fields","ملاعب")};
-        var known=rows.Where(x=>x.PriceKnown&&x.Kind!="teams").ToArray();
-        return selection=="cheapest"?T($"Lowest price: {rows[0].Price:0.##} JOD. {rows.Length} option(s) share it.",$"أقل سعر {rows[0].Price:0.##} دينار، وفي {rows.Length} خيارات بنفس السعر."):T($"Found {total} matching {noun}.",$"لقيت {total} {noun} مطابقة.")+(known.Length>0?T($" Minimum listed price: {known.Min(x=>x.Price):0.##} JOD.",$" أقل سعر بين الخيارات المعروضة {known.Min(x=>x.Price):0.##} دينار."):"");
+        var known=rows.Where(x=>x.PriceKnown&&x.Kind!="teams").ToArray();var paid=known.Where(x=>x.Price>0).ToArray();
+        if(selection=="cheapest")
+            return rows[0].Price==0?T(rows.Length==1?"The cheapest option is free.":$"The cheapest options are free: {AssistantCounts.Phrase("options",rows.Length,false)}.",rows.Length==1?"أرخص خيار مجاني.":$"أرخص الخيارات مجانية، وعددها {AssistantCounts.Phrase("options",rows.Length,true)}.")
+                :rows.Length==1?T($"Cheapest: {rows[0].Price:0.##} JOD.",$"أرخص خيار بـ {rows[0].Price:0.##} دينار."):T($"Lowest price: {rows[0].Price:0.##} JOD, shared by {AssistantCounts.Phrase("options",rows.Length,false)}.",$"أقل سعر {rows[0].Price:0.##} دينار، وفي {AssistantCounts.Phrase("options",rows.Length,true)} بنفس السعر.");
+        // A zero price reads as "free", never "0 JOD".
+        var price=known.Length==0?"":paid.Length==0?T(known.Length==1?" It's free.":known.Length==2?" Both are free.":" All of them are free.",known.Length==1?" السعر: مجاني.":known.Length==2?" الاثنين مجانيين.":" كلها مجانية.")
+            :paid.Length<known.Length?T($" Some are free; the lowest paid price is {paid.Min(x=>x.Price):0.##} JOD.",$" في منها مجاني، وأقل سعر مدفوع {paid.Min(x=>x.Price):0.##} دينار.")
+            :T($" Lowest price: {known.Min(x=>x.Price):0.##} JOD.",$" أقل سعر {known.Min(x=>x.Price):0.##} دينار.");
+        return T($"Found {AssistantCounts.Phrase(f.Kind,total,false)}.",$"لقيت {AssistantCounts.Phrase(f.Kind,total,true)}.")+price;
     }
     static int Remaining(AssistantItem row)=>Math.Max(0,(row.Facts?.Capacity??0)-(row.Facts?.Registered??0)-(row.Facts?.Held??0));
     static string Label(AssistantItem row)=>row.Name+(string.IsNullOrWhiteSpace(row.Area)?"":" — "+row.Area)+(string.IsNullOrWhiteSpace(row.City)?"":"، "+row.City);
     static string Date(DateTimeOffset date,bool ar)=>date.ToOffset(TimeSpan.FromHours(3)).ToString("dddd d MMMM yyyy، h:mm tt",CultureInfo.GetCultureInfo(ar?"ar-JO":"en-GB"))+(ar?" بتوقيت عمّان":" Amman time");
     static string Status(string value,bool ar)=>!ar?value:value switch{"Registration Open"=>"التسجيل مفتوح","Registration Full"=>"التسجيل ممتلئ","Registration Closed"=>"التسجيل مغلق","Registration Not Open"=>"التسجيل لم يبدأ","In Progress"=>"جارية","Completed"=>"منتهية","Scheduled"=>"مجدولة","Awaiting payment"=>"بانتظار الدفع","Accepted"=>"مقبول","Pending"=>"بانتظار الرد","Rejected"=>"مرفوض","Confirmed"=>"مؤكد","Cancelled"=>"ملغي","Expired"=>"منتهي الصلاحية","Recruiting"=>"يستقبل لاعبين","Closed"=>"مغلق","Paid"=>"مدفوع",_=>value};
+}
+
+// Counted nouns with Arabic number agreement: واحد، اثنين، 3–10 جمع، 11+ مفرد.
+static class AssistantCounts
+{
+    public static string Phrase(string? kind,int n,bool ar)
+    {
+        if(!ar){var(one,many)=kind switch{"tournaments"=>("tournament","tournaments"),"games"=>("open game","open games"),"teams"=>("team","teams"),"challenges"=>("team proposal","team proposals"),"options"=>("option","options"),"results"=>("result","results"),_=>("field","fields")};return $"{n} {(n==1?one:many)}";}
+        var(single,dual,plural,counted)=kind switch{
+            "tournaments"=>("بطولة وحدة","بطولتين","بطولات","بطولة"),
+            "games"=>("مباراة مفتوحة وحدة","مباراتين مفتوحتين","مباريات مفتوحة","مباراة مفتوحة"),
+            "teams"=>("فريق واحد","فريقين","فرق","فريق"),
+            "challenges"=>("مقترح واحد","مقترحين","مقترحات","مقترح"),
+            "options"=>("خيار واحد","خيارين","خيارات","خيار"),
+            "results"=>("نتيجة وحدة","نتيجتين","نتائج","نتيجة"),
+            _=>("ملعب واحد","ملعبين","ملاعب","ملعب")};
+        return n==1?single:n==2?dual:n is >=3 and <=10?$"{n} {plural}":$"{n} {counted}";
+    }
 }

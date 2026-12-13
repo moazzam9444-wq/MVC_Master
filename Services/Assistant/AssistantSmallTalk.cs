@@ -18,6 +18,7 @@ public static class AssistantSmallTalk
         ("hello", @"مرحبا|مرحبتين|مرحباً|اهلا وسهلا|اهلا|اهلين|هلا والله|هلا|هاي|سلامات|hi|hello|hey|hiya|greetings"),
         ("howareyou", @"كيفك|كيف حالك|كيف الحال|شو اخبارك|شو الاخبار|شلونك|عامل ايه|كيف صحتك|how are you(?: doing)?(?: today)?|how r u|how are things|hows it going|how is it going|whats up|sup"),
         ("thanks", @"شكرا(?: جزيلا| كثير| كتير)?|مشكور|يعطيك العافيه|الله يعطيك العافيه|تسلم|تسلملي|يسلمو|يسلموا|thanks(?: a lot| so much)?|thank you(?: so much| very much)?|thx|appreciate it|cheers"),
+        ("name", @"شو اسمك|ايش اسمك|ما اسمك|ما هو اسمك|وش اسمك|مين انت|مين انتا|من انت|انت مين|شو انت|what(?:s| is) your name|whats ur name|who are you|what are you"),
         ("bye", @"مع السلامه|باي|الله معك|بشوفك|bye|goodbye|good bye|see you|see ya|take care"),
     ];
 
@@ -51,6 +52,22 @@ public static class AssistantSmallTalk
         return q.Length is > 0 and <= 80 && Whole.IsMatch(q) && Phrases.Any(p => Regex.IsMatch(q, @"(?:^|\s)(?:" + p.Pattern + @")(?:\s|$)", Opt));
     }
 
+    // Keyboard mashing ("asdfgh", "شسيبل"): one or two tokens that run along a keyboard row or pile up consonants.
+    static readonly string[] Rows = ["qwertyuiop", "asdfghjkl", "zxcvbnm", "ضصثقفغعهخحجد", "شسيبلاتنمكط", "ئءؤرلاىةوزظ"];
+    public static bool IsGibberish(string message)
+    {
+        var tokens = message.Trim().ToLowerInvariant().Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
+        if (tokens.Length is 0 or > 2 || Domain.IsMatch(Normalize(message))) return false;
+        static bool Mash(string t)
+        {
+            t = new string(t.Where(char.IsLetter).ToArray());
+            if (t.Length < 4) return false;
+            if (Rows.Any(r => r.Contains(t) || new string(r.Reverse().ToArray()).Contains(t))) return true;
+            return Regex.IsMatch(t, "^[a-z]+$") && Regex.IsMatch(t, "[bcdfghjklmnpqrstvwxz]{5,}");
+        }
+        return tokens.All(Mash);
+    }
+
     public static bool IsOutsideScope(string message)
     {
         var q = Normalize(message);
@@ -75,6 +92,10 @@ public static class AssistantSmallTalk
             : Has("evening") ? T("Good evening!", "مساء النور!")
             : Has("hello") ? T("Hello, and welcome!", "أهلاً وسهلاً فيك!")
             : null;
+        if (Has("name"))
+            return (opening is null ? "" : opening + "\n") + T(
+                "I'm the KICKS assistant, the site's built-in helper. I don't have a personal name, but I can help you:\n• find and book a pitch\n• join an open game\n• explore teams, challenges and tournaments\n• answer football questions and rules",
+                "أنا مساعد KICKS، المساعد الذكي للموقع. ما إلي اسم شخصي، بس بقدر أساعدك في:\n• إيجاد ملعب وحجزه\n• الانضمام لمباراة مفتوحة\n• الفرق والتحديات والبطولات\n• أسئلة الكورة وقوانينها");
         var howAreYou = Has("howareyou") ? T("I'm doing well, thank you for asking.", "أنا بخير الحمد لله، شكراً على سؤالك.") : null;
 
         if (thanks && opening is null && howAreYou is null)
