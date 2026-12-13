@@ -75,7 +75,7 @@ public sealed class AssistantDecisionPolicy(AssistantKnowledgeService knowledge)
    {
     var covered=knowledge.GuidanceTopics(raw,action.Topics);
     if(AssistantKnowledgeService.IsOverview(raw))action.Topics=covered.Select(e=>e.Id).ToArray();
-    else if(covered.Count>0){
+    else if(covered.Count>0&&plan.Source!="policy"){
      var selected=action.Topics.Select(knowledge.Find).Where(e=>e!=null&&covered.Any(c=>c.Href==e.Href)).Select(e=>e!).ToList();
      foreach(var e in covered)if(!selected.Any(s=>s.Href==e.Href))selected.Add(e);
      action.Topics=selected.Select(e=>e.Id).Distinct().ToArray();

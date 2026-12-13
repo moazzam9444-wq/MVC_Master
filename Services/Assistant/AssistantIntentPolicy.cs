@@ -34,7 +34,7 @@ public static class AssistantIntentPolicy
         if(Has("challenge|تحدي|تحديات"))return "challenge";
         if(game){if(leave)return "leave-game";if(create||Has("who.*create|مين.*(يعمل|ينشئ)"))return "create-game";return "game";}
         if(team){if(leave||Has("remove.*member|مين.*(يحذف|يشيل)|ازاله.*عضو"))return "leave-team";if(join&&!create)return "join-team";return "teams";}
-        if(booking){if(Has("cancel|الغ|إلغ|cutoff|مهله|booking history|completed booking"))return "cancel-booking";if(Has("available|availability|slot|interval|adjacent|متاح|فاضي|توفر|موعد|مواعيد|ساعه|duration|blocks"))return "availability";if(create||Has("owner.*edit|archive|ارش|عدل|تعديل|stale"))return "owner-fields";return "booking";}
+        if(booking){if(Has("cancel|الغ|إلغ|لغي|لغيت|cutoff|مهله|booking history|completed booking"))return "cancel-booking";if(Has("available|availability|slot|interval|adjacent|متاح|فاضي|توفر|موعد|مواعيد|ساعه|duration|blocks"))return "availability";if(create||Has("owner.*edit|archive|ارش|عدل|تعديل|stale"))return "owner-fields";return "booking";}
         if(Has("page|menu|navigation|dashboard|صفحه|صفحات|تنقل|القائمه|قائمه|لوحه التحكم"))return "navigation";
         if(Has("kicks|كيكس|this site|الموقع|المنصه"))return "overview";
         return null;

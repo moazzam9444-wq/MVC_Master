@@ -67,7 +67,7 @@ public sealed class AssistantOrchestrator(AssistantPlanner planner,AssistantTurn
                         if(!user.IsInRole("player")){message=T("Personal payment reviews require the player account that paid.","مراجعة الدفعة الشخصية من حساب اللاعب اللي دفع.");break;}
                         var states=await payments.AssistantStatuses(actor);
                         results=new(states.Select(p=>new AssistantItem("payments",0,p.Description,"","","",p.AmountJod,"","/payments/"+p.Id,p.CreatedAt,p.Status+(p.FinancialReview?" · Manual financial review":""),null)).ToArray(),states.Count,1,0);
-                        message=T("These are your latest verified payment states. They were not sent to the model.","هاي أحدث حالات دفعاتك من السجل المتحقق. ما انبعثت للـ model.");break;
+                        message=states.Count==0?T("You have no payments on your account yet.","ما في دفعات على حسابك لسا."):T("Here are the latest payments on your account.","هاي آخر الدفعات على حسابك.");break;
                     }
                     if(plan.Topic=="owner-fields")
                     {
@@ -80,7 +80,7 @@ public sealed class AssistantOrchestrator(AssistantPlanner planner,AssistantTurn
                     if(!user.IsInRole("player")&&!user.IsInRole("owner")){message=T("This personal booking tool is for players and field owners. Use your authorized dashboard for admin records.","أداة حجوزاتي للاعب والمالك. سجلات الإدارة من لوحة المشرف المصرّح له.");break;}
                     var page=await bookings.ListAsync(actor,user.IsInRole("owner"),new BookingListInput{Period="all"});
                     results=new(page.Items.Select(b=>new AssistantItem("bookings",b.Id,b.FieldName,b.City,b.Area,"",b.Price,"",Dashboard(user)+"#bookings",b.StartsAt,b.Status+" · Payment: "+b.PaymentStatus+(b.FinancialReview?" · Manual financial review":""),null)).ToArray(),page.Total,page.Page,0);links.Add(new(T("Open your bookings","افتح حجوزاتك"),Dashboard(user)+"#bookings"));
-                    message=T($"Your account has {page.Total} bookings. These records came from the booking service; they were not sent to the model.",$"بحسابك {page.Total} حجز. السجلات من خدمة الحجز وما انبعثت للـ model.");break;
+                    message=page.Total==0?T("You have no bookings yet. Want me to help you find a pitch?","ما عندك حجوزات لسا. بدك أساعدك تلاقي ملعب؟"):page.Total==1?T("You have one booking on your account. Here it is with its status.","عندك حجز واحد بحسابك، وهاي حالته."):T($"You have {page.Total} bookings on your account. Here are the latest, with the status of each one.",$"عندك {page.Total} حجوزات بحسابك، وهاي آخرها مع حالة كل واحد.");break;
                 case "search": case "nearby":
                     if(f.MinPrice!=null&&f.MaxPrice!=null&&(f.MinPrice>f.MaxPrice||f.MinPrice==f.MaxPrice&&(f.MinPriceExclusive||f.MaxPriceExclusive))){message=T("The minimum and maximum conflict. Which price range do you want?","الحد الأدنى والأعلى متعارضين. شو نطاق السعر اللي بدك إياه؟");plan.Intent="clarify";break;}
                     if(!(f.Kind=="tournaments"&&f.Status is "completed" or "all")&&f.Date<DateOnly.FromDateTime(DateTimeOffset.UtcNow.ToOffset(TimeSpan.FromHours(3)).DateTime)){message=T("That date is in the past. Which future date should I check?","التاريخ بالماضي. لأي يوم جاي بدك أفحص؟");plan.Intent="clarify";break;}
