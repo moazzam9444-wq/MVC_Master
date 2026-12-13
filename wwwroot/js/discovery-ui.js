@@ -1,7 +1,7 @@
 (() => {
   if(window.KicksAssistantMounted)return;
   window.KicksAssistantMounted=true;
-  const css=document.createElement('link');css.rel='stylesheet';css.href='/css/assistant.css?v=chat-diagram-2';document.head.append(css);
+  const css=document.createElement('link');css.rel='stylesheet';css.href='/css/assistant.css?v=chat-diagram-3';document.head.append(css);
   const el=(tag,value,cls)=>{const x=document.createElement(tag);if(value)x.textContent=value;if(cls)x.className=cls;return x;};
   // Presentation only. The existing request, storage and result rendering contracts stay intact.
   // The mascot: a football-headed robot whose eyes, mouth, head and arms react to the conversation (see setMood).
@@ -86,8 +86,8 @@
   const token=()=>{try{return JSON.parse(document.querySelector('#kicks-auth-state')?.textContent||'{}').token||'';}catch{return '';}};
   // Rules diagrams drawn inline as SVG; labels follow the language of the question.
   function diagram(key,ar){
-    const T=(en,a)=>ar?a:en,W='#eef7f0',lime='#b6ff48',blue='#6fa0ff',dark='#0b1a2e';
-    const txt=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.size||11}" font-weight="${o.weight||700}" fill="${o.fill||W}" text-anchor="${ar?({start:'end',end:'start'}[o.anchor]||'middle'):(o.anchor||'middle')}"${ar?' direction="rtl"':''}>${s}</text>`;
+    const T=(en,a)=>ar?a:en,K=matchMedia('(max-width: 600px)').matches?1.18:1,W='#eef7f0',lime='#b6ff48',blue='#6fa0ff',dark='#0b1a2e';
+    const txt=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${((o.size||11)*K).toFixed(1)}" font-weight="${o.weight||700}" fill="${o.fill||W}" text-anchor="${ar?({start:'end',end:'start'}[o.anchor]||'middle'):(o.anchor||'middle')}"${ar?' direction="rtl"':''}>${s}</text>`;
     const pitch=(w,h)=>`<rect width="${w}" height="${h}" rx="14" fill="#1b6a3f"/>`+Array.from({length:Math.ceil(w/40)},(_,i)=>i%2?'':`<rect x="${i*40}" width="40" height="${h}" fill="#1f7546"/>`).join('');
     const man=(x,y,c,label)=>`<circle cx="${x}" cy="${y}" r="8" fill="${c}" stroke="${dark}" stroke-width="2"/>`+(label?txt(x,y+21,label,{size:10}):'');
     const ball=(x,y)=>`<circle cx="${x}" cy="${y}" r="4.5" fill="#fff" stroke="${dark}" stroke-width="1.5"/>`;
@@ -117,7 +117,7 @@
         ${man(56,108,lime,T('Kicker','المسدد'))}${ball(68,100)}
         <line x1="68" y1="100" x2="130" y2="100" stroke="${lime}" stroke-width="2"/>${txt(99,92,T('9.15 m','9.15 م'),{fill:lime})}
         ${[76,94,112,130].map(y=>man(136,y,blue)).join('')}${txt(136,62,T('Wall','الحائط'))}${man(290,100,blue)}
-        ${txt(80,186,T('Direct: shoot at goal · Indirect: touch first','مباشرة: سدد عالمرمى · غير مباشرة: لمسة أول'),{size:9.5,anchor:'start'})}
+        ${txt(160,188,T('Direct: shoot at goal · Indirect: touch first','مباشرة: سدد عالمرمى · غير مباشرة: لمسة أول'),{size:9.5})}
         <g transform="translate(0,200)"><rect width="320" height="20" fill="${dark}"/>${legend(10)}</g>`},
       corner:{h:220,alt:T('Corner kick from the corner arc; a goal can be scored directly and there is no offside','الركنية من قوس الزاوية، وممكن تسجل منها مباشرة وما في تسلل'),
         svg:id=>`<defs>${arrow(id)}</defs>${pitch(320,200)}${goalR}<line x1="14" y1="16" x2="300" y2="16" ${L}/><rect x="248" y="48" width="52" height="104" ${L}/><path d="M300 30A14 14 0 0 1 286 16" ${L}/>
@@ -132,10 +132,10 @@
         <line x1="250" y1="22" x2="250" y2="128" stroke="#2c4462"/>${card(268,'#ff5b5b')}${txt(285,104,T('Sent off','طرد'))}
         ${txt(160,136,T('The team plays on with one player fewer','الفريق بيكمل بلاعب أقل'),{size:10,fill:'#b9c8da'})}`}},
       length:{h:150,alt:T('90 minutes: two 45-minute halves with a 15-minute break; extra time and penalties in knockout games','90 دقيقة: شوطين 45 دقيقة واستراحة 15، ووقت إضافي وترجيح بالإقصائيات'),
-        svg:()=>{const seg=(x0,w,c,top,bottom,o={})=>{const x=ar?320-x0-w:x0;return `<rect x="${x}" y="52" width="${w}" height="34" rx="7" fill="${c}"${o.dash?` stroke="#ffd34d" stroke-dasharray="5 4" stroke-width="2" fill-opacity=".25"`:''}/>`+(top?txt(x+w/2,74,top,{fill:o.ink||dark,size:12}):ball(x+w/2,69))+txt(x+w/2,104,bottom,{size:9.5,fill:'#b9c8da'})};
+        svg:()=>{const seg=(x0,w,c,top,bottom,o={})=>{const x=ar?320-x0-w:x0;return `<rect x="${x}" y="52" width="${w}" height="34" rx="7" fill="${c}"${o.dash?` stroke="#ffd34d" stroke-dasharray="5 4" stroke-width="2" fill-opacity=".25"`:''}/>`+(top?txt(x+w/2,74,top,{fill:o.ink||dark,size:12}):ball(x+w/2,69))+txt(x+w/2,o.low?119:104,bottom,{size:9.5,fill:'#b9c8da'})};
         return `<rect width="320" height="150" rx="14" fill="#13233a"/>${txt(160,30,T('Match timeline','مدة المباراة'),{size:13})}
-        ${seg(10,84,lime,T("45'",'45 د'),T('1st half','الشوط الأول'))}${seg(98,30,'#8e9db0',T("15'",'15 د'),T('Break','استراحة'))}${seg(132,84,lime,T("45'",'45 د'),T('2nd half','الشوط الثاني'))}${seg(220,52,'#ffd34d',T("15'+15'",'15+15'),T('Extra time','وقت إضافي'),{dash:1,ink:'#ffd34d'})}${seg(276,34,'#ffd34d','',T('Pens','ترجيح'),{dash:1,ink:'#ffd34d'})}
-        ${txt(160,134,T('Extra time and penalties only in knockout games','الإضافي والترجيح بالأدوار الإقصائية بس'),{size:10,fill:'#b9c8da'})}`}},
+        ${seg(10,84,lime,T("45'",'45 د'),T('1st half','الشوط الأول'))}${seg(98,30,'#8e9db0',T("15'",'15 د'),T('Break','استراحة'),{low:1})}${seg(132,84,lime,T("45'",'45 د'),T('2nd half','الشوط الثاني'))}${seg(220,52,'#ffd34d',T("15'+15'",'15+15'),T('Extra time','وقت إضافي'),{dash:1,ink:'#ffd34d'})}${seg(276,34,'#ffd34d','',T('Pens','ترجيح'),{dash:1,ink:'#ffd34d',low:1})}
+        ${txt(160,141,T('Extra time and penalties only in knockout games','الإضافي والترجيح بالأدوار الإقصائية بس'),{size:10,fill:'#b9c8da'})}`}},
       positions:{h:220,alt:T('Player positions on the pitch','مراكز اللاعبين بالملعب'),
         svg:()=>`${pitch(320,200)}<rect x="14" y="16" width="292" height="168" ${L}/><line x1="160" y1="16" x2="160" y2="184" ${L}/><circle cx="160" cy="100" r="22" ${L}/><rect x="14" y="58" width="36" height="84" ${L}/><rect x="270" y="58" width="36" height="84" ${L}/>
         ${man(28,100,'#ffd34d',T('GK','حارس'))}${man(64,74,lime)}${man(64,126,lime)}${txt(64,104,T('CB','قلب دفاع'),{size:9})}${man(84,34,lime,T('FB','ظهير'))}${man(84,166,lime)}

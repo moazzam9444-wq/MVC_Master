@@ -173,3 +173,4 @@ html[dir=rtl] body:not(.p01) .ka-dock{right:auto;left:max(12px,env(safe-area-ins
 .ka-diagram{margin:10px 0 2px;padding:0;border-radius:14px;overflow:hidden;width:min(100%,340px);box-shadow:0 6px 18px rgba(7,17,31,.16);background:#13233a}
 .ka-diagram svg{display:block;width:100%;height:auto;font-family:inherit;direction:ltr}
 .ka-diagram text{paint-order:stroke;stroke:rgba(7,17,31,.55);stroke-width:2.2px;stroke-linejoin:round}
+@media (max-width:600px){.ka-diagram{width:calc(100% + 16px);margin-inline:-8px;border-radius:12px}}
