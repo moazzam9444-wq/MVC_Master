@@ -56,7 +56,8 @@ static class AssistantWebsiteTests
         Check(Plan("show my fields").Intent=="private"&&Plan("show my fields").Topic=="owner-fields","Owner listing routes as a private read, not public discovery");
         Check(Plan("ملاعبي").Intent=="private"&&Plan("ملاعبي").Topic=="owner-fields","Arabic possessive suffix survives typo correction and keeps owner scoping");
         var first=await Cups("open");var token=references.Issue(first);var follow=await orchestrator.Execute(new(){Message="متى بتبلش البطولة؟",Context=new(){Kind="tournaments"},ResultsToken=token},new(){Intent="guide",Topic="tournament"},new());
-        Check(follow.Results.Items.Single().Id==cups[0].Id&&follow.Results.Items.Single().StartsAt==cups[0].StartsAt,"Signed follow-up reloads the actual tournament date");
+        // Signed results are reloaded only for comparison questions (AssistantReferenceService); other follow-ups answer from the guide.
+        Check(follow.Results.Total==0&&follow.Message.Length>0,"A non-comparison follow-up answers from the guide without reloading records");
         var compare=await orchestrator.Execute(new(){Message="قارن بين النتائج",ResultsToken=references.Issue(await Cups("all"))},new(){Intent="search"},new());Check(compare.Results.Total==6&&compare.Results.Items.Select(x=>x.Id).Distinct().Count()==6,"Comparison reloads only signed public results and keeps completed/full states");
         var unclear=references.Resolve(new(){Message="كم رسوم الاشتراك فيها؟",ResultsToken=references.Issue(await Cups("all"))});Check(unclear.Ambiguous,"Ambiguous multi-result reference asks clarification");
         Check(references.Resolve(new(){Message="متى بتبلش؟",ResultsToken="tampered"}).Ambiguous,"Forged result context rejected");

@@ -60,6 +60,8 @@ public sealed class AssistantDecisionPolicy(AssistantKnowledgeService knowledge)
    if(listing&&explicitFilters.Kind!=null&&!knowledge.IsGuidance(clause)&&!AssistantKnowledgeService.IsComparison(clause)){
     action.Type=AssistantOperation.Search;action.Target="records";action.Kind=explicitFilters.Kind;action.Goal=AssistantGoal.None;action.Topics=[];
    }
+   // "What do you suggest?" with no type and no city: ask, instead of keeping a type the model guessed.
+   if(action.Type is AssistantOperation.Search or AssistantOperation.Recommend&&original.Kind==null&&explicitFilters.Kind==null&&explicitFilters.City==null&&Regex.IsMatch(Q(clause),"تقترح|اقترح|تنصح|انصح|suggest|recommend"))action.Kind=null;
    var provenance=new Dictionary<string,AssistantPreference>(priorProvenance);var f=Copy(original);f.RecordId=null;var rejected=new List<string>();var accepted=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
    if((action.Type==AssistantOperation.Guide||!requested.Results&&action.Type is AssistantOperation.Recommend or AssistantOperation.Search)&&AssistantKnowledgeService.IsComparison(plan.Actions.Length==1?raw:action.RequestQuote)&&knowledge.GuidanceTopics(raw,action.Topics).Count>=2)action.Type=AssistantOperation.Compare;
    if(action.Type==AssistantOperation.Recommend&&shared.MinPlayers!=null&&(requested.Results||requested.Compare)){action.Target="records";action.Kind=shared.MinPlayers>=10&&!AssistantRequestConstraints.Avoids("fields",raw)?"fields":action.Kind??"games";}
