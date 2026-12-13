@@ -58,6 +58,87 @@ public static class AssistantFootball
             "To play safely and avoid injuries:\n• Warm up for 10 to 15 minutes with light jogging and dynamic stretches.\n• Wear boots that suit the surface, and shin guards.\n• Drink water before and during the game.\n• If something hurts, stop and rest instead of playing through it.\n• Stretch gently after the match.\nIf the pain lasts or there is swelling, see a doctor."),
     ];
 
+
+    // Well-known players, clubs and teams: lasting facts only, never current clubs, form or rankings.
+    static readonly Entry[] People =
+    [
+        new(@"messi|ميسي",
+            "ليونيل ميسي لاعب أرجنتيني، مواليد 24 حزيران 1987 بمدينة روساريو.\nتربّى بأكاديمية برشلونة ولعب معها لحد 2021، وصار الهداف التاريخي للنادي. فاز بالكرة الذهبية أكثر من أي لاعب بالتاريخ، وقاد الأرجنتين كقائد للفوز بكوبا أمريكا 2021 وكأس العالم 2022.",
+            "Lionel Messi is an Argentine forward, born on 24 June 1987 in Rosario.\nHe came through Barcelona's academy and played there until 2021, becoming the club's all-time top scorer. He has won the Ballon d'Or more times than any other player, and captained Argentina to the 2021 Copa América and the 2022 World Cup."),
+        new(@"ronaldo nazario|nazario|الظاهره|رونالدو البرازيلي|brazilian ronaldo|r9",
+            "رونالدو نازاريو، الملقب بـ \"الظاهرة\"، مهاجم برازيلي مواليد 18 أيلول 1976.\nفاز مع البرازيل بكأس العالم 2002 وكان هدافها بـ 8 أهداف، منهم هدفين بالنهائي، وفاز بالكرة الذهبية سنة 1997 و2002. لعب لبرشلونة وإنتر وريال مدريد.",
+            "Ronaldo Nazário, nicknamed \"O Fenômeno\", is a Brazilian striker born on 18 September 1976.\nHe won the 2002 World Cup as its top scorer with 8 goals, two of them in the final, and won the Ballon d'Or in 1997 and 2002. He played for Barcelona, Inter and Real Madrid."),
+        new(@"ronaldo|رونالدو|كريستيانو|cristiano",
+            "كريستيانو رونالدو لاعب برتغالي، مواليد 5 شباط 1985 بجزيرة ماديرا.\nلعب لسبورتينغ لشبونة ومانشستر يونايتد وريال مدريد، وصار الهداف التاريخي لريال مدريد، وبعدها يوفنتوس. فاز بالكرة الذهبية 5 مرات، وهو الهداف التاريخي للمنتخبات بكرة القدم للرجال، وقاد البرتغال لبطولة أوروبا 2016.",
+            "Cristiano Ronaldo is a Portuguese forward, born on 5 February 1985 in Madeira.\nHe played for Sporting, Manchester United, Real Madrid (where he became the all-time top scorer) and Juventus. He has won the Ballon d'Or five times, is the all-time top scorer in men's international football, and led Portugal to the Euro 2016 title."),
+        new(@"محمد صلاح|mo salah|mohamed salah|(?:^|\s)صلاح(?:\s|$)|\bsalah\b",
+            "محمد صلاح لاعب مصري، مواليد 15 حزيران 1992.\nاشتهر مع ليفربول، وفاز معه بالدوري الإنجليزي ودوري أبطال أوروبا، وهو من أفضل اللاعبين بتاريخ مصر والعرب.",
+            "Mohamed Salah is an Egyptian forward, born on 15 June 1992.\nHe is best known for Liverpool, with whom he won the Premier League and the Champions League, and is one of the greatest players in Egyptian and Arab football."),
+        new(@"mbappe|mbappé|مبابي",
+            "كيليان مبابي لاعب فرنسي، مواليد 20 كانون الأول 1998.\nفاز مع فرنسا بكأس العالم 2018، وسجل هاتريك بنهائي 2022. بلّش مع موناكو، ولعب سنين طويلة مع باريس سان جيرمان، وانتقل لريال مدريد سنة 2024.",
+            "Kylian Mbappé is a French forward, born on 20 December 1998.\nHe won the 2018 World Cup with France and scored a hat-trick in the 2022 final. He broke through at Monaco, spent several years at Paris Saint-Germain and joined Real Madrid in 2024."),
+        new(@"haaland|هالاند",
+            "إرلينغ هالاند مهاجم نرويجي، مواليد 21 تموز 2000، ومعروف بقدرته الكبيرة على التسجيل.\nلعب لسالزبورغ وبوروسيا دورتموند، وبعدها مانشستر سيتي، وفاز معه بالثلاثية سنة 2023.",
+            "Erling Haaland is a Norwegian striker, born on 21 July 2000, known for his remarkable goalscoring.\nHe played for Salzburg and Borussia Dortmund before Manchester City, with whom he won the treble in 2023."),
+        new(@"neymar|نيمار",
+            "نيمار لاعب برازيلي، مواليد 5 شباط 1992.\nلعب لسانتوس وبرشلونة، وفاز مع برشلونة بدوري أبطال أوروبا 2015، وبعدها باريس سان جيرمان. هو من أكثر الهدافين بتاريخ منتخب البرازيل.",
+            "Neymar is a Brazilian forward, born on 5 February 1992.\nHe played for Santos and Barcelona, winning the 2015 Champions League there, and then Paris Saint-Germain. He is one of Brazil's all-time top scorers."),
+        new(@"pele|pelé|بيليه|بيلي",
+            "بيليه أسطورة برازيلية (1940–2022)، ولعب أغلب مسيرته مع نادي سانتوس.\nهو اللاعب الوحيد اللي فاز بكأس العالم 3 مرات: 1958 و1962 و1970.",
+            "Pelé was a Brazilian legend (1940–2022) who spent most of his career at Santos.\nHe is the only player to win the World Cup three times: 1958, 1962 and 1970."),
+        new(@"maradona|مارادونا",
+            "دييغو مارادونا أسطورة أرجنتينية (1960–2020).\nقاد الأرجنتين للفوز بكأس العالم 1986، وسجل فيها ضد إنجلترا هدف \"يد الله\" و\"هدف القرن\". ومع نابولي فاز بالدوري الإيطالي مرتين.",
+            "Diego Maradona was an Argentine legend (1960–2020).\nHe led Argentina to the 1986 World Cup, scoring both the \"Hand of God\" goal and the \"Goal of the Century\" against England. He won two Serie A titles with Napoli."),
+        new(@"zidane|زيدان|زيزو",
+            "زين الدين زيدان لاعب وسط فرنسي، مواليد 23 حزيران 1972.\nسجل هدفين بنهائي كأس العالم 1998 وفاز فيه مع فرنسا، وفاز ببطولة أوروبا 2000 والكرة الذهبية 1998. لعب ليوفنتوس وريال مدريد، وكمدرب فاز مع ريال مدريد بدوري أبطال أوروبا 3 مرات ورا بعض.",
+            "Zinedine Zidane is a French midfielder born on 23 June 1972.\nHe scored twice in the 1998 World Cup final to win it with France, and also won Euro 2000 and the 1998 Ballon d'Or. He played for Juventus and Real Madrid, and as Real Madrid coach won three Champions Leagues in a row."),
+        new(@"iniesta|انييستا|اينيستا",
+            "أندريس إنييستا لاعب وسط إسباني، مواليد 11 أيار 1984، ومن أبرز خريجي أكاديمية برشلونة.\nسجل هدف الفوز بنهائي كأس العالم 2010 لإسبانيا، وفاز مع برشلونة بدوري أبطال أوروبا 4 مرات.",
+            "Andrés Iniesta is a Spanish midfielder born on 11 May 1984 and one of the best products of Barcelona's academy.\nHe scored the winning goal in the 2010 World Cup final for Spain and won the Champions League four times with Barcelona."),
+        new(@"modric|مودريتش|مودريش",
+            "لوكا مودريتش لاعب وسط كرواتي، مواليد 9 أيلول 1985.\nقاد كرواتيا لنهائي كأس العالم 2018 وفاز بالكرة الذهبية بنفس السنة. لعب لتوتنهام، وقضى أكثر من 12 سنة مع ريال مدريد وفاز معه بدوري أبطال أوروبا عدة مرات.",
+            "Luka Modrić is a Croatian midfielder born on 9 September 1985.\nHe led Croatia to the 2018 World Cup final and won the Ballon d'Or that year. He played for Tottenham and spent more than 12 years at Real Madrid, winning the Champions League several times."),
+        new(@"benzema|بنزيما",
+            "كريم بنزيما مهاجم فرنسي، مواليد 19 كانون الأول 1987.\nلعب لليون، وبعدها 14 سنة مع ريال مدريد فاز فيها بدوري أبطال أوروبا 5 مرات، وفاز بالكرة الذهبية سنة 2022.",
+            "Karim Benzema is a French striker born on 19 December 1987.\nHe played for Lyon and then 14 years at Real Madrid, winning the Champions League five times, and won the 2022 Ballon d'Or."),
+        new(@"lewandowski|ليفاندوفسكي|ليفاندوسكي",
+            "روبرت ليفاندوفسكي مهاجم بولندي، مواليد 21 آب 1988، وهو الهداف التاريخي لمنتخب بولندا.\nلعب لدورتموند وبايرن ميونخ وبرشلونة، وسجل 41 هدف بموسم واحد بالدوري الألماني (2020–2021)، وهو رقم قياسي.",
+            "Robert Lewandowski is a Polish striker born on 21 August 1988 and Poland's all-time top scorer.\nHe played for Dortmund, Bayern Munich and Barcelona, and set the Bundesliga record of 41 goals in a season (2020–21)."),
+        new(@"de bruyne|دي بروين|دي بروين",
+            "كيفن دي بروين لاعب وسط بلجيكي، مواليد 28 حزيران 1991، ومشهور بتمريراته وصناعته للأهداف.\nكان نجم مانشستر سيتي لعشر سنين من 2015، وفاز معه بالدوري الإنجليزي عدة مرات وبدوري أبطال أوروبا 2023.",
+            "Kevin De Bruyne is a Belgian midfielder born on 28 June 1991, famous for his passing and chance creation.\nHe starred for Manchester City for ten years from 2015, winning several Premier League titles and the 2023 Champions League."),
+        new(@"harry kane|(?:^|\s)kane(?:\s|$)|هاري كين",
+            "هاري كين مهاجم إنجليزي، مواليد 28 تموز 1993.\nهو الهداف التاريخي لمنتخب إنجلترا ولنادي توتنهام، وانتقل لبايرن ميونخ سنة 2023.",
+            "Harry Kane is an English striker born on 28 July 1993.\nHe is the all-time top scorer for England and for Tottenham, and joined Bayern Munich in 2023."),
+        new(@"vinicius|فينيسيوس|فينيسيس",
+            "فينيسيوس جونيور جناح برازيلي، مواليد 12 تموز 2000.\nانضم لريال مدريد صغير، وسجل بنهائي دوري أبطال أوروبا 2022 و2024، وفاز بجائزة أفضل لاعب من الفيفا سنة 2024.",
+            "Vinícius Júnior is a Brazilian winger born on 12 July 2000.\nHe joined Real Madrid young, scored in the 2022 and 2024 Champions League finals, and won FIFA's The Best award in 2024."),
+        new(@"bellingham|بيلينغهام|بلينجهام|بيلنغهام",
+            "جود بيلينغهام لاعب وسط إنجليزي، مواليد 29 حزيران 2003.\nبلّش مع برمنغهام، وبعدها بوروسيا دورتموند، وانتقل لريال مدريد سنة 2023.",
+            "Jude Bellingham is an English midfielder born on 29 June 2003.\nHe started at Birmingham, moved to Borussia Dortmund and joined Real Madrid in 2023."),
+        new(@"yamal|يامال",
+            "لامين يامال جناح إسباني، مواليد 13 تموز 2007، وطلع من أكاديمية برشلونة.\nفاز مع إسبانيا ببطولة أوروبا 2024، وصار أصغر لاعب يسجل بتاريخ البطولة.",
+            "Lamine Yamal is a Spanish winger born on 13 July 2007, from Barcelona's academy.\nHe won Euro 2024 with Spain and became the youngest scorer in the tournament's history."),
+        new(@"mahrez|محرز",
+            "رياض محرز جناح جزائري، مواليد 21 شباط 1991.\nفاز مع ليستر سيتي بالدوري الإنجليزي سنة 2016 وكان أفضل لاعب فيه، وبعدها فاز بألقاب كثيرة مع مانشستر سيتي، وقاد الجزائر كقائد للفوز بكأس أمم أفريقيا 2019.",
+            "Riyad Mahrez is an Algerian winger born on 21 February 1991.\nHe won the 2016 Premier League with Leicester City and was named the league's best player, then won many titles with Manchester City, and captained Algeria to the 2019 Africa Cup of Nations."),
+        new(@"تعمري|taamari|tamari",
+            "موسى التعمري جناح أردني، مواليد 10 حزيران 1997، ومن أبرز نجوم النشامى.\nاحترف بالدوري البلجيكي ثم الفرنسي، وكان من أهم لاعبي الأردن بمشوارهم لنهائي كأس آسيا 2023.",
+            "Musa Al-Taamari is a Jordanian winger born on 10 June 1997 and one of Al-Nashama's biggest stars.\nHe has played in the Belgian and French leagues and was one of Jordan's key players on their run to the 2023 Asian Cup final."),
+        new(@"real madrid|ريال مدريد|الريال",
+            "ريال مدريد نادي إسباني تأسس سنة 1902، وملعبه سانتياغو برنابيو.\nهو أكثر نادي فاز بكأس أوروبا ودوري أبطال أوروبا بالتاريخ.",
+            "Real Madrid is a Spanish club founded in 1902, playing at the Santiago Bernabéu.\nIt has won the European Cup and Champions League more times than any other club."),
+        new(@"barcelona|برشلونه|البرسا|barca",
+            "برشلونة نادي إسباني تأسس سنة 1899، وملعبه كامب نو، وشعاره \"أكثر من مجرد نادي\".\nمشهور بأكاديميته لا ماسيا، اللي طلع منها لاعبين مثل ميسي وتشافي وإنييستا.",
+            "Barcelona is a Spanish club founded in 1899, playing at Camp Nou, with the motto \"More than a club\".\nIt is famous for its La Masia academy, which produced players such as Messi, Xavi and Iniesta."),
+        new(@"النشامى|منتخب الاردن|المنتخب الاردني|jordan national team|jordan team",
+            "النشامى هو لقب منتخب الأردن لكرة القدم.\nوصل لنهائي كأس آسيا 2023 (اللي انلعب بداية 2024)، وتأهل لكأس العالم 2026 لأول مرة بتاريخه.",
+            "Al-Nashama is the nickname of Jordan's national football team.\nIt reached the final of the 2023 Asian Cup (played in early 2024) and qualified for the 2026 World Cup for the first time in its history."),
+        new(@"(?:world cup|كاس العالم|مونديال).*2022|2022.*(?:world cup|كاس العالم|مونديال)",
+            "كأس العالم 2022 انلعب بقطر، وفازت فيه الأرجنتين بعد ما تعادلت مع فرنسا 3-3 بالنهائي، وحسمته بركلات الترجيح.",
+            "The 2022 World Cup was held in Qatar. Argentina won it, beating France on penalties after a 3-3 draw in the final."),
+    ];
+
     // Results, rankings, news and transfers change over time; there is no reliable source for them here.
     static readonly Regex Current = new(@"who won|winner|won the|فاز|ربح|بطل |\bchampions? of|best player|greatest|افضل لاعب|احسن لاعب|اقوى فريق|best team|الهداف|top scorer|final score|نتيجه|نتائج|ترتيب|standings|league table|transfer|انتقال|صفقه|ranking|تصنيف|world cup|كاس العالم|مونديال|premier league|الدوري الانجليزي|الدوري الاسباني|la liga|serie a|bundesliga|champions league|دوري الابطال|euro 20|كاس اوروبا|copa america|كاس اسيا|asian cup|\bfifa|فيفا|\buefa|ballon d ?or|الكره الذهبيه|messi|ميسي|ronaldo|رونالدو|neymar|نيمار|salah|صلاح|mbappe|مبابي|haaland|هالاند|real madrid|ريال مدريد|barcelona|برشلونه|manchester|مانشستر|liverpool|ليفربول|arsenal|ارسنال|bayern|بايرن|النشامى|المنتخب|national team", Opt);
 
@@ -70,6 +151,10 @@ public static class AssistantFootball
         var entry = Entries.FirstOrDefault(e => Regex.IsMatch(q, e.Pattern, Opt));
         if (entry != null)
             return (ar ? entry.Ar : entry.En) + "\n" + (ar ? "وإذا حابب تطبّق هالحكي، بقدر ألاقيلك ملعب أو مباراة مفتوحة على KICKS." : "If you'd like to put it into practice, I can find you a pitch or an open game on KICKS.");
+        // Asking who is better, or about current form, stays with the honest reply below.
+        var person = Regex.IsMatch(q, @"best|better|افضل|احسن|اقوى|ranking|ترتيب|transfer|انتقال|اليوم|today|هذا الموسم|this season") ? null : People.FirstOrDefault(e => Regex.IsMatch(q, e.Pattern, Opt));
+        if (person != null)
+            return (ar ? person.Ar : person.En) + "\n" + (ar ? "ما بتابع آخر الأخبار والانتقالات، فممكن يكون في تحديثات ما عندي." : "I don't follow the latest news or transfers, so there may be updates I don't have.");
         if (Current.IsMatch(q))
             return ar
                 ? "ما بتابع نتائج المباريات وترتيب الدوريات وأخبار اللاعبين والانتقالات، فما بقدر أعطيك معلومة دقيقة عنها.\nبقدر أشرحلك قوانين اللعبة ومراكز اللاعبين وخطط اللعب، أو أساعدك تلاقي ملعب أو مباراة على KICKS."
