@@ -13,7 +13,7 @@ using KicksMvc.ViewModels;
 
 namespace KicksMvc.Services.Payments;
 
-public sealed class StripePaymentService(KicksDbContext db, SandboxSettings settings, FieldService fields, TimeProvider clock, CliqDemoSettings? demo = null)
+public sealed class StripePaymentService(KicksDbContext db, SandboxSettings settings, FieldService fields, TimeProvider clock, CliqDemoSettings? demo = null, ILogger<StripePaymentService>? logger = null)
 {
     DateTimeOffset Now=>clock.GetUtcNow();
     string Scope=>Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(db.Database.GetDbConnection().DataSource+"/"+db.Database.GetDbConnection().Database)));
@@ -157,7 +157,7 @@ public sealed class StripePaymentService(KicksDbContext db, SandboxSettings sett
             },new RequestOptions{IdempotencyKey="kicks-checkout-"+attemptId.ToString("N")});
         }
         catch(ActivityException){throw;}
-        catch{throw new ActivityException("Stripe sandbox could not open checkout. Retry safely from this payment page.",503);}
+        catch(Exception e){logger?.LogError("Stripe checkout could not open for payment {PaymentId}: {Reason}",id,PaymentLog.Describe(e));throw new ActivityException("Stripe sandbox could not open checkout. Retry safely from this payment page.",503);}
         if(session.Livemode||session.Currency!="usd"||session.AmountTotal!=snapshot.AmountUsdCents||string.IsNullOrWhiteSpace(session.Url)||!Uri.TryCreate(session.Url,UriKind.Absolute,out var checkoutUrl)||checkoutUrl.Scheme!="https"||checkoutUrl.Host!="checkout.stripe.com")throw new ActivityException("Stripe returned an unexpected sandbox session.",503);
         db.ChangeTracker.Clear(); // Reload state changed by webhooks/cancellation while the API call was in flight.
         await using(var tx=await db.Database.BeginTransactionAsync())
@@ -187,7 +187,7 @@ public sealed class StripePaymentService(KicksDbContext db, SandboxSettings sett
         if(attempt is not null)
         {
             try{latest=await settings.Client().V1.Checkout.Sessions.GetAsync(supplied!.Id);}
-            catch{throw new ActivityException("Sandbox confirmation is temporarily unavailable; delivery can be retried.",503);}
+            catch(Exception e){logger?.LogWarning("Stripe confirmation for event {EventId} failed; Stripe will retry: {Reason}",stripeEvent.Id,PaymentLog.Describe(e));throw new ActivityException("Sandbox confirmation is temporarily unavailable; delivery can be retried.",503);}
         }
         await using var tx=await db.Database.BeginTransactionAsync();
         var eventKey="kicks-stripe-event-"+stripeEvent.Id;
@@ -247,7 +247,7 @@ public sealed class StripePaymentService(KicksDbContext db, SandboxSettings sett
         foreach(var a in attempts)
         {
             Session result;try{var client=settings.Client();result=await client.V1.Checkout.Sessions.GetAsync(a.SessionId!);if(result.Status=="open")result=await client.V1.Checkout.Sessions.ExpireAsync(a.SessionId!);}
-            catch{continue;} // Retry next sweep. Never log SDK exceptions or treat a timeout as payment success.
+            catch(Exception e){logger?.LogWarning("Closing checkout for payment {PaymentId} will retry: {Reason}",paymentId,PaymentLog.Describe(e));continue;} // Retry next sweep. Logs only a masked one-line reason; a timeout is never treated as payment success.
             if(result.Livemode)continue;
             if(result.Status=="expired")await db.StripeCheckoutAttempts.Where(x=>x.Id==a.Id&&x.Status=="Open").ExecuteUpdateAsync(s=>s.SetProperty(x=>x.Status,"Expired"));
             // Completed sessions are confirmed only by a signed webhook; no redirect/poll fulfilment.

@@ -42,7 +42,7 @@ static class FieldTests
         try{
             var a=await Create(users,marker,"owner","owner-a");var b=await Create(users,marker,"owner","owner-b");var p=await Create(users,marker,"player","player");
             using var owner=factory.NewClient();using var other=factory.NewClient();using var player=factory.NewClient();using var visitor=factory.NewClient();await Login(owner,a.Email!);await Login(other,b.Email!);await Login(player,p.Email!);
-            foreach(var client in new[]{visitor,player}){using var response=await client.GetAsync("/owner/fields");Check(response.StatusCode==HttpStatusCode.Redirect,"non-owner management GET denied");using var post=await Post(client,"/owner/fields");Check(post.StatusCode==HttpStatusCode.Redirect,"non-owner creation denied");}
+            foreach(var client in new[]{visitor,player}){using var response=await client.GetAsync("/owner/fields");Check(Access.Denied(response),"non-owner management GET denied");using var post=await Post(client,"/owner/fields");Check(Access.Denied(post),"non-owner creation denied");}
             using(var response=await Post(owner,"/owner/fields",csrf:false))Check(response.StatusCode==HttpStatusCode.BadRequest,"field mutation requires anti-forgery token");
             using(var response=await Post(owner,"/owner/fields",new(){{"Name"," "},{"HourlyPrice","-1"}}))Check(response.StatusCode==HttpStatusCode.BadRequest,"invalid required text and negative price rejected");
             using(var response=await Post(owner,"/owner/fields",new(){{"Format","11v11"}}))Check(response.StatusCode==HttpStatusCode.BadRequest,"unsupported field format rejected");
@@ -79,7 +79,7 @@ static class FieldTests
             for(var index=0;index<13;index++)db.Fields.Add(new Field{OwnerId=a.Id,Name=marker+" page "+index,City="Irbid",Area="Test",Description="Temporary paging fixture",HourlyPrice=index+1,Format="6v6"});await db.SaveChangesAsync();
             using(var response=await visitor.GetAsync("/api/fields?Search="+marker+"&Format=6v6&Sort=price-low&Page=1")){var data=await Json(response);Check(data.GetProperty("total").GetInt32()==13&&data.GetProperty("items").GetArrayLength()==12,"public query bounds each page to twelve results");Check(data.GetProperty("items")[0].GetProperty("price").GetDecimal()==1,"ascending price sort is applied in SQL");}
             using(var response=await visitor.GetAsync("/api/fields?Search="+marker+"&Format=6v6&Sort=price-high&Page=2"))Check((await Json(response)).GetProperty("items").GetArrayLength()==1,"second page returns remaining matching row");
-            a.Status="Inactive";await users.UpdateAsync(a);await users.UpdateSecurityStampAsync(a);using(var revoked=await owner.GetAsync("/owner/fields"))Check(revoked.StatusCode==HttpStatusCode.Redirect,"inactive owner's existing field-management cookie revoked");
+            a.Status="Inactive";await users.UpdateAsync(a);await users.UpdateSecurityStampAsync(a);using(var revoked=await owner.GetAsync("/owner/fields"))Check(Access.Denied(revoked),"inactive owner's existing field-management cookie revoked");
             using(var hidden=await visitor.GetAsync("/api/fields/"+id))Check(hidden.StatusCode==HttpStatusCode.NotFound,"inactive owner's fields are hidden publicly");
         }finally{await Cleanup(db,imageStore,marker);Check(!await db.Users.AnyAsync(u=>u.Email!.StartsWith(marker)),"only temporary fixtures cleaned up");}
         Console.WriteLine($"Completed {passed} field integration assertions.");

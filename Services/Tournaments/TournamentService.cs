@@ -24,6 +24,7 @@ public sealed partial class TournamentService(KicksDbContext db,FieldService fie
     Window Validate(TournamentInput input,bool future)
     {
         if(!Validator.TryValidateObject(input,new ValidationContext(input),[],true)||string.IsNullOrWhiteSpace(input.Name)||decimal.Round(input.EntryFee,2)!=input.EntryFee)throw new ActivityException("Check tournament text, capacity, format, fee and dates.",400);
+        if(KicksMvc.Services.Payments.PaymentRules.TooSmall(input.EntryFee))throw new ActivityException(KicksMvc.Services.Payments.PaymentRules.Message,400);
         var open=Amman(input.RegistrationOpensLocal);var close=Amman(input.RegistrationClosesLocal);var start=Amman(input.StartsLocal);var end=Amman(input.EndsLocal);
         if(open.TimeOfDay.Ticks%TimeSpan.TicksPerMinute!=0||close.TimeOfDay.Ticks%TimeSpan.TicksPerMinute!=0||open>=close||close>start||end<=start||!rules.Valid(start,input.MatchDurationMinutes)||end.Hour is <14 or >23||end.TimeOfDay.Ticks%TimeSpan.TicksPerHour!=0||end<start.AddMinutes(input.MatchDurationMinutes)||(end-start).TotalMinutes>int.MaxValue||(future&&(start<=rules.Now||close<=rules.Now)))throw new ActivityException("Use an ordered registration window ending by tournament start, with a future 13:00–23:00 Amman event window and 60/120-minute matches.",400);
         return new(open,close,start,end,checked((int)(end-start).TotalMinutes));

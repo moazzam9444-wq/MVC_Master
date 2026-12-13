@@ -30,12 +30,12 @@ static class Phase8Tests
             using var visitor=factory.NewClient();using var p=factory.NewClient();using var o=factory.NewClient();using var stranger=factory.NewClient();using var admin=factory.NewClient();
             factory.ReviewerId=await db.UserRoles.Where(ur=>db.Roles.Any(r=>r.Id==ur.RoleId&&r.Name=="admin")).Select(ur=>ur.UserId).SingleAsync();admin.DefaultRequestHeaders.Add("X-Auth-Test-Reviewer",factory.ReviewerToken);
             await Login(p,player.Email!);await Login(o,owner.Email!);await Login(stranger,other.Email!);
-            using(var r=await visitor.GetAsync("/dashboard/overview"))Check(r.StatusCode==HttpStatusCode.Redirect,"anonymous overview denied");
+            using(var r=await visitor.GetAsync("/dashboard/overview"))Check(Access.Denied(r),"anonymous overview denied");
             using(var r=await visitor.GetAsync("/error"))Check(r.StatusCode==HttpStatusCode.InternalServerError,"branded error page preserves HTTP 500");
             using(var r=await Post(visitor,"/error",new(),false))Check(r.StatusCode==HttpStatusCode.BadRequest,"POST error endpoint retains global anti-forgery protection");
             using(var r=await Post(visitor,"/error",new()))Check(r.StatusCode==HttpStatusCode.InternalServerError,"error recovery accepts the original POST method without a 405");
-            using(var r=await p.GetAsync("/dashboard/records/bookings"))Check(r.StatusCode==HttpStatusCode.Redirect,"player cannot read platform booking ledger");
-            using(var r=await p.GetAsync("/dashboard/records/fields"))Check(r.StatusCode==HttpStatusCode.Redirect,"player cannot read administrator field review");
+            using(var r=await p.GetAsync("/dashboard/records/bookings"))Check(Access.Denied(r),"player cannot read platform booking ledger");
+            using(var r=await p.GetAsync("/dashboard/records/fields"))Check(Access.Denied(r),"player cannot read administrator field review");
             Check((await admin.GetStringAsync("/dashboard/records/fields?search="+marker)).Contains("&lt;img"),"administrator reviews actual SQL fields with encoded names");
             var service=scope.ServiceProvider.GetRequiredService<WorkspaceService>();var own=await service.Overview(player.Id,"player");Check(own.Metrics.Single(m=>m.Label=="Bookings").Value==26,"overview SQL count includes records beyond the first page");Check(own.Bookings.Count==5&&own.BookingStatuses.Single(m=>m.Label=="Confirmed").Value==26,"bounded recent rows and complete status aggregates");
             Check((await service.Overview(other.Id,"player")).Bookings.Count==0,"unrelated player overview contains no booking data");Check((await service.Overview(owner.Id,"owner")).Metrics.Single(m=>m.Label=="Bookings").Value==26,"owner overview is scoped to owned fields");
@@ -62,9 +62,9 @@ static class Phase8Tests
             using(var r=await Post(visitor,"/feedback",new(){{"Name",marker},{"Email",player.Email!},{"Rating","5"},{"Message","Isolated quality feedback"}},false))Check(r.StatusCode==HttpStatusCode.BadRequest,"public feedback still requires CSRF");
             using(var r=await Post(visitor,"/feedback",new(){{"Name",marker},{"Email","invalid"},{"Rating","9"},{"Message","short"}}))Check(r.StatusCode==HttpStatusCode.BadRequest,"feedback validates email, rating and length on server");
             using(var r=await Post(visitor,"/feedback",new(){{"Name",marker},{"Email",player.Email!},{"Rating","5"},{"Message","<script>qa feedback</script>"}}))Check(r.IsSuccessStatusCode,"public feedback saved to SQL");
-            Check(await db.Feedback.AnyAsync(f=>f.Name==marker),"feedback survives a fresh SQL query");using(var r=await p.GetAsync("/dashboard/records/feedback"))Check(r.StatusCode==HttpStatusCode.Redirect,"feedback review is administrator only");
+            Check(await db.Feedback.AnyAsync(f=>f.Name==marker),"feedback survives a fresh SQL query");using(var r=await p.GetAsync("/dashboard/records/feedback"))Check(Access.Denied(r),"feedback review is administrator only");
             var feedback=await admin.GetStringAsync("/dashboard/records/feedback?search="+marker);Check(feedback.Contains("&lt;script&gt;")&&!feedback.Contains("<script>qa"),"administrator feedback is encoded");
-            using(var r=await p.GetAsync("/dashboard/settings"))Check(r.StatusCode==HttpStatusCode.Redirect,"site presentation restricted to administrator");using(var r=await Post(p,"/dashboard/settings",new(){{"Title","forged"}}))Check(r.StatusCode==HttpStatusCode.Redirect,"player cannot mutate site settings");
+            using(var r=await p.GetAsync("/dashboard/settings"))Check(Access.Denied(r),"site presentation restricted to administrator");using(var r=await Post(p,"/dashboard/settings",new(){{"Title","forged"}}))Check(Access.Denied(r),"player cannot mutate site settings");
             var presentation=await visitor.GetStringAsync("/api/site-presentation");Check(!presentation.Contains("commissionRate")&&!presentation.Contains("listingFee"),"public presentation excludes legacy financial settings");
             settingsTouched=true;
             using(var r=await Post(admin,"/dashboard/settings",new(){{"Title",marker},{"Description","Isolated site presentation"},{"City","Amman"},{"Contact","QA contact"},{"CommissionRate","99"},{"ListingFee","999"}}))Check(r.IsSuccessStatusCode,"administrator saves presentation through validated server endpoint");

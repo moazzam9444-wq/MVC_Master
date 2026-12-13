@@ -8,7 +8,7 @@ using Stripe;
 namespace KicksMvc.Controllers;
 
 [ResponseCache(NoStore=true,Location=ResponseCacheLocation.None)]
-public sealed class PaymentsController(StripePaymentService payments,SandboxSettings settings,TimeProvider clock,CliqDemoSettings demo,CliqDemoPaymentService cliq,PaymentSelectionService selection):Controller
+public sealed class PaymentsController(StripePaymentService payments,SandboxSettings settings,TimeProvider clock,CliqDemoSettings demo,CliqDemoPaymentService cliq,PaymentSelectionService selection,ILogger<PaymentsController> logger):Controller
 {
     int Actor=>int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
     [Authorize(Roles="player"),HttpGet("/api/payments/selection")]
@@ -57,7 +57,7 @@ public sealed class PaymentsController(StripePaymentService payments,SandboxSett
                 stripeEvent=EventUtility.ConstructEvent(json,Request.Headers["Stripe-Signature"].ToString(),secret,throwOnApiVersionMismatch:false);
                 if(stripeEvent.Id is null||stripeEvent.Id.Length>200||stripeEvent.Type is null||stripeEvent.Type.Length>100)return BadRequest();
             }
-            catch{return BadRequest(new{message="Invalid Stripe webhook."});}
+            catch(Exception e){logger.LogWarning("Rejected a Stripe webhook: {Reason}",PaymentLog.Describe(e));return BadRequest(new{message="Invalid Stripe webhook."});}
             await payments.Receive(stripeEvent);return Ok(new{received=true});
         });
     }
@@ -65,7 +65,7 @@ public sealed class PaymentsController(StripePaymentService payments,SandboxSett
     {
         try{return await action();}
         catch(ActivityException e){return PaymentError(e.Status,e.Message);}
-        catch{return PaymentError(503,"Sandbox payment processing is temporarily unavailable. Retry safely.");}
+        catch(Exception e){logger.LogError("Payment request {Method} {Path} failed: {Reason}",Request.Method,Request.Path.Value,PaymentLog.Describe(e));return PaymentError(503,"Sandbox payment processing is temporarily unavailable. Retry safely.");}
     }
     IActionResult PaymentError(int status,string message)
     {

@@ -121,6 +121,21 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.ExpireTimeSpan = TimeSpan.FromHours(2);
     options.SlidingExpiration = true;
     options.Events.OnValidatePrincipal = AccountAccess.ValidateCookieAsync;
+    // Page visits still go to the login page; script and API calls get a status code and a JSON message instead.
+    static bool WantsPage(HttpContext c) => HttpMethods.IsGet(c.Request.Method) && !c.Request.Path.StartsWithSegments("/api") &&
+        c.Request.Headers.Accept.ToString().Contains("text/html", StringComparison.OrdinalIgnoreCase);
+    options.Events.OnRedirectToLogin = context =>
+    {
+        if (WantsPage(context.HttpContext)) { context.Response.Redirect(context.RedirectUri); return Task.CompletedTask; }
+        context.Response.StatusCode = StatusCodes.Status401Unauthorized;
+        return context.Response.WriteAsJsonAsync(new { message = "Your session has ended. Sign in again to continue." });
+    };
+    options.Events.OnRedirectToAccessDenied = context =>
+    {
+        if (WantsPage(context.HttpContext)) { context.Response.Redirect(context.RedirectUri); return Task.CompletedTask; }
+        context.Response.StatusCode = StatusCodes.Status403Forbidden;
+        return context.Response.WriteAsJsonAsync(new { message = "Your account cannot do this. Sign in with the right account." });
+    };
 });
 builder.Services.AddAntiforgery(options =>
 {
@@ -188,6 +203,19 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
     app.UseHttpsRedirection();
 }
+// An unexpected error on an API or script request answers in JSON (and is logged) instead of an HTML error page.
+app.Use(async (context, next) =>
+{
+    try { await next(); }
+    catch (Exception error) when (!context.Response.HasStarted && !context.RequestAborted.IsCancellationRequested &&
+        (context.Request.Path.StartsWithSegments("/api") || !context.Request.Headers.Accept.ToString().Contains("text/html", StringComparison.OrdinalIgnoreCase)))
+    {
+        context.RequestServices.GetRequiredService<ILogger<Program>>().LogError(error, "Unhandled error on {Method} {Path}", context.Request.Method, context.Request.Path.Value);
+        context.Response.Clear();
+        context.Response.StatusCode = StatusCodes.Status500InternalServerError;
+        await context.Response.WriteAsJsonAsync(new { message = "Something went wrong on our side. Try again in a moment." });
+    }
+});
 var types = new FileExtensionContentTypeProvider();
 app.UseWhen(context=>HttpMethods.IsGet(context.Request.Method) &&
     context.Request.Headers.Accept.ToString().Contains("text/html",StringComparison.OrdinalIgnoreCase) &&

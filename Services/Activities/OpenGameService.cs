@@ -23,6 +23,7 @@ public sealed class OpenGameService(KicksDbContext db,FieldService fields,Activi
     {
         var start=rules.Start(input);
         if(input.PlayerFee<0||input.PlayerFee>99999||decimal.Round(input.PlayerFee,2)!=input.PlayerFee)throw new ActivityException("Enter a valid player price with up to two decimal places.",400);
+        if(KicksMvc.Services.Payments.PaymentRules.TooSmall(input.PlayerFee))throw new ActivityException(KicksMvc.Services.Payments.PaymentRules.Message,400);
         if(input.PlayerFee>0)payments.Deadline(start,input.PlayerFee);
         await using var tx=await db.Database.BeginTransactionAsync();await FieldOccupancy.Lock(db,input.FieldId);await Eligible(actor,input.FieldId);
         if(await FieldOccupancy.Occupied(db,input.FieldId,start,start.AddMinutes(input.DurationMinutes)))throw new ActivityException("This field interval is unavailable.");

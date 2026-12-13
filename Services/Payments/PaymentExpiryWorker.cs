@@ -9,7 +9,7 @@ public sealed class PaymentExpiryWorker(IServiceScopeFactory scopes,ILogger<Paym
         {
             try{using var scope=scopes.CreateScope();await scope.ServiceProvider.GetRequiredService<StripePaymentService>().Sweep();await scope.ServiceProvider.GetRequiredService<CliqDemoPaymentService>().Sweep();}
             catch(OperationCanceledException)when(stoppingToken.IsCancellationRequested){break;}
-            catch{logger.LogWarning("Sandbox hold maintenance will retry. No payment success was inferred.");}
+            catch(Exception e){logger.LogWarning("Sandbox hold maintenance will retry. No payment success was inferred. {Reason}",PaymentLog.Describe(e));}
             try{if(!await timer.WaitForNextTickAsync(stoppingToken))break;}catch(OperationCanceledException){break;}
         }
     }

@@ -42,7 +42,7 @@ static class CommunityVisibilityTests
     Check(!detail.TryGetProperty("note",out _)&&!detail.TryGetProperty("paymentUrl",out _)&&!detail.TryGetProperty("payment",out _)&&!detail.TryGetProperty("version",out _),role+" receives no private messages/payment URLs/action tokens");
     var htmlToken=await client.GetStringAsync("/index.html");var match=System.Text.RegularExpressions.Regex.Match(htmlToken,"<script id=\"kicks-auth-state\"[^>]*>(.*?)</script>",System.Text.RegularExpressions.RegexOptions.Singleline);var token=JsonDocument.Parse(match.Groups[1].Value).RootElement.GetProperty("token").GetString()!;
     foreach(var path in new[]{"/teams","/teams/"+players[0].Id+"/join","/teams/"+players[0].Id+"/edit","/teams/"+players[0].Id+"/leave","/teams/"+players[0].Id+"/transfer/"+id,"/challenges","/challenges/"+fixture.Id+"/accept","/challenges/"+fixture.Id+"/withdraw"})
-    {using var response=await client.PostAsync(path,new FormUrlEncodedContent(new Dictionary<string,string>{{"__RequestVerificationToken",token}}));Check(response.StatusCode==HttpStatusCode.Forbidden||response.StatusCode==HttpStatusCode.Redirect&&response.Headers.Location!.ToString().Contains("access-denied"),role+" blocked on POST "+path);}
+    {using var response=await client.PostAsync(path,new FormUrlEncodedContent(new Dictionary<string,string>{{"__RequestVerificationToken",token}}));Check(response.StatusCode==HttpStatusCode.Forbidden||Access.Denied(response),role+" blocked on POST "+path);}
    }
    using(var guest=factory.CreateClient(new WebApplicationFactoryClientOptions{AllowAutoRedirect=false}))
    {
@@ -58,7 +58,7 @@ static class CommunityVisibilityTests
     Check(catalogue.GetProperty("myTeam").ValueKind==JsonValueKind.Null&&catalogue.GetProperty("pendingRequests").GetInt32()==0,"guest cannot request personal team data");
     var html=await guest.GetStringAsync("/index.html");var match=System.Text.RegularExpressions.Regex.Match(html,"<script id=\"kicks-auth-state\"[^>]*>(.*?)</script>",System.Text.RegularExpressions.RegexOptions.Singleline);var token=JsonDocument.Parse(match.Groups[1].Value).RootElement.GetProperty("token").GetString()!;
     foreach(var path in new[]{"/teams","/teams/"+players[0].Id+"/join","/teams/"+players[0].Id+"/edit","/teams/"+players[0].Id+"/leave","/teams/"+players[0].Id+"/logo","/challenges","/challenges/"+fixtureId+"/accept","/challenges/"+fixtureId+"/withdraw"})
-    {using var response=await guest.PostAsync(path,new FormUrlEncodedContent(new Dictionary<string,string>{{"__RequestVerificationToken",token}}));Check(response.StatusCode==HttpStatusCode.Unauthorized||response.StatusCode==HttpStatusCode.Forbidden||response.StatusCode==HttpStatusCode.Redirect&&response.Headers.Location!.ToString().Contains("login"),"guest blocked on POST "+path);}
+    {using var response=await guest.PostAsync(path,new FormUrlEncodedContent(new Dictionary<string,string>{{"__RequestVerificationToken",token}}));Check(response.StatusCode==HttpStatusCode.Unauthorized||response.StatusCode==HttpStatusCode.Forbidden||Access.Denied(response),"guest blocked on POST "+path);}
    }
   }
   finally

@@ -47,11 +47,11 @@ static class BookingTests
             using(var response=await Quote(player,data.FieldId,day,13,90))Check(response.StatusCode==HttpStatusCode.BadRequest,"unsupported duration rejected");
             using(var response=await Quote(player,data.FieldId,day,9))Check(response.StatusCode==HttpStatusCode.BadRequest,"out-of-hours slot rejected");
             using(var response=await Quote(player,int.MaxValue,day,13))Check(response.StatusCode==HttpStatusCode.Conflict,"missing field rejected");
-            using(var response=await Quote(owner,data.FieldId,day,13))Check(response.StatusCode==HttpStatusCode.Redirect,"owner cannot use player quote endpoint");
-            using(var response=await Quote(visitor,data.FieldId,day,13))Check(response.StatusCode==HttpStatusCode.Redirect,"anonymous player reservation denied");
+            using(var response=await Quote(owner,data.FieldId,day,13))Check(Access.Denied(response),"owner cannot use player quote endpoint");
+            using(var response=await Quote(visitor,data.FieldId,day,13))Check(Access.Denied(response),"anonymous player reservation denied");
             var quote=await QuoteToken(player,data.FieldId,day,13);
             using(var response=await Post(player,"/bookings",new(){{"QuoteToken",quote}},false))Check(response.StatusCode==HttpStatusCode.BadRequest,"booking creation requires CSRF token");
-            using(var response=await Post(visitor,"/bookings",new(){{"QuoteToken",quote}}))Check(response.StatusCode==HttpStatusCode.Redirect,"anonymous creation denied");
+            using(var response=await Post(visitor,"/bookings",new(){{"QuoteToken",quote}}))Check(Access.Denied(response),"anonymous creation denied");
             using(var response=await Post(second,"/bookings",new(){{"QuoteToken",quote}}))Check(response.StatusCode==HttpStatusCode.BadRequest,"another player's quote cannot be reused");
             using var responseCreated=await Post(player,"/bookings",new(){{"QuoteToken",quote},{"Price","0.01"},{"PlayerId",data.OtherPlayer.Id.ToString()},{"OwnerId",data.OtherOwner.Id.ToString()},{"Status","Paid"}});
             Check(responseCreated.StatusCode==HttpStatusCode.Created,"active player creates a confirmed reservation");var booking=(await Json(responseCreated)).GetProperty("booking");var id=booking.GetProperty("id").GetInt32();
@@ -68,7 +68,7 @@ static class BookingTests
             using(var result=await Post(second,$"/bookings/{id}/cancel",new(){{"Version",booking.GetProperty("version").GetString()!}}))Check(result.StatusCode==HttpStatusCode.NotFound,"foreign player cancellation denied");
             using(var result=await Post(otherOwner,$"/bookings/{id}/cancel",new(){{"Version",booking.GetProperty("version").GetString()!}}))Check(result.StatusCode==HttpStatusCode.NotFound,"foreign owner cancellation denied");
             using(var result=await Post(owner,$"/bookings/{id}/complete",new(){{"Version",booking.GetProperty("version").GetString()!}}))Check(result.StatusCode==HttpStatusCode.Conflict,"cannot complete a future reservation");
-            using(var result=await Post(player,$"/bookings/{id}/complete",new(){{"Version",booking.GetProperty("version").GetString()!}}))Check(result.StatusCode==HttpStatusCode.Redirect,"players cannot complete reservations");
+            using(var result=await Post(player,$"/bookings/{id}/complete",new(){{"Version",booking.GetProperty("version").GetString()!}}))Check(Access.Denied(result),"players cannot complete reservations");
             using(var result=await Post(player,$"/bookings/{id}/cancel",new(){{"Version",booking.GetProperty("version").GetString()!}},false))Check(result.StatusCode==HttpStatusCode.BadRequest,"cancellation requires anti-forgery token");
             var pending=new Booking{FieldId=data.FieldId,OwnerId=data.Owner.Id,UserId=data.Player.Id,StartsAt=new DateTimeOffset(day.ToDateTime(new TimeOnly(15,0)),TimeSpan.FromHours(3)),Price=0m,OwnerNet=0m,Status="Pending"};db.Bookings.Add(pending);await db.SaveChangesAsync();
             using(var blocked=await Quote(second,data.FieldId,day,15))Check(blocked.StatusCode==HttpStatusCode.Conflict,"existing Pending reservations also block availability");

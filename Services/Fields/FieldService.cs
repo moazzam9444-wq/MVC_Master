@@ -84,6 +84,7 @@ public sealed class FieldService(KicksDbContext db, IDataProtectionProvider prot
             else { field = new Field { OwnerId = ownerId }; db.Fields.Add(field); }
             if (field.City != input.City.Trim() || field.Area != input.Area.Trim()) { field.Latitude = null; field.Longitude = null; field.LocationPrecision = "unknown"; }
             if(input.LocationSelected){ field.Latitude=input.Latitude;field.Longitude=input.Longitude;field.LocationPrecision="exact"; }
+            if (KicksMvc.Services.Payments.PaymentRules.TooSmall(input.HourlyPrice)) throw new InvalidDataException(KicksMvc.Services.Payments.PaymentRules.Message);
             field.Name = input.Name.Trim(); field.City = input.City.Trim(); field.Area = input.Area.Trim(); field.Description = input.Description.Trim(); field.Format = input.Format; field.HourlyPrice = input.HourlyPrice;
             var removed = field.FieldAmenities.Where(a => !selected.Contains(a.AmenityId)).ToList(); db.FieldAmenities.RemoveRange(removed); foreach (var a in removed) field.FieldAmenities.Remove(a);
             foreach (var aid in selected.Except(field.FieldAmenities.Select(a => a.AmenityId))) field.FieldAmenities.Add(new FieldAmenity { AmenityId = aid });
