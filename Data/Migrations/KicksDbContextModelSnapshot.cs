@@ -465,6 +465,48 @@ namespace KicksMvc.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("KicksMvc.Models.Entities.CliqDemoPayment", b =>
+                {
+                    b.Property<Guid>("PaymentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Attempts")
+                        .HasColumnType("int");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<bool>("IsSimulated")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("MessageId")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("nvarchar(80)");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("nvarchar(16)");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.HasKey("PaymentId");
+
+                    b.HasIndex("MessageId")
+                        .IsUnique();
+
+                    b.ToTable("cliq_demo_payments", "dbo", t =>
+                        {
+                            t.HasCheckConstraint("CK_cliq_demo_attempts", "[Attempts] >= 0");
+
+                            t.HasCheckConstraint("CK_cliq_demo_simulated", "[IsSimulated] = 1");
+
+                            t.HasCheckConstraint("CK_cliq_demo_status", "[Status] IN (N'Pending',N'Failed',N'SimulatedPaid',N'Cancelled',N'Expired')");
+                        });
+                });
+
             modelBuilder.Entity("KicksMvc.Models.Entities.Feedback", b =>
                 {
                     b.Property<int>("Id")
@@ -707,7 +749,7 @@ namespace KicksMvc.Data.Migrations
                         {
                             t.HasCheckConstraint("CK_game_participants_position_enum", "[position] IN (N'Goalkeeper', N'Defender', N'Midfielder', N'Forward')");
 
-                            t.HasCheckConstraint("CK_game_participants_status_enum", "[status] IN (N'Joined', N'Left')");
+                            t.HasCheckConstraint("CK_game_participants_status_enum", "[status] IN (N'Joined', N'Left', N'Pending')");
                         });
                 });
 
@@ -739,6 +781,9 @@ namespace KicksMvc.Data.Migrations
                     b.Property<bool>("FinancialReview")
                         .HasColumnType("bit");
 
+                    b.Property<int?>("GameParticipantId")
+                        .HasColumnType("int");
+
                     b.Property<DateTimeOffset>("HoldExpiresAt")
                         .HasColumnType("datetimeoffset");
 
@@ -767,6 +812,10 @@ namespace KicksMvc.Data.Migrations
                         .IsUnique()
                         .HasFilter("[BookingId] IS NOT NULL");
 
+                    b.HasIndex("GameParticipantId")
+                        .IsUnique()
+                        .HasFilter("[GameParticipantId] IS NOT NULL AND [Status] = 'Pending'");
+
                     b.HasIndex("PayerId");
 
                     b.HasIndex("RegistrationId")
@@ -781,7 +830,7 @@ namespace KicksMvc.Data.Migrations
 
                             t.HasCheckConstraint("CK_gateway_status", "[Status] IN ('Pending','Paid','Expired','Cancelled')");
 
-                            t.HasCheckConstraint("CK_gateway_target", "CASE WHEN [BookingId] IS NULL THEN 0 ELSE 1 END + CASE WHEN [RegistrationId] IS NULL THEN 0 ELSE 1 END = 1");
+                            t.HasCheckConstraint("CK_gateway_target", "CASE WHEN [BookingId] IS NULL THEN 0 ELSE 1 END + CASE WHEN [RegistrationId] IS NULL THEN 0 ELSE 1 END + CASE WHEN [GameParticipantId] IS NULL THEN 0 ELSE 1 END = 1");
                         });
                 });
 
@@ -2438,6 +2487,17 @@ namespace KicksMvc.Data.Migrations
                     b.Navigation("Team");
                 });
 
+            modelBuilder.Entity("KicksMvc.Models.Entities.CliqDemoPayment", b =>
+                {
+                    b.HasOne("KicksMvc.Models.Entities.GatewayPayment", "Payment")
+                        .WithOne()
+                        .HasForeignKey("KicksMvc.Models.Entities.CliqDemoPayment", "PaymentId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("Payment");
+                });
+
             modelBuilder.Entity("KicksMvc.Models.Entities.Field", b =>
                 {
                     b.HasOne("KicksMvc.Models.Entities.User", "Owner")
@@ -2511,6 +2571,11 @@ namespace KicksMvc.Data.Migrations
                         .HasForeignKey("BookingId")
                         .OnDelete(DeleteBehavior.NoAction);
 
+                    b.HasOne("KicksMvc.Models.Entities.GameParticipant", "GameParticipant")
+                        .WithMany()
+                        .HasForeignKey("GameParticipantId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
                     b.HasOne("KicksMvc.Models.Entities.User", null)
                         .WithMany()
                         .HasForeignKey("PayerId")
@@ -2523,6 +2588,8 @@ namespace KicksMvc.Data.Migrations
                         .OnDelete(DeleteBehavior.NoAction);
 
                     b.Navigation("Booking");
+
+                    b.Navigation("GameParticipant");
 
                     b.Navigation("Registration");
                 });
