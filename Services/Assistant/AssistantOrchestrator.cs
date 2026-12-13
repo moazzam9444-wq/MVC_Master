@@ -6,7 +6,7 @@ using KicksMvc.Services.Teams;
 using KicksMvc.ViewModels;
 namespace KicksMvc.Services.Assistant;
 public sealed record AssistantLink(string Title,string Url);
-public sealed record AssistantReply(string Message,AssistantFilters Filters,AssistantResults Results,string Mode,bool RequiresLocation,string Topic,IReadOnlyList<AssistantLink> Sources,string Intent,AssistantDiagnostics? Diagnostics=null,string? ResultsToken=null,string? ConversationToken=null,AssistantTurnTrace? Trace=null,AssistantExecutionTrace? Execution=null);
+public sealed record AssistantReply(string Message,AssistantFilters Filters,AssistantResults Results,string Mode,bool RequiresLocation,string Topic,IReadOnlyList<AssistantLink> Sources,string Intent,AssistantDiagnostics? Diagnostics=null,string? ResultsToken=null,string? ConversationToken=null,AssistantTurnTrace? Trace=null,AssistantExecutionTrace? Execution=null,string? Visual=null);
 public sealed record AssistantDiagnostics(string Source,string Intent,AssistantFilters Filters,string? FallbackReason,long LatencyMs);
 public sealed class AssistantOrchestrator(AssistantPlanner planner,AssistantTurnPlanner writer,AssistantKnowledgeService knowledge,AssistantDiscoveryService discovery,AssistantWebsiteReadService website,AssistantReferenceService references,KicksMvc.Services.Fields.FieldService ownerFields,BookingService bookings,TeamService teams,KicksMvc.Services.Payments.StripePaymentService payments,ILogger<AssistantOrchestrator> logger)
 {
