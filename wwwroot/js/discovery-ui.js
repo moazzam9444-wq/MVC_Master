@@ -1,7 +1,7 @@
 (() => {
   if(window.KicksAssistantMounted)return;
   window.KicksAssistantMounted=true;
-  const css=document.createElement('link');css.rel='stylesheet';css.href='/css/assistant.css?v=chat-diagram-3';document.head.append(css);
+  const css=document.createElement('link');css.rel='stylesheet';css.href='/css/assistant.css?v=chat-diagram-4';document.head.append(css);
   const el=(tag,value,cls)=>{const x=document.createElement(tag);if(value)x.textContent=value;if(cls)x.className=cls;return x;};
   // Presentation only. The existing request, storage and result rendering contracts stay intact.
   // The mascot: a football-headed robot whose eyes, mouth, head and arms react to the conversation (see setMood).
@@ -86,72 +86,78 @@
   const token=()=>{try{return JSON.parse(document.querySelector('#kicks-auth-state')?.textContent||'{}').token||'';}catch{return '';}};
   // Rules diagrams drawn inline as SVG; labels follow the language of the question.
   function diagram(key,ar){
-    const T=(en,a)=>ar?a:en,K=matchMedia('(max-width: 600px)').matches?1.18:1,W='#eef7f0',lime='#b6ff48',blue='#6fa0ff',dark='#0b1a2e';
-    const txt=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${((o.size||11)*K).toFixed(1)}" font-weight="${o.weight||700}" fill="${o.fill||W}" text-anchor="${ar?({start:'end',end:'start'}[o.anchor]||'middle'):(o.anchor||'middle')}"${ar?' direction="rtl"':''}>${s}</text>`;
-    const pitch=(w,h)=>`<rect width="${w}" height="${h}" rx="14" fill="#1b6a3f"/>`+Array.from({length:Math.ceil(w/40)},(_,i)=>i%2?'':`<rect x="${i*40}" width="40" height="${h}" fill="#1f7546"/>`).join('');
-    const man=(x,y,c,label)=>`<circle cx="${x}" cy="${y}" r="8" fill="${c}" stroke="${dark}" stroke-width="2"/>`+(label?txt(x,y+21,label,{size:10}):'');
-    const ball=(x,y)=>`<circle cx="${x}" cy="${y}" r="4.5" fill="#fff" stroke="${dark}" stroke-width="1.5"/>`;
-    const arrow=(id)=>`<marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${lime}"/></marker>`;
-    const L=`fill="none" stroke="${W}" stroke-opacity=".85" stroke-width="2"`;
-    const goalR=`<rect x="300" y="18" width="1" height="164" fill="${W}"/><rect x="300" y="78" width="10" height="44" ${L}/>`;
-    const legend=(y)=>man(22,y,lime)+txt(36,y+4,T('Attackers','المهاجمين'),{size:10,anchor:'start'})+man(122,y,blue)+txt(136,y+4,T('Defenders','المدافعين'),{size:10,anchor:'start'});
+    const T=(en,a)=>ar?a:en,K=matchMedia('(max-width: 600px)').matches?1.18:1;
+    const NAVY='#0e1c2f',INK='#eef7f0',MUTED='#a9b9cc',lime='#b6ff48',blue='#7aa7ff',amber='#ffcf4a',red='#ff6b6b';
+    const uid=Math.random().toString(36).slice(2,8);
+    // Anchors are geometric (start = text extends right of x); Arabic lines are right-to-left, so start/end swap.
+    const anc=a=>ar?({start:'end',end:'start'}[a]||'middle'):(a||'middle');
+    const text=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${((o.size||10.5)*K).toFixed(1)}" font-weight="${o.weight||700}" fill="${o.fill||INK}" text-anchor="${anc(o.anchor)}"${ar?' direction="rtl"':''}>${s}</text>`;
+    // A label on a small rounded plate; the plate is sized to the text once the figure is on screen.
+    const tag=(x,y,s,o={})=>`<g class="ka-tag"><rect rx="5" fill="${o.bg||'rgba(8,18,32,.82)'}"${o.line?` stroke="${o.line}" stroke-width="1"`:''}/>${text(x,y,s,{...o,fill:o.fill||INK})}</g>`;
+    const grass=(h)=>`<rect width="320" height="${h}" fill="#196239"/>`+Array.from({length:10},(_,i)=>i%2?'':`<rect x="${i*32}" width="32" height="${h}" fill="#1c6c3f"/>`).join('')+`<rect width="320" height="${h}" fill="url(#g${uid})"/>`;
+    const L=`fill="none" stroke="#fff" stroke-opacity=".78" stroke-width="1.6"`;
+    const man=(x,y,c,o={})=>`<circle cx="${x}" cy="${y+1.6}" r="8.6" fill="#000" opacity=".28"/><circle cx="${x}" cy="${y}" r="8" fill="${c}" stroke="${NAVY}" stroke-width="2"/>`+(o.ring?`<circle cx="${x}" cy="${y}" r="13" fill="none" stroke="${o.ring}" stroke-width="2" stroke-dasharray="3.5 3"/>`:'');
+    const ball=(x,y)=>`<circle cx="${x}" cy="${y}" r="4.6" fill="#fff" stroke="${NAVY}" stroke-width="1.6"/><circle cx="${x}" cy="${y}" r="1.6" fill="${NAVY}"/>`;
+    const path=(d,c=lime)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="2.4" stroke-dasharray="6 4" stroke-linecap="round" marker-end="url(#a${uid})"/>`;
+    const measure=(x1,x2,y,s)=>`<g stroke="${lime}" stroke-width="1.8"><line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}"/><line x1="${x1}" y1="${y-5}" x2="${x1}" y2="${y+5}"/><line x1="${x2}" y1="${y-5}" x2="${x2}" y2="${y+5}"/></g>`+tag((x1+x2)/2,y+4,s,{fill:NAVY,bg:lime});
+    const goalRight=`<line x1="306" y1="6" x2="306" y2="174" ${L}/><rect x="306" y="74" width="8" height="32" ${L}/>`;
+    // Footer: colour key centred under the drawing, first item on the reading side.
+    const legend=(items)=>{const w=items.map(([,s])=>s.length*5.4*K+24),gap=12,total=w.reduce((a,b)=>a+b,0)+gap*(items.length-1);let x=(320-total)/2;const order=ar?items.map((_,i)=>items.length-1-i):items.map((_,i)=>i);return order.map(i=>{const [c,s]=items[i],wi=w[i],dot=ar?x+wi-7:x+7,tx=ar?x+wi-18:x+18,out=`<circle cx="${dot}" cy="13" r="5.5" fill="${c}" stroke="${NAVY}" stroke-width="1.5"/>`+text(tx,17,s,{size:10,anchor:ar?'end':'start',fill:MUTED});x+=wi+gap;return out;}).join('');};
+    const note=(s)=>text(160,17,s,{size:10,weight:600,fill:MUTED});
+    const teams=[[lime,T('Attackers','المهاجمين')],[blue,T('Defenders','المدافعين')],[amber,T('Goalkeeper','الحارس')]];
     const views={
-      offside:{h:220,alt:T('Offside: the attacker past the second-last defender when the pass is played is offside','التسلل: المهاجم اللي متقدم على ثاني آخر مدافع لحظة التمرير بيكون متسلل'),
-        svg:id=>`<defs>${arrow(id)}</defs>${pitch(320,200)}<line x1="14" y1="18" x2="14" y2="182" ${L}/>${goalR}<rect x="248" y="48" width="52" height="104" ${L}/>
-        <line x1="214" y1="22" x2="214" y2="178" stroke="#ffd34d" stroke-width="2.5" stroke-dasharray="7 5"/>${txt(214,16,T('Offside line','خط التسلل'),{fill:'#ffd34d'})}
-        <path d="M92 150Q165 174 238 146" fill="none" stroke="${lime}" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#${id})"/>
-        ${man(80,150,lime,T('Passer','الممرر'))}${ball(94,146)}${man(214,72,blue)}${txt(204,76,T('2nd-last defender','ثاني آخر مدافع'),{size:10,anchor:'end'})}${man(286,100,blue)}${txt(282,128,T('Keeper','الحارس'),{size:10})}
-        ${man(250,142,lime)}<g stroke="#ff6b6b" stroke-width="3" stroke-linecap="round"><path d="M244 116l12 12M256 116l-12 12"/></g>${txt(250,170,T('Offside','متسلل'),{fill:'#ffb4b4'})}
-        ${man(180,48,lime)}<path d="M190 40l5 5 9-10" fill="none" stroke="${lime}" stroke-width="3" stroke-linecap="round"/>${txt(166,52,T('Onside','سليم'),{fill:lime,anchor:'end'})}
-        <g transform="translate(0,200)"><rect width="320" height="20" fill="${dark}"/>${legend(10)}</g>`},
-      penalty:{h:220,alt:T('Penalty kick from the spot 11 metres out, keeper on the line, others outside the area','ركلة الجزاء من نقطة على بعد 11 متر، والحارس على الخط، والباقي برا المنطقة'),
-        svg:()=>`${pitch(320,200)}${goalR}<rect x="200" y="30" width="100" height="140" ${L}/><rect x="268" y="66" width="32" height="68" ${L}/>
-        <path d="M200 76A40 40 0 0 0 200 124" ${L}/><circle cx="236" cy="100" r="3" fill="${W}"/>
-        <line x1="236" y1="188" x2="300" y2="188" stroke="${lime}" stroke-width="2"/><line x1="236" y1="183" x2="236" y2="193" stroke="${lime}" stroke-width="2"/><line x1="300" y1="183" x2="300" y2="193" stroke="${lime}" stroke-width="2"/>${txt(268,182,T('11 m','11 م'),{fill:lime})}
-        ${man(220,100,lime,T('Taker','المسدد'))}${ball(236,100)}${man(296,100,blue)}${txt(282,72,T('Keeper on line','الحارس على الخط'),{size:9.5,anchor:'end'})}
-        ${man(150,60,lime)}${man(160,140,blue)}${man(176,100,lime)}${man(130,110,blue)}${txt(80,186,T('Everyone else outside','الباقي برا المنطقة'),{size:10})}
-        <g transform="translate(0,200)"><rect width="320" height="20" fill="${dark}"/>${legend(10)}</g>`},
-      freekick:{h:220,alt:T('Free kick: the wall must stand 9.15 metres from the ball','الركلة الحرة: الحائط لازم يبعد 9.15 متر عن الكرة'),
-        svg:()=>`${pitch(320,200)}${goalR}<rect x="248" y="48" width="52" height="104" ${L}/>
-        <path d="M130 38A62 62 0 0 1 130 162" fill="none" stroke="#ffd34d" stroke-width="2" stroke-dasharray="6 5"/>
-        ${man(56,108,lime,T('Kicker','المسدد'))}${ball(68,100)}
-        <line x1="68" y1="100" x2="130" y2="100" stroke="${lime}" stroke-width="2"/>${txt(99,92,T('9.15 m','9.15 م'),{fill:lime})}
-        ${[76,94,112,130].map(y=>man(136,y,blue)).join('')}${txt(136,62,T('Wall','الحائط'))}${man(290,100,blue)}
-        ${txt(160,188,T('Direct: shoot at goal · Indirect: touch first','مباشرة: سدد عالمرمى · غير مباشرة: لمسة أول'),{size:9.5})}
-        <g transform="translate(0,200)"><rect width="320" height="20" fill="${dark}"/>${legend(10)}</g>`},
-      corner:{h:220,alt:T('Corner kick from the corner arc; a goal can be scored directly and there is no offside','الركنية من قوس الزاوية، وممكن تسجل منها مباشرة وما في تسلل'),
-        svg:id=>`<defs>${arrow(id)}</defs>${pitch(320,200)}${goalR}<line x1="14" y1="16" x2="300" y2="16" ${L}/><rect x="248" y="48" width="52" height="104" ${L}/><path d="M300 30A14 14 0 0 1 286 16" ${L}/>
-        ${ball(296,21)}${man(304,34,lime)}<path d="M290 26Q200 40 252 100" fill="none" stroke="${lime}" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#${id})"/>
-        ${man(256,108,lime)}${man(240,80,blue)}${man(270,124,blue)}${man(226,120,lime)}${man(292,100,blue)}
-        ${txt(270,44,T('Corner arc','قوس الركنية'),{size:10,anchor:'end'})}${txt(100,90,T('Can go straight in','ممكن تسجل مباشرة'))}${txt(100,112,T('No offside','ما في تسلل'),{fill:lime})}
-        <g transform="translate(0,200)"><rect width="320" height="20" fill="${dark}"/>${legend(10)}</g>`},
-      cards:{h:150,alt:T('Yellow card is a caution; two yellows make a red; a red card is a sending-off','الأصفر إنذار، وإنذارين بيساووا طرد، والأحمر طرد'),
-        svg:()=>{const card=(x,c,r=0)=>`<rect x="${x}" y="30" width="34" height="48" rx="5" fill="${c}" stroke="${dark}" stroke-width="2" transform="rotate(${r} ${x+17} 54)"/>`;
-        return `<rect width="320" height="150" rx="14" fill="#13233a"/>${card(26,'#ffd34d')}${txt(43,104,T('Caution','إنذار'))}
-        <line x1="96" y1="22" x2="96" y2="128" stroke="#2c4462"/>${card(112,'#ffd34d',-8)}${card(130,'#ffd34d',6)}${txt(184,60,'=',{size:22})}${card(200,'#ff5b5b')}${txt(170,104,T('Two yellows = red','إنذارين = طرد'))}
-        <line x1="250" y1="22" x2="250" y2="128" stroke="#2c4462"/>${card(268,'#ff5b5b')}${txt(285,104,T('Sent off','طرد'))}
-        ${txt(160,136,T('The team plays on with one player fewer','الفريق بيكمل بلاعب أقل'),{size:10,fill:'#b9c8da'})}`}},
-      length:{h:150,alt:T('90 minutes: two 45-minute halves with a 15-minute break; extra time and penalties in knockout games','90 دقيقة: شوطين 45 دقيقة واستراحة 15، ووقت إضافي وترجيح بالإقصائيات'),
-        svg:()=>{const seg=(x0,w,c,top,bottom,o={})=>{const x=ar?320-x0-w:x0;return `<rect x="${x}" y="52" width="${w}" height="34" rx="7" fill="${c}"${o.dash?` stroke="#ffd34d" stroke-dasharray="5 4" stroke-width="2" fill-opacity=".25"`:''}/>`+(top?txt(x+w/2,74,top,{fill:o.ink||dark,size:12}):ball(x+w/2,69))+txt(x+w/2,o.low?119:104,bottom,{size:9.5,fill:'#b9c8da'})};
-        return `<rect width="320" height="150" rx="14" fill="#13233a"/>${txt(160,30,T('Match timeline','مدة المباراة'),{size:13})}
-        ${seg(10,84,lime,T("45'",'45 د'),T('1st half','الشوط الأول'))}${seg(98,30,'#8e9db0',T("15'",'15 د'),T('Break','استراحة'),{low:1})}${seg(132,84,lime,T("45'",'45 د'),T('2nd half','الشوط الثاني'))}${seg(220,52,'#ffd34d',T("15'+15'",'15+15'),T('Extra time','وقت إضافي'),{dash:1,ink:'#ffd34d'})}${seg(276,34,'#ffd34d','',T('Pens','ترجيح'),{dash:1,ink:'#ffd34d',low:1})}
-        ${txt(160,141,T('Extra time and penalties only in knockout games','الإضافي والترجيح بالأدوار الإقصائية بس'),{size:10,fill:'#b9c8da'})}`}},
-      positions:{h:220,alt:T('Player positions on the pitch','مراكز اللاعبين بالملعب'),
-        svg:()=>`${pitch(320,200)}<rect x="14" y="16" width="292" height="168" ${L}/><line x1="160" y1="16" x2="160" y2="184" ${L}/><circle cx="160" cy="100" r="22" ${L}/><rect x="14" y="58" width="36" height="84" ${L}/><rect x="270" y="58" width="36" height="84" ${L}/>
-        ${man(28,100,'#ffd34d',T('GK','حارس'))}${man(64,74,lime)}${man(64,126,lime)}${txt(64,104,T('CB','قلب دفاع'),{size:9})}${man(84,34,lime,T('FB','ظهير'))}${man(84,166,lime)}
-        ${man(116,100,lime,T('DM','وسط دفاعي'))}${man(158,60,lime,T('CM','وسط'))}${man(158,142,lime)}${man(226,36,lime,T('Wing','جناح'))}${man(226,164,lime)}${man(250,100,lime,T('ST','مهاجم'))}
-        <g transform="translate(0,200)"><rect width="320" height="20" fill="${dark}"/>${txt(160,14,T('Attacking left to right · 4-3-3','الهجوم لليمين · خطة 4-3-3'),{size:10})}</g>`},
-      formation:{h:210,alt:T('Two common formations: 4-4-2 and 4-3-3','خطتين مشهورات: 4-4-2 و4-3-3'),
-        svg:()=>{const half=(x,rows,name)=>`<g transform="translate(${x},0)"><rect width="152" height="192" rx="12" fill="#1b6a3f"/><rect x="8" y="22" width="136" height="164" ${L}/><rect x="46" y="160" width="60" height="26" ${L}/>`+txt(76,15,name,{size:13,fill:lime})+rows.map((n,r)=>Array.from({length:n},(_,i)=>man(76+(i-(n-1)/2)*(124/Math.max(n,2)),168-r*40,r?lime:'#ffd34d')).join('')).join('')+`</g>`;
-        return half(4,[1,4,4,2],'4-4-2')+half(164,[1,4,3,3],'4-3-3')+txt(160,206,T('Defence → attack, goalkeeper not counted','من الدفاع للهجوم، بدون الحارس'),{size:9.5,fill:'#b9c8da'})}},
-      fivea:{h:200,alt:T('Five-a-side: four outfield players and a goalkeeper per team','الخماسي: 4 لاعبين وحارس لكل فريق'),
-        svg:()=>`${pitch(320,180)}<rect x="14" y="16" width="292" height="148" rx="6" ${L}/><line x1="160" y1="16" x2="160" y2="164" ${L}/><circle cx="160" cy="90" r="18" ${L}/><path d="M14 60A30 30 0 0 1 14 120M306 60A30 30 0 0 0 306 120" ${L}/>
-        ${man(28,90,'#ffd34d')}${man(70,58,lime)}${man(70,122,lime)}${man(108,90,lime)}${man(138,90,lime)}${man(292,90,'#ffd34d')}${man(250,58,blue)}${man(250,122,blue)}${man(212,90,blue)}${man(182,90,blue)}
-        <g transform="translate(0,180)"><rect width="320" height="20" fill="${dark}"/>${txt(160,14,T('4 players + a goalkeeper per team','4 لاعبين + حارس لكل فريق'),{size:9.5})}</g>`},
+      offside:{title:T('Offside','التسلل'),h:180,alt:T('Offside: an attacker ahead of the second-last defender when the ball is passed is offside','التسلل: المهاجم المتقدم على ثاني آخر مدافع لحظة التمرير بيكون متسلل'),foot:legend(teams),
+        body:`${grass(180)}<line x1="10" y1="6" x2="10" y2="174" ${L}/>${goalRight}<rect x="256" y="40" width="50" height="100" ${L}/><rect x="288" y="68" width="18" height="44" ${L}/>
+        <line x1="212" y1="24" x2="212" y2="174" stroke="${amber}" stroke-width="2.4" stroke-dasharray="7 5"/>${tag(212,17,T('Offside line','خط التسلل'),{fill:NAVY,bg:amber})}
+        ${path('M84 134Q160 170 228 132')}${man(70,140,lime)}${ball(84,134)}${tag(70,163,T('Passer','الممرر'))}
+        ${man(212,76,blue)}${tag(196,80,T('2nd-last defender','ثاني آخر مدافع'),{anchor:'end'})}${man(296,90,amber)}${tag(282,94,T('Keeper','الحارس'),{anchor:'end'})}
+        ${man(242,126,lime,{ring:red})}${tag(242,155,T('Offside','متسلل'),{fill:NAVY,bg:red})}
+        ${man(172,38,lime,{ring:lime})}${tag(154,42,T('Onside','سليم'),{anchor:'end',fill:NAVY,bg:lime})}`},
+      penalty:{title:T('Penalty kick','ركلة الجزاء'),h:180,alt:T('Penalty kick from the spot 11 metres out, keeper on the line, everyone else outside the area','ركلة الجزاء من النقطة على بعد 11 متر، والحارس على الخط، والباقي برا المنطقة'),foot:legend(teams),
+        body:`${grass(180)}${goalRight}<rect x="201" y="22" width="105" height="136" ${L}/><rect x="278" y="60" width="28" height="60" ${L}/><path d="M201 43.7A58 58 0 0 0 201 136.3" ${L}/><circle cx="236" cy="90" r="2.4" fill="#fff"/>
+        ${measure(236,306,170,T('11 m','11 م'))}${man(219,90,lime)}${ball(236,90)}${tag(214,115,T('Taker','المسدد'))}
+        ${man(301,90,amber,{ring:amber})}${tag(292,42,T('Keeper on the line','الحارس على الخط'),{anchor:'end'})}
+        ${man(150,52,lime)}${man(132,98,blue)}${man(168,138,blue)}${man(108,138,lime)}${tag(84,26,T('Everyone else outside the area','الباقي برا المنطقة'))}`},
+      freekick:{title:T('Free kick','الركلة الحرة'),h:180,alt:T('Free kick: the wall stands 9.15 metres from the ball','الركلة الحرة: الحائط على بعد 9.15 متر من الكرة'),foot:note(T('Direct: shoot at once · Indirect: needs a touch','مباشرة: تسديد فوري · غير مباشرة: بدها لمسة')),
+        body:`${grass(180)}${goalRight}<rect x="256" y="40" width="50" height="100" ${L}/><rect x="288" y="68" width="18" height="44" ${L}/>
+        <path d="M139 39.8A58 58 0 0 1 139 140.2" fill="none" stroke="${amber}" stroke-width="1.8" stroke-dasharray="5 4"/>
+        ${path('M118 84Q200 14 292 82')}${man(92,100,lime)}${ball(110,90)}${tag(88,124,T('Kicker','المسدد'))}
+        ${[66,82,98,114].map(y=>man(168,y,blue)).join('')}${tag(168,141,T('Wall','الحائط'))}${man(298,96,amber)}
+        ${measure(110,168,160,T('9.15 m','9.15 م'))}`},
+      corner:{title:T('Corner kick','الركنية'),h:180,alt:T('Corner kick from the corner arc; a goal can be scored directly and there is no offside','الركنية من قوس الزاوية، وممكن تسجل منها مباشرة وما في تسلل'),foot:legend(teams),
+        body:`${grass(180)}<line x1="10" y1="10" x2="306" y2="10" ${L}/>${goalRight}<rect x="256" y="40" width="50" height="110" ${L}/><rect x="288" y="70" width="18" height="50" ${L}/>
+        <circle cx="306" cy="10" r="20" fill="${lime}" opacity=".16"/><path d="M294 10A12 12 0 0 0 306 22" fill="none" stroke="${lime}" stroke-width="2.4"/>
+        ${man(284,24,lime)}${ball(299,16)}${path('M294 22Q210 44 246 100')}
+        ${man(252,110,lime)}${man(226,132,lime)}${man(238,80,blue)}${man(274,130,blue)}${man(298,96,amber)}
+        ${tag(262,46,T('Corner arc','قوس الركنية'),{anchor:'end'})}${tag(96,78,T('Can go straight in','ممكن تسجل منها مباشرة'))}${tag(96,106,T('No offside from a corner','ما في تسلل منها'),{fill:NAVY,bg:lime})}`},
+      cards:{title:T('Yellow and red cards','الكروت'),h:120,alt:T('Yellow card is a caution; two yellows make a red; a red card is a sending-off','الأصفر إنذار، وإنذارين بيساووا طرد، والأحمر طرد'),foot:note(T('After a red card the team plays with one player fewer','بعد الطرد الفريق بيكمل بلاعب أقل')),
+        body:(()=>{const card=(x,y,c,r=0)=>`<g transform="rotate(${r} ${x+15} ${y+21})"><rect x="${x}" y="${y+2}" width="30" height="42" rx="4" fill="#000" opacity=".3"/><rect x="${x}" y="${y}" width="30" height="42" rx="4" fill="${c}"/><rect x="${x+4}" y="${y+4}" width="5" height="34" rx="2" fill="#fff" opacity=".28"/></g>`;
+          const col=(i)=>ar?320-(55+i*105):55+i*105;
+          return `<rect width="320" height="120" fill="#13233a"/><line x1="107" y1="14" x2="107" y2="106" stroke="#243a57"/><line x1="213" y1="14" x2="213" y2="106" stroke="#243a57"/>
+          ${card(col(0)-15,22,amber)}${tag(col(0),92,T('Caution','إنذار'))}
+          ${(()=>{const c=col(1),m=(x)=>ar?2*c-x-30:x;return card(m(c-46),24,amber,ar?10:-10)+card(m(c-32),22,amber,ar?-6:6)+text(ar?c-7:c+7,50,'=',{size:16,fill:MUTED})+card(m(c+16),22,red)})()}${tag(col(1),92,T('Two yellows = red','إنذارين = طرد'))}
+          ${card(col(2)-15,22,red)}${tag(col(2),92,T('Straight red','طرد مباشر'),{fill:NAVY,bg:red})}`})()},
+      length:{title:T('How long a match lasts','مدة المباراة'),h:110,alt:T('90 minutes: two 45-minute halves with a 15-minute break; extra time and penalties in knockout games','90 دقيقة: شوطين 45 دقيقة واستراحة 15، ووقت إضافي وترجيح بالإقصائيات'),foot:note(T('Extra time and penalties only in knockout games','الإضافي والترجيح بالأدوار الإقصائية بس')),
+        body:(()=>{const seg=(x0,w,c,top,bottom,o={})=>{const x=ar?320-x0-w:x0;return `<rect x="${x}" y="26" width="${w}" height="34" rx="8" fill="${c}"${o.dash?` fill-opacity=".14" stroke="${amber}" stroke-width="1.8" stroke-dasharray="5 4"`:''}/>`+(top?text(x+w/2,48,top,{fill:o.dash?amber:NAVY,size:12}):ball(x+w/2,43))+text(x+w/2,o.low?96:80,bottom,{size:9.5,fill:MUTED});};
+          return `<rect width="320" height="110" fill="#13233a"/>${seg(10,84,lime,T("45'",'45 د'),T('1st half','الشوط الأول'))}${seg(98,30,'#8e9db0',"15'".replace("'",ar?'':"'"),T('Break','استراحة'),{low:1})}${seg(132,84,lime,T("45'",'45 د'),T('2nd half','الشوط الثاني'))}${seg(222,52,amber,'15+15',T('Extra time','وقت إضافي'),{dash:1})}${seg(278,32,amber,'',T('Pens','ترجيح'),{dash:1,low:1})}`})()},
+      positions:{title:T('Player positions','مراكز اللاعبين'),h:230,alt:T('Player positions on the pitch in a 4-3-3','مراكز اللاعبين بالملعب بخطة 4-3-3'),foot:note(T('Attacking left to right · 4-3-3','الهجوم باتجاه اليمين · خطة 4-3-3')),
+        body:`${grass(230)}<rect x="8" y="8" width="304" height="214" ${L}/><line x1="160" y1="8" x2="160" y2="222" ${L}/><circle cx="160" cy="115" r="24" ${L}/><rect x="8" y="70" width="34" height="90" ${L}/><rect x="278" y="70" width="34" height="90" ${L}/>
+        ${man(26,115,amber)}${man(70,84,lime)}${man(70,146,lime)}${man(98,40,lime)}${man(98,190,lime)}${man(128,115,lime)}${man(186,72,lime)}${man(186,158,lime)}${man(246,40,lime)}${man(246,190,lime)}${man(276,115,lime)}
+        ${tag(26,143,T('GK','حارس'))}${tag(70,119,T('Centre-backs','قلب دفاع'))}${tag(98,64,T('Full-back','ظهير'))}${tag(136,143,T('Holding mid','وسط دفاعي'))}${tag(186,96,T('Midfield','وسط'))}${tag(246,64,T('Winger','جناح'))}${tag(276,139,T('Striker','مهاجم'))}`},
+      formation:{title:T('Common formations','خطط اللعب'),h:200,alt:T('Two common formations: 4-4-2 and 4-3-3','خطتين مشهورات: 4-4-2 و4-3-3'),foot:note(T('Counted from defence to attack, goalkeeper not included','الأرقام من الدفاع للهجوم، بدون الحارس')),
+        body:(()=>{const half=(x,rows,name)=>`<g transform="translate(${x},0)"><rect width="148" height="200" fill="#196239"/><rect x="8" y="26" width="132" height="166" ${L}/><rect x="44" y="166" width="60" height="26" ${L}/><path d="M44 26A30 30 0 0 0 104 26" ${L}/>`+text(74,18,name,{size:13,fill:lime})+rows.map((n,r)=>Array.from({length:n},(_,i)=>man(74+(i-(n-1)/2)*(118/Math.max(n,2)),176-r*40,r?lime:amber)).join('')).join('')+`</g>`;
+          return `<rect width="320" height="200" fill="#13233a"/>`+half(ar?164:8,[1,4,4,2],'4-4-2')+half(ar?8:164,[1,4,3,3],'4-3-3')})()},
+      fivea:{title:T('Five-a-side','الكرة الخماسية'),h:150,alt:T('Five-a-side: four outfield players and a goalkeeper per team','الخماسي: 4 لاعبين وحارس لكل فريق'),foot:note(T('4 players + a goalkeeper per team','4 لاعبين + حارس لكل فريق')),
+        body:`${grass(150)}<rect x="8" y="8" width="304" height="134" rx="10" ${L}/><line x1="160" y1="8" x2="160" y2="142" ${L}/><circle cx="160" cy="75" r="18" ${L}/><path d="M8 45A30 30 0 0 1 8 105M312 45A30 30 0 0 0 312 105" ${L}/>
+        ${man(24,75,amber)}${man(70,44,lime)}${man(70,106,lime)}${man(108,75,lime)}${man(140,58,lime)}${man(296,75,amber)}${man(250,44,blue)}${man(250,106,blue)}${man(212,75,blue)}${man(180,92,blue)}`},
     };
     const v=views[key];if(!v)return null;
-    const id='ka-arrow-'+Math.random().toString(36).slice(2,8),fig=el('figure','', 'ka-diagram');
-    fig.innerHTML=`<svg viewBox="0 0 320 ${v.h}" role="img" aria-label="${v.alt}" xmlns="http://www.w3.org/2000/svg">${v.svg(id)}</svg>`;
+    const H=28+v.h+(v.foot?26:0),fig=el('figure','','ka-diagram');
+    const head=`<rect x="${ar?306:10}" y="9" width="4" height="12" rx="2" fill="${lime}"/>`+text(ar?298:22,19.5,v.title,{size:12.5,anchor:ar?'end':'start'});
+    fig.innerHTML=`<svg viewBox="0 0 320 ${H}" role="img" aria-label="${v.alt}" xmlns="http://www.w3.org/2000/svg"><defs><marker id="a${uid}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${lime}"/></marker><radialGradient id="g${uid}" cx="50%" cy="45%" r="75%"><stop offset="60%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".28"/></radialGradient></defs><rect width="320" height="${H}" fill="${NAVY}"/>${head}<g transform="translate(0,28)">${v.body}</g>${v.foot?`<g transform="translate(0,${28+v.h})">${v.foot}</g>`:''}</svg>`;
+    // Size each label plate to its text once the figure is rendered (it may start inside a closed panel).
+    const fit=()=>{let done=false;fig.querySelectorAll('.ka-tag').forEach(g=>{const t=g.querySelector('text'),r=g.querySelector('rect'),b=t.getBBox();if(!b.width)return;done=true;r.setAttribute('x',b.x-5);r.setAttribute('y',b.y-1.5);r.setAttribute('width',b.width+10);r.setAttribute('height',b.height+3);});return done;};
+    const watch=new ResizeObserver(()=>{if(fit())watch.disconnect();});watch.observe(fig);
     return fig;
   }
   async function post(path,body){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),45000);if(path==='chat')activeRequest=controller;try{const r=await fetch('/api/assistant/'+path,{method:'POST',headers:{'Content-Type':'application/json',RequestVerificationToken:token()},body:JSON.stringify(body),signal:controller.signal,cache:'no-store'});if(!r.ok){const ar=/[\u0600-\u06ff]/.test(body&&body.message||'')||document.documentElement.lang==='ar';throw Error(r.status===429?(ar?'وصلت رسائل كثيرة خلال دقيقة. استنى دقيقة وجرّب مرة ثانية.':'Too many messages in a minute. Please wait a minute and try again.'):(ar?'تعذّر البحث حاليًا، حاول مرة ثانية.':'Search is unavailable. Please try again.'));}return await r.json();}finally{clearTimeout(timer);}}
