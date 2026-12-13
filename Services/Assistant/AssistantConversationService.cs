@@ -12,6 +12,20 @@ public sealed class AssistantConversationService(AssistantTurnPlanner planner,As
     AssistantOrchestrator tools,AssistantWebsiteReadService website,AssistantDiscoveryService discovery,AssistantKnowledgeService knowledge,AssistantDecisionPolicy? policy=null,AssistantGroundedWriter? writer=null,AssistantHybridRetrieval? retrieval=null,ILogger<AssistantConversationService>? logger=null)
 {
     static readonly JsonSerializerOptions Json=new(){PropertyNameCaseInsensitive=true};
+    // The common "how do I…" questions, matched by their verb and subject before the looser retrieval score.
+    static string? HowToTopic(string message)
+    {
+        bool Has(string pattern)=>Regex.IsMatch(message,pattern,RegexOptions.IgnoreCase);
+        if(Has("(?:انشئ|أنشئ|انشأ|أنشأ|انشاء|إنشاء|اعمل|أعمل|اسوي|أسوي|اسس|أسس|create|make|start|set up).{0,20}(?:فريق|team)"))return "teams";
+        if(Has("(?:انضم|أنضم|join).{0,20}(?:فريق|team)"))return "join-team";
+        if(Has("(?:اضيف|أضيف|اضافه|إضافة|انشر|أنشر|اعرض|أعرض|add|list|publish).{0,20}(?:ملعب|pitch|field|venue)"))return "owner-fields";
+        if(Has("(?:اسجل|أسجل|سجل|تسجيل|اشترك|أشترك|register|sign up|enter).{0,25}(?:بطول|tournament|cup)"))return "register-tournament";
+        if(Has("(?:انشئ|أنشئ|انشاء|إنشاء|اعمل|أعمل|نظم|create|organi[sz]e|host).{0,20}(?:بطول|tournament|cup)"))return "create-tournament";
+        if(Has("(?:انشئ|أنشئ|انشاء|إنشاء|اعمل|أعمل|create|host|organi[sz]e).{0,20}(?:مباراه|مباراة|game|match)"))return "create-game";
+        if(Has("(?:انضم|أنضم|join).{0,20}(?:مباراه|مباراة|game|match)"))return "game";
+        return null;
+    }
+
     static AssistantFilters Clone(AssistantFilters value)=>JsonSerializer.Deserialize<AssistantFilters>(JsonSerializer.Serialize(value))!;
     static string Q(string value)=>AssistantKnowledgeService.Normalize(AssistantAiService.NormalizeNumbers(value));
     public async Task<AssistantReply> Reply(AssistantRequest request,ClaimsPrincipal user,CancellationToken ct)
@@ -22,10 +36,25 @@ public sealed class AssistantConversationService(AssistantTurnPlanner planner,As
         var local=fallback.Local(new(){Message=request.Message});var refused=local.Intent=="refuse";
         // Greetings and clearly unrelated questions are answered by fixed, polite replies without asking the model.
         var smallTalk=!refused&&AssistantSmallTalk.IsSmallTalk(request.Message);var footballReply=!refused&&!smallTalk?AssistantFootball.SiteFact(request.Message)??AssistantFootball.Answer(request.Message):null;
+        // "How much is the Capital Cup?" names one tournament: answer with its own fee instead of listing every tournament.
+        if(!refused&&!smallTalk&&footballReply==null&&Regex.IsMatch(request.Message,"رسوم|رسم|اشتراك|سعر|بكم|(?:^|\\s)كم(?:\\s|$)|\\bfee|\\bcost|\\bprice|entry",RegexOptions.IgnoreCase)&&Regex.IsMatch(request.Message,"كاس|كأس|درع|دوري|بطول|\\bcup\\b|league|shield|tournament",RegexOptions.IgnoreCase))
+        {
+            var said=AssistantSmallTalk.Normalize(request.Message);
+            var cups=await website.Tournaments(new AssistantFilters{Kind="tournaments",Status="all"},null,ct,size:100);
+            var cup=cups.Items.Select(t=>(Item:t,Base:AssistantSmallTalk.Normalize(t.Name.Split('—')[0]).Trim())).Where(t=>t.Base.Length>=4&&said.Contains(t.Base)).OrderByDescending(t=>t.Base.Length).Select(t=>t.Item).FirstOrDefault();
+            if(cup!=null)
+            {
+                var arabicAsk=Regex.IsMatch(request.Message,"[\\u0600-\\u06FF]");var name=cup.Name.Split('—')[0].Trim();var venueParts=cup.Area.Split('|');var venue=(arabicAsk||venueParts.Length<2?venueParts[0]:venueParts[1]).Trim();var when=cup.StartsAt?.ToOffset(TimeSpan.FromHours(3)).ToString("d MMMM yyyy",System.Globalization.CultureInfo.GetCultureInfo(arabicAsk?"ar-JO":"en-GB"));
+                footballReply=arabicAsk
+                    ?(cup.Price==0?$"التسجيل ب{name} مجاني.":$"رسوم التسجيل ب{name} {cup.Price:0.##} دينار للفريق.")+(when==null?"":$"\nالبطولة بتبلّش {when} في {venue}.")+"\nالتفاصيل والتسجيل من صفحة البطولة."
+                    :(cup.Price==0?$"Registration for {name} is free.":$"Registration for {name} is {cup.Price:0.##} JOD per team.")+(when==null?"":$"\nIt starts on {when} at {venue}.")+"\nSee the tournament page for details and registration.";
+            }
+        }
         // Questions about the user's own records, and about cancelling a booking, are routed by fixed rules: the model sent them to search.
-        var ownRecords=!refused&&!smallTalk&&footballReply==null&&local.Intent=="private";var howTo=Regex.IsMatch(request.Message.Trim(),@"^(?:كيف|how\b)",RegexOptions.IgnoreCase)&&!Regex.IsMatch(request.Message,@"how much|how many|\bcost|\bprice|\bfee|\bcheap|(?:^|\s)كم(?:\s|$)|سعر|اسعار|أسعار|بكم|تكلف|رخيص|غالي",RegexOptions.IgnoreCase);
+        var howTo=Regex.IsMatch(request.Message.Trim(),@"^(?:كيف|how\b)",RegexOptions.IgnoreCase)&&!Regex.IsMatch(request.Message,@"how much|how many|\bcost|\bprice|\bfee|\bcheap|(?:^|\s)كم(?:\s|$)|سعر|اسعار|أسعار|بكم|تكلف|رخيص|غالي",RegexOptions.IgnoreCase);
+        var ownRecords=!refused&&!smallTalk&&footballReply==null&&local.Intent=="private"&&!howTo;
         var cancelGuide=!refused&&!smallTalk&&footballReply==null&&!ownRecords&&(AssistantIntentPolicy.Topic(AssistantKnowledgeService.Normalize(request.Message))=="cancel-booking"||Regex.IsMatch(request.Message,"cancel(?!led)|(?<!م)لغي|الغاء|إلغاء|ألغي",RegexOptions.IgnoreCase)&&Regex.IsMatch(request.Message,"booking|reservation|حجز",RegexOptions.IgnoreCase));
-        var ruleTopic=cancelGuide?"cancel-booking":!refused&&!smallTalk&&footballReply==null&&!ownRecords&&howTo&&AssistantIntentPolicy.Topic(AssistantKnowledgeService.Normalize(request.Message))=="booking"?"booking":null;
+        var ruleTopic=cancelGuide?"cancel-booking":!refused&&!smallTalk&&footballReply==null&&!ownRecords&&howTo?(HowToTopic(request.Message)??(AssistantIntentPolicy.Topic(AssistantKnowledgeService.Normalize(request.Message))=="booking"?"booking":knowledge.Retrieve(request.Message,1).Where(h=>h.Score>=3).Select(h=>h.Entry.Id).FirstOrDefault())):null;
         var priceSearch=!refused&&!smallTalk&&footballReply==null&&!ownRecords&&ruleTopic==null&&local.Intent=="search"&&Regex.IsMatch(request.Message,@"how much|\bcost|\bprice|\bcheap|(?:^|\s)كم(?:\s|$)|سعر|اسعار|أسعار|بكم|تكلف|رخيص",RegexOptions.IgnoreCase);
         var offTopic=!refused&&!smallTalk&&footballReply==null&&!ownRecords&&ruleTopic==null&&AssistantSmallTalk.IsOutsideScope(request.Message);
         var plan=ownRecords?new AssistantActionPlan{Context="reset",Source="policy",Actions=[new(){Type=AssistantOperation.Private,Topics=[local.Topic]}]}:ruleTopic!=null?new AssistantActionPlan{Context="reset",Source="policy",Actions=[new(){Type=AssistantOperation.Guide,RequestQuote=request.Message,Topics=[ruleTopic]}]}:refused||offTopic||footballReply!=null?new AssistantActionPlan{Context="reset",Source="policy",Actions=[new(){Type=AssistantOperation.Outside}]}:smallTalk?new AssistantActionPlan{Context="reset",Source="policy",Actions=[new(){Type=AssistantOperation.Greet}]}:priceSearch?new AssistantActionPlan{Source="fallback"}:await planner.PlanActions(request,state,ct);
@@ -97,7 +126,7 @@ public sealed class AssistantConversationService(AssistantTurnPlanner planner,As
                     var own=await tools.Execute(new(){Message=request.Message},new(){Intent="private",Topic=action.Topics.FirstOrDefault()??"booking",Mode=plan.Source},user,ct);message=own.Message;results=own.Results;links.AddRange(own.Sources);privateReply=true;state=new(){Actor=actor,Turn=state.Turn};break;
                 case AssistantOperation.Search:
                     if(f.Kind=="tournaments"&&f.Status=="eligible"&&!user.IsInRole("player")){message=T("Sign in with your player captain account to check registration eligibility.","سجّل دخول بحساب اللاعب الكابتن لفحص أهلية التسجيل.");break;}
-                    var lookup=Clone(f);lookup.Limit=null;
+                    var lookup=Clone(f);lookup.Limit=null;if(Regex.IsMatch(request.Message,"افضل|أفضل|احسن|أحسن|اعلى تقييم|أعلى تقييم|الاعلى تقييم|تقييم|\\bbest\\b|top.?rated|highest.?rated|rating",RegexOptions.IgnoreCase))lookup.Sort="rating";
                     var refs=action.Selection switch{"first"=>state.Previous.Take(1).ToArray(),"second"=>state.Previous.Skip(1).Take(1).ToArray(),"selected"=>state.Selected,_=>Array.Empty<AssistantEntity>()};
                     if(action.Attributes.Length>0&&refs.Length==0&&plan.Context=="continue")refs=state.Selected.Length>0?state.Selected:state.Previous;
                     if(refs.Length>0){var items=new List<AssistantItem>();foreach(var r in refs){var one=Clone(f);one.Kind=r.Kind;one.RecordId=r.Id;items.AddRange((await Query(one,user,request,ct)).Items);}results=new(items,items.Count,1,0);}

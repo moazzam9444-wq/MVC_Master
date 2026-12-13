@@ -10,6 +10,8 @@ public static class AssistantFootball
     const RegexOptions Opt = RegexOptions.CultureInvariant;
 
     // Words that tie a question to the site itself (bookings, the user's own team, joining games), so the planner handles it.
+    // Naming a city ("مباراة خماسية بالكرك") makes it a search, not a rules question.
+    static readonly Regex CityWords = new(@"عمان|اربد|زرقاء|السلط|مادبا|جرش|عجلون|الكرك|كرك|المفرق|العقبه|الطفيله|معان|\b(?:amman|irbid|zarqa|salt|madaba|jerash|ajloun|karak|mafraq|aqaba|tafilah|maan)\b", Opt | RegexOptions.IgnoreCase);
     static readonly Regex RuleWords = new(@"offside|تسلل|penalt|(?:ركله|ضربه) (?:ال)?جزاء|corner|ركنيه|yellow card|red card|بطاقه صفراء|بطاقه حمراء|انذار|طرد|handball|لمسه (?:ال)?يد|free kick|(?:ركله|ضربه) (?:ال)?حره", Opt);
     static readonly Regex BookingWords = new(@"حجز|احجز|حجوز|\bbook|reserv|سعر|اسعار|\bprice|\bcost|متاح|available|فاضي", Opt);
     static readonly Regex SiteWords = new(@"kicks|كيكس|ملعب|ملاعب|حجز|حجوز|احجز|\bbook|reserv|\bpitch|\bfields?\b|venue|سعر|اسعار|\bprice|\bcost|عندكم|بالموقع|\bwebsite|\bsite\b|account|حساب|تسجيل|دخول|cancel|الغاء|refund|استرداد|فريقي|\bmy team|حجزي|\bpay|دفع|ادفع|فيزا|visa|credit|بنك|\bjoin|انضم|open game|مباراه مفتوحه|تحدي|challenge|captain|كابتن|بدي العب|ابغى العب|بدنا نلعب|\bplay near", Opt);
@@ -264,6 +266,7 @@ public static class AssistantFootball
         var q = AssistantSmallTalk.Normalize(message);
         if (q.Length == 0) return null;
         if (SiteWords.IsMatch(q) && !(RuleWords.IsMatch(q) && !BookingWords.IsMatch(q))) return null;
+        if (CityWords.IsMatch(q)) return null;
         return Entries.FirstOrDefault(e => Regex.IsMatch(q, e.Pattern, Opt))?.Visual;
     }
 
@@ -271,6 +274,19 @@ public static class AssistantFootball
     // Site facts the planner keeps misreading as off-topic. KICKS has no discount or promo codes.
     public static string? SiteFact(string message)
     {
+        var ar = Regex.IsMatch(message, @"[؀-ۿ]");
+        if (Regex.IsMatch(message, @"cliq|كليك", Opt | RegexOptions.IgnoreCase))
+            return ar
+                ? "الدفع بـ CliQ على KICKS تجربة محاكاة بس، بدون حساب بنكي أو مصاري حقيقية.\nبعد ما تحجز ملعب أو تسجّل ببطولة مدفوعة، بتفتح صفحة مراجعة الدفع وبتختار CliQ، وبتطلعلك صفحة دفع تجريبية بإيصال محاكاة. الدفع بالبطاقة عبر Stripe التجريبي منفصل عنها."
+                : "CliQ on KICKS is a simulation only: no bank account and no real money.\nAfter you book a pitch or register for a paid tournament, open the payment review and choose CliQ. A demo payment page opens with a simulated receipt. Card payment through Stripe's test mode is separate.";
+        if (Regex.IsMatch(message, @"نسيت (?:كلمه|كلمة) (?:السر|المرور)|نسيت الباسورد|نسيت الباس|forgot (?:my )?password|reset (?:my )?password|password reset|غير (?:كلمه|كلمة) (?:السر|المرور)|change (?:my )?password", Opt | RegexOptions.IgnoreCase))
+            return ar
+                ? "استرجاع أو تغيير كلمة المرور من الموقع مش متوفر حالياً.\nتواصل مع فريق KICKS من صفحة \"تواصل معنا\" وهم بساعدوك ترجع لحسابك. وما تبعت كلمة المرور هون بالشات."
+                : "Password recovery and password changes aren't available on the site yet.\nContact the KICKS team from the Contact page and they'll help you get back into your account. Please don't send your password in this chat.";
+        if (Regex.IsMatch(message, @"(?:اتواصل|أتواصل|تواصل|احكي|أحكي|كلم|اكلم|أكلم|راسل) (?:مع )?(?:ال)?(?:دعم|ادار|إدار|فريق kicks|فريق الموقع|خدمه العملاء|خدمة العملاء)|الدعم الفني|contact (?:the )?(?:support|team|kicks|you)|customer (?:service|support)|talk to (?:support|a human|someone)|support team", Opt | RegexOptions.IgnoreCase))
+            return ar
+                ? "تقدر تتواصل مع فريق KICKS من صفحة \"تواصل معنا\" بالقائمة الرئيسية، وابعتلهم استفسارك أو ملاحظتك.\nإذا المشكلة بحجز معيّن، بتقدر تراسل صاحب الملعب من الرسائل بلوحة حسابك."
+                : "You can reach the KICKS team from the Contact page in the main menu and send them your question or feedback.\nIf it's about a specific booking, you can message the pitch owner from Messages in your dashboard.";
         if (!Regex.IsMatch(message, @"كود (?:ال)?خصم|اكواد (?:ال)?خصم|أكواد (?:ال)?خصم|خصومات|كوبون|عروض خصم|promo|coupon|discount|voucher", Opt | RegexOptions.IgnoreCase)) return null;
         return Regex.IsMatch(message, @"[؀-ۿ]")
             ? "ما في أكواد خصم أو كوبونات على KICKS حالياً، والسعر اللي بتشوفه على صفحة الملعب هو السعر النهائي للساعة.\nبقدر أساعدك تلاقي ملعب بسعر مناسب: احكيلي المدينة والميزانية."
@@ -282,6 +298,7 @@ public static class AssistantFootball
         var q = AssistantSmallTalk.Normalize(message);
         if (q.Length == 0) return null;
         if (SiteWords.IsMatch(q) && !(RuleWords.IsMatch(q) && !BookingWords.IsMatch(q))) return null;
+        if (CityWords.IsMatch(q)) return null;
         var ar = Regex.IsMatch(message, @"[؀-ۿ]");
         var entry = Entries.FirstOrDefault(e => Regex.IsMatch(q, e.Pattern, Opt));
         if (entry != null)

@@ -18,7 +18,7 @@ public sealed class AssistantDiscoveryService(KicksDbContext db,FieldService fie
         if(f.Format!=null)query=query.Where(x=>x.Format==f.Format);
         if(!string.IsNullOrWhiteSpace(f.Search)){var s=f.Search.Trim();query=query.Where(x=>x.Name.Contains(s)||x.Area.Contains(s)||x.OpenGames.Any(g=>g.Title.Contains(s))||x.Tournaments.Any(t=>t.Name.Contains(s)));}
         var venues=await query.Include(x=>x.Images).ToListAsync(ct);
-        var results=new List<AssistantItem>();int missing=0;
+        var results=new List<AssistantItem>();int missing=0;var ratings=venues.ToDictionary(v=>v.Id,v=>v.Rating);
         foreach(var field in venues)
         {
             var image=field.Images.OrderBy(x=>x.SortOrder).FirstOrDefault();
@@ -43,7 +43,7 @@ public sealed class AssistantDiscoveryService(KicksDbContext db,FieldService fie
                 foreach(var t in tournaments)if((venueMatches||t.Name.Contains(f.Search!,StringComparison.OrdinalIgnoreCase))&&t.Count<t.Capacity&&PriceMatches(t.EntryFee,f)&&Matches(t.StartsAt,f))results.Add(new("tournaments",t.Id,t.Name,field.City,field.Area,field.Format,t.EntryFee,photo,"/Pages/Tournaments/tournament-details.html?id="+t.Id,t.StartsAt,$"{t.Capacity-t.Count} team places · registration open; captain eligibility checked on entry",km));
             }
         }
-        var sorted=location!=null?results.OrderBy(x=>x.DistanceKm).ThenBy(x=>x.Id):results.OrderBy(x=>x.Price).ThenBy(x=>x.Id);
+        var sorted=location!=null?results.OrderBy(x=>x.DistanceKm).ThenBy(x=>x.Id):f.Sort=="rating"?results.OrderByDescending(x=>x.Kind=="fields"&&ratings.TryGetValue(x.Id,out var r)?r:0).ThenBy(x=>x.Price).ThenBy(x=>x.Id):results.OrderBy(x=>x.Price).ThenBy(x=>x.Id);
         return new(sorted.Skip((page-1)*size).Take(f.Limit is int limit?Math.Min(size,limit):size).ToArray(),results.Count,page,missing);
     }
     static bool PriceMatches(decimal price,AssistantFilters f)=>(f.MinPrice==null||(f.MinPriceExclusive?price>f.MinPrice:price>=f.MinPrice))&&(f.MaxPrice==null||(f.MaxPriceExclusive?price<f.MaxPrice:price<=f.MaxPrice));

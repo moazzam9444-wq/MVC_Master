@@ -22,6 +22,8 @@ public sealed class AssistantFilters
     public DateOnly? Date {get;set;}
     [RegularExpression(@"^(?:[01]\d|2[0-3]):[0-5]\d$")] public string? After {get;set;}
     [AllowedValues(60,120)] public int DurationMinutes {get;set;}=60;
+    // "rating" lists the best-rated pitches first; null keeps the cheapest first.
+    [AllowedValues(null,"rating")] public string? Sort {get;set;}
 }
 public sealed class AssistantRequest
 {
