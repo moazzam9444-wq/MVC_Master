@@ -21,8 +21,8 @@ public sealed class AssistantConversationService(AssistantTurnPlanner planner,As
         // A fixed read-only capability set plus service authorization is the security boundary.
         var local=fallback.Local(new(){Message=request.Message});var refused=local.Intent=="refuse";
         // Greetings and clearly unrelated questions are answered by fixed, polite replies without asking the model.
-        var smallTalk=!refused&&AssistantSmallTalk.IsSmallTalk(request.Message);var offTopic=!refused&&!smallTalk&&AssistantSmallTalk.IsOutsideScope(request.Message);
-        var plan=refused||offTopic?new AssistantActionPlan{Context="reset",Source="policy",Actions=[new(){Type=AssistantOperation.Outside}]}:smallTalk?new AssistantActionPlan{Context="reset",Source="policy",Actions=[new(){Type=AssistantOperation.Greet}]}:await planner.PlanActions(request,state,ct);
+        var smallTalk=!refused&&AssistantSmallTalk.IsSmallTalk(request.Message);var footballReply=!refused&&!smallTalk?AssistantFootball.Answer(request.Message):null;var offTopic=!refused&&!smallTalk&&footballReply==null&&AssistantSmallTalk.IsOutsideScope(request.Message);
+        var plan=refused||offTopic||footballReply!=null?new AssistantActionPlan{Context="reset",Source="policy",Actions=[new(){Type=AssistantOperation.Outside}]}:smallTalk?new AssistantActionPlan{Context="reset",Source="policy",Actions=[new(){Type=AssistantOperation.Greet}]}:await planner.PlanActions(request,state,ct);
         if(plan.Source=="fallback")
         {
             // Offline parsing proposes the SAME typed plan and passes through the SAME validator.
@@ -53,7 +53,8 @@ public sealed class AssistantConversationService(AssistantTurnPlanner planner,As
                 case AssistantOperation.Greet:
                     message=AssistantSmallTalk.IsSmallTalk(request.Message)?AssistantSmallTalk.Reply(request.Message):T("Hello! How can I help you on KICKS today?","أهلاً فيك! كيف بقدر أساعدك على KICKS اليوم؟");state=new(){Actor=actor,Turn=state.Turn};break;
                 case AssistantOperation.Outside:
-                    message=refused?T("I can explain the authorized KICKS workflow, but cannot reveal private records, change permissions or run commands.","بقدر أشرحلك المسار المسموح على KICKS، بس ما بقدر أكشف بيانات خاصة أو أغير صلاحيات أو أنفذ أوامر."):AssistantSmallTalk.Decline(ar);state=new(){Actor=actor,Turn=state.Turn};break;
+                    // General football questions get a reviewed answer; anything else unrelated is declined.
+                    message=footballReply??(refused?T("I can explain the authorized KICKS workflow, but cannot reveal private records, change permissions or run commands.","بقدر أشرحلك المسار المسموح على KICKS، بس ما بقدر أكشف بيانات خاصة أو أغير صلاحيات أو أنفذ أوامر."):AssistantSmallTalk.Decline(ar));state=new(){Actor=actor,Turn=state.Turn};break;
                 case AssistantOperation.Recommend when action.Target=="records":
                     var recommended=await Read(f);
                     if(f.MinPlayers!=null&&f.Kind is "fields" or "games"){

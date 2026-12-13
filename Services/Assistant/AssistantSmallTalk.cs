@@ -36,7 +36,6 @@ public static class AssistantSmallTalk
         @"(?<!ال)عاصمه|capital of|president|رئيس (?:الدوله|الوزراء|امريكا)|سياس|politic|stock|اسهم|بورص|bitcoin|crypto|بيتكوين|عملات رقميه|exchange rate|سعر الصرف",
         @"recipe|وصفه|طبخ|\bcook|translate|ترجم|poem|قصيده|\bشعر\b|joke|نكته|نكت|movie|فيلم|افلام|\bsong|اغنيه|اغاني|\bmath|رياضيات|equation|معادله|homework|واجب|essay|\bمقال",
         @"doctor|طبيب|دواء|medicine|symptom|اعراض|diet|ريجيم|رجيم|horoscope|abraj|ابراج|فتوى|travel|\bسفر|flight|طيران|hotel|فندق",
-        @"world cup|كاس العالم|premier league|الدوري الانجليزي|الدوري الاسباني|champions league|دوري الابطال|\bfifa|فيفا|messi|ميسي|ronaldo|رونالدو|real madrid|ريال مدريد|barcelona|برشلونه|offside|تسلل|ركله جزاء|قوانين كره القدم|football rules|rules of football",
         @"chatgpt|openai|gemini|who are you made by|من صنعك"), Opt);
 
     public static string Normalize(string s)
