@@ -150,7 +150,8 @@ public sealed class AssistantDecisionPolicy(AssistantKnowledgeService knowledge)
    var missing=new List<string>();
    if(f.BudgetBasis=="person"&&f.MinPlayers==null)missing.Add("group");
    var records=action.Type==AssistantOperation.Search||action.Type==AssistantOperation.Recommend&&action.Target=="records";
-   var priceRequested=Regex.IsMatch(Q(clause),@"ميزاني|\bbudget\b|\bunder\b|\bbelow\b|\bover\b|\babove\b|less than|more than|اقل من|اكثر من");
+   // "under/over/more than" are a price only when an amount follows ("membership over signing up" is not).
+   var priceRequested=Regex.IsMatch(Q(clause),@"ميزاني|\bbudget\b|(?:\bunder\b|\bbelow\b|\bover\b|\babove\b|less than|more than|اقل من|اكثر من)(?=\s+(?:\S+\s+){0,2}?(?:\d|jod\b|jd\b|dinars?\b|دينار|دنانير))");
    if(records&&priceRequested&&!Removal("maxPrice",q)&&!Removal("minPrice",q)&&(f.MinPrice==null&&f.MaxPrice==null||Regex.IsMatch(Q(clause),@"\b(?:hundred|thousand|million)\b|الف|مئه|مائه|مليون")))missing.Add("budget");
    if(records&&plan.Source=="fallback"&&f.Kind is "fields" or "games" or "teams" or "tournaments"&&f.City==null&&!Removal("city",q)&&!Regex.IsMatch(q,"ببلاش|بلاش|مجان|\\bfree\\b|ويكند|ويك اند|الويك|نهايه الاسبوع|اخر الاسبوع|weekend"))missing.Add("location");
    if((action.Type==AssistantOperation.Search||action.Type==AssistantOperation.Recommend&&action.Target=="records")&&rejected.Any(r=>r.Contains(":invalid")||r.Contains(":evidence_mismatch")&&!accepted.Contains(r.Split(':')[0])))missing.Add("constraints");
