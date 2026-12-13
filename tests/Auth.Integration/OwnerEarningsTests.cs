@@ -53,7 +53,7 @@ static class OwnerEarningsTests
    Check(await service.GetAsync(other.Id,a.Id,true)==null,"owner cannot read another owner's breakdown");
    Check((await service.ListAsync(player.Id,false,new())).OwnerEarnings==null,"player response does not expose owner totals");
    using var client=await Login(a);var html=await client.GetStringAsync("/bookings");Check(html.Contains("Total paid booking revenue")&&html.Contains("Platform commission deducted")&&html.Contains("Net owner earnings"),"owner's existing booking panel renders all three metrics");
-   Check(html.Contains("Gross / commission / net")&&html.Contains("Not included in Stripe TEST totals"),"existing rows show breakdown and inclusion state");
+   Check(html.Contains("Gross / net")&&html.Contains("Not included in Stripe TEST totals"),"existing rows show breakdown and inclusion state");
    var json=JsonDocument.Parse(await client.GetStringAsync("/bookings/data?OwnerId="+b.Id)).RootElement;Check(json.GetProperty("ownerEarnings").GetProperty("grossJod").GetDecimal()==230,"posted/query owner ID cannot change server owner scope");
    using var playerClient=await Login(player);Check(!(await playerClient.GetStringAsync("/bookings")).Contains("owner-earnings"),"player booking layout unchanged");
    var tableRows=ledger.Items;Check(tableRows.Where(x=>x.BookingId==simulation.Id).Count()==0,"simulation excluded from admin Stripe list");

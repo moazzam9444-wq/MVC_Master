@@ -8,6 +8,8 @@ namespace KicksMvc.Services.Payments;
 // Called inside the existing field/tournament transaction. No network or payment fabrication.
 public sealed class PaymentReservations(KicksDbContext db, SandboxSettings settings, TimeProvider clock)
 {
+    // Payments cancelled during this request; their open Checkout pages are closed once the request completes.
+    public List<Guid> Cancelled { get; } = new();
     public DateTimeOffset Deadline(DateTimeOffset cutoff,decimal amount)
     {
         if(amount<=0)return clock.GetUtcNow();
@@ -54,7 +56,7 @@ public sealed class PaymentReservations(KicksDbContext db, SandboxSettings setti
             if(p.Status=="Paid")p.FinancialReview=true;
             else if(p.Status=="Pending")
             {
-                p.Status="Cancelled";
+                p.Status="Cancelled";Cancelled.Add(p.Id);
                 if(p.RegistrationId is int rid){var r=await db.TournamentRegistrations.SingleAsync(r=>r.Id==rid);if(r.Status=="Pending"&&r.PaymentDeadline==p.HoldExpiresAt){r.Status="Withdrawn";r.WithdrawnAt=clock.GetUtcNow();}}
                 if(p.GameParticipantId is int gid){var participant=await db.GameParticipants.SingleAsync(x=>x.Id==gid);if(participant.Status=="Pending")participant.Status="Left";}
             }

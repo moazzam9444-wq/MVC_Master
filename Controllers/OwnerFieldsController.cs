@@ -56,6 +56,7 @@ public sealed class OwnerFieldsController(FieldService fields, KicksDbContext db
         if (!ModelState.IsValid) return BadRequest();
         try { return await fields.SetArchivedAsync(OwnerId, id, input.Version, archived) ? Json(new { message = archived ? "Field archived. History retained." : "Field restored." }) : NotFound(); }
         catch (FieldConflictException) { return Conflict(new { message = "This field changed. Reload and try again." }); }
+        catch (InvalidDataException error) { return Conflict(new { message = error.Message }); }
         catch (DbUpdateException) { return Conflict(new { message = "The field could not be updated. Reload and try again." }); }
     }
 }

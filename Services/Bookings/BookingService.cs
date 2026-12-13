@@ -21,6 +21,23 @@ public sealed class BookingService(KicksDbContext db, FieldService fields, IData
     private readonly IDataProtector quotes = protection.CreateProtector("Kicks.BookingQuote.v2");
     private readonly IDataProtector versions = protection.CreateProtector("Kicks.BookingVersion.v1");
     private DateTimeOffset Now => clock.GetUtcNow();
+    // Fair-use limits: one player cannot hold the catalogue. Challenge bookings follow their own rules and are not counted.
+    public const int MaxDaysAhead = 60, MaxUnpaidHolds = 3, MaxUpcoming = 6;
+    private void WithinWindow(DateOnly date)
+    {
+        if (date > DateOnly.FromDateTime(Now.ToOffset(TimeSpan.FromHours(3)).DateTime).AddDays(MaxDaysAhead))
+            throw new BookingRuleException($"Bookings open up to {MaxDaysAhead} days ahead. Choose an earlier date.");
+    }
+    private async Task PlayerLimits(int playerId, decimal price)
+    {
+        var now = Now;
+        var upcoming = db.Bookings.Where(b => b.UserId == playerId && b.ChallengeId == null && b.StartsAt > now
+            && (b.Status == "Confirmed" || b.Status == "Pending" && b.PaymentDeadline > now));
+        if (price > 0 && await upcoming.CountAsync(b => b.Status == "Pending") >= MaxUnpaidHolds)
+            throw new BookingRuleException($"You already have {MaxUnpaidHolds} unpaid reservations. Pay for or cancel one before holding another time.");
+        if (await upcoming.CountAsync() >= MaxUpcoming)
+            throw new BookingRuleException($"You can have up to {MaxUpcoming} upcoming reservations. Cancel one or wait until one is played.");
+    }
     private sealed record QuotePayload(int PlayerId, int FieldId, DateTimeOffset Start, int DurationMinutes, decimal Price, int HistoryWatermark, DateTimeOffset ExpiresAt);
     private static DateTimeOffset Start(DateOnly date, int hour) => new(date.ToDateTime(new TimeOnly(hour, 0)), TimeSpan.FromHours(3));
     private static void ValidateSlot(BookingSlotInput input)
@@ -50,6 +67,7 @@ public sealed class BookingService(KicksDbContext db, FieldService fields, IData
         ValidateSlot(new() { FieldId = fieldId, Date = date, Hour = 13, DurationMinutes = durationMinutes });
         var field = await Eligible(fieldId);
         if (date < DateOnly.FromDateTime(Now.ToOffset(TimeSpan.FromHours(3)).DateTime)) throw new BookingRuleException("Choose today or a future date.");
+        WithinWindow(date);
         var start = Start(date, 13); var end = Start(date, 23);
         var blocks = await FieldOccupancy.Blocks(db,fieldId,start,end);
         return new(fieldId, date, durationMinutes, "Amman (UTC+03:00)", Enumerable.Range(13, 11 - durationMinutes / 60).Select(hour => { var s = Start(date, hour); return new BookingSlot(hour, $"{hour:00}:00", s > Now && (field.HourlyPrice==0||s>=Now.AddMinutes(30)) && !blocks.Any(b => b.StartsAt < s.AddMinutes(durationMinutes) && b.EndsAt > s)); }).ToArray(), TotalPrice(field.HourlyPrice, durationMinutes), "JOD");
@@ -58,6 +76,7 @@ public sealed class BookingService(KicksDbContext db, FieldService fields, IData
     {
         ValidateSlot(input); var start = Start(input.Date!.Value, input.Hour);
         if (start <= Now) throw new BookingRuleException("Choose a future date and time.");
+        WithinWindow(input.Date!.Value);
         var field = await Eligible(input.FieldId);
         if (await Occupied(field.Id, start, start.AddMinutes(input.DurationMinutes))) throw new BookingRuleException("This slot is no longer available. Choose another time.", true);
         var watermark = await db.Bookings.Where(b => b.UserId == playerId && b.FieldId == field.Id && b.StartsAt == start && b.DurationMinutes == input.DurationMinutes).MaxAsync(b => (int?)b.Id) ?? 0;
@@ -73,12 +92,17 @@ public sealed class BookingService(KicksDbContext db, FieldService fields, IData
         ValidateSlot(new() { FieldId = payload.FieldId, Date = DateOnly.FromDateTime(payload.Start.DateTime), Hour = payload.Start.Hour, DurationMinutes = payload.DurationMinutes });
         if (payload.Start.Offset != TimeSpan.FromHours(3) || payload.Start.TimeOfDay.Ticks % TimeSpan.TicksPerHour != 0)
             throw new BookingRuleException("The reservation quote has an invalid Amman start time. Select the slot again.");
-        await using var transaction = await db.Database.BeginTransactionAsync(); await LockField(payload.FieldId);
+        await using var transaction = await db.Database.BeginTransactionAsync();
+        // Player lock first, then field lock: parallel requests on different fields cannot overshoot the player limits.
+        await db.Database.ExecuteSqlInterpolatedAsync($"EXEC sp_getapplock @Resource={"kicks-booking-player-" + playerId}, @LockMode='Exclusive', @LockOwner='Transaction', @LockTimeout=10000");
+        await LockField(payload.FieldId);
         // A signed history watermark makes the first matching persisted result the durable replay result.
         // Cancelled results are returned too: an old confirmation cannot recreate a cancelled booking.
         var previous = await db.Bookings.AsNoTracking().Where(b => b.UserId == playerId && b.FieldId == payload.FieldId && b.StartsAt == payload.Start && b.DurationMinutes == payload.DurationMinutes && b.Id > payload.HistoryWatermark).OrderBy(b => b.Id).FirstOrDefaultAsync();
         if (previous is not null) { await transaction.CommitAsync(); return ((await GetAsync(previous.Id, playerId, false))!, true); }
         if (payload.ExpiresAt < Now || payload.Start <= Now) throw new BookingRuleException("This quote expired. Select the date and slot again.", true);
+        WithinWindow(DateOnly.FromDateTime(payload.Start.DateTime));
+        await PlayerLimits(playerId, payload.Price);
         var field = await Eligible(payload.FieldId);
         if (TotalPrice(field.HourlyPrice, payload.DurationMinutes) != payload.Price) throw new BookingRuleException("The field price changed. Review the new price before confirming.", true);
         if (await Occupied(field.Id, payload.Start, payload.Start.AddMinutes(payload.DurationMinutes))) throw new BookingRuleException("This slot was just reserved. Choose another time.", true);

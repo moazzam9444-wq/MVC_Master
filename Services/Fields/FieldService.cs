@@ -104,6 +104,14 @@ public sealed class FieldService(KicksDbContext db, IDataProtectionProvider prot
     {
         await using var transaction = await db.Database.BeginTransactionAsync(System.Data.IsolationLevel.Serializable);
         var field = await Full(db.Fields.FromSqlInterpolated($"SELECT * FROM dbo.fields WITH (UPDLOCK,HOLDLOCK) WHERE id={id} AND owner_id={ownerId}")).SingleOrDefaultAsync();
-        if (field is null) return false; CheckVersion(field, version); field.IsArchived = archived; await db.SaveChangesAsync(); await transaction.CommitAsync(); return true;
+        if (field is null) return false; CheckVersion(field, version);
+        if (archived && !field.IsArchived)
+        {
+            // Players keep what they booked: a field with upcoming reservations, open games or tournament matches stays listed.
+            var now = DateTimeOffset.UtcNow;
+            var upcoming = (await KicksMvc.Services.Bookings.FieldOccupancy.Blocks(db, field.Id, now, now.AddYears(5))).Count;
+            if (upcoming > 0) throw new InvalidDataException($"This field has {upcoming} upcoming reservation{(upcoming == 1 ? "" : "s")} (bookings, open games or tournament matches). Cancel or complete them before archiving.");
+        }
+        field.IsArchived = archived; await db.SaveChangesAsync(); await transaction.CommitAsync(); return true;
     }
 }

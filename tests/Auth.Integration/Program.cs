@@ -21,6 +21,7 @@ using System.Security.Cryptography;
 
 TestDatabase.RequireIsolated();
 if(args.Contains("--owner-earnings")){await OwnerEarningsTests.Run();return;}
+if(args.Contains("--fair-use")){await FairUseTests.Run();return;}
 if(args.Contains("--commission")){await CommissionTests.Run();return;}
 if(args.Contains("--account-profile")){await AccountProfileTests.Run();return;}
 if(args.Contains("--data-presentation")){await DataPresentationTests.Run();return;}

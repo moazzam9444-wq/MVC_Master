@@ -27,7 +27,7 @@
   const get=id=>document.getElementById(id),form=get('bookingForm'),date=get('bookingDate'),duration=get('bookingDuration'),slots=get('timeSlots'),notice=get('slotStatus'),paymentHost=get('bookingPaymentSelection');let selected=null,quote=null,generation=0,availablePrice=null,paymentView=null;
   const today=()=>{const parts=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Amman',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(p=>[p.type,p.value]));return parts.year+'-'+parts.month+'-'+parts.day;};
   const player=()=>KicksAuth.current()?.role==='player';
-  date.disabled=false;date.min=today();date.value=today();
+  date.disabled=false;date.min=today();date.max=(()=>{const d=new Date(today()+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+60);return d.toISOString().slice(0,10);})();date.value=today();
   function renderPayment(){
    if(availablePrice===null){paymentHost.replaceChildren();return;}
    const key='booking:'+field.id+':'+date.value+':'+duration.value+':'+selected;

@@ -26,7 +26,7 @@ public sealed class BookingsController(BookingService bookings) : Controller
         if (!ModelState.IsValid) return InvalidInput();
         return await Execute(async () => Json(await bookings.QuoteAsync(UserId, input)));
     }
-    [Authorize(Roles = "player"), HttpPost("/bookings")]
+    [Authorize(Roles = "player"), HttpPost("/bookings"), Microsoft.AspNetCore.RateLimiting.EnableRateLimiting("bookings")]
     public async Task<IActionResult> Create(BookingCreateInput input)
     {
         if (!ModelState.IsValid) return InvalidInput();

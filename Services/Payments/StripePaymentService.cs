@@ -211,6 +211,13 @@ public sealed class StripePaymentService(KicksDbContext db, SandboxSettings sett
         var close=await db.StripeCheckoutAttempts.AsNoTracking().Where(a=>(a.Status=="Open"||a.Status=="Creating")&&(a.Payment.Status=="Expired"||a.Payment.Status=="Cancelled")).OrderBy(a=>a.CreatedAt).Take(50).Select(a=>a.PaymentId).Distinct().ToListAsync();
         foreach(var id in close)await CloseSessions(id);
     }
+    // Best effort, after the cancellation committed. Only payments that are really cancelled are closed; the sweep retries the rest.
+    public async Task CloseCancelled(IEnumerable<Guid> ids)
+    {
+        var list=ids.Distinct().ToList();if(list.Count==0)return;
+        var confirmed=await db.GatewayPayments.AsNoTracking().Where(p=>list.Contains(p.Id)&&p.Status=="Cancelled").Select(p=>p.Id).ToListAsync();
+        foreach(var id in confirmed)await CloseSessions(id);
+    }
     async Task CloseSessions(Guid paymentId)
     {
         var attempts=await db.StripeCheckoutAttempts.AsNoTracking().Where(a=>a.PaymentId==paymentId&&a.Status=="Open"&&a.SessionId!=null).ToListAsync();

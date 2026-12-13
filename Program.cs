@@ -147,6 +147,10 @@ builder.Services.AddRateLimiter(options =>
     options.AddPolicy("messages", context => RateLimitPartition.GetFixedWindowLimiter(
         context.User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ?? "anonymous", _ => new FixedWindowRateLimiterOptions
         { PermitLimit = 30, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
+    // New reservations per signed-in player (Bookings:CreatesPerMinute, default 20). Holds are also capped in BookingService.
+    options.AddPolicy("bookings", context => RateLimitPartition.GetFixedWindowLimiter(
+        context.User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ?? "anonymous", _ => new FixedWindowRateLimiterOptions
+        { PermitLimit = Math.Max(1, context.RequestServices.GetRequiredService<IConfiguration>().GetValue("Bookings:CreatesPerMinute", 20)), Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
 });
 // Explicit CLI only. This branch is never invoked by ordinary application startup.
 if (args.Contains("--provision-admin"))
@@ -195,6 +199,17 @@ app.UseRouting();
 app.UseAuthentication();
 app.UseRateLimiter();
 app.UseAuthorization();
+// After a request that cancelled unpaid payments has committed, close their Stripe Checkout pages right away,
+// so nobody can pay for a reservation that was just cancelled. The 15-second sweep stays as the fallback.
+app.Use(async (context, next) =>
+{
+    await next();
+    if (HttpMethods.IsGet(context.Request.Method) || HttpMethods.IsHead(context.Request.Method)) return;
+    var reservations = context.RequestServices.GetService<KicksMvc.Services.Payments.PaymentReservations>();
+    if (reservations is null || reservations.Cancelled.Count == 0) return;
+    try { await context.RequestServices.GetRequiredService<KicksMvc.Services.Payments.StripePaymentService>().CloseCancelled(reservations.Cancelled); }
+    catch (Exception error) { context.RequestServices.GetRequiredService<ILogger<Program>>().LogWarning(error, "Closing cancelled checkout pages failed; the payment sweep will retry."); }
+});
 app.MapControllers();
 app.Run();
 
