@@ -245,7 +245,7 @@ public static class AssistantFootball
         new(@"barcelona|برشلونه|البرسا|barca",
             "برشلونة نادي إسباني تأسس سنة 1899، وملعبه كامب نو، وشعاره \"أكثر من مجرد نادي\".\nمشهور بأكاديميته لا ماسيا، اللي طلع منها لاعبين مثل ميسي وتشافي وإنييستا.",
             "Barcelona is a Spanish club founded in 1899, playing at Camp Nou, with the motto \"More than a club\".\nIt is famous for its La Masia academy, which produced players such as Messi, Xavi and Iniesta."),
-        new(@"النشامى|منتخب الاردن|المنتخب الاردني|jordan national team|jordan team",
+        new(@"النشامي|نشامي|nashama|منتخب الاردن|المنتخب الاردني|jordan national team|jordan team",
             "النشامى هو لقب منتخب الأردن لكرة القدم.\nوصل لنهائي كأس آسيا 2023 (اللي انلعب بداية 2024)، وتأهل لكأس العالم 2026 لأول مرة بتاريخه.",
             "Al-Nashama is the nickname of Jordan's national football team.\nIt reached the final of the 2023 Asian Cup (played in early 2024) and qualified for the 2026 World Cup for the first time in its history."),
         new(@"(?:world cup|كاس العالم|مونديال).*2022|2022.*(?:world cup|كاس العالم|مونديال)",

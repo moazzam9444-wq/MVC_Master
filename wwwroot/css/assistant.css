@@ -195,3 +195,30 @@ html[dir=rtl] body:not(.p01) .ka-dock{right:auto;left:max(12px,env(safe-area-ins
 .ka-panel:not(.ka-expanded) .ka-head-art::before{width:28%;height:40%;opacity:.4}
 .ka-panel:not(.ka-expanded) .ka-head-art::after{bottom:-80px;right:56%;border-top-width:4px}
 }
+/* Compact header in the portrait window: one title line beside the buttons, one status line under it. */
+@media(min-width:601px){
+.ka-panel:not(.ka-expanded) .ka-head{min-height:82px;padding:10px 14px 14px}
+.ka-panel:not(.ka-expanded) .ka-mark{flex-basis:54px;width:54px;height:60px}
+.ka-panel:not(.ka-expanded) .ka-mark .ka-character{width:54px;height:60px}
+.ka-panel:not(.ka-expanded) .ka-identity{gap:10px;padding-inline-end:0}
+.ka-panel:not(.ka-expanded) .ka-id-text{flex:1}
+.ka-panel:not(.ka-expanded) .ka-title-row{min-height:34px;padding-inline-end:116px}
+.ka-panel:not(.ka-expanded) .ka-head h2{font-size:17px}
+.ka-panel:not(.ka-expanded) .ka-status-row{flex-wrap:nowrap;margin-top:4px;min-width:0}
+.ka-panel:not(.ka-expanded) .ka-ready{flex:none}
+.ka-panel:not(.ka-expanded) .ka-status{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ka-panel:not(.ka-expanded) .ka-head-actions{top:12px}
+.ka-panel:not(.ka-expanded) .ka-head-art::before{width:24%;height:56%;opacity:.35}
+.ka-panel:not(.ka-expanded) .ka-head-art::after{bottom:-86px}
+}
+/* Ready-made questions: one scrollable row above the message box. */
+.ka-quick{display:flex;gap:8px;overflow-x:auto;padding:8px 16px 2px;background:var(--chat-bg);flex-shrink:0;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 22px),transparent)}
+.ka-quick::-webkit-scrollbar{display:none}
+.ka-quick button{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:6px 12px;border:1px solid var(--chat-line);border-radius:999px;background:var(--chat-paper);color:var(--chat-ink);font:600 12.5px/1.2 var(--premium-body,Manrope,Arial,sans-serif);white-space:nowrap;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+.ka-quick button::before{content:'';width:6px;height:6px;border-radius:50%;background:#9be22d;flex:none}
+.ka-quick button:hover{border-color:#9be22d;background:#b6ff4814}
+.ka-quick button:active{transform:scale(.97)}
+.ka-quick button:focus-visible{outline:3px solid #9be22d;outline-offset:2px}
+.ka-panel[aria-busy] .ka-quick button{opacity:.5;pointer-events:none}
+html[dir=rtl] .ka-quick button,.ka-quick[dir=rtl] button{font-family:Tahoma,Arial,sans-serif}
+@media(min-width:601px){.ka-panel:not(.ka-expanded) .ka-status-row{padding-inline-end:104px}}
