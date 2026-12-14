@@ -131,7 +131,7 @@ public sealed class BookingService(KicksDbContext db, FieldService fields, IData
     private static bool Simple(Booking b) => !b.IsSplit && b.Shares.Count==0 &&
         (b.ChallengeId is null && b.Teams.Count==0 || b.ChallengeId is not null && b.Teams.Count==2 && b.PaymentDeadline is not null);
     private BookingDisplay Display(Booking b, bool owner) => new(b.Id, b.FieldId, b.Field.Name, b.Field.City, b.Field.Area, b.Player.FullName, b.StartsAt, b.EndsAt, b.DurationMinutes, b.Price, b.Status, b.EndsAt <= Now,
-        Simple(b) && (owner ? (b.Status is "Pending" or "Confirmed") && b.StartsAt > Now : b.Status == "Confirmed" && b.StartsAt - Now >= TimeSpan.FromHours(3)),
+        Simple(b) && (owner ? (b.Status is "Pending" or "Confirmed") && b.StartsAt > Now : (b.Status == "Pending" && b.StartsAt > Now || b.Status == "Confirmed" && b.StartsAt - Now >= TimeSpan.FromHours(3))),
         Simple(b) && owner && b.Status == "Confirmed" && b.EndsAt <= Now, Version(b), b.CancellationReason, b.CancelledAt) { CommissionRate=b.CommissionRate,Commission=b.Commission,OwnerNet=b.OwnerNet };
     public async Task<BookingDisplay?> GetAsync(int id, int userId, bool owner)
     {
@@ -192,7 +192,8 @@ public sealed class BookingService(KicksDbContext db, FieldService fields, IData
         else
         {
             if (booking.Status is not ("Pending" or "Confirmed") || booking.StartsAt <= Now) throw new BookingRuleException("Only future active reservations can be cancelled.", true);
-            if (!owner && (booking.Status != "Confirmed" || booking.StartsAt - Now < TimeSpan.FromHours(3))) throw new BookingRuleException("Players can cancel their own confirmed reservation only when at least 3 hours remain before its Amman start time. Please contact the field owner.", true);
+            // A player may drop an unpaid hold at any time before kick-off; a confirmed one needs 3 hours.
+            if (!owner && booking.Status == "Confirmed" && booking.StartsAt - Now < TimeSpan.FromHours(3)) throw new BookingRuleException("Players can cancel their own confirmed reservation only when at least 3 hours remain before its Amman start time. Please contact the field owner.", true);
             booking.Status = "Cancelled"; booking.CancellationReason = "Cancelled"; booking.CancelledBy = actorId; booking.CancelledAt = Now;
             if(booking.ChallengeId is int cid){var challenge=await db.Challenges.SingleAsync(c=>c.Id==cid);if(challenge.Status is "Booked" or "Awaiting payment")challenge.Status="Cancelled";}
             await payments.Cancel(bookingId:id);

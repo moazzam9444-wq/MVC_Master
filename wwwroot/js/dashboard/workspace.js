@@ -941,7 +941,7 @@
         'Find a pitch': 'ابحث عن ملعب', 'Your active joined games': 'المباريات النشطة التي انضممت إليها', 'Your active team entries': 'مشاركات فريقك النشطة',
         'Completed bookings': 'الحجوزات المكتملة', 'Finished reservations': 'الحجوزات المنتهية', 'My team': 'فريقي', 'Team challenges': 'تحديات الفريق',
         'Your reservations': 'حجوزاتك', 'Book a field': 'احجز ملعبًا',
-        'Cancel confirmed reservations up to 3 hours before kick-off. After that, contact the field owner.': 'يمكنك إلغاء الحجز المؤكد حتى 3 ساعات قبل موعد المباراة، وبعد ذلك تواصل مع صاحب الملعب.',
+        'Cancel an unpaid hold any time before kick-off, and a confirmed reservation up to 3 hours before. After that, contact the field owner.': 'بتقدر تلغي الحجز المعلّق قبل موعده بأي وقت، والحجز المؤكد لحد 3 ساعات قبل المباراة. بعدها تواصل مع صاحب الملعب.',
         'My games': 'مبارياتي', 'My entries': 'مشاركاتي', 'Your joined games and match history.': 'المباريات التي انضممت إليها وسجل مبارياتك.',
         'My tournaments': 'بطولاتي', "Follow your team's tournament entries and schedule.": 'تابع مشاركات فريقك في البطولات ومواعيدها.',
         'Team directory': 'دليل الفرق', 'Manage teams': 'إدارة الفرق', 'My requests': 'طلباتي', 'All teams': 'كل الفرق', 'Search teams': 'ابحث في الفرق',

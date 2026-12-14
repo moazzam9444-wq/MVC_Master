@@ -107,7 +107,8 @@ public sealed class ChallengeService(KicksDbContext db,FieldService fields,Activ
     }
     public async Task<object> List(int actor,ActivityListInput input)
     {
-        var q=db.Challenges.AsNoTracking().Where(c=>c.OpponentTeamId==null&&c.Status=="Open"&&c.StartsAt>rules.Now||c.HostTeam.CaptainId==actor||c.OpponentTeam!=null&&c.OpponentTeam.CaptainId==actor||c.Requests.Any(r=>r.Team.CaptainId==actor));
+        // The open-posting test mirrors Cards (ActivityRules.Valid), so the total matches the cards shown.
+        var q=db.Challenges.AsNoTracking().Where(c=>c.OpponentTeamId==null&&c.Status=="Open"&&c.StartsAt>rules.Now&&(c.DurationMinutes==60||c.DurationMinutes==120)&&c.StartsAt.Minute==0&&c.StartsAt.Second==0&&c.StartsAt.Hour>=13&&c.StartsAt.Hour+c.DurationMinutes/60<=23||c.HostTeam.CaptainId==actor||c.OpponentTeam!=null&&c.OpponentTeam.CaptainId==actor||c.Requests.Any(r=>r.Team.CaptainId==actor));
         if(input.Mode=="sent")q=q.Where(c=>c.HostTeam.CaptainId==actor);if(input.Mode=="received")q=q.Where(c=>c.OpponentTeam!=null&&c.OpponentTeam.CaptainId==actor||c.Requests.Any(r=>r.Team.CaptainId==actor));
         if(!string.IsNullOrWhiteSpace(input.Search)){var s=input.Search.Trim();q=q.Where(c=>c.HostTeam.Name.Contains(s)||c.OpponentTeam!=null&&c.OpponentTeam.Name.Contains(s));}
         var total=await q.CountAsync();var page=Math.Min(input.Page,Math.Max(1,(int)Math.Ceiling(total/12d)));var rows=await q.OrderByDescending(c=>c.Id).Skip((page-1)*12).Take(12).Include(c=>c.HostTeam).Include(c=>c.OpponentTeam).Include(c=>c.Field).Include(c=>c.Booking).Include(c=>c.Requests).AsSplitQuery().ToListAsync();var items=await Cards(actor,rows);return new{Items=items,Total=total,Page=page,PageSize=12,OwnTeam=await db.Teams.Where(t=>t.CaptainId==actor).Select(t=>new{t.Id,t.Name,t.Format}).SingleOrDefaultAsync()};

@@ -67,6 +67,11 @@ static class FairUseTests
    await stripe.CloseCancelled(reservations.Cancelled.Append(Guid.NewGuid()));
    db.ChangeTracker.Clear();Check(await db.GatewayPayments.AnyAsync(p=>p.Id==paymentId&&p.Status=="Cancelled"),"closing checkout pages leaves the cancelled payment cancelled");
    Check((await Book(paid[3],15,day)).Status=="Pending","after cancelling, the player can hold another time");
+   var own=holds[1];var ownPayment=await db.GatewayPayments.Where(p=>p.BookingId==own.Id).Select(p=>p.Id).SingleAsync();
+   Check(own.CanCancel,"the player sees Cancel on their own unpaid hold");
+   db.ChangeTracker.Clear();Check(await bookings.ChangeStatusAsync(own.Id,player.Id,false,own.Version,false),"the player cancels their own unpaid hold");
+   db.ChangeTracker.Clear();Check(await db.Bookings.AnyAsync(b=>b.Id==own.Id&&b.Status=="Cancelled")&&await db.GatewayPayments.AnyAsync(p=>p.Id==ownPayment&&p.Status=="Cancelled"),"the hold and its payment are both cancelled");
+   Check(reservations.Cancelled.Contains(ownPayment),"its checkout page is queued for closing");
    // Paid prices below Stripe's 0.50 JOD minimum are refused for fields, open games and tournaments; 0 (free) and 0.50 are accepted.
    var games=scope.ServiceProvider.GetRequiredService<KicksMvc.Services.Activities.OpenGameService>();var cups=scope.ServiceProvider.GetRequiredService<KicksMvc.Services.Tournaments.TournamentService>();
    FieldInputViewModel Pitch(decimal price)=>new(){Name="Price floor pitch",City="Amman",Area="QA",Description="Price floor test field",Format="5v5",HourlyPrice=price};
@@ -97,6 +102,34 @@ static class FairUseTests
    await Rejects(()=>stripe.Refund(noProof.Id),"No Stripe payment","a flagged payment without a Stripe record is not marked refunded");
    db.ChangeTracker.Clear();Check((await db.GatewayPayments.AsNoTracking().SingleAsync(p=>p.Id==noProof.Id)).Status=="Paid","that payment stays paid and in review");
    await Rejects(()=>stripe.Refund(Guid.NewGuid()),"not found","an unknown payment is reported as not found");
+   // Paid entries on a cancelled tournament or open game go to admin review and can be refunded there.
+   {
+    var rid=await db.TournamentRegistrations.Where(r=>!db.GatewayPayments.Any(p=>p.Registration!=null&&p.Registration.TournamentId==r.TournamentId)).Select(r=>(int?)r.Id).FirstOrDefaultAsync();
+    var gid=await db.GameParticipants.Where(gp=>!db.GatewayPayments.Any(p=>p.GameParticipant!=null&&p.GameParticipant.GameId==gp.GameId)).Select(gp=>(int?)gp.Id).FirstOrDefaultAsync();
+    var made=new List<Guid>();
+    try
+    {
+     if(rid is int r)
+     {
+      var tp=new GatewayPayment{RegistrationId=r,PayerId=player.Id,AmountJod=10,UsdPerJod=1.41m,AmountUsdCents=1410,Status="Paid",CreatedAt=DateTimeOffset.UtcNow,HoldExpiresAt=DateTimeOffset.UtcNow.AddMinutes(30),PaidAt=DateTimeOffset.UtcNow};
+      db.GatewayPayments.Add(tp);await db.SaveChangesAsync();made.Add(tp.Id);db.CliqDemoPayments.Add(new(){PaymentId=tp.Id,Status="SimulatedPaid",CreatedAt=DateTimeOffset.UtcNow,UpdatedAt=DateTimeOffset.UtcNow});await db.SaveChangesAsync();
+      var tid=await db.TournamentRegistrations.Where(x=>x.Id==r).Select(x=>x.TournamentId).SingleAsync();
+      await reservations.Cancel(tournamentId:tid);db.ChangeTracker.Clear();
+      Check((await db.GatewayPayments.AsNoTracking().SingleAsync(p=>p.Id==tp.Id)) is {Status:"Paid",FinancialReview:true},"a paid team entry on a cancelled tournament goes to admin review");
+      Check(await stripe.Refund(tp.Id)=="simulated","the admin can refund that tournament entry");
+     }
+     if(gid is int g)
+     {
+      var gp=new GatewayPayment{GameParticipantId=g,PayerId=player.Id,AmountJod=3,UsdPerJod=1.41m,AmountUsdCents=423,Status="Paid",CreatedAt=DateTimeOffset.UtcNow,HoldExpiresAt=DateTimeOffset.UtcNow.AddMinutes(30),PaidAt=DateTimeOffset.UtcNow};
+      db.GatewayPayments.Add(gp);await db.SaveChangesAsync();made.Add(gp.Id);db.CliqDemoPayments.Add(new(){PaymentId=gp.Id,Status="SimulatedPaid",CreatedAt=DateTimeOffset.UtcNow,UpdatedAt=DateTimeOffset.UtcNow});await db.SaveChangesAsync();
+      var game=await db.GameParticipants.Where(x=>x.Id==g).Select(x=>x.GameId).SingleAsync();
+      await reservations.Cancel(gameId:game);db.ChangeTracker.Clear();
+      Check((await db.GatewayPayments.AsNoTracking().SingleAsync(p=>p.Id==gp.Id)) is {Status:"Paid",FinancialReview:true},"a paid player on a cancelled open game goes to admin review");
+      Check(await stripe.Refund(gp.Id)=="simulated","the admin can refund that game payment");
+     }
+    }
+    finally{db.ChangeTracker.Clear();await db.CliqDemoPayments.Where(x=>made.Contains(x.PaymentId)).ExecuteDeleteAsync();await db.GatewayPayments.Where(x=>made.Contains(x.Id)).ExecuteDeleteAsync();}
+   }
    factory.ReviewerId=await db.UserRoles.Where(ur=>db.Roles.Any(r=>r.Id==ur.RoleId&&r.Name=="admin")).Select(ur=>ur.UserId).FirstAsync();
    using(var reviewer=factory.NewClient()){reviewer.DefaultRequestHeaders.Add("X-Auth-Test-Reviewer",factory.ReviewerToken);var html=await reviewer.GetStringAsync("/payments/history?review=true");
     Check(html.Contains("data-payment-refund=\""+noProof.Id+"\""),"the admin review list offers Refund for a flagged payment");
