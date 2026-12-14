@@ -14,7 +14,7 @@
 .p01 .cg-people .held .cg-kit {stroke-dasharray:2 2;}
 .p01 .cg-people .cg-kit-plus {stroke:var(--match-accent);fill:none;stroke-width:1.2;stroke-dasharray:none;}
 [lang=ar] .p01 .crafted-games {font-family:PhaseBody,KicksGameArabic,Tahoma,sans-serif;}
-[lang=ar] .p01 .cg-heading h2 {font-family:KicksGameArabic,PhaseBody,sans-serif;font-weight:700;}
+[lang=ar] .p01 .cg-heading h2 {font-family:KicksArabicDisplay,KicksGameArabic,PhaseBody,sans-serif;font-weight:700;}
 [lang=ar] .p01 .cg-content h3 {font-family:PhaseBody,KicksGameArabic,Tahoma,sans-serif;font-weight:600;letter-spacing:0;}
 [lang=ar] .p01 .cg-clock bdi {font-family:KicksGameArabic,PhaseBody,sans-serif;font-weight:700;}
 [lang=ar] .p01 .cg-name {line-height:1.8;}

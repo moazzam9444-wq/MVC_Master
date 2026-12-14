@@ -1,6 +1,7 @@
 @font-face{font-family:PhaseDisplay;src:url('/assets/home-v2/barlow-condensed-800.woff2') format('woff2');font-weight:800;font-display:swap}
 @font-face{font-family:PhaseBody;src:url('/assets/auth-redesign/fonts/manrope-latin.woff2') format('woff2');font-weight:200 800;font-display:swap}
-@font-face{font-family:PhaseArabic;src:local('Tahoma');font-display:swap}
+@font-face{font-family:PhaseArabic;src:url(fonts/plex-arabic-500.woff2) format('woff2');font-weight:100 500;font-display:swap}
+@font-face{font-family:PhaseArabic;src:url(fonts/plex-arabic-700.woff2) format('woff2');font-weight:600 900;font-display:swap}
 .p01{--navy:#030b17;--lime:#b6ff48;--white:#f5f7fa;--muted:#a9b4c1;--paper:#f5f7fa;--ink:#07111f;--line:#ffffff24;margin:0;background:var(--navy);color:var(--white);font:450 15px/1.65 PhaseBody,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 .p01 *,.p01 *::before,.p01 *::after{box-sizing:border-box}
 .p01 a{color:inherit;text-decoration:none}
@@ -75,7 +76,7 @@
 [data-theme=dark] .p01 .preview-end{border-color:#ffffff24}
 
 [lang=ar] .p01{font-family:PhaseArabic,Tahoma,Arial,sans-serif}
-[lang=ar] .p01 :is(h1,h2){font-family:PhaseArabic,Tahoma,Arial,sans-serif;font-weight:800;letter-spacing:-.04em;line-height:1.2;direction:rtl}
+[lang=ar] .p01 :is(h1,h2){font-family:KicksArabicDisplay,PhaseArabic,Tahoma,Arial,sans-serif;font-weight:800;letter-spacing:0;line-height:1.4;direction:rtl}
 [lang=ar] .p01 h1{font-size:clamp(70px,7.5vw,126px)}
 [lang=ar] .p01 h2{font-size:clamp(45px,5vw,80px)}
 /* The source composition places the athlete on the right in both languages. */
@@ -208,3 +209,5 @@
 /* the scroll cue and motion switch belong to the opening; they step aside once the story starts */
 .p01 .scene-bottom{transition:opacity .4s,visibility 0s}
 .p01 .scene-bottom.is-away{opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+/* Alexandria's marks (shadda, hamza) sit high; give the reveal mask room so they are not clipped */
+[lang=ar] .p01 :is(h1,h2) .mask{padding-top:.22em;margin-top:-.22em}

@@ -44,7 +44,7 @@
 :is(.p01,.kicks-public-shell) .close-back{margin-inline-start:auto;}
 .p01 .campaign-close a:focus-visible{outline:3px solid #142438;outline-offset:5px;box-shadow:0 0 0 2px var(--close-bg);}
 :is(.p01,.kicks-public-shell) .campaign-footer a:focus-visible{outline:3px solid #b6ff48;outline-offset:5px;}
-[lang=ar] .p01 .campaign-close h2{font-family:KicksGameArabic,Tahoma,sans-serif;font-size:clamp(54px,6.8vw,108px);font-weight:700;line-height:1.25;letter-spacing:0;max-width:none;}
+[lang=ar] .p01 .campaign-close h2{font-family:KicksArabicDisplay,KicksGameArabic,Tahoma,sans-serif;font-size:clamp(54px,6.8vw,108px);font-weight:700;line-height:1.25;letter-spacing:0;max-width:none;}
 [lang=ar] :is(.p01,.kicks-public-shell) .close-invitation>p{line-height:1.95;}
 [lang=ar] :is(.p01,.kicks-public-shell) .close-button{font-weight:600;}
 [lang=ar] :is(.p01,.kicks-public-shell) .close-prelude{font-weight:600;}

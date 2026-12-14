@@ -28,7 +28,7 @@
  text-transform:uppercase;letter-spacing:-.022em;margin:0;
 }
 .p01 #main .grounds-heading h2{white-space:normal;text-wrap:balance}
-[lang=ar] .p01 #main :is(.how-heading,.grounds-heading,.cg-heading,.fw-heading) h2{font-family:KicksGameArabic,Tahoma,sans-serif;font-size:clamp(34px,4vw,60px);line-height:1.32;letter-spacing:0}
+[lang=ar] .p01 #main :is(.how-heading,.grounds-heading,.cg-heading,.fw-heading) h2{font-family:KicksArabicDisplay,KicksGameArabic,Tahoma,sans-serif;font-size:clamp(34px,4vw,60px);line-height:1.32;letter-spacing:0}
 .p01 #main :is(.how-intro,.fw-heading>p,.cg-heading p){font-size:clamp(15px,1.2vw,18px);line-height:1.6}
 .p01 #main :is(.how-eyebrow,.grounds-kicker){display:flex;align-items:center;gap:10px;font:750 13px/1.5 PhaseBody,KicksGameArabic,sans-serif;color:var(--color-link);margin:0 0 13px}
 .p01 :is(.how-eyebrow,.grounds-kicker)::before{content:"";width:26px;height:4px;background:currentColor;transform:skewX(-20deg)}
