@@ -1,0 +1,77 @@
+/* Featured fields: a floodlit lineup. Three photo panels side by side; the chosen one
+   widens and shows its price, amenities and booking link. Phones get a swipeable row. */
+.p01 #main .ff-shell{position:relative}
+.p01 #main .ff-lineup{display:flex;gap:14px;height:clamp(500px,64vh,620px)}
+.p01 #main .ff-panel{--ease:cubic-bezier(.22,1,.36,1);position:relative;isolation:isolate;flex:1 1 0;min-width:0;border-radius:24px;overflow:hidden;background:#0a1626;color:#f5f7fa;transition:flex-grow .75s var(--ease),box-shadow .5s}
+.p01 #main .ff-panel.is-open{flex-grow:2.7;box-shadow:0 30px 70px -34px #00000099}
+
+/* photo and light */
+.p01 #main .ff-panel>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transform:scale(1.08);filter:saturate(.8) brightness(.78);transition:transform 1.1s var(--ease),filter .7s}
+.p01 #main .ff-panel.is-open>img{transform:scale(1);filter:none}
+.p01 #main .ff-panel>img.ground-placeholder{object-fit:contain;padding:12%}
+.p01 #main .ff-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#050c16b3 0,#050c1600 26%,#050c1600 42%,#050c16e6 82%,#050c16 100%);pointer-events:none}
+.p01 #main .ff-bar{position:absolute;top:0;inset-inline:0;height:4px;background:var(--color-accent,#b6ff48);transform:scaleX(0);transform-origin:left;transition:transform .8s var(--ease)}
+[dir=rtl] .p01 #main .ff-bar{transform-origin:right}
+.p01 #main .ff-panel.is-open .ff-bar{transform:scaleX(1)}
+
+/* top row: number, format, rating */
+.p01 #main .ff-top{position:absolute;top:22px;inset-inline:22px;display:flex;align-items:center;gap:10px}
+.p01 #main .ff-num{font:800 15px/1 PhaseDisplay,KicksDisplay,sans-serif;letter-spacing:.04em;color:#ffffffb3;margin-inline-end:auto}
+.p01 #main .ff-panel.is-open .ff-num{color:var(--color-accent,#b6ff48)}
+.p01 #main .ff-format{padding:6px 10px;border-radius:8px;background:#ffffff1f;backdrop-filter:blur(8px);font:700 13px/1 PhaseBody,KicksGameArabic,sans-serif}
+.p01 #main .ff-top .ground-rating{position:static;inset:auto;display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:8px;background:#ffffff1f;backdrop-filter:blur(8px);font:700 13px/1 PhaseBody,KicksGameArabic,sans-serif;color:#fff}
+.p01 #main .ff-top .ground-rating:empty{display:none}
+.p01 #main .ff-top .ground-rating svg{width:13px;height:13px;fill:#f5b81c}
+
+/* bottom: place, name, price, detail */
+.p01 #main .ff-body{position:absolute;inset-inline:0;bottom:0;padding:26px 26px 26px;display:flex;flex-direction:column}
+.p01 #main .ff-place{margin:0 0 6px;font:600 14px/1.4 PhaseBody,KicksGameArabic,sans-serif;color:#ffffffb8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p01 #main .ff-name{margin:0;font:800 clamp(26px,2.2vw,34px)/1.1 PhaseDisplay,KicksDisplay,sans-serif;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:font-size .6s var(--ease)}
+.p01 #main .ff-panel.is-open .ff-name{font-size:clamp(38px,3.6vw,58px)}
+[lang=ar] .p01 #main .ff-name{font-family:KicksArabicDisplay,KicksGameArabic,sans-serif;letter-spacing:0;line-height:1.35}
+.p01 #main .ff-brief{margin:10px 0 0;transition:opacity .3s}
+.p01 #main .ff-panel.is-open .ff-brief{display:none}
+.p01 #main .ff-brief .ground-price strong{font-size:22px}
+.p01 #main .ground-price{display:inline-flex;align-items:center;gap:7px}
+.p01 #main .ff-panel .ground-price strong{font:800 30px/1 PhaseDisplay,KicksDisplay,sans-serif;color:#fff}
+.p01 #main .ff-panel .ground-units{display:grid;gap:1px;font:700 11px/1.15 PhaseBody,KicksGameArabic,sans-serif;color:#ffffffb3}
+.p01 #main .ff-panel .ground-units b{color:#fff;font-weight:800}
+.p01 #main .ff-detail{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .6s var(--ease),opacity .35s}
+.p01 #main .ff-detail>*{min-height:0;overflow:hidden}
+.p01 #main .ff-panel.is-open .ff-detail{grid-template-rows:auto auto;opacity:1;transition:grid-template-rows .6s var(--ease),opacity .45s .2s}
+.p01 #main .ff-amenities{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.p01 #main .ff-amenities li{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:999px;border:1px solid #ffffff2e;background:#ffffff12;font:600 13px/1 PhaseBody,KicksGameArabic,sans-serif;color:#e8eef5}
+.p01 #main .ff-amenities svg{width:15px;height:15px;fill:none;stroke:var(--color-accent,#b6ff48);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.p01 #main .ff-foot{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:20px;padding-top:20px;border-top:1px solid #ffffff24}
+.p01 #main .ff-foot .ground-price strong{font-size:52px}
+.p01 #main .ff-foot .ground-units{font-size:13px}
+.p01 #main .ff-action{position:relative;z-index:2;min-height:54px;padding-inline:26px;white-space:nowrap}
+
+/* the whole closed panel is a button */
+.p01 #main .ff-toggle{position:absolute;inset:0;z-index:1;border:0;background:none;cursor:pointer;border-radius:inherit}
+.p01 #main .ff-panel.is-open .ff-toggle{pointer-events:none}
+.p01 #main .ff-toggle:focus-visible{outline:3px solid var(--color-accent,#b6ff48);outline-offset:-3px}
+.p01 #main .ff-panel:not(.is-open):hover>img{filter:saturate(.95) brightness(.9)}
+.p01 #main .ff-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.p01 #main .grounds-exit{margin-top:28px}
+
+/* phones and narrow tablets: a swipeable row, every card open */
+@media(max-width:860px){
+ .p01 #main .grounds{overflow-x:clip}
+ .p01 #main .ff-lineup{display:grid;grid-auto-flow:column;grid-auto-columns:86%;gap:12px;height:auto;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(var(--gutter,20px)*-1);padding-inline:var(--gutter,20px);scroll-padding-inline:var(--gutter,20px)}
+ .p01 #main .ff-lineup::-webkit-scrollbar{display:none}
+ .p01 #main .ff-panel{height:470px;scroll-snap-align:start;border-radius:20px}
+ .p01 #main .ff-panel>img{transform:none;filter:none}
+ .p01 #main .ff-bar{transform:scaleX(1)}
+ .p01 #main .ff-brief{display:none}
+ .p01 #main .ff-detail{grid-template-rows:auto auto;opacity:1}
+ .p01 #main .ff-name,.p01 #main .ff-panel.is-open .ff-name{font-size:32px}
+ .p01 #main .ff-toggle{display:none}
+ .p01 #main .ff-body{padding:20px}
+ .p01 #main .ff-foot{gap:12px}
+ .p01 #main .ff-foot .ground-price strong{font-size:40px}
+ .p01 #main .ff-action{padding-inline:18px;min-height:50px}
+}
+@media(prefers-reduced-motion:reduce){
+ .p01 #main .ff-panel,.p01 #main .ff-panel>img,.p01 #main .ff-bar,.p01 #main .ff-name,.p01 #main .ff-detail{transition:none}
+}

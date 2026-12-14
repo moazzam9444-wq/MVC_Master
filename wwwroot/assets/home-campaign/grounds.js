@@ -10,8 +10,8 @@
   const concept=['journal','campaign'].includes(requested)?requested:'index';
   section.dataset.concept=concept;
   const text={
-    en:{title:'Good games\nstart here.',all:'View all fields',open:'Explore open games',loading:'Loading fields…',empty:'No fields are available right now.',error:'Fields could not be loaded. Try the field directory.',choose:'Choose your ground',view:'Explore this pitch',currency:'JOD',hour:'/ hour',rating:'out of 5',photo:'Football pitch at'},
-    ar:{title:'اللعبة الحلوة\nبتبدأ هون.',all:'شوف كل الملاعب',open:'شوف المباريات المفتوحة',loading:'جاري تحميل الملاعب…',empty:'ما في ملاعب متاحة حاليًا.',error:'تعذّر تحميل الملاعب. جرّب دليل الملاعب.',choose:'اختار ملعبك',view:'اكتشف هالملعب',currency:'د.أ',hour:'/ ساعة',rating:'من 5',photo:'ملعب كرة قدم'}
+    en:{title:'Good games\nstart here.',all:'View all fields',open:'Explore open games',loading:'Loading fields…',empty:'No fields are available right now.',error:'Fields could not be loaded. Try the field directory.',choose:'Choose your ground',view:'Book this pitch',currency:'JOD',hour:'/ hour',rating:'out of 5',photo:'Football pitch at'},
+    ar:{title:'اللعبة الحلوة\nبتبدأ هون.',all:'شوف كل الملاعب',open:'شوف المباريات المفتوحة',loading:'جاري تحميل الملاعب…',empty:'ما في ملاعب متاحة حاليًا.',error:'تعذّر تحميل الملاعب. جرّب دليل الملاعب.',choose:'اختار ملعبك',view:'احجز هالملعب',currency:'د.أ',hour:'/ ساعة',rating:'من 5',photo:'ملعب كرة قدم'}
   };
   text.en.kicker='Featured fields';
   text.ar.kicker='ملاعب مميزة';
@@ -68,7 +68,7 @@
     line.append(value,units);return line;
   }
   function link(field){
-    const node=element('a','ground-action k-control k-primary');
+    const node=element('a','ground-action ff-action k-control k-primary');
     node.href='/Pages/Fields/field-details.html?id='+encodeURIComponent(field.id);
     node.setAttribute('aria-label',copy().view+' — '+name(field));
     node.textContent=copy().view;return node;
@@ -82,72 +82,74 @@
     line.append(title,details);
     return line;
   }
+  // Floodlit lineup: the fields stand side by side; the chosen one opens wide with its details.
+  const AMENITY={Floodlights:['كشافات','M12 3v3M5.6 5.6l2.1 2.1M3 12h3m12 0h3m-2.6-6.4-2.1 2.1M8 16a4 4 0 1 1 8 0v3H8z'],Parking:['موقف سيارات','M6 21V4h7a5 5 0 0 1 0 10H6'],'Changing rooms':['غرف تبديل','M9 4h6l4 3-2 4-2-1v10H9V10l-2 1-2-4z'],Showers:['دشات','M5 20V9a6 6 0 0 1 12 0M14 9h6M15 13v1m3-1v1m-1.5 3v1'],Seating:['مقاعد','M5 11h14M6 11V6h12v5M7 11v9m10-9v9'],Water:['مياه','M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z']};
+  function amenityIcon(d){
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');
+    const path=document.createElementNS(svg.namespaceURI,'path');path.setAttribute('d',d);svg.append(path);return svg;
+  }
+  function amenities(field){
+    const list=element('ul','ff-amenities');
+    (Array.isArray(field.amenities)?field.amenities:[]).slice(0,4).forEach(a=>{
+      const known=AMENITY[a?.name];if(!a?.name)return;
+      const item=element('li');if(known)item.append(amenityIcon(known[1]));
+      item.append(element('span','',ar()&&known?known[0]:a.name));list.append(item);
+    });
+    return list;
+  }
   function indexView(){
-    const shell=element('div','ground-index');
-    const figure=element('figure','ground-stage');
-    const photos=element('div','ground-photos');
-    data.forEach((field,i)=>{
-      const frame=element('div','ground-frame'+(i===selected?' is-current':''));
-      frame.setAttribute('aria-hidden',String(i!==selected));
-      frame.append(image(field),rating(field));photos.append(frame);
+    const lineup=element('div','ff-lineup');
+    const panels=data.map((field,i)=>{
+      const panel=element('article','ff-panel');panel.dataset.fieldId=field.id;
+      const id='ff-detail-'+field.id;
+      const toggle=element('button','ff-toggle');toggle.type='button';
+      toggle.setAttribute('aria-controls',id);
+      toggle.setAttribute('aria-label',name(field)+' · '+place(field.city));
+      const top=element('div','ff-top');
+      const num=element('span','ff-num',String(i+1).padStart(2,'0'));num.dir='ltr';
+      const format=element('bdi','ff-format',field.type||'');
+      top.append(num,format,rating(field));
+      const body=element('div','ff-body');
+      const where=element('p','ff-place',[field.city,field.area].filter(Boolean).map(place).join(' · '));where.dir='auto';
+      const title=element('h3','ff-name',name(field));title.dir='auto';
+      const brief=element('p','ff-brief');brief.append(price(field));
+      const detail=element('div','ff-detail');detail.id=id;
+      const foot=element('div','ff-foot');foot.append(price(field),link(field));
+      detail.append(amenities(field),foot);
+      body.append(where,title,brief,detail);
+      panel.append(image(field),element('span','ff-shade'),element('span','ff-bar'),top,body,toggle);
+      return panel;
     });
-    figure.append(photos,caption(data[selected]));
-    const counter=element('span','ground-count');
-    counter.dir='ltr';counter.setAttribute('aria-hidden','true');
-    const count=()=>{counter.textContent=String(selected+1).padStart(2,'0')+' / '+String(data.length).padStart(2,'0');};
-    count();figure.append(counter);
-    const side=element('div','ground-selector');
-    const label=element('p','ground-instruction',copy().choose);
-    const list=element('div','ground-choices');list.setAttribute('role','radiogroup');list.setAttribute('aria-label',copy().choose);
-    const buttons=data.map((field,i)=>{
-      const button=element('button','ground-choice');
-      button.type='button';
-      button.setAttribute('role','radio');
-      button.setAttribute('aria-checked',String(i===selected));
-      button.tabIndex=i===selected?0:-1;
-      button.dataset.fieldId=field.id;
-      const meta=element('span','ground-choice-meta');
-      const facts=element('span','ground-choice-facts');
-      facts.append(element('span','',field.type||''),rating(field));
-      meta.append(element('span','',place(field.city)),facts);
-      const identity=element('span','ground-choice-name',name(field));identity.dir='auto';
-      const thumbnail=element('span','ground-thumb');
-      const preview=image(field);preview.alt='';thumbnail.append(preview);
-      const description=element('span','ground-description');
-      description.append(identity,meta);
-      button.append(thumbnail,description,price(field));
-      return button;
-    });
-    list.append(...buttons);
-    const action=link(data[selected]);
-    const live=element('span','ground-live');live.setAttribute('role','status');
-    function select(i){
-      if(i===selected)return;
-      selected=i;count();
-      photos.querySelectorAll('.ground-frame').forEach((frame,n)=>{frame.classList.toggle('is-current',i===n);frame.setAttribute('aria-hidden',String(i!==n));});
-      buttons.forEach((button,n)=>{
-        button.setAttribute('aria-checked',String(n===i));
-        button.tabIndex=n===i?0:-1;
+    lineup.append(...panels);
+    const live=element('span','ff-live');live.setAttribute('role','status');
+    const wide=matchMedia('(min-width:861px)');
+    function select(i,announce){
+      selected=i;
+      panels.forEach((panel,n)=>{
+        const open=n===i;panel.classList.toggle('is-open',open);
+        const toggle=panel.querySelector('.ff-toggle');toggle.setAttribute('aria-expanded',String(open));
+        const detail=panel.querySelector('.ff-detail');detail.inert=wide.matches&&!open;
+        toggle.tabIndex=open?-1:0;
       });
-      const nextCaption=caption(data[i]);
-      figure.querySelector('figcaption').replaceWith(nextCaption);
-      if(!still())nextCaption.animate?.([{opacity:0,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'});
-      const replacement=link(data[i]);
-      action.href=replacement.href;action.setAttribute('aria-label',replacement.getAttribute('aria-label'));
-      live.textContent=name(data[i]);
+      if(announce)live.textContent=name(data[i]);
     }
-    buttons.forEach((button,i)=>{
-      button.addEventListener('click',()=>select(i));
-      button.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse'&&!list.contains(document.activeElement)&&matchMedia('(hover:hover)').matches)select(i);});
-      button.addEventListener('focus',()=>select(i));
-      button.addEventListener('keydown',event=>{
-        let next;
-        if(event.key==='ArrowDown'||event.key===(ar()?'ArrowLeft':'ArrowRight'))next=(i+1)%data.length;
-        if(event.key==='ArrowUp'||event.key===(ar()?'ArrowRight':'ArrowLeft'))next=(i+data.length-1)%data.length;
-        if(next!==undefined){event.preventDefault();buttons[next].focus();}
+    let hover;
+    panels.forEach((panel,i)=>{
+      const toggle=panel.querySelector('.ff-toggle');
+      toggle.addEventListener('click',()=>select(i,true));
+      panel.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse'||!wide.matches)return;clearTimeout(hover);hover=setTimeout(()=>select(i,false),110);});
+      panel.addEventListener('pointerleave',()=>clearTimeout(hover));
+      panel.addEventListener('keydown',e=>{
+        const fwd=ar()?'ArrowLeft':'ArrowRight',back=ar()?'ArrowRight':'ArrowLeft';
+        if(e.key!==fwd&&e.key!==back)return;
+        e.preventDefault();const n=(i+(e.key===fwd?1:data.length-1))%data.length;select(n,true);
+        (panels[n].querySelector('.ff-action')||panels[n].querySelector('.ff-toggle')).focus();
       });
     });
-    side.append(label,list,action,live);shell.append(figure,side);
+    wide.addEventListener('change',()=>select(selected,false));
+    select(Math.min(selected,data.length-1),false);
+    const shell=element('div','ff-shell');shell.append(lineup,live);
     return shell;
   }
   function storyViews(){
@@ -168,7 +170,7 @@
     animation?.revert();
     if(!window.gsap||!window.ScrollTrigger||still())return;
     animation=gsap.context(()=>{
-      const targets=concept==='index'?section.querySelectorAll(document.body.classList.contains('flow-enabled')?'.ground-instruction,.ground-choice,.ground-action':'.ground-stage,.ground-instruction,.ground-choice,.ground-action'):section.querySelectorAll('.ground-story');
+      const targets=concept==='index'?section.querySelectorAll(document.body.classList.contains('flow-enabled')?'.ff-panel':'.ff-panel'):section.querySelectorAll('.ground-story');
       targets.forEach((target,i)=>gsap.from(target,{y:20,opacity:0,duration:.6,delay:concept==='index'?i*.045:0,ease:'power3.out',clearProps:'transform,opacity',scrollTrigger:{trigger:target,start:'top 94%',once:true}}));
     },section);
   }
