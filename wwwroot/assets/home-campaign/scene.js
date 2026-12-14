@@ -10,6 +10,7 @@
   const stats = document.querySelector('.live-stats');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const motionButton = document.getElementById('motion');
+  const sceneBottom = document.querySelector('.scene-bottom');
   const languageButton = document.getElementById('language');
   const themeButton = document.getElementById('theme');
   const saveData = navigator.connection?.saveData === true;
@@ -179,6 +180,7 @@
           },
           onUpdate:self => {
             progress = self.progress;
+            sceneBottom?.classList.toggle('is-away', progress > .06);
             const showAbout = progress > .41;
             hero.inert = showAbout;
             about.inert = !showAbout;

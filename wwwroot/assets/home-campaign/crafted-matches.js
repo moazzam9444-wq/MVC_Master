@@ -15,7 +15,8 @@
       Casual:'ودّي',Competitive:'تنافسي','All levels':'كل المستويات'}
   };
   let games=[],state='loading',busy=false,lastRead=0,lastRender='';
-  const ar=()=>root.lang==='ar', t=()=>words[ar()?'ar':'en'], locale=()=>ar()?'ar-JO':'en-GB';
+  const PLACE_AR={Amman:'عمّان',Irbid:'إربد',Zarqa:'الزرقاء',Aqaba:'العقبة',Salt:'السلط',Jerash:'جرش',Karak:'الكرك',Madaba:'مادبا',Mafraq:'المفرق',Ajloun:'عجلون',Balqa:'البلقاء',"Ma'an":'معان',Maan:'معان',Tafilah:'الطفيلة',Tafila:'الطفيلة','Residential district':'حي سكني','Town centre':'وسط البلد','University district':'منطقة الجامعة','City centre':'وسط المدينة','Sports city':'المدينة الرياضية'};const place=v=>document.documentElement.lang==='ar'&&PLACE_AR[v]||v;
+  const ar=()=>root.lang==='ar', t=()=>words[ar()?'ar':'en'], locale=()=>ar()?'ar-JO-u-nu-latn':'en-GB';
   const number=n=>new Intl.NumberFormat(locale()).format(n);
   function node(tag,cls,text) {
     const n=document.createElement(tag);n.className=cls;
@@ -74,7 +75,7 @@
     moment.append(format,time);
     const content=node('div','cg-content');
     const venue=node('h3','');venue.append(node('bdi','',field(g)));
-    const city=node('p','cg-city');city.append(node('bdi','',g.city));
+    const city=node('p','cg-city');city.append(node('bdi','',place(g.city)));
     const title=node('p','cg-name');title.append(node('bdi','',g.title));
     const participation=node('div','cg-participation');
     const counts=node('p','cg-count');

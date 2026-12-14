@@ -20,9 +20,10 @@ function listings(){
  const key=selected==='overview'?'teams':selected;
  if(key==='teams'&&typeof record.logo==='string'&&record.logo.startsWith('/media/teams/')){const img=element('img','');img.src=record.logo;img.alt='';img.width=img.height=35;img.loading='lazy';live.append(img);}
  const copy=element('div',''),name=element('strong','');name.append(element('bdi','',key==='challenges'?record.host:record.name));
- const meta=[record.city,record.format].filter(Boolean),num=n=>new Intl.NumberFormat(root.lang==='ar'?'ar-JO':'en-GB').format(n);
+ const PLACE_AR={Amman:'عمّان',Irbid:'إربد',Zarqa:'الزرقاء',Aqaba:'العقبة',Salt:'السلط',Jerash:'جرش',Karak:'الكرك',Madaba:'مادبا',Mafraq:'المفرق',Ajloun:'عجلون',Balqa:'البلقاء',"Ma'an":'معان',Maan:'معان',Tafilah:'الطفيلة',Tafila:'الطفيلة','Residential district':'حي سكني','Town centre':'وسط البلد','University district':'منطقة الجامعة','City centre':'وسط المدينة','Sports city':'المدينة الرياضية'};const place=v=>document.documentElement.lang==='ar'&&PLACE_AR[v]||v;
+ const meta=[place(record.city),record.format].filter(Boolean),num=n=>new Intl.NumberFormat(root.lang==='ar'?'ar-JO-u-nu-latn':'en-GB').format(n);
  if(key==='teams')meta.push(num(record.count)+' / '+num(record.capacity)+' '+text.players,...(record.open?[text.recruiting]:[]));
- else {meta.push(new Intl.DateTimeFormat(root.lang==='ar'?'ar-JO':'en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Amman'}).format(new Date(record.startsAt)));if(key==='challenges')meta.push(text.open);else meta.push(num(record.count)+' / '+num(record.capacity)+' '+text.registered,text.registration);}
+ else {meta.push(new Intl.DateTimeFormat(root.lang==='ar'?'ar-JO-u-nu-latn':'en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Amman'}).format(new Date(record.startsAt)));if(key==='challenges')meta.push(text.open);else meta.push(num(record.count)+' / '+num(record.capacity)+' '+text.registered,text.registration);}
  copy.append(element('p','fw-live-label',text.community),name,element('p','',meta.join(' · ')));live.append(copy);
 }
 function flatLabels(){

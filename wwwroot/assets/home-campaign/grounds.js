@@ -17,6 +17,7 @@
   text.ar.kicker='ملاعب مميزة';
   let data=[],selected=0,state='loading',animation;
   const ar=()=>root.lang==='ar';
+  const PLACE_AR={Amman:'عمّان',Irbid:'إربد',Zarqa:'الزرقاء',Aqaba:'العقبة',Salt:'السلط',Jerash:'جرش',Karak:'الكرك',Madaba:'مادبا',Mafraq:'المفرق',Ajloun:'عجلون',Balqa:'البلقاء',"Ma'an":'معان',Maan:'معان',Tafilah:'الطفيلة',Tafila:'الطفيلة','Residential district':'حي سكني','Town centre':'وسط البلد','University district':'منطقة الجامعة','City centre':'وسط المدينة','Sports city':'المدينة الرياضية'};const place=v=>document.documentElement.lang==='ar'&&PLACE_AR[v]||v;
   const copy=()=>text[ar()?'ar':'en'];
   const still=()=>reduced.matches||motion?.getAttribute('aria-pressed')==='true';
   function element(tag,className,value){
@@ -54,14 +55,14 @@
   function rating(field){
     const node=element('span','ground-rating');
     if(Number.isFinite(field.rating)){
-      node.append(starIcon(),document.createTextNode(new Intl.NumberFormat(ar()?'ar-JO':'en-GB',{maximumFractionDigits:1}).format(field.rating)));
+      node.append(starIcon(),document.createTextNode(new Intl.NumberFormat(ar()?'ar-JO-u-nu-latn':'en-GB',{maximumFractionDigits:1}).format(field.rating)));
       node.setAttribute('aria-label',field.rating+' '+copy().rating);
     }
     return node;
   }
   function price(field){
     const line=element('span','ground-price');
-    const value=element('strong','',new Intl.NumberFormat(ar()?'ar-JO':'en-GB',{maximumFractionDigits:2}).format(field.price));
+    const value=element('strong','',new Intl.NumberFormat(ar()?'ar-JO-u-nu-latn':'en-GB',{maximumFractionDigits:2}).format(field.price));
     const units=element('span','ground-units');
     units.append(element('b','',copy().currency),element('small','',copy().hour));
     line.append(value,units);return line;
@@ -74,7 +75,7 @@
   }
   function caption(field){
     const line=element('figcaption','ground-caption');
-    const city=element('span','',[field.city,field.area].filter(Boolean).join(' · '));city.dir='auto';
+    const city=element('span','',[field.city,field.area].filter(Boolean).map(place).join(' · '));city.dir='auto';
     const title=element('strong','',name(field));title.dir='auto';
     const details=element('span','ground-location');
     details.append(city,element('bdi','',field.type||''));
@@ -108,7 +109,7 @@
       const meta=element('span','ground-choice-meta');
       const facts=element('span','ground-choice-facts');
       facts.append(element('span','',field.type||''),rating(field));
-      meta.append(element('span','',field.city),facts);
+      meta.append(element('span','',place(field.city)),facts);
       const identity=element('span','ground-choice-name',name(field));identity.dir='auto';
       const thumbnail=element('span','ground-thumb');
       const preview=image(field);preview.alt='';thumbnail.append(preview);
@@ -155,7 +156,7 @@
       const article=element('article','ground-story');article.dataset.fieldId=field.id;
       const figure=element('figure','ground-story-image');figure.append(image(field),rating(field));
       const words=element('div','ground-story-copy');
-      const location=element('p','ground-story-location',[field.city,field.area].filter(Boolean).join(' · '));location.dir='auto';
+      const location=element('p','ground-story-location',[field.city,field.area].filter(Boolean).map(place).join(' · '));location.dir='auto';
       const heading=element('h3','',name(field));heading.dir='auto';
       const details=element('div','ground-story-details');details.append(price(field),element('span','',field.type||''));
       words.append(location,heading,details,link(field));

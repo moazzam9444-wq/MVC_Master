@@ -205,3 +205,6 @@
 @media(max-width:600px){
  .p01 .film{left:-12.5vw;right:-12.5vw;width:125vw;height:calc(125vw * .5625);bottom:9%}
 }
+/* the scroll cue and motion switch belong to the opening; they step aside once the story starts */
+.p01 .scene-bottom{transition:opacity .4s,visibility 0s}
+.p01 .scene-bottom.is-away{opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
