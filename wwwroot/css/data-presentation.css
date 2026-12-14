@@ -938,7 +938,7 @@ html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView
   & .data-table-shell:not(.data-table-stacked) :is(th,td):is(:nth-child(2),:nth-child(3),:nth-child(4)){inline-size:1%;padding-inline:clamp(14px,1.6vw,28px)}
 }
 html[data-theme=light] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface #sqlPaymentHistory :is(.kx-test-badge,.kx-pay-tab b,.kx-pay-kpis>div.is-alert dd b){color:#7A4E00}
-html[data-theme=dark] body.kx-dashboard #sqlPaymentHistory .kx-pay-tab.is-on{background:color-mix(in srgb,#fff 10%,transparent)}
+html[data-theme=dark] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface #sqlPaymentHistory .kx-pay-tab.is-on{background:color-mix(in srgb,#fff 10%,transparent)}
 @media (max-width:900px){html[data-theme] body.kx-dashboard[data-dashboard] #dashboardMain #dashboardView.kx-data-surface #sqlPaymentHistory .kx-pay-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Admin feedback: a rating overview (average, 5→1 distribution, share of 4–5 star reviews), then rows with an initials
