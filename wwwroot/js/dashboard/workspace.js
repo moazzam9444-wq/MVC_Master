@@ -505,7 +505,7 @@
     }
     const fact = (icon, label, value, wide) => value === '' || value == null ? '' : `<div class="kx-fact${wide ? ' kx-fact--wide' : ''}"><dt>${icon}<span>${esc(label)}</span></dt><dd dir="auto">${value}</dd></div>`;
     const span = text => `<span dir="ltr">${esc(text)}</span>`;
-    const STATUS_AR = {Pending: 'معلّق', Confirmed: 'مؤكد', Cancelled: 'ملغى', Completed: 'مكتمل', Expired: 'منتهي الصلاحية', Paid: 'مدفوع', Unpaid: 'غير مدفوع',
+    const STATUS_AR = {'In progress': 'جارية', Pending: 'معلّق', Confirmed: 'مؤكد', Cancelled: 'ملغى', Completed: 'مكتمل', Expired: 'منتهي الصلاحية', Paid: 'مدفوع', Unpaid: 'غير مدفوع',
         Refunded: 'مُسترد', Failed: 'فشل', Archived: 'مؤرشف', Published: 'منشور', Open: 'مفتوحة', Full: 'مكتملة العدد', Upcoming: 'قادمة',
         'Registration Open': 'التسجيل مفتوح', 'Registration Closed': 'التسجيل مغلق', 'In Progress': 'جارية', Draft: 'مسودة', 'Not required': 'غير مطلوب',
         Active: 'نشط', Inactive: 'غير نشط', Approved: 'مقبول', Rejected: 'مرفوض', FinancialReview: 'مراجعة مالية', Ended: 'انتهت'};
@@ -877,6 +877,11 @@
     // when the page returns to English. Data (names, cities, emails) is never in the dictionary, so it stays as is.
     // Text is changed on its own text node (no new elements), so the observers that run enhance() never loop.
     const UI_AR = {
+        // Screen-reader labels and tooltips (aria-label, title) across the dashboard.
+        Workspace: 'لوحة التحكم', 'KICKS home': 'الصفحة الرئيسية لـ KICKS', 'Close navigation': 'إغلاق القائمة', 'Open navigation': 'فتح القائمة',
+        'Dashboard navigation': 'قائمة لوحة التحكم', 'Filter listed activities by Amman date': 'تصفية النشاطات حسب التاريخ بتوقيت عمّان',
+        'Close editor': 'إغلاق المحرّر', 'Close payment': 'إغلاق الدفع', 'Result pages': 'صفحات النتائج', 'Your profile': 'ملفك الشخصي',
+        'Booking revenue': 'إيرادات الحجوزات', 'Previous page': 'الصفحة السابقة', 'Next page': 'الصفحة التالية', Filter: 'تصفية', Ratings: 'التقييمات',
         'No teams yet': 'ما في فرق بعد', 'No games yet': 'ما في مباريات بعد', 'No tournaments yet': 'ما في بطولات بعد', 'No challenges yet': 'ما في تحديات بعد',
         'Create a team or ask to join one, and it will show here.': 'أنشئ فريقًا أو اطلب الانضمام لفريق، ورح يظهر هون.', 'Join an open game and it will show here, with its date and pitch.': 'انضم لمباراة مفتوحة، ورح تظهر هون مع موعدها وملعبها.',
         'Enter your team in a tournament and it will show here.': 'سجّل فريقك ببطولة، ورح تظهر هون.', "Select Sent or Received to review your team's challenges.": 'اختر المرسلة أو المستلمة لتراجع تحديات فريقك.',
@@ -965,6 +970,9 @@
     const arCount = (n, [one, two, few, many]) => { n = +n; return n === 1 ? one : n === 2 ? two : n % 100 >= 3 && n % 100 <= 10 ? `${n} ${few}` : `${n} ${n ? many : few}`; };
     const NOUN = {record: ['سجل واحد', 'سجلان', 'سجلات', 'سجلًا'], result: ['نتيجة واحدة', 'نتيجتان', 'نتائج', 'نتيجة'], booking: ['حجز واحد', 'حجزان', 'حجوزات', 'حجزًا'],
         field: ['ملعب واحد', 'ملعبان', 'ملاعب', 'ملعبًا'], payment: ['دفعة واحدة', 'دفعتان', 'دفعات', 'دفعة']};
+    const DAY_AR = {Sunday: 'الأحد', Monday: 'الاثنين', Tuesday: 'الثلاثاء', Wednesday: 'الأربعاء', Thursday: 'الخميس', Friday: 'الجمعة', Saturday: 'السبت'};
+    const MONTH_LONG = {January: 'Jan', February: 'Feb', March: 'Mar', April: 'Apr', May: 'May', June: 'Jun', July: 'Jul', August: 'Aug', September: 'Sep', October: 'Oct', November: 'Nov', December: 'Dec'};
+    const PAGES_AR = {fields: 'الملاعب', bookings: 'الحجوزات', records: 'السجلات', accounts: 'الحسابات', payments: 'المدفوعات'};
     const iso = s => `⁦${s}⁩`; // keeps "#80" whole inside Arabic text
     const UI_PATTERNS = [
         [/^(\d+) records? · (.+)$/, (m, n, rest) => `${arCount(n, NOUN.record)} · ${UI_AR[rest] || rest}`],
@@ -990,7 +998,12 @@
         [/^Site (\d+(?:\.\d+)?)% · ([\d.,]+) JOD$/, (m, pct, amt) => `المنصة ${pct}% · ${amt} JOD`],
         [/^Net ([\d.,]+) JOD$/, (m, amt) => `الصافي ${amt} JOD`],
         [/^(\d+(?:\.\d+)?)% snapshot · ([\d.,]+) JOD venue$/, (m, pct, amt) => `نسبة ${pct}% · ${amt} JOD للملعب`],
-        [new RegExp(`^${MON}$`), (m, mon) => MONTH_AR[mon]]
+        [new RegExp(`^${MON}$`), (m, mon) => MONTH_AR[mon]],
+        [/^(Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday), (\d{1,2}) (\w+) (\d{4})$/, (m, d, n, mon, y) => MONTH_LONG[mon] ? `${DAY_AR[d]}، ${n} ${MONTH_AR[MONTH_LONG[mon]]} ${y}` : null],
+        [/^(Pending|Confirmed|Ended|Completed|Cancelled) bookings$/, (m, st) => `الحجوزات: ${STATUS_AR[st] || (st === 'Ended' ? 'انتهت' : st)}`],
+        [/^(\w+) pages$/, (m, what) => PAGES_AR[what] ? `صفحات ${PAGES_AR[what]}` : null],
+        [/^Page (\d+)$/, (m, p) => `الصفحة ${p}`],
+        [/^Download (.+)$/, (m, file) => `تنزيل ${iso(file)}`]
     ];
     function uiArabic(text) {
         let out = UI_AR[text] || STATUS_AR[text] || null;
@@ -1022,8 +1035,25 @@
             n.__kxEn = n.data; n.__kxAr = lead + rtl + trail; n.data = n.__kxAr;
         }
     }
+    // aria-label and title: the English is kept beside the Arabic, so switching back restores it, and a label some
+    // script rewrote since (its value no longer the Arabic we set) counts as new English.
+    function translateAttributes(toArabic) {
+        document.querySelectorAll('[aria-label], [title]').forEach(el => {
+            if (el.closest('[data-ui-label-en], .ka-dock, .ka-panel, #languageToggle')) return;
+            for (const [attr, key] of [['aria-label', 'kxAria'], ['title', 'kxTitle']]) {
+                const now = el.getAttribute(attr); if (now == null) continue;
+                const en = el.dataset[key + 'En'], arText = el.dataset[key + 'Ar'];
+                if (en != null && now !== arText) { delete el.dataset[key + 'En']; delete el.dataset[key + 'Ar']; }
+                if (!toArabic) { if (el.dataset[key + 'En'] != null) { el.setAttribute(attr, el.dataset[key + 'En']); delete el.dataset[key + 'En']; delete el.dataset[key + 'Ar']; } continue; }
+                if (el.dataset[key + 'En'] != null || !/[A-Za-z]/.test(now)) continue;
+                const out = uiArabic(now.replace(/\s+/g, ' ').trim());
+                if (out) { el.dataset[key + 'En'] = now; el.dataset[key + 'Ar'] = out; el.setAttribute(attr, out); }
+            }
+        });
+    }
     function translateDashboard(view) {
         const toArabic = ar();
+        translateAttributes(toArabic);
         [view, document.querySelector('#sectionMasthead')].forEach(root => root && translateText(root, toArabic));
         view.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(input => {
             const en = input.dataset.kxPhEn ?? input.placeholder, arText = toArabic ? UI_AR[en] : null;

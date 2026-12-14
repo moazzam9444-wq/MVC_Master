@@ -10,7 +10,7 @@
     {
         <div class="table-wrap">
             <table class="dashboard-table phase8-table" data-no-pagination>
-                <caption class="kx-sr-only">@(upcoming ? "Next five reservations" : "Five most recently created reservations")</caption>
+                <caption class="kx-sr-only" data-ui-en="@(upcoming ? "Next five reservations" : "Five most recently created reservations")" data-ui-ar="@(upcoming ? "الحجوزات الخمسة القادمة" : "آخر خمسة حجوزات أُنشئت")">@(upcoming ? "Next five reservations" : "Five most recently created reservations")</caption>
                 <thead><tr><th scope="col">Field</th><th scope="col">Session</th><th scope="col" class="kx-col-num">Price</th><th scope="col">Status</th><th scope="col"><span class="kx-sr-only">Actions</span></th></tr></thead>
                 <tbody>
                     @foreach (var row in Model)

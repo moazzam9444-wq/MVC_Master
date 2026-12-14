@@ -134,7 +134,7 @@
     if (!views.includes(view)) { view = "overview"; history.replaceState(null, '', location.pathname + location.search + '#overview'); }
     if (view !== "profile") profileEditing = false;
     const u = getCurrentUser();
-    getElement("roleLabel").textContent = role + " workspace";
+    { const label = getElement("roleLabel"), roleAr = {player: "اللاعب", owner: "صاحب الملعب", admin: "المسؤول"}[role] || role; label.dataset.uiEn = role + " workspace"; label.dataset.uiAr = "مساحة " + roleAr; label.textContent = document.documentElement.lang.startsWith("ar") ? label.dataset.uiAr : label.dataset.uiEn; }
     getElement("accountName").textContent = u.name;
     getElement("accountRole").textContent =
       role === "owner" ? "Field owner" : role;

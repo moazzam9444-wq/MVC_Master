@@ -13,6 +13,20 @@ public static class DisplayName
         var parts = (name ?? "").Split('|', 2, StringSplitOptions.TrimEntries);
         return parts.Length == 2 && parts[0].Length > 0 && parts[1].Length > 0 ? (parts[1], parts[0], true) : ((name ?? "").Trim(), (name ?? "").Trim(), false);
     }
+
+    static readonly Dictionary<string, string> AreasAr = new(StringComparer.OrdinalIgnoreCase) {
+        ["Town centre"] = "وسط البلد", ["Residential district"] = "حي سكني", ["University district"] = "منطقة الجامعة",
+        ["City centre"] = "وسط المدينة", ["Sports city"] = "المدينة الرياضية" };
+    static readonly Dictionary<string, string> CitiesAr = new(StringComparer.OrdinalIgnoreCase) {
+        ["Amman"] = "عمّان", ["Irbid"] = "إربد", ["Zarqa"] = "الزرقاء", ["Ajloun"] = "عجلون", ["Jerash"] = "جرش", ["Salt"] = "السلط",
+        ["Madaba"] = "مادبا", ["Aqaba"] = "العقبة", ["Mafraq"] = "المفرق", ["Karak"] = "الكرك", ["Tafilah"] = "الطفيلة", ["Ma'an"] = "معان" };
+
+    /// <summary>"Town centre, Irbid" in Arabic; a name with no translation is kept as stored.</summary>
+    public static string PlaceAr(string? area, string? city)
+    {
+        string Ar(Dictionary<string, string> map, string? s) => map.TryGetValue((s ?? "").Trim(), out var ar) ? ar : (s ?? "").Trim();
+        return $"{Ar(AreasAr, area)}، {Ar(CitiesAr, city)}";
+    }
 }
 public sealed record WorkspaceOverview(string Role, IReadOnlyList<WorkspaceMetric> Metrics,
     IReadOnlyList<WorkspaceMetric> BookingStatuses, IReadOnlyList<WorkspaceRow> Bookings,

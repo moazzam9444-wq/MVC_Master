@@ -27,7 +27,7 @@
   @* The first thing a player needs: where and when they play next. The button opens the reservation in its sheet. *@
   <section class="dash-panel workspace-next-booking"><div><p class="workspace-eyebrow">Your next booking</p><h2>@if (nextName.Bilingual){<span data-ui-en="@nextName.En" data-ui-ar="@nextName.Ar">@nextName.En</span>}else{@nextBooking.Title}</h2><div class="kx-next-when">@await Html.PartialAsync("_TableWhen", Tuple.Create(nextBooking.Date, nextBooking.Minutes is int m ? nextBooking.Date.AddMinutes(m) : (DateTimeOffset?)null))</div><time class="booking-countdown" datetime="@nextBooking.Date.ToString("O")"></time></div><a class="dash-btn" href="#bookings" data-kx-booking="@nextBooking.Reference">View booking</a></section>
  }
- <section class="stats-grid" aria-label="Workspace statistics">
+ <section class="stats-grid" aria-label="Workspace statistics" data-ui-label-en="Workspace statistics" data-ui-label-ar="إحصاءات لوحة التحكم">
  @foreach (var metric in metrics)
  {
     @await Html.PartialAsync("_DashboardMetric", metric, new ViewDataDictionary(ViewData) { ["Role"] = Model.Role })
