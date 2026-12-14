@@ -32,6 +32,8 @@ public class FieldsController(FieldService fields, FieldImageStore images, Kicks
         string path; try { path = images.PathFor(key); } catch (InvalidDataException) { return NotFound(); }
         var ownerId = User.IsInRole("owner") ? int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!) : -1;
         var allowed = await db.FieldImages.AnyAsync(i => i.StorageUrl == key && (fields.PublicFields.Any(f => f.Id == i.FieldId) || (ownerId > 0 && i.Field.OwnerId == ownerId)));
+        // Profile pictures from the demo data are stored beside field images; serve one only when an account uses it.
+        if (!allowed) { var avatar = "/media/fields/" + key; allowed = await db.Users.AnyAsync(u => u.AvatarUrl == avatar); }
         if (!allowed || !System.IO.File.Exists(path)) return NotFound();
         Response.Headers.XContentTypeOptions = "nosniff"; Response.Headers.ContentSecurityPolicy = "default-src 'none'; sandbox";
         Response.Headers.CacheControl = "no-store";
