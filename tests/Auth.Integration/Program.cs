@@ -220,8 +220,8 @@ static class AuthTests
             using(var response=await Post(reviewer,"/Pages/Auth/accounts/review",new(){["Id"]=rejected.Id.ToString(),["ConcurrencyStamp"]=rejected.ConcurrencyStamp!,["Decision"]="reject",["AssignedRole"]="player"}))Check(response.StatusCode==HttpStatusCode.Redirect,"review rejects request");
             using(var response=await SignIn(visitor,rejectedEmail))Check(response.StatusCode==HttpStatusCode.OK,"rejected account cannot sign in");
             await db.Entry(rejected).ReloadAsync();Check(rejected.Status=="Rejected" && (await users.GetRolesAsync(rejected)).Count==0,"rejection saves audit and assigns no role");
-            for(var i=0;i<5;i++)using(await SignIn(visitor,playerEmail,"WrongPassword2026!")) { }
-            await db.Entry(player).ReloadAsync();Check(await users.IsLockedOutAsync(player),"five invalid attempts lock account in SQL");
+            for(var i=0;i<10;){using var attempt=await SignIn(visitor,playerEmail,"WrongPassword2026!");if(attempt.StatusCode==HttpStatusCode.TooManyRequests){await Task.Delay(TimeSpan.FromSeconds(61));continue;}i++;} // the per-address sign-in limit can pause the attempts
+            await db.Entry(player).ReloadAsync();Check(await users.IsLockedOutAsync(player),"ten invalid attempts lock account in SQL");
             using(var response=await SignIn(visitor,playerEmail))Check(response.StatusCode==HttpStatusCode.OK,"correct password cannot bypass lockout");
             using(var response=await playerClient.GetAsync("/Pages/Dashboard/player.html"))Check(Access.Denied(response),"locked account existing cookie denied");
             Check(await db.UserRoles.CountAsync(ur=>db.Roles.Any(r=>r.Id==ur.RoleId && r.Name=="admin")) == administratorsBefore,"existing administrator membership preserved; no additional administrator created");

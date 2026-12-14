@@ -16,13 +16,16 @@ public sealed class BookingRuleException(string message, bool conflict = false) 
     public bool Conflict { get; } = conflict;
 }
 
-public sealed class BookingService(KicksDbContext db, FieldService fields, IDataProtectionProvider protection, TimeProvider clock, PaymentReservations payments, CliqDemoSettings? demo = null)
+public sealed class BookingService(KicksDbContext db, FieldService fields, IDataProtectionProvider protection, TimeProvider clock, PaymentReservations payments, CliqDemoSettings? demo = null, IConfiguration? config = null)
 {
     private readonly IDataProtector quotes = protection.CreateProtector("Kicks.BookingQuote.v2");
     private readonly IDataProtector versions = protection.CreateProtector("Kicks.BookingVersion.v1");
     private DateTimeOffset Now => clock.GetUtcNow();
     // Fair-use limits: one player cannot hold the catalogue. Challenge bookings follow their own rules and are not counted.
     public const int MaxDaysAhead = 60, MaxUnpaidHolds = 3, MaxUpcoming = 6;
+    // Defaults above; Bookings:MaxUnpaidHolds / Bookings:MaxUpcoming can raise them (used by load-style tests).
+    int UnpaidLimit => config?.GetValue("Bookings:MaxUnpaidHolds", MaxUnpaidHolds) ?? MaxUnpaidHolds;
+    int UpcomingLimit => config?.GetValue("Bookings:MaxUpcoming", MaxUpcoming) ?? MaxUpcoming;
     private void WithinWindow(DateOnly date)
     {
         if (date > DateOnly.FromDateTime(Now.ToOffset(TimeSpan.FromHours(3)).DateTime).AddDays(MaxDaysAhead))
@@ -33,10 +36,10 @@ public sealed class BookingService(KicksDbContext db, FieldService fields, IData
         var now = Now;
         var upcoming = db.Bookings.Where(b => b.UserId == playerId && b.ChallengeId == null && b.StartsAt > now
             && (b.Status == "Confirmed" || b.Status == "Pending" && b.PaymentDeadline > now));
-        if (price > 0 && await upcoming.CountAsync(b => b.Status == "Pending") >= MaxUnpaidHolds)
-            throw new BookingRuleException($"You already have {MaxUnpaidHolds} unpaid reservations. Pay for or cancel one before holding another time.");
-        if (await upcoming.CountAsync() >= MaxUpcoming)
-            throw new BookingRuleException($"You can have up to {MaxUpcoming} upcoming reservations. Cancel one or wait until one is played.");
+        if (price > 0 && await upcoming.CountAsync(b => b.Status == "Pending") >= UnpaidLimit)
+            throw new BookingRuleException($"You already have {UnpaidLimit} unpaid reservations. Pay for or cancel one before holding another time.");
+        if (await upcoming.CountAsync() >= UpcomingLimit)
+            throw new BookingRuleException($"You can have up to {UpcomingLimit} upcoming reservations. Cancel one or wait until one is played.");
     }
     private sealed record QuotePayload(int PlayerId, int FieldId, DateTimeOffset Start, int DurationMinutes, decimal Price, int HistoryWatermark, DateTimeOffset ExpiresAt);
     private static DateTimeOffset Start(DateOnly date, int hour) => new(date.ToDateTime(new TimeOnly(hour, 0)), TimeSpan.FromHours(3));

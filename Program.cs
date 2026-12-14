@@ -9,7 +9,16 @@ using Microsoft.AspNetCore.Authentication;
 using System.Threading.RateLimiting;
 using KicksMvc.Services.Fields;
 using KicksMvc.Services.Bookings;
+using Microsoft.AspNetCore.DataProtection;
 var builder = WebApplication.CreateBuilder(args);
+// Keys that sign the login cookie, booking quotes and protected links survive restarts and redeploys.
+// They live in App_Data/keys (never committed) unless DataProtection:KeysPath points elsewhere, and are encrypted for this Windows account.
+var keyFolder = builder.Configuration["DataProtection:KeysPath"] is { Length: > 0 } configuredKeys ? configuredKeys : Path.Combine(builder.Environment.ContentRootPath, "App_Data", "keys");
+var dataProtection = builder.Services.AddDataProtection().SetApplicationName("KicksMvc").PersistKeysToFileSystem(new DirectoryInfo(keyFolder));
+if (OperatingSystem.IsWindows()) dataProtection.ProtectKeysWithDpapi();
+// Database documentation and demo pages (which list demo accounts) are open on the local presentation only; elsewhere they are for administrators.
+builder.Services.AddAuthorizationBuilder().AddPolicy("InternalPages", policy => policy.RequireAssertion(context =>
+    builder.Environment.IsDevelopment() || context.User.IsInRole("admin")));
 if(args.Contains("--stripe-test-listener")||args.Contains("--stripe-local-listener"))
 {
     Environment.ExitCode=await KicksMvc.Services.Payments.StripeTestListener.RunAsync(builder.Configuration,builder.Environment,args.Contains("--stripe-test-listener"));
@@ -51,8 +60,10 @@ builder.Services.AddIdentity<User, IdentityRole<int>>(options =>
     options.Password.RequireLowercase = false;
     options.Password.RequireUppercase = false;
     options.Password.RequireNonAlphanumeric = false;
-    options.Lockout.MaxFailedAccessAttempts = 5;
-    options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(15);
+    // Lockout stops password guessing without letting a stranger keep someone else locked out for long:
+    // 10 wrong passwords lock the account for 5 minutes (sign-in is also limited per address by the rate limiter).
+    options.Lockout.MaxFailedAccessAttempts = 10;
+    options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(5);
     options.Lockout.AllowedForNewUsers = true;
 }).AddEntityFrameworkStores<KicksDbContext>().AddDefaultTokenProviders()
     .AddSignInManager<KicksSignInManager>().AddPasswordValidator<LetterPasswordValidator>()
@@ -174,17 +185,17 @@ if (args.Contains("--provision-admin"))
     Environment.ExitCode = await DevelopmentAdminProvisioning.RunAsync(host.Services, host.Environment);
     return;
 }
-builder.Services.AddHttpClient<KicksMvc.Services.Assistant.AssistantAiService>(client => { client.BaseAddress=new Uri(builder.Configuration["Assistant:OllamaUrl"] ?? "http://127.0.0.1:11434/"); client.Timeout=TimeSpan.FromSeconds(30); }).ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { UseProxy=false, ConnectTimeout=TimeSpan.FromSeconds(3) });
+builder.Services.AddHttpClient<KicksMvc.Services.Assistant.AssistantAiService>(client => { client.BaseAddress=new Uri(builder.Configuration["Assistant:OllamaUrl"] ?? "http://127.0.0.1:11434/"); client.Timeout=TimeSpan.FromSeconds(30); }).ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { UseProxy=false, ConnectTimeout=TimeSpan.FromSeconds(3) }).AddHttpMessageHandler(()=>new KicksMvc.Services.Assistant.AssistantModelGate(builder.Configuration.GetValue("Assistant:MaxConcurrentModelCalls",2)));
 builder.Services.AddSingleton<KicksMvc.Services.Assistant.AssistantKnowledgeService>();
-builder.Services.AddHttpClient("AssistantLocal",c=>{c.BaseAddress=new Uri(builder.Configuration["Assistant:OllamaUrl"]??"http://127.0.0.1:11434/");c.Timeout=TimeSpan.FromSeconds(55);}).ConfigurePrimaryHttpMessageHandler(()=>new SocketsHttpHandler{UseProxy=false,ConnectTimeout=TimeSpan.FromSeconds(3)});
+builder.Services.AddHttpClient("AssistantLocal",c=>{c.BaseAddress=new Uri(builder.Configuration["Assistant:OllamaUrl"]??"http://127.0.0.1:11434/");c.Timeout=TimeSpan.FromSeconds(55);}).ConfigurePrimaryHttpMessageHandler(()=>new SocketsHttpHandler{UseProxy=false,ConnectTimeout=TimeSpan.FromSeconds(3)}).AddHttpMessageHandler(()=>new KicksMvc.Services.Assistant.AssistantModelGate(builder.Configuration.GetValue("Assistant:MaxConcurrentModelCalls",2)));
 builder.Services.AddSingleton<KicksMvc.Services.Assistant.AssistantHybridRetrieval>();
-builder.Services.AddHttpClient<KicksMvc.Services.Assistant.AssistantPlanner>(client => { client.BaseAddress=new Uri(builder.Configuration["Assistant:OllamaUrl"] ?? "http://127.0.0.1:11434/");client.Timeout=TimeSpan.FromSeconds(35); }).ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { UseProxy=false, ConnectTimeout=TimeSpan.FromSeconds(3) });
+builder.Services.AddHttpClient<KicksMvc.Services.Assistant.AssistantPlanner>(client => { client.BaseAddress=new Uri(builder.Configuration["Assistant:OllamaUrl"] ?? "http://127.0.0.1:11434/");client.Timeout=TimeSpan.FromSeconds(35); }).ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { UseProxy=false, ConnectTimeout=TimeSpan.FromSeconds(3) }).AddHttpMessageHandler(()=>new KicksMvc.Services.Assistant.AssistantModelGate(builder.Configuration.GetValue("Assistant:MaxConcurrentModelCalls",2)));
 builder.Services.AddScoped<KicksMvc.Services.Assistant.AssistantOrchestrator>();
 builder.Services.AddScoped<KicksMvc.Services.Assistant.AssistantConversationService>();
 builder.Services.AddSingleton<KicksMvc.Services.Assistant.AssistantDecisionPolicy>();
-builder.Services.AddHttpClient<KicksMvc.Services.Assistant.AssistantGroundedWriter>(c=>{c.BaseAddress=new Uri(builder.Configuration["Assistant:OllamaUrl"]??"http://127.0.0.1:11434/");c.Timeout=TimeSpan.FromSeconds(45);}).ConfigurePrimaryHttpMessageHandler(()=>new SocketsHttpHandler{UseProxy=false,ConnectTimeout=TimeSpan.FromSeconds(3)});
+builder.Services.AddHttpClient<KicksMvc.Services.Assistant.AssistantGroundedWriter>(c=>{c.BaseAddress=new Uri(builder.Configuration["Assistant:OllamaUrl"]??"http://127.0.0.1:11434/");c.Timeout=TimeSpan.FromSeconds(45);}).ConfigurePrimaryHttpMessageHandler(()=>new SocketsHttpHandler{UseProxy=false,ConnectTimeout=TimeSpan.FromSeconds(3)}).AddHttpMessageHandler(()=>new KicksMvc.Services.Assistant.AssistantModelGate(builder.Configuration.GetValue("Assistant:MaxConcurrentModelCalls",2)));
 builder.Services.AddSingleton<KicksMvc.Services.Assistant.AssistantConversationStore>();
-builder.Services.AddHttpClient<KicksMvc.Services.Assistant.AssistantTurnPlanner>(client=>{client.BaseAddress=new Uri(builder.Configuration["Assistant:OllamaUrl"]??"http://127.0.0.1:11434/");client.Timeout=TimeSpan.FromSeconds(50);}).ConfigurePrimaryHttpMessageHandler(()=>new SocketsHttpHandler{UseProxy=false,ConnectTimeout=TimeSpan.FromSeconds(3)});
+builder.Services.AddHttpClient<KicksMvc.Services.Assistant.AssistantTurnPlanner>(client=>{client.BaseAddress=new Uri(builder.Configuration["Assistant:OllamaUrl"]??"http://127.0.0.1:11434/");client.Timeout=TimeSpan.FromSeconds(50);}).ConfigurePrimaryHttpMessageHandler(()=>new SocketsHttpHandler{UseProxy=false,ConnectTimeout=TimeSpan.FromSeconds(3)}).AddHttpMessageHandler(()=>new KicksMvc.Services.Assistant.AssistantModelGate(builder.Configuration.GetValue("Assistant:MaxConcurrentModelCalls",2)));
 builder.Services.AddScoped<KicksMvc.Services.Assistant.AssistantWebsiteReadService>();
 builder.Services.AddSingleton<KicksMvc.Services.Assistant.AssistantReferenceService>();
 builder.Services.AddScoped<KicksMvc.Services.Assistant.AssistantDiscoveryService>();
@@ -195,6 +206,10 @@ app.Use(async(context,next)=>
     context.Response.Headers.XContentTypeOptions="nosniff";
     context.Response.Headers.XFrameOptions="DENY";
     context.Response.Headers["Referrer-Policy"]="strict-origin-when-cross-origin";
+    // Narrow rules that the site's own pages already meet: no plugins, no foreign <base>, no framing,
+    // and browser features only where a page uses them (location for "near me", camera and mic for Jitsi meetings).
+    context.Response.Headers.ContentSecurityPolicy="object-src 'none'; base-uri 'self'; frame-ancestors 'none'"+(context.RequestServices.GetRequiredService<IWebHostEnvironment>().IsDevelopment()?"":"; upgrade-insecure-requests");
+    context.Response.Headers["Permissions-Policy"]="geolocation=(self), camera=(self \"https://meet.jit.si\"), microphone=(self \"https://meet.jit.si\"), display-capture=(self \"https://meet.jit.si\"), fullscreen=(self \"https://meet.jit.si\"), payment=(), usb=(), serial=(), bluetooth=()";
     await next();
 });
 if (!app.Environment.IsDevelopment())
@@ -222,6 +237,14 @@ app.UseWhen(context=>HttpMethods.IsGet(context.Request.Method) &&
     !context.Request.Path.StartsWithSegments("/api"),
     branch=>branch.UseStatusCodePagesWithReExecute("/status/{0}"));
 types.Mappings[".sql"] = "text/plain; charset=utf-8";
+// The schema file follows the same rule as the documentation page.
+app.Use(async (context, next) =>
+{
+    if (context.Request.Path.StartsWithSegments("/database") && !app.Environment.IsDevelopment() &&
+        (await context.AuthenticateAsync(IdentityConstants.ApplicationScheme)).Principal?.IsInRole("admin") != true)
+    { context.Response.StatusCode = StatusCodes.Status404NotFound; return; }
+    await next();
+});
 app.UseStaticFiles(new StaticFileOptions { ContentTypeProvider = types });
 app.UseRouting();
 app.UseAuthentication();
