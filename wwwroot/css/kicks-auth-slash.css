@@ -1,0 +1,42 @@
+/* KICKS auth: three brand slashes. Replaces the tunnel photo and reacts to the
+   data-* state kicks-auth-redesign.js writes on #scene (lamps, close, error, pending). */
+.scene{--kc:#B5FF36;--kc-glow:rgba(181,255,54,.45);background:radial-gradient(90% 70% at 55% 40%,#10243A 0,#0A1828 45%,#060E19 100%)}
+.scene[data-role=owner]{--kc:#E8B64C;--kc-glow:rgba(232,182,76,.45)}
+.scene::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(-73deg,transparent 0 38px,#ffffff06 38px 39px);mask:radial-gradient(80% 70% at 55% 40%,#000 30%,transparent 85%)}
+.scene .pw0{display:grid;place-items:center;animation:none;transform:translate3d(calc(var(--px,0)*-10px),calc(var(--py,0)*-6px),0);transition:transform 1.2s var(--e)}
+.scene .pw0{bottom:auto;height:min(100%,100svh)}
+.slashes{display:flex;align-items:center;justify-content:center;gap:clamp(16px,2.6vw,38px);height:min(60%,520px);width:100%;margin-top:-18%;transition:gap .8s var(--e)}
+.slashes i{position:relative;display:block;width:clamp(58px,8.4vw,124px);height:100%;border-radius:8px;border:1.5px solid #ffffff2b;background:#ffffff05;overflow:hidden;transform:skewX(-17deg) translateY(var(--o,0));transition:transform .9s var(--e),border-color .4s,box-shadow .6s;animation:ks-in 1.1s var(--e) backwards}
+.slashes i:nth-child(1){--o:7%;--f:var(--ks1,0);animation-delay:.25s}
+.slashes i:nth-child(2){--o:0%;--f:var(--ks2,0);animation-delay:.4s}
+.slashes i:nth-child(3){--o:-7%;--f:var(--ks3,0);animation-delay:.55s}
+
+.slashes i::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--kc) 82%,#fff) 0,var(--kc) 40%,color-mix(in srgb,var(--kc) 80%,#000) 100%);transform:scaleY(var(--f));transform-origin:50% 100%;transition:transform .7s var(--e),background .4s}
+.slashes i::after{content:"";position:absolute;inset:-20% -60%;background:linear-gradient(100deg,transparent 40%,#ffffff8c 50%,transparent 60%);transform:translateY(110%);opacity:0}
+.scene .slashes i{background:#ffffff05!important}
+.scene:not([data-pending]) .slashes i:not([data-full]){box-shadow:none!important}
+.scene .slashes i[data-full]{border-color:var(--kc);box-shadow:0 0 42px var(--kc-glow)!important}
+.slashes i[data-full]::after{animation:ks-sheen 1.1s .1s var(--e)}
+/* password focus: the slashes close like shutters */
+.scene[data-close] .slashes{gap:clamp(4px,.6vw,10px)}
+.scene[data-close] .slashes i{transform:skewX(-24deg) translateY(0)}
+/* error */
+.scene[data-error] .slashes i{border-color:#FF8A96}
+.scene[data-error] .slashes i::before{background:#FF6B7A}
+/* submit: the slashes launch upward one after another */
+.scene[data-pending] .slashes i{transform:skewX(-17deg) translateY(-150%);transition:transform .62s cubic-bezier(.7,0,.25,1),box-shadow .3s;box-shadow:0 0 60px var(--kc-glow)}
+.scene[data-pending] .slashes i::before{transform:scaleY(1)}
+.scene[data-pending] .slashes i:nth-child(2){transition-delay:.07s}
+.scene[data-pending] .slashes i:nth-child(3){transition-delay:.14s}
+.scene .bloom{background:radial-gradient(45% 40% at 55% 30%,var(--kc) 0,transparent 70%);opacity:0;mix-blend-mode:screen}
+.scene[data-pending] .bloom{opacity:.35;transition:opacity .5s .2s}
+.scene .shade{background:linear-gradient(0deg,#060E19f0,#060E1955 34%,transparent 56%)}
+.scene .seam{background:var(--kc)}
+.scene .lamps{display:none}
+.scene .cap h2{font-size:clamp(40px,4.6vw,78px)}
+.scene .cap a svg{stroke:var(--kc)}
+@keyframes ks-in{from{opacity:0;transform:skewX(-17deg) translateY(30%)}}
+@keyframes ks-sheen{0%{transform:translateY(110%);opacity:1}100%{transform:translateY(-110%);opacity:0}}
+@media(min-width:861px){[dir=rtl] .scene{margin-right:0;margin-left:calc(var(--s)*-1)}[dir=rtl] .side{padding-left:clamp(20px,4vw,64px);padding-right:calc(var(--s) + clamp(20px,3vw,44px))}}
+@media(max-width:860px){.scene .pw0{place-items:start end;padding:22px clamp(20px,6vw,40px) 0}.slashes{width:auto;height:62%;margin:0;gap:12px}.slashes i{width:clamp(36px,9vw,56px)}.scene[data-close] .slashes{gap:4px}}
+@media(prefers-reduced-motion:reduce){.slashes i,.slashes i::before{transition:none}.slashes i::after{display:none}}

@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@@500;700;800&display=swap">
 <script>try{if(localStorage.getItem("kicks-lang")==="ar"){document.documentElement.lang="ar";document.documentElement.dir="rtl"}}catch{}</script>
 <link rel="stylesheet" href="/css/kicks-auth-redesign.css" asp-append-version="true">
+<link rel="stylesheet" href="/css/kicks-auth-slash.css" asp-append-version="true">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ar" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol></svg>
@@ -46,7 +47,7 @@
 </div></div>
 </section>
 <aside class="scene" id="scene" data-lamps="0" aria-labelledby="tunnelHeading">
-<div class="pw0"><img class="photo" id="photo" src="/assets/auth-redesign/images/player-tunnel.webp" alt="" width="1122" height="1402"></div>
+<div class="pw0" id="photo" aria-hidden="true"><div class="slashes"><i></i><i></i><i></i></div></div>
 <div class="shade"></div><div class="bloom"></div><span class="seam"></span>
 <div class="lamps" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="cap"><h2 id="tunnelHeading"><span><b data-i="h1a"></b></span><span><b data-i="h1b"></b></span></h2><a href="/Pages/Fields/fields.html"><span data-i="find"></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ar"/></svg></a></div>
@@ -54,6 +55,7 @@
 </main>
 <div class="toast" id="toast" role="status"></div>
 <script src="/js/kicks-auth-redesign.js" asp-append-version="true" defer></script>
+<script src="/js/kicks-auth-slash.js" asp-append-version="true" defer></script>
 <script src="/js/google-auth.js" asp-append-version="true" defer></script>
 </body>
 </html>
