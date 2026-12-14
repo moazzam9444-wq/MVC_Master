@@ -223,6 +223,30 @@
         'Browse challenges': 'تصفّح التحديات', 'Challenge board': 'لوحة التحديات', 'My challenges': 'تحدياتي', 'Applications & invitations': 'الطلبات والدعوات',
         'Any duration': 'أي مدة', 'Pitch selected': 'الملعب محدد', 'Reset': 'إعادة ضبط', 'Open spot': 'مكان فاضي', 'Team, city or pitch': 'فريق أو مدينة أو ملعب',
         'Search by team, city or pitch': 'ابحث بالفريق أو المدينة أو الملعب', 'Team size': 'عدد اللاعبين', 'Challenge pages': 'صفحات التحديات',
+        // Tournament details
+        'Back to tournaments': 'العودة للبطولات', 'Organized by': 'تنظيم', 'Tournament info': 'معلومات البطولة', 'Match dates · Amman': 'مواعيد المباريات · عمّان',
+        'Registration window': 'فترة التسجيل', 'Knockout bracket': 'جدول خروج المغلوب', 'Waiting for the draw': 'بانتظار القرعة',
+        'Teams are seeded by registration order. Locking the draw ends withdrawals. Only scheduled matches reserve a pitch.': 'الفرق بتترتّب حسب أسبقية التسجيل. قفل القرعة بيوقف الانسحاب. بس المباريات المجدولة بتحجز الملعب.',
+        'Matchups appear once the organizer locks the draw. No match time is reserved.': 'المواجهات بتظهر لما المنظّم يقفل القرعة. ما في وقت محجوز لأي مباراة.',
+        'Free entry confirms immediately.': 'الاشتراك المجاني بيتأكد فوراً.', 'Payment holds a place for 30 minutes. Complete the demo payment to confirm entry.': 'الدفع بيحجزلك مكان 30 دقيقة. كمّل الدفعة التجريبية عشان يتأكد اشتراكك.',
+        'No teams registered yet.': 'لسا ما في فرق مسجّلة.', 'No registered entries yet.': 'لسا ما في اشتراكات.', 'No fixtures': 'ما في مباريات',
+        'Scheduled': 'مجدولة', 'Draft': 'مسودة', 'Field booked': 'الملعب محجوز', 'Unscheduled': 'غير مجدولة', 'No reservation': 'بدون حجز', 'Reserved time released': 'الوقت المحجوز انفكّ',
+        'Champion': 'البطل', 'Jump to round': 'انتقل للدور', 'Tournament bracket': 'جدول البطولة', 'To be decided': 'لسا ما تحدد', 'BYE': 'تأهل مباشر', 'Automatic bye': 'تأهل تلقائي',
+        'Penalties': 'ركلات الترجيح', 'History': 'السجل', 'Match duration': 'مدة المباراة', 'Register Team': 'سجّل الفريق', 'Withdraw Team': 'اسحب الفريق',
+        'Log in as your team captain': 'سجّل دخول ككابتن الفريق', 'Review payment': 'راجع الدفعة', 'Legacy tournament history is read-only.': 'سجل البطولات القديمة للعرض بس.',
+        'Paid entry needs at least 30 minutes before registration closes.': 'الاشتراك المدفوع لازم يكون قبل إغلاق التسجيل بـ30 دقيقة على الأقل.',
+        // Challenge details
+        'Back to challenges': 'العودة للتحديات', 'Match details': 'تفاصيل المباراة', 'Kick-off · Amman': 'البداية · عمّان', 'To be agreed': 'بيتفقوا عليه',
+        'Proposed': 'مقترح', 'Reserved': 'محجوز', 'Pitch total': 'سعر الملعب', 'Loading challenge…': 'جارٍ تحميل التحدي…',
+        'Only captains of teams with the same format can apply.': 'بس كباتن الفرق اللي إلها نفس نوع الملعب بيقدروا يقدّموا.',
+        'Review applications and choose one opponent.': 'راجع الطلبات واختار خصم واحد.', 'The host captain chooses the opponent.': 'كابتن الفريق المضيف بيختار الخصم.',
+        'Your captain can follow the response here.': 'الكابتن تبعك بيقدر يتابع الرد من هون.', 'Your application': 'طلبك', 'Your team response': 'رد فريقك',
+        'Apply with your team': 'قدّم مع فريقك', 'A note to the host captain': 'ملاحظة لكابتن الفريق المضيف', '(optional)': '(اختياري)',
+        'Introduce your squad or ask about the match.': 'عرّف عن فريقك أو اسأل عن المباراة.', 'Send team application': 'ابعث طلب الفريق',
+        'The host captain chooses the opponent. Applying does not reserve a pitch or take payment.': 'كابتن الفريق المضيف بيختار الخصم. التقديم ما بيحجز ملعب ولا بياخذ دفعة.',
+        'Team applications': 'طلبات الفرق', 'Teams & responses': 'الفرق والردود', 'Choose this team': 'اختار هالفريق', 'Decline': 'رفض',
+        'No teams have applied yet. Your open challenge can be found on the challenge board.': 'لسا ما قدّم ولا فريق. تحدّيك المفتوح ظاهر على لوحة التحديات.',
+        'Close challenge': 'سكّر التحدي', 'Withdraw application': 'اسحب الطلب', 'Complete test payment': 'كمّل الدفعة التجريبية',
         'No challenges found': 'ما في تحديات', 'Pitch to be agreed': 'الملعب بيتفقوا عليه', 'Only team captains can post or apply': 'بس كابتن الفريق بيقدر ينشر تحدي أو يقدّم عليه', 'Try another city, team or format.': 'جرّب مدينة أو فريق أو نوع ملعب ثاني.'
     };
 
@@ -236,6 +260,13 @@
         [/^Page (\d+)$/, (m, n) => `الصفحة ${n}`],
         // "Sat, 9 Jan 2027" (challenge cards) and "· Aqaba" (tournament card city).
         [new RegExp(`^${DOW}, (\\d{1,2}) ${MON} (\\d{4})$`), (m, d, n, mo, y) => `${DAY[d]}، ${n} ${MONTH[mo]} ${y}`],
+        // Tournament and challenge details: "Match 3", "Winner of match 4", "Round of 16", "5 players", "60 min", "Reservation #12",
+        // "Registration is for team captains with a 5v5 squad." and date ranges such as "9 Jan 2027, 13:00 – 9 Jan 2027, 23:00".
+        [/^Match (\d+)$/, (m, n) => `المباراة ${n}`], [/^Winner of match (\d+)$/, (m, n) => `الفائز بالمباراة ${n}`], [/^Round of (\d+)$/, (m, n) => `دور الـ${n}`],
+        [/^(\d+) players$/, (m, n) => `${n} لاعبين`], [/^(\d+) min$/, (m, n) => `${n} دقيقة`], [/^Reservation #(\d+)$/, (m, n) => `الحجز #${n}`],
+        [/^Registration is for team captains with a (\S+) squad\.(?: (.+))?$/, (m, f, more) => `التسجيل لكباتن الفرق اللي عندهم تشكيلة ${f}.` + (more ? ' ' + (AR[more] || more) : '')],
+        [new RegExp(`^(?=.*\\d{1,2} ${MON} \\d{4})[\\dA-Za-z:,\\s–-]+$`), (m) => { const t = dates(m).replace(/, /g, "، "); return /[A-Za-z]/.test(t) ? null : t; }],
+        [/^(.+) vs Open spot$/, (m, host) => `${host} ضد مكان فاضي`],
         [/^· (.+)$/, (m, rest) => (CITY[rest] || AR[rest]) ? `· ${CITY[rest] || AR[rest]}` : null],
         [/^(\d+(?:\.\d+)?) JOD$/, (m, n) => `${n} دينار`],
         [/^(.+) · One player$/, (m, title) => `${title} · لاعب واحد`],
