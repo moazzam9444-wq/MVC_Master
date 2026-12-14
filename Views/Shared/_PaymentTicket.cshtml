@@ -2,6 +2,9 @@
 @{
     var game = Model.GameParticipantId != null;
     var team = Model.RegistrationId != null;
+    var kindEn = game ? "Open Game" : team ? "Tournament" : "Field"; var kindAr = game ? "مباراة مفتوحة" : team ? "بطولة" : "ملعب";
+    var refNo = Model.GameParticipantId ?? Model.RegistrationId ?? Model.BookingId;
+    string[] monthsAr = ["كانون الثاني","شباط","آذار","نيسان","أيار","حزيران","تموز","آب","أيلول","تشرين الأول","تشرين الثاني","كانون الأول"];
     var target = game ? "/Pages/OpenGames/open-games.html?mode=joined" : team ? "/Pages/Tournaments/tournaments.html?mode=registered" : "/Pages/Dashboard/player.html#bookings";
 }
 <section class="pay-ticket @(Model.FinancialReview?"reviewing":"verified")">
@@ -14,11 +17,11 @@
 </div>
 <h1 data-shell-en="@(Model.FinancialReview?"Payment under review":"Payment confirmed")" data-shell-ar="@(Model.FinancialReview?"الدفعة قيد المراجعة":"تم تأكيد الدفع")">@(Model.FinancialReview?"Payment under review":"Payment confirmed")</h1>
 <p data-shell-en="@(Model.FinancialReview?"Your payment is awaiting financial review.":"Your reservation is confirmed.")" data-shell-ar="@(Model.FinancialReview?"دفعتك بانتظار المراجعة المالية.":"تم تثبيت حجزك بنجاح.")">@(Model.FinancialReview?"Your payment is awaiting financial review.":"Your reservation is confirmed.")</p>
-<div class="ticket-sum" dir="ltr">@Model.AmountJod.ToString("0.00") <small>JOD</small></div>
-<div class="ticket-strip" dir="ltr"><b>stripe</b><span>TEST · USD @((Model.AmountUsdCents/100m).ToString("0.00"))</span></div>
+<div class="ticket-sum">@Model.AmountJod.ToString("0.00") <small data-shell-en="JOD" data-shell-ar="دينار">JOD</small></div>
+<div class="ticket-strip" dir="ltr"><b>stripe</b><span data-shell-en="TEST · charged as @((Model.AmountUsdCents/100m).ToString("0.00")) USD" data-shell-ar="تجريبي · انخصم @((Model.AmountUsdCents/100m).ToString("0.00")) دولار">TEST · charged as @((Model.AmountUsdCents/100m).ToString("0.00")) USD</span></div>
 <dl>
-<div><dt data-shell-en="Reservation" data-shell-ar="الحجز">Reservation</dt><dd>@(game?"Open Game":team?"Tournament":"Field") #@(Model.GameParticipantId??Model.RegistrationId??Model.BookingId)</dd></div>
-@if(Model.PaidAt is DateTimeOffset paid){<div><dt data-shell-en="Time in Amman" data-shell-ar="توقيت عمّان">Time in Amman</dt><dd dir="ltr">@paid.ToOffset(TimeSpan.FromHours(3)).ToString("dd MMM yyyy · HH:mm")</dd></div>}
+<div><dt data-shell-en="Reservation" data-shell-ar="الحجز">Reservation</dt><dd data-shell-en="@kindEn #@refNo" data-shell-ar="@kindAr #@refNo">@kindEn #@refNo</dd></div>
+@if(Model.PaidAt is DateTimeOffset paid){<div><dt data-shell-en="Time in Amman" data-shell-ar="توقيت عمّان">Time in Amman</dt>@{var local=paid.ToOffset(TimeSpan.FromHours(3));}<dd data-shell-en="@local.ToString("dd MMM yyyy · HH:mm", System.Globalization.CultureInfo.InvariantCulture)" data-shell-ar="@local.Day @monthsAr[local.Month-1] @local.Year · @local.ToString("HH:mm")">@local.ToString("dd MMM yyyy · HH:mm", System.Globalization.CultureInfo.InvariantCulture)</dd></div>}
 <div><dt data-shell-en="Reference" data-shell-ar="رقم العملية">Reference</dt><dd dir="ltr">@Model.Id</dd></div>
 </dl>
 <a class="ce-primary" href="@target" data-shell-en="@(game?"My Open Games":team?"My team tournaments":"My bookings")" data-shell-ar="@(game?"مبارياتي المفتوحة":team?"بطولات فريقي":"حجوزاتي")">@(game?"My Open Games":team?"My team tournaments":"My bookings")</a>

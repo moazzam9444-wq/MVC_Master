@@ -18,7 +18,7 @@
 <h1 data-pay-en="Secure checkout" data-pay-ar="الدفع الآمن">Secure checkout</h1></header>
 <div class="ce-layout">
 <section class="ce-visual">
-<div class="pay-summary"><span data-pay-en="Reservation total" data-pay-ar="إجمالي الحجز">Reservation total</span><strong dir="ltr">@Model.AmountJod.ToString("0.00") JOD</strong></div>
+<div class="pay-summary"><span data-pay-en="Reservation total" data-pay-ar="إجمالي الحجز">Reservation total</span><strong data-pay-en="@Model.AmountJod.ToString("0.00") JOD" data-pay-ar="@Model.AmountJod.ToString("0.00") دينار">@Model.AmountJod.ToString("0.00") JOD</strong></div>
 <div class="ce-perspective" aria-hidden="true"><div class="ce-card" id="stripeIllustration"><div class="ce-front">
 <header><b><em>/</em> KICKS</b><span>STRIPE TEST</span></header>
 <div class="ce-hardware"><svg width="45" height="33" viewBox="0 0 45 33"><rect x="1" y="1" width="43" height="31" rx="6" fill="#e1cf8e" stroke="#968350"/><path d="M15 1v9H1m43 0H30V1M15 32v-9H1m43 0H30v9M15 10h15v13H15ZM1 16h14m15 0h14" fill="none" stroke="#968350"/></svg></div>
@@ -35,7 +35,8 @@
 <label hidden id="payContact"><span data-pay-en="Email address" data-pay-ar="البريد الإلكتروني">Email address</span>
 <input type="email" id="payEmail" autocomplete="email" placeholder="name@example.com" dir="ltr" value="@User.FindFirst(System.Security.Claims.ClaimTypes.Email)?.Value"></label>
 <div id="stripeCheckout"></div>
-<button class="ce-primary" id="paySubmit" type="submit" hidden disabled><span data-pay-en="Pay" data-pay-ar="ادفع">Pay</span> <bdi>@((Model.AmountUsdCents/100m).ToString("0.00")) USD</bdi></button>
+<button class="ce-primary" id="paySubmit" type="submit" hidden disabled><span data-pay-en="Pay @Model.AmountJod.ToString("0.00") JOD" data-pay-ar="ادفع @Model.AmountJod.ToString("0.00") دينار">Pay @Model.AmountJod.ToString("0.00") JOD</span></button>
+<p class="pay-fx" data-pay-en="Stripe charges the same amount in US dollars: @((Model.AmountUsdCents/100m).ToString("0.00")) USD." data-pay-ar="Stripe بيخصم نفس المبلغ بالدولار: @((Model.AmountUsdCents/100m).ToString("0.00")) دولار.">Stripe charges the same amount in US dollars: @((Model.AmountUsdCents/100m).ToString("0.00")) USD.</p>
 </form>
 <p id="stripeCheckoutNotice" role="status" aria-live="polite" data-pay-en="Loading secure checkout…" data-pay-ar="جاري تحميل الدفع الآمن…">Loading secure checkout…</p>
 <button type="button" class="ce-primary" id="stripeRetry" hidden data-pay-en="Retry loading" data-pay-ar="إعادة المحاولة">Retry loading</button>

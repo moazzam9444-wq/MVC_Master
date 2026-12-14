@@ -106,7 +106,7 @@
         'Find your next game': 'لاقِ مباراتك الجاية', 'No team needed': 'ما بتحتاج فريق', 'All levels welcome': 'كل المستويات مرحّب فيها', 'Kick-off in Amman time': 'البداية بتوقيت عمّان',
         'KICKS · PLAY. CONNECT. COMPETE.': 'KICKS · العب. تواصل. نافس.', 'Create Open Game': 'إنشاء مباراة مفتوحة', 'Browse Open Games': 'تصفّح المباريات المفتوحة',
         'Prices per player': 'الأسعار للاعب الواحد', '/ player': '/ للاعب', 'Field, game or team': 'ملعب أو مباراة أو فريق', 'Activity pages': 'صفحات الأنشطة',
-        'Join game': 'انضم للمباراة', 'Join this game': 'انضم لهذه المباراة', 'Leave game': 'مغادرة المباراة', 'Only a current team captain may send a challenge': 'بس كابتن الفريق بيقدر يرسل تحدي', 'Withdraw your team and release its place? If your team already paid, the admin refunds the entry.': 'تسحب فريقك وتحرر مكانه؟ إذا فريقك دفع، الأدمن برجّعله المبلغ.', 'Cancel remaining tournament activity? Completed history stays. Teams that already paid are refunded by the admin.': 'تلغي باقي نشاط البطولة؟ السجل المكتمل بضل. الفرق اللي دفعت بيرجّعلها الأدمن المبلغ.', 'Leave this game? At least one hour must remain before start. If you already paid, the admin refunds you.': 'تغادر المباراة؟ لازم يضل ساعة على الأقل قبل البداية. إذا دفعت، الأدمن برجّعلك المبلغ.', 'Cancel this upcoming game and release the field interval? Participation history remains. Players who already paid are refunded by the admin.': 'تلغي المباراة الجاية وتحرر وقت الملعب؟ سجل المشاركة بضل. اللاعبين اللي دفعوا بيرجّعلهم الأدمن المبلغ.', 'Players': 'اللاعبين', 'Organizer': 'المنظّم', 'Price': 'السعر',
+        'Join game': 'انضم للمباراة', 'Join this game': 'انضم لهذه المباراة', 'Leave game': 'مغادرة المباراة', 'Complete payment': 'أكمل الدفع', 'Payment details': 'تفاصيل الدفع', 'Status': 'الحالة', 'Hold expires': 'الحجز المؤقت بينتهي', 'Cancel unpaid hold': 'إلغاء الحجز غير المدفوع', 'Try the interactive card preview': 'جرّب معاينة البطاقة التفاعلية', 'My Open Games': 'مبارياتي المفتوحة', 'My team tournaments': 'بطولات فريقي', 'My bookings': 'حجوزاتي', 'This payment was refunded to you through Stripe test mode.': 'رجعتلك هالدفعة عن طريق Stripe بالوضع التجريبي.', 'Payment received; an administrator will review it and can refund it.': 'وصلت الدفعة، والأدمن رح يراجعها وبيقدر يرجّعها.', 'Payment verified. Your place is confirmed.': 'تم التحقق من الدفع، ومكانك مؤكد.', 'Complete payment before your hold expires to confirm your place.': 'أكمل الدفع قبل ما ينتهي الحجز المؤقت عشان يتأكد مكانك.', 'This hold is closed. No new payment can be started.': 'هالحجز المؤقت انسكّر، وما بتقدر تبلّش دفعة جديدة.', 'Waiting for Stripe confirmation. Please don’t pay again.': 'بنستنى تأكيد Stripe. لا تدفع مرة ثانية.', 'Your session has ended. Sign in again to review this payment. Payment has not been confirmed by this page.': 'انتهت جلستك. سجّل دخول من جديد عشان تراجع الدفعة. هالصفحة ما أكدت الدفع.', 'Payment received; an administrator will review it and can refund it': 'وصلت الدفعة، والأدمن رح يراجعها وبيقدر يرجّعها', 'Payment verified by Stripe webhook. Your place is confirmed.': 'Stripe أكّد الدفع، ومكانك مؤكد.', 'The hold has closed. This page has not confirmed a reservation. Return later to check for any delayed payment update.': 'انسكّر الحجز المؤقت وهالصفحة ما أكدت أي حجز. ارجع بعدين لتشوف إذا وصل تحديث متأخر للدفع.', 'Payment verification is still pending. If you already paid, keep this page open or return later; do not pay again.': 'لسا عم نتحقق من الدفع. إذا دفعت، خلي الصفحة مفتوحة أو ارجع بعدين، ولا تدفع مرة ثانية.', 'Only a current team captain may send a challenge': 'بس كابتن الفريق بيقدر يرسل تحدي', 'Withdraw your team and release its place? If your team already paid, the admin refunds the entry.': 'تسحب فريقك وتحرر مكانه؟ إذا فريقك دفع، الأدمن برجّعله المبلغ.', 'Cancel remaining tournament activity? Completed history stays. Teams that already paid are refunded by the admin.': 'تلغي باقي نشاط البطولة؟ السجل المكتمل بضل. الفرق اللي دفعت بيرجّعلها الأدمن المبلغ.', 'Leave this game? At least one hour must remain before start. If you already paid, the admin refunds you.': 'تغادر المباراة؟ لازم يضل ساعة على الأقل قبل البداية. إذا دفعت، الأدمن برجّعلك المبلغ.', 'Cancel this upcoming game and release the field interval? Participation history remains. Players who already paid are refunded by the admin.': 'تلغي المباراة الجاية وتحرر وقت الملعب؟ سجل المشاركة بضل. اللاعبين اللي دفعوا بيرجّعلهم الأدمن المبلغ.', 'Players': 'اللاعبين', 'Organizer': 'المنظّم', 'Price': 'السعر',
         'Game details': 'تفاصيل المباراة', 'Back to open games': 'رجوع للمباريات المفتوحة', 'Game full': 'المباراة مكتملة', 'Full': 'مكتملة',
 
         // Challenges
@@ -216,6 +216,9 @@
     };
 
     const PATTERNS = [
+        [/^Field reservation #(\d+)$/, (m, n) => `حجز ملعب #${n}`],
+        [/^Open Game place #(\d+)$/, (m, n) => `مكان بمباراة مفتوحة #${n}`],
+        [/^Tournament team entry #(\d+)$/, (m, n) => `اشتراك فريق ببطولة #${n}`],
         [/^(\d+) (fields?|teams?|tournaments?|challenges?|activities|activity|results?) found$/, (m, n, k) => `${count(n, NOUN[KIND[k]])}`],
         [/^Showing (\d+)–(\d+) of (\d+) (fields?|activities|activity|teams?|tournaments?|challenges?|results?)$/, (m, a, b, n, k) => `عرض ${a}–${b} من ${count(n, NOUN[KIND[k]])}`],
         [/^(\d+) (open games?|games?|challenges?|teams?|tournaments?|fields?)$/, (m, n, k) => count(n, NOUN[KIND[k]])],
@@ -326,10 +329,19 @@
         });
     }
 
+    // Page content can carry its own English and Arabic in data-shell-en / data-shell-ar (the header and footer have their own scripts).
+    function shellText(arabicMode) {
+        body.querySelectorAll('[data-shell-en]').forEach(node => {
+            if (node.closest('[data-public-header], #kicks-site-footer')) return;
+            const value = arabicMode ? node.dataset.shellAr : node.dataset.shellEn;
+            if (value && node.textContent !== value) node.textContent = value;
+        });
+    }
+
     let queued = false;
     function run() {
         queued = false; writing = true;
-        try { translateTree(body, ar()); } finally { observer.takeRecords(); writing = false; }
+        try { translateTree(body, ar()); shellText(ar()); } finally { observer.takeRecords(); writing = false; }
     }
     // A microtask runs before the next paint, so new English never flashes, and it still runs when the tab is in the background.
     const schedule = () => { if (!queued && !writing) { queued = true; queueMicrotask(run); } };

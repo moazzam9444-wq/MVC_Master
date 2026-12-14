@@ -11,7 +11,7 @@
    if(!r.ok)throw Error();const p=await r.json();failures=0;checks++;document.getElementById('paymentStatus').textContent=p.status;
    if(p.status!=='Pending'||!p.holdActive){
     document.getElementById('paymentActions')?.remove();
-    notice.textContent=p.financialReview?'Payment received; manual financial review required. No automatic refund.':p.status==='Paid'?'Payment verified by Stripe webhook. Your place is confirmed.':'The hold has closed. This page has not confirmed a reservation. Return later to check for any delayed payment update.';
+    notice.textContent=p.financialReview?'Payment received; an administrator will review it and can refund it.':p.status==='Paid'?'Payment verified by Stripe webhook. Your place is confirmed.':'The hold has closed. This page has not confirmed a reservation. Return later to check for any delayed payment update.';
     if(p.status==='Paid'){
      clearInterval(timer);
      // The receipt is rendered from the payer-scoped server model, never a return URL flag.
