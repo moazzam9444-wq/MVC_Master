@@ -157,7 +157,7 @@ public sealed class StripePaymentService(KicksDbContext db, SandboxSettings sett
             },new RequestOptions{IdempotencyKey="kicks-checkout-"+attemptId.ToString("N")});
         }
         catch(ActivityException){throw;}
-        catch(Exception e){logger?.LogError("Stripe checkout could not open for payment {PaymentId}: {Reason}",id,PaymentLog.Describe(e));throw new ActivityException("Stripe sandbox could not open checkout. Retry safely from this payment page.",503);}
+        catch(Exception e){logger?.LogError("Stripe checkout could not open for payment {PaymentId}: {Reason}",id,PaymentLog.Describe(e));throw new ActivityException("The payment page could not open. Try again from this page.",503);}
         if(session.Livemode||session.Currency!="usd"||session.AmountTotal!=snapshot.AmountUsdCents||string.IsNullOrWhiteSpace(session.Url)||!Uri.TryCreate(session.Url,UriKind.Absolute,out var checkoutUrl)||checkoutUrl.Scheme!="https"||checkoutUrl.Host!="checkout.stripe.com")throw new ActivityException("Stripe returned an unexpected sandbox session.",503);
         db.ChangeTracker.Clear(); // Reload state changed by webhooks/cancellation while the API call was in flight.
         await using(var tx=await db.Database.BeginTransactionAsync())

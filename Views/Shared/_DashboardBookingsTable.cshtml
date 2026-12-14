@@ -1,7 +1,7 @@
 @model IReadOnlyList<WorkspaceRow>
 @{ var upcoming = ViewData["Upcoming"] is true; }
 <section class="dash-panel recent-bookings">
-    <div class="panel-heading"><div><h2>@(upcoming ? "Upcoming bookings" : "Recent bookings")</h2><p>@(upcoming ? "Your next reservations, soonest first. Times in Amman (UTC+3)." : "The five latest reservations. Times in Amman (UTC+3).")</p></div><a class="dash-btn secondary" href="#bookings">View all</a></div>
+    <div class="panel-heading"><div><h2>@(upcoming ? "Upcoming bookings" : "Recent bookings")</h2><p>@(upcoming ? "Your next reservations, soonest first." : "The five latest reservations.")</p></div><a class="dash-btn secondary" href="#bookings">View all</a></div>
     @if (Model.Count == 0)
     {
         @await Html.PartialAsync("_DashboardEmpty")

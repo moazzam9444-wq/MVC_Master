@@ -21,7 +21,7 @@ public sealed class WorkspaceService(KicksDbContext db, TimeProvider clock)
             metrics.Add(new("Accounts",await db.Users.CountAsync(),"All account statuses","#users"));
             metrics.Add(new("Awaiting approval",await db.Users.CountAsync(u=>u.Status=="Pending"),"Player and owner requests","#users"));
             metrics.Add(new("Fields",await db.Fields.CountAsync(),"Published and archived","#fields"));
-            metrics.Add(new("Payment reviews",await db.GatewayPayments.CountAsync(p=>p.FinancialReview),"Stripe sandbox · manual review","#revenue"));
+            metrics.Add(new("Payment reviews",await db.GatewayPayments.CountAsync(p=>p.FinancialReview),"Online payments · manual review","#revenue"));
         }
         else
         {

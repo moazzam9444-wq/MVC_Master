@@ -18,7 +18,7 @@
 }
 <div class="workspace-overview @(quiet ? "workspace-quiet" : "")" id="sqlOverview" data-role="@Model.Role">
  <header class="workspace-intro">
-  <div><h2>@(Model.Role == "admin" ? "Platform overview" : Model.Role == "owner" ? "Venue operations" : "Matchday overview")</h2><p>@(Model.Role == "admin" ? "Review account access, reservations and sandbox payments." : Model.Role == "owner" ? "Manage your venues, reservations and competitions in one place." : "Your reservations, team and upcoming football, together.")</p></div>
+  <div><h2>@(Model.Role == "admin" ? "Platform overview" : Model.Role == "owner" ? "Venue operations" : "Matchday overview")</h2><p>@(Model.Role == "admin" ? "Review accounts, reservations and payments." : Model.Role == "owner" ? "Manage your venues, reservations and competitions in one place." : "Your reservations, team and upcoming football, together.")</p></div>
   <div class="workspace-actions"><a class="dash-btn" href="@(Model.Role == "admin" ? "#users?status=Pending" : Model.Role == "owner" ? "#fields" : "/Pages/Fields/fields.html")">@(Model.Role == "admin" ? "Review requests" : firstField ? "Add your first field" : Model.Role == "owner" ? "Manage fields" : "Find a pitch")</a><a class="dash-btn secondary" href="@(Model.Role == "admin" ? "#revenue?review=true" : "#messages")">@(Model.Role == "admin" ? "Payment review" : "Messages")</a></div>
  </header>
  @if (nextBooking is not null)
@@ -61,5 +61,5 @@
  {
   @await Html.PartialAsync("_DashboardBookingsTable", Model.Bookings)
  }
- <p class="phase8-footnote">Stripe TEST MODE ONLY · No automatic refunds, commissions or payouts.</p>
+ 
 </div>

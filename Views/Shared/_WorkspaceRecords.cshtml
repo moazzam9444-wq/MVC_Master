@@ -15,7 +15,7 @@
         ["Madaba"] = "مادبا", ["Aqaba"] = "العقبة", ["Mafraq"] = "المفرق", ["Karak"] = "الكرك", ["Tafilah"] = "الطفيلة", ["Ma'an"] = "معان" };
 }
 <section class="dash-panel" id="sqlWorkspaceRecords" data-kind="@Model.Kind">
- <div class="panel-heading"><div><h2>@(Model.Kind=="feedback"?"Community feedback":Model.Kind=="fields"?"Field review":"Reservation history")</h2><p>@Model.Total.ToString("N0") @(Model.Total==1?"record":"records") · @(Model.Kind=="feedback"?"Submitted feedback is visible only to administrators.":Model.Kind=="fields"?"Read-only review of published, archived and unavailable fields. Owners manage their venues.":"Read-only platform review. Players and owners manage their own reservations.")@(feedback?"":" Times in Amman (UTC+3).")</p></div></div>
+ <div class="panel-heading"><div><h2>@(Model.Kind=="feedback"?"Community feedback":Model.Kind=="fields"?"Field review":"Reservation history")</h2><p>@Model.Total.ToString("N0") @(Model.Total==1?"record":"records") · @(Model.Kind=="feedback"?"Submitted feedback is visible only to administrators.":Model.Kind=="fields"?"Read-only review of published, archived and unavailable fields. Owners manage their venues.":"Read-only platform review. Players and owners manage their own reservations.")@(feedback?"":"")</p></div></div>
  @if(feedback && Model.Ratings is { Count: 5 } dist && dist.Sum() > 0){
   var all = dist.Sum(); var avg = Enumerable.Range(1,5).Sum(s => s * dist[s-1]) / (double)all; var happy = (int)Math.Round((dist[3] + dist[4]) * 100.0 / all);
   <div class="kx-fb-summary">
