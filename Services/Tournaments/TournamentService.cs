@@ -76,6 +76,7 @@ public sealed partial class TournamentService(KicksDbContext db,FieldService fie
         await using var tx=await db.Database.BeginTransactionAsync();var(t,field)=await Gate(id);Owner(t,field,actor);await Editable(t);rules.Check(version,await Version(t));
         if(await db.TournamentMatches.AnyAsync(m=>m.TournamentId==id&&m.Status=="Scheduled"&&m.StartsAt<=rules.Now&&m.EndsAt>rules.Now))throw new ActivityException("An ongoing match must finish before cancelling the remaining tournament.");
         var future=await db.TournamentMatches.Where(m=>m.TournamentId==id&&(m.Status=="Draft"||m.Status=="Scheduled"&&m.StartsAt>rules.Now)).ToListAsync();foreach(var m in future){m.Status="Cancelled";m.UpdatedBy=actor;m.UpdatedAt=rules.Now;}
+        var captains=await db.TournamentRegistrations.Where(r=>r.TournamentId==id&&r.Status!="Withdrawn").Select(r=>r.CaptainId).ToListAsync();Notices.Send(db,actor,captains,$"The tournament “{t.Name}” was cancelled by its organizer. If your team paid the entry fee, the admin refunds it.",$"انلغت بطولة “{t.Name}” من المنظّم. إذا فريقك دافع رسوم الاشتراك، الأدمن برجّعلكم المبلغ.",rules.Now);
         t.Status="Cancelled";t.CancelledBy=actor;t.CancelledAt=rules.Now;await payments.Cancel(tournamentId:id);await db.SaveChangesAsync();await tx.CommitAsync();
     }
 }

@@ -197,6 +197,11 @@ public sealed class BookingService(KicksDbContext db, FieldService fields, IData
             booking.Status = "Cancelled"; booking.CancellationReason = "Cancelled"; booking.CancelledBy = actorId; booking.CancelledAt = Now;
             if(booking.ChallengeId is int cid){var challenge=await db.Challenges.SingleAsync(c=>c.Id==cid);if(challenge.Status is "Booked" or "Awaiting payment")challenge.Status="Cancelled";}
             await payments.Cancel(bookingId:id);
+            if (owner && booking.UserId != actorId)
+            {
+                var field = await db.Fields.Where(f => f.Id == booking.FieldId).Select(f => f.Name).SingleAsync(); var when = Notices.When(booking.StartsAt);
+                Notices.Send(db, actorId, [booking.UserId], $"Your reservation #{booking.Id} at {field} on {when} (Amman time) was cancelled by the field owner. If you paid, the admin refunds you.", $"انلغى حجزك رقم {booking.Id} في {field} بتاريخ {when} (بتوقيت عمّان) من صاحب الملعب. إذا كنت دافع، الأدمن برجّعلك المبلغ.", Now);
+            }
         }
         await db.SaveChangesAsync(); await transaction.CommitAsync(); return true;
     }

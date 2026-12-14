@@ -69,7 +69,7 @@ public sealed class OpenGameService(KicksDbContext db,FieldService fields,Activi
     {
         await using var tx=await db.Database.BeginTransactionAsync();var game=await Gate(id);Owner(game,actor,await db.Fields.SingleAsync(f=>f.Id==game.FieldId));rules.Check(version,Version(game));Upcoming(game);
         await payments.ExpireGameHolds(id);
-        if(input is null){game.Status="Cancelled";await payments.Cancel(gameId:id);foreach(var participant in await db.GameParticipants.Where(p=>p.GameId==id&&p.Status=="Pending").ToListAsync())participant.Status="Left";}
+        if(input is null){var notify=await db.GameParticipants.Where(p=>p.GameId==id&&(p.Status=="Joined"||p.Status=="Pending")).Select(p=>p.UserId).ToListAsync();var when=Notices.When(game.StartsAt);Notices.Send(db,actor,notify,$"The open game “{game.Title}” on {when} (Amman time) was cancelled by its organizer. If you paid, the admin refunds you.",$"انلغت المباراة المفتوحة “{game.Title}” بتاريخ {when} (بتوقيت عمّان) من المنظّم. إذا كنت دافع، الأدمن برجّعلك المبلغ.",rules.Now);game.Status="Cancelled";await payments.Cancel(gameId:id);foreach(var participant in await db.GameParticipants.Where(p=>p.GameId==id&&p.Status=="Pending").ToListAsync())participant.Status="Left";}
         else{await Eligible(actor,game.FieldId);if(input.Capacity<await db.GameParticipants.CountAsync(p=>p.GameId==id&&(p.Status=="Joined"||p.Status=="Pending")))throw new ActivityException("Capacity cannot be below the joined and held player count.");game.Title=input.Title.Trim();if(game.Title.Length==0)throw new ActivityException("Enter a title.",400);game.Capacity=input.Capacity;game.Level=input.Level?.Trim()??"All levels";}
         await db.SaveChangesAsync();await tx.CommitAsync();
     }
