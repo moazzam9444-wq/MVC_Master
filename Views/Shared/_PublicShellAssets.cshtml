@@ -8,11 +8,15 @@
 @await Html.PartialAsync("_PaymentAssets")
 @if (!string.Equals(ViewContext.RouteData.Values["controller"]?.ToString(), "Dashboard", StringComparison.OrdinalIgnoreCase))
 {
+@* Apply the saved language before first paint, so a page opened in Arabic does not flash English. *@
+<script>try{if(localStorage.getItem("kicks-lang")==="ar"){document.documentElement.lang="ar";document.documentElement.dir="rtl";}}catch(e){}</script>
 <link rel="stylesheet" href="/css/public-navbar.css" asp-append-version="true">
+<link rel="stylesheet" href="/css/public-i18n.css" asp-append-version="true">
 @await Html.PartialAsync("_AuthState")
 <script src="/js/data-store.js" asp-append-version="true" defer></script>
 <script src="/js/account.js" asp-append-version="true" defer></script>
 <script src="/js/navigation.js" asp-append-version="true" defer></script>
+<script src="/js/public-i18n.js" asp-append-version="true" defer></script>
 }
 <script src="/js/assistant-location.js" asp-append-version="true" defer></script>
 <script src="/js/discovery-ui.js" asp-append-version="true" defer></script>
