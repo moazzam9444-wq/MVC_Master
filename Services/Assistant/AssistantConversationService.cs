@@ -227,11 +227,21 @@ public sealed class AssistantConversationService(AssistantTurnPlanner planner,As
             "location"=>T("Which city should I look in?","بأي مدينة بدك تلعب؟"),"date" or "futureDate"=>T("Which future date should I check?","لأي يوم جاي بدك أفحص؟"),"time"=>T("What time suits you?","أي ساعة بتناسبك؟"),"group"=>T("How many players share this budget?","كم لاعب مشترك بهاي الميزانية؟"),"budget"=>T("What is your price limit in JOD? I could not reliably read that amount.","شو حد الميزانية بالدينار؟ ما قدرت أفهم المبلغ بشكل موثوق."),"price"=>T("Your price limits conflict. What budget range do you want?","حدود السعر متعارضة. شو نطاق الميزانية المناسب؟"),"unsupportedTeamConstraints"=>T("Teams support city and format filters. Should I use those, or search fields/games for your budget, group and time?","الفرق بتدعم فلترة المدينة ونوع الفريق. أستخدمهم، ولا أبحث عن ملاعب أو مباريات حسب الميزانية والعدد والموعد؟"),"constraints"=>T("Could you clarify the requested constraints?","ممكن توضح الشروط المطلوبة؟"),_=>T("Would you like to join other players, or do you already have a group?","بتفضّل تنضم للاعبين ثانيين، ولا عندك مجموعة تلعب معها؟")}));
         return text+(f.Date!=null?T($" I kept {f.Date:yyyy-MM-dd}.",$" التاريخ {f.Date:yyyy-MM-dd} محفوظ."):"");
     }
+    static readonly Dictionary<string,string> ArabicCities=new(StringComparer.OrdinalIgnoreCase){["Amman"]="عمّان",["Irbid"]="إربد",["Zarqa"]="الزرقاء",["Aqaba"]="العقبة",["Salt"]="السلط",["Jerash"]="جرش",["Karak"]="الكرك",["Madaba"]="مادبا",["Mafraq"]="المفرق",["Ajloun"]="عجلون",["Balqa"]="البلقاء",["Maan"]="معان",["Tafilah"]="الطفيلة",["Tafila"]="الطفيلة"};
+    // The conditions line reads naturally in the reply's language: "إربد، 20 دينار أو أقل" rather than "Irbid، <= 20 JOD".
     static string Constraints(AssistantFilters f,bool ar)
     {
-        var parts=new List<string>();if(f.City!=null)parts.Add(f.City);if(f.ExcludeCity!=null)parts.Add((ar?"باستثناء ":"excluding ")+f.ExcludeCity);
-        if(f.MinPrice!=null)parts.Add($"{(f.MinPriceExclusive?">":">=")} {f.MinPrice:0.##} JOD");if(f.MaxPrice!=null)parts.Add($"{(f.MaxPriceExclusive?"<":"<=")} {f.MaxPrice:0.##} JOD");
-        if(f.BudgetBasis!=null)parts.Add(f.BudgetBasis switch{"session"=>ar?"ميزانية الجلسة كاملة":"total session budget","person"=>ar?"ميزانية لكل شخص":"per-person budget",_=>ar?"سعر الساعة":"hourly price"});if(f.Date!=null)parts.Add($"{f.Date:yyyy-MM-dd}");if(f.After!=null)parts.Add((f.ExactTime?"":"after ")+f.After+(ar?" بتوقيت عمّان":" Amman time"));if(f.Format!=null)parts.Add(f.Format);if(f.MinPlayers!=null)parts.Add(f.MinPlayers+(ar?" لاعبين":" players"));return string.Join(ar?"، ":", ",parts);
+        string City(string c)=>ar?ArabicCities.GetValueOrDefault(c,c):c;
+        var parts=new List<string>();if(f.City!=null)parts.Add(City(f.City));if(f.ExcludeCity!=null)parts.Add((ar?"باستثناء ":"excluding ")+City(f.ExcludeCity));
+        if(f.MinPrice!=null&&f.MaxPrice!=null&&!f.MinPriceExclusive&&!f.MaxPriceExclusive)parts.Add(ar?$"بين {f.MinPrice:0.##} و{f.MaxPrice:0.##} دينار":$"{f.MinPrice:0.##}–{f.MaxPrice:0.##} JOD");
+        else{
+        if(f.MinPrice!=null)parts.Add(ar?(f.MinPriceExclusive?$"أكثر من {f.MinPrice:0.##} دينار":$"{f.MinPrice:0.##} دينار أو أكثر"):$"{(f.MinPriceExclusive?">":">=")} {f.MinPrice:0.##} JOD");
+        if(f.MaxPrice!=null)parts.Add(ar?(f.MaxPriceExclusive?$"أقل من {f.MaxPrice:0.##} دينار":$"{f.MaxPrice:0.##} دينار أو أقل"):$"{(f.MaxPriceExclusive?"<":"<=")} {f.MaxPrice:0.##} JOD");}
+        if(f.BudgetBasis!=null)parts.Add(f.BudgetBasis switch{"session"=>ar?"ميزانية الجلسة كاملة":"total session budget","person"=>ar?"ميزانية لكل شخص":"per-person budget",_=>ar?"سعر الساعة":"hourly price"});
+        if(f.Date!=null)parts.Add(ar?f.Date.Value.ToString("d MMMM yyyy",System.Globalization.CultureInfo.GetCultureInfo("ar-JO")):$"{f.Date:yyyy-MM-dd}");
+        if(f.After!=null)parts.Add(ar?(f.ExactTime?"الساعة ":"بعد الساعة ")+f.After+" بتوقيت عمّان":(f.ExactTime?"":"after ")+f.After+" Amman time");
+        if(f.Format!=null)parts.Add(ar?f.Format switch{"5v5"=>"خماسي","6v6"=>"سداسي","7v7"=>"سباعي",_=>f.Format}:f.Format);
+        if(f.MinPlayers!=null)parts.Add(f.MinPlayers+(ar?" لاعبين":" players"));return string.Join(ar?"، ":", ",parts);
     }
     async Task<AssistantResults> Query(AssistantFilters f,ClaimsPrincipal user,AssistantRequest request,CancellationToken ct,bool nearby=false)
     {
