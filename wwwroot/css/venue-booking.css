@@ -6,8 +6,8 @@ body.kicks-public-page #fieldContent.venue-booking-view .venue-page-heading h1 {
 body.kicks-public-page #fieldContent.venue-booking-view .kx-venue-meta { gap:12px 24px;flex-wrap:wrap;font:500 15px/1.6 var(--pub-body);color:var(--pub-muted); }
 body.kicks-public-page #fieldContent.venue-booking-view .kx-venue-meta :is(span,small) { color:inherit;font-size:14px; }
 body.kicks-public-page #fieldContent.venue-booking-view .kx-venue-grade { background:none;border:0;padding:0; }
-body.kicks-public-page #fieldContent.venue-booking-view #fieldFormat { background:var(--pub-soft);border:1px solid var(--pub-line);padding:5px 10px;border-radius:5px; }
-body.kicks-public-page #fieldContent.venue-booking-view .venue-booking-grid { display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:32px;align-items:start;margin-bottom:56px; }
+#mainContent #fieldContent #fieldFormat { background:transparent;border:none;padding:0;color:white;direction:ltr }
+body.kicks-public-page #fieldContent.venue-booking-view .venue-booking-grid { display:grid;grid-template-columns:minmax(0,1fr) minmax(425px,38%);gap:32px;align-items:start;margin-bottom:56px; }
 body.kicks-public-page #fieldContent.venue-booking-view .venue-information { min-width:0; }
 body.kicks-public-page #fieldContent.venue-booking-view .kx-venue-gallery { display:block;grid-area:auto;margin:0; }
 body.kicks-public-page #fieldContent.venue-booking-view .kx-venue-cover { height:340px;min-height:0;border-radius:14px;overflow:hidden;background:var(--pub-soft); }
@@ -23,7 +23,7 @@ body.kicks-public-page #fieldContent.venue-booking-view .kx-venue-chapter :is(p,
 body.kicks-public-page #fieldContent.venue-booking-view .kx-ground-facts { display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:20px 0;margin-top:24px; }
 body.kicks-public-page #fieldContent.venue-booking-view .kx-ground-facts dt { font:650 13px/1.5 var(--pub-body);letter-spacing:0;text-transform:none;color:var(--pub-muted); }
 body.kicks-public-page #fieldContent.venue-booking-view .kx-ground-facts dd { font:650 16px/1.5 var(--pub-body);color:var(--pub-ink);margin:8px 0 0; }
-body.kicks-public-page #fieldContent.venue-booking-view #reserve { position:sticky;top:104px;grid-area:auto;margin:0;padding:24px;border:1px solid var(--pub-line);border-radius:14px;box-shadow:none;background:var(--pub-surface);color:var(--pub-ink); }
+body.kicks-public-page #fieldContent.venue-booking-view #reserve { position:relative;scroll-margin-top:96px;grid-area:auto;margin:0;padding:24px;border:1px solid var(--pub-line);border-radius:14px;box-shadow:none;background:var(--pub-surface);color:var(--pub-ink); }
 body.kicks-public-page #fieldContent.venue-booking-view .kx-reservation-head { display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 0 20px;margin:0 0 20px; }
 body.kicks-public-page #fieldContent.venue-booking-view .kx-reservation-head h2 { font:700 28px/1.1 var(--pub-display);margin:0;color:var(--pub-ink); }
 body.kicks-public-page #fieldContent.venue-booking-view .kx-reservation-price { gap:8px; }
@@ -36,7 +36,7 @@ body.kicks-public-page #fieldContent.venue-booking-view #bookingForm :is(input[t
 body.kicks-public-page #fieldContent.venue-booking-view .kx-slot-field { margin:24px 0 0;padding:0;border:0; }
 body.kicks-public-page #fieldContent.venue-booking-view .kx-slot-field legend small { color:var(--pub-muted);font:500 12px/1.5 var(--pub-body); }
 body.kicks-public-page #fieldContent.venue-booking-view .kx-slot-field .kx-hint { font:500 13px/1.65 var(--pub-body);color:var(--pub-muted);margin:0 0 14px; }
-body.kicks-public-page #fieldContent.venue-booking-view #timeSlots { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px; }
+body.kicks-public-page #fieldContent.venue-booking-view #timeSlots { display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px; }
 body.kicks-public-page #fieldContent.venue-booking-view #timeSlots label { margin:0; }
 body.kicks-public-page #fieldContent.venue-booking-view #timeSlots label span { display:flex;align-items:center;justify-content:center;min-height:48px;padding:8px 6px;font:600 13px/1.5 var(--pub-body);text-align:center;border-radius:6px; }
 body.kicks-public-page #fieldContent.venue-booking-view #slotStatus { font:500 12px/1.65 var(--pub-body);margin:12px 0;color:var(--pub-muted); }
@@ -44,9 +44,9 @@ body.kicks-public-page #fieldContent.venue-booking-view .kx-booking-summary { ma
 body.kicks-public-page #fieldContent.venue-booking-view .kx-booking-summary :is(span,strong) { font:500 14px/1.6 var(--pub-body); }
 body.kicks-public-page #fieldContent.venue-booking-view .kx-booking-total :is(span,strong) { font-weight:750;color:var(--pub-ink); }
 body.kicks-public-page #fieldContent.venue-booking-view #bookButton { min-height:52px;font:650 15px/1.5 var(--pub-body); }
-body.kicks-public-page #fieldContent.venue-booking-view .kx-payment-caption { margin-top:14px;font:500 12px/1.7 var(--pub-body);text-align:left; }
+body.kicks-public-page #fieldContent.venue-booking-view .kx-payment-caption { margin-top:14px;font:500 12px/1.7 var(--pub-body);text-align:start; }
 body.kicks-public-page #fieldContent.venue-booking-view .kx-reservation-help { margin-top:20px;padding-top:16px;font:500 13px/1.7 var(--pub-body); }
-@media(max-width:1050px){body.kicks-public-page #fieldContent.venue-booking-view .venue-booking-grid { grid-template-columns:minmax(0,1fr) 360px;gap:24px; }}
+@media(max-width:1050px){body.kicks-public-page #fieldContent.venue-booking-view .venue-booking-grid { grid-template-columns:minmax(0,1fr) 395px;gap:24px; }}
 @media(max-width:850px){
  body.kicks-public-page #fieldContent.venue-booking-view .venue-booking-grid { grid-template-columns:1fr;gap:28px; }
  body.kicks-public-page #fieldContent.venue-booking-view #reserve { position:static; }
@@ -60,71 +60,166 @@ body.kicks-public-page #fieldContent.venue-booking-view .kx-reservation-help { m
  body.kicks-public-page #fieldContent.venue-booking-view .kx-venue-story .record-tabs button { font-size:13px;padding-inline:10px; }
  body.kicks-public-page #fieldContent.venue-booking-view .kx-ground-facts { gap:16px; }
 }
-/* Balanced booking panel with a navy identity and clear availability states. */
-body.kicks-public-page #fieldContent.venue-booking-view .venue-booking-grid { align-items:stretch; }
-body.kicks-public-page #fieldContent.venue-booking-view #reserve { position:static;display:flex;flex-direction:column;height:100%;padding:20px; }
-body.kicks-public-page #fieldContent.venue-booking-view .kx-reservation-head { background:#07111f;color:#f2f5ef;margin:-20px -20px 18px;padding:20px;border-radius:13px 13px 0 0;border:0; }
-body.kicks-public-page #fieldContent.venue-booking-view .kx-reservation-head h2 { color:#f2f5ef;font-size:26px; }
-body.kicks-public-page #fieldContent.venue-booking-view #hourlyPrice { color:#b6ff48; }
-body.kicks-public-page #fieldContent.venue-booking-view .kx-reservation-price :is(b,span) { color:#c0d1db; }
-body.kicks-public-page #fieldContent.venue-booking-view .kx-slot-field { margin-top:18px; }
-body.kicks-public-page #fieldContent.venue-booking-view #timeSlots { gap:6px; }
-body.kicks-public-page #fieldContent.venue-booking-view #timeSlots label span { background:var(--pub-surface);border:1px solid var(--color-control-border);color:var(--pub-ink);min-height:44px;padding:6px 4px; }
-body.kicks-public-page #fieldContent.venue-booking-view #timeSlots input:checked+span { background:#07111f;border-color:#07111f;color:#b6ff48; }
-body.kicks-public-page #fieldContent.venue-booking-view #timeSlots input:disabled+span { background:var(--pub-soft);color:var(--pub-muted);opacity:.5;text-decoration:line-through; }
-body.kicks-public-page #fieldContent.venue-booking-view .kx-booking-summary { padding:12px 14px;margin-top:14px;background:var(--pub-soft);border:0;border-radius:8px; }
-body.kicks-public-page #fieldContent.venue-booking-view #bookButton { margin-top:14px;min-height:48px; }
-body.kicks-public-page #fieldContent.venue-booking-view .kx-reservation-help { margin-top:14px;padding-top:12px; }
-@media(min-width:851px){ body.kicks-public-page #fieldContent.venue-booking-view .venue-information { display:flex;flex-direction:column; } body.kicks-public-page #fieldContent.venue-booking-view .kx-venue-cover { height:380px; } body.kicks-public-page #fieldContent.venue-booking-view .kx-venue-story { flex:1; } }
-@media(max-width:850px){ body.kicks-public-page #fieldContent.venue-booking-view #reserve { height:auto; } }
-/* Readable typographic hierarchy with restrained semantic accents. */
-body.kicks-public-page #fieldContent.venue-booking-view #reserve { --booking-blue:var(--color-info);--booking-green:var(--color-success);--booking-muted:var(--color-muted); }
-html[data-theme=dark] body.kicks-public-page #fieldContent.venue-booking-view #reserve { --booking-blue:var(--color-info);--booking-green:var(--color-success);--booking-muted:var(--color-muted); }
-body.kicks-public-page #fieldContent.venue-booking-view #bookingForm :is(label,legend) { color:var(--booking-blue);font-size:15px;font-weight:750;line-height:1.6; }
-body.kicks-public-page #fieldContent.venue-booking-view #bookingForm legend small { color:var(--booking-muted);font-size:12px;font-weight:500; }
-body.kicks-public-page #fieldContent.venue-booking-view .kx-reservation-head h2 { font-size:28px;letter-spacing:0; }
-body.kicks-public-page #fieldContent.venue-booking-view .kx-reservation-price :is(b,span) { font-size:13px;line-height:1.6; }
-body.kicks-public-page #fieldContent.venue-booking-view #timeSlots label span { color:var(--booking-green);font-size:13px;font-weight:650; }
-body.kicks-public-page #fieldContent.venue-booking-view #timeSlots input:checked+span { color:#b6ff48;background:#07111f; }
-body.kicks-public-page #fieldContent.venue-booking-view #timeSlots input:disabled+span { color:var(--booking-muted); }
-body.kicks-public-page #fieldContent.venue-booking-view #slotStatus { color:var(--booking-green);font-size:13px;font-weight:600; }
-body.kicks-public-page #fieldContent.venue-booking-view .kx-booking-summary span { color:var(--booking-muted);font-size:14px; }
-body.kicks-public-page #fieldContent.venue-booking-view #selectedTime { color:var(--booking-blue);font-weight:700; }
-body.kicks-public-page #fieldContent.venue-booking-view .kx-booking-total>span { color:var(--pub-ink);font-weight:700; }
-body.kicks-public-page #fieldContent.venue-booking-view #bookingTotal { color:var(--booking-green);font-size:22px;font-weight:750; }
-body.kicks-public-page #fieldContent.venue-booking-view .kx-reservation-help { color:var(--booking-muted);font-size:13px; }
-body.kicks-public-page #fieldContent.venue-booking-view .kx-reservation-help span { color:var(--booking-blue);font-weight:700; }
-body.kicks-public-page #fieldContent.venue-booking-view .kx-payment-caption { color:var(--booking-muted);font-size:12px;line-height:1.8; }
-/* Warm copper details complement the navy, blue and availability green. */
-body.kicks-public-page #fieldContent.venue-booking-view #reserve { --booking-copper:var(--color-warning);--booking-copper-soft:var(--color-warning-bg); }
-html[data-theme=dark] body.kicks-public-page #fieldContent.venue-booking-view #reserve { --booking-copper:var(--color-warning);--booking-copper-soft:var(--color-warning-bg); }
-body.kicks-public-page #fieldContent.venue-booking-view .kx-reservation-price :is(b,span) { color:#f2b581; }
-body.kicks-public-page #fieldContent.venue-booking-view #bookingDuration { color:var(--booking-copper);background-color:var(--booking-copper-soft);border-color:var(--booking-copper);font-weight:650; }
-body.kicks-public-page #fieldContent.venue-booking-view #selectedDuration { color:var(--booking-copper);font-weight:700; }
-/* The primary booking action carries the KICKS lime accent. */
-body.kicks-public-page #fieldContent.venue-booking-view #bookButton { background:#b6ff48;color:#07111f;border:1px solid #b6ff48;font-weight:750;border-radius:8px;box-shadow:0 4px 14px rgb(7 17 31 / 8%);transition:background-color 180ms ease,box-shadow 180ms ease,transform 180ms ease; }
-body.kicks-public-page #fieldContent.venue-booking-view #bookButton:not(:disabled):hover { background:#a5ef35;border-color:#a5ef35;box-shadow:0 6px 18px rgb(7 17 31 / 14%);transform:translateY(-1px); }
-body.kicks-public-page #fieldContent.venue-booking-view #bookButton:focus-visible { outline:3px solid var(--booking-blue);outline-offset:4px; }
-body.kicks-public-page #fieldContent.venue-booking-view #bookButton:disabled { background:var(--pub-soft);color:var(--pub-muted);border-color:var(--pub-line);box-shadow:none;opacity:1;transform:none; }
-body.kicks-public-page #fieldContent.venue-booking-view .kx-reservation-head { border-top:3px solid #b6ff48; }
-@media(prefers-reduced-motion:reduce){ body.kicks-public-page #fieldContent.venue-booking-view #bookButton { transition:none; } body.kicks-public-page #fieldContent.venue-booking-view #bookButton:not(:disabled):hover { transform:none; } }
-/* A continuous venue panel shares the reservation panel's top and bottom edges. */
-body.kicks-public-page #fieldContent.venue-booking-view .venue-information { display:flex;flex-direction:column;align-self:stretch;background:var(--pub-surface);border:1px solid var(--pub-line);border-radius:14px;overflow:hidden; }
-body.kicks-public-page #fieldContent.venue-booking-view .venue-information .kx-venue-cover { border-radius:0;height:360px; }
-body.kicks-public-page #fieldContent.venue-booking-view .kx-venue-story { flex:1;margin:0;padding:24px 28px;background:linear-gradient(145deg,var(--pub-surface) 35%,var(--pub-soft)); }
-body.kicks-public-page #fieldContent.venue-booking-view .record-tabs { display:flex;gap:6px;padding:0 0 16px;border-bottom:1px solid var(--pub-line);flex-wrap:wrap; }
-body.kicks-public-page #fieldContent.venue-booking-view .record-tabs button { border:0;border-radius:6px;padding:10px 16px;min-height:44px;color:var(--pub-muted);font-weight:650;background:transparent; }
-body.kicks-public-page #fieldContent.venue-booking-view .record-tabs button[aria-selected=true] { background:#07111f;color:#b6ff48;box-shadow:inset 0 -2px #b6ff48; }
-body.kicks-public-page #fieldContent.venue-booking-view .kx-venue-chapter h2 { color:var(--pub-ink);font-size:30px; }
-body.kicks-public-page #fieldContent.venue-booking-view .kx-venue-description { color:var(--pub-muted);max-width:65ch; }
-body.kicks-public-page #fieldContent.venue-booking-view .kx-ground-facts { border:0;gap:12px;margin:22px 0 0;padding:0; }
-body.kicks-public-page #fieldContent.venue-booking-view .kx-ground-facts>div { background:var(--pub-surface);border:1px solid var(--pub-line);border-radius:8px;padding:14px 16px; }
-body.kicks-public-page #fieldContent.venue-booking-view .kx-ground-facts dt { color:#235b82; }
-body.kicks-public-page #fieldContent.venue-booking-view .kx-ground-facts dd { margin-top:6px;font-size:17px; }
-html[data-theme=dark] body.kicks-public-page #fieldContent.venue-booking-view .kx-ground-facts dt { color:#9bcdf0; }
-@media(max-width:850px){body.kicks-public-page #fieldContent.venue-booking-view .venue-information .kx-venue-cover { height:280px; } body.kicks-public-page #fieldContent.venue-booking-view .kx-venue-story { padding:20px; }}
-@media(max-width:500px){body.kicks-public-page #fieldContent.venue-booking-view .venue-information .kx-venue-cover { height:230px; } body.kicks-public-page #fieldContent.venue-booking-view .record-tabs { gap:3px; } body.kicks-public-page #fieldContent.venue-booking-view .record-tabs button { padding-inline:9px; } body.kicks-public-page #fieldContent.venue-booking-view .kx-ground-facts { grid-template-columns:1fr; }}
+/* Venue identity */
+#mainContent.kx-venue-main {
+  --mist:#e8f8ef;
+  --paper:white;
+  --line:#dbe6e1;
+  --ink:#102234;
+  --grass:#17634a;
+  --lime:#b6f942;
+  --gap:clamp(16px,2vw,26px);
+  background:linear-gradient(var(--mist),transparent 410px),var(--pub-bg);
+  padding-block:0 24px;
+}
+[data-theme=dark] #mainContent.kx-venue-main {
+  --paper:var(--pub-surface);--line:var(--pub-line);--mist:#153632;--grass:#a3edbb;
+}
+#mainContent.kx-venue-main .kx-wrap {width:min(1248px,92%)}
+#mainContent .kx-breadcrumbs {padding:20px 0 14px;margin:0;font:600 14px/1.6 var(--pub-body);color:var(--pub-muted)}
+#mainContent .kx-breadcrumbs a {color:var(--grass)}
+html:lang(ar) .kx-venue-main bdi[lang=en],html:not(:lang(ar)) .kx-venue-main bdi[lang=ar] {display:none}
+#fieldContent #fieldName {
+  font:800 clamp(34px,4vw,58px)/1.15 var(--pub-body);letter-spacing:-.035em;
+  overflow-wrap:anywhere;margin-bottom:12px;text-transform:none
+}
+[lang=ar] #fieldContent #fieldName {letter-spacing:0;line-height:1.4}
+#mainContent #fieldContent .kx-venue-meta {color:var(--pub-ink);gap:10px 18px}
+#fieldContent #fieldLocation {font-size:16px}
+#mainContent #fieldContent .kx-venue-meta .kx-icon {color:var(--grass)}
+#mainContent #fieldContent .kx-venue-grade {font-weight:800;gap:5px}
+#mainContent #fieldContent .kx-venue-grade span:first-child {color:#da8b04;font-size:19px}
+#mainContent #fieldContent .venue-type {
+  display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:9px;
+  font-weight:800;background:var(--ink);color:white;direction:ltr
+}
+#fieldContent :is(.venue-type,.kx-reservation-head) svg {
+  width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round
+}
+#fieldContent .venue-type svg {color:var(--lime)}
+#mainContent #fieldContent :is(.kx-venue-gallery,.kx-venue-story,#reserve) {
+  border:1px solid var(--line);background:var(--paper);border-radius:22px;box-shadow:0 5px 24px #0c30250b;
+}
+#mainContent #fieldContent .kx-venue-gallery {padding:9px}
+#mainContent #fieldContent .kx-venue-cover {height:auto;aspect-ratio:1.72;border-radius:15px}
+#mainContent #fieldContent .kx-cover-expand {border-radius:12px;background:#102234eb}
+#fieldContent .kx-cover-expand svg {color:var(--lime)}
+#mainContent #fieldContent .kx-photo-tools:has(.kx-photo-note:not(:empty)) {display:block;margin:8px}
+#mainContent #fieldContent .kx-venue-story {padding:var(--gap);margin-top:18px}
+#mainContent #fieldContent .record-tabs {
+  display:flex;flex-wrap:wrap;gap:6px;padding:0 0 16px;border-bottom:1px solid var(--line)
+}
+#mainContent #fieldContent .record-tabs button {
+  flex:auto;border:0;border-radius:12px;min-height:44px;padding:8px 10px;
+  background:transparent;font:700 15px/1.4 var(--pub-body);color:var(--pub-muted)
+}
+#mainContent #fieldContent .record-tabs button:hover {background:var(--mist)}
+#mainContent #fieldContent .record-tabs [aria-selected=true] {background:var(--ink);color:var(--lime)}
+#mainContent #fieldContent .kx-venue-chapter {border:0;padding:20px 0 0;margin:0}
+#mainContent #fieldContent .kx-venue-chapter h2 {font:800 23px/1.4 var(--pub-body);color:var(--pub-ink);margin-bottom:12px}
+#mainContent #fieldContent .kx-venue-description {color:var(--pub-muted);max-width:none}
+#mainContent #fieldContent .kx-ground-facts {gap:12px;padding:0;border:0;margin:20px 0 0}
+#mainContent #fieldContent .kx-ground-facts>div,#mainContent #fieldContent .amenity-grid span {
+  background:var(--mist);padding:14px;border:0;border-radius:12px;color:var(--pub-ink)
+}
+#mainContent #fieldContent .kx-ground-facts dt {color:var(--grass)}
+#mainContent #fieldContent .kx-ground-facts dd {margin-top:4px}
+#mainContent #fieldContent .kx-location-block {background:var(--mist);border:0;border-radius:15px}
 
+/* Reservation */
+#mainContent #fieldContent #reserve {position:static;inset:auto;padding:var(--gap);min-width:0}
+#mainContent #fieldContent .amenity-grid span {font:600 15px/1.5 var(--pub-body)}
+#mainContent #fieldContent .kx-photo-note {font-size:13px}
+#mainContent #reserve .kx-booking-summary>div:first-child {display:flex}
+#mainContent #reserve #matchDays {margin-top:0}
+#mainContent #reserve #bookingForm {display:block}
+#mainContent #reserve .venue-booking-inputs {margin-bottom:14px}
+#mainContent #reserve .kx-reservation-head {
+  padding:0 0 18px;border-bottom:1px solid var(--line);margin:0 0 18px;gap:8px
+}
+#mainContent #reserve .kx-reservation-head h2 {
+  display:flex;gap:10px;align-items:center;font:800 clamp(18px,1.55vw,23px)/1.3 var(--pub-body)
+}
+#mainContent #reserve .kx-reservation-head svg {
+  width:39px;height:39px;padding:8px;border-radius:12px;background:var(--lime);color:var(--ink);flex:none
+}
+#mainContent #hourlyPrice {font:800 29px/1 var(--pub-body);color:var(--pub-ink)}
+#mainContent #reserve .kx-reservation-price b {font-weight:800;color:var(--pub-ink)}
+#mainContent #reserve :is(#bookingDate,#bookingDuration) {
+  border-radius:11px;padding-inline:11px;border:1px solid var(--line);color:var(--pub-ink);
+  background-color:var(--paper);font:600 15px/1.5 var(--pub-body)
+}
+#matchDays {
+  display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:14px
+}
+#matchDays button {
+  background:var(--paper);color:var(--pub-ink);font:800 17px/1.35 var(--pub-body);
+  display:grid;gap:3px;padding:8px 0;justify-items:center;border:1px solid var(--line);border-radius:11px
+}
+#matchDays span {font:600 12px/1.45 var(--pub-body)}
+#matchDays [aria-pressed=true],#mainContent #reserve #timeSlots input:checked+span {
+  background:var(--ink);border-color:var(--ink);color:var(--lime)
+}
+#mainContent #reserve .kx-slot-field {margin-top:20px;min-width:0}
+#mainContent #reserve .kx-slot-field legend {display:flex;justify-content:space-between;align-items:center;width:100%}
+#mainContent #reserve #timeSlots label {margin:0}
+#mainContent #reserve #timeSlots label span {
+  background:var(--mist);border:1px solid transparent;color:var(--grass);border-radius:10px;
+  min-height:44px;padding:6px 1px;font-size:14px;font-weight:700;direction:ltr
+}
+#mainContent #reserve #timeSlots input:disabled+span {
+  color:var(--pub-muted);opacity:.7;background:var(--pub-soft);text-decoration:line-through
+}
+#matchDays button:hover,#mainContent #reserve #timeSlots label:hover input:enabled+span {border-color:var(--grass)}
+#mainContent #reserve #slotStatus {font-size:13px;color:var(--pub-muted)}
+#mainContent #reserve .kx-booking-summary {border:none;border-radius:14px;padding:14px 16px;background:var(--mist)}
+#mainContent #reserve .kx-booking-summary strong {font-weight:750;color:var(--pub-ink)}
+#mainContent #reserve #selectedTime {direction:ltr}
+#mainContent #reserve #bookingTotal {color:var(--grass);font-size:21px}
+#mainContent #reserve .kx-booking-total {border-top:1px dashed var(--line)}
+#mainContent #reserve .kx-reservation-help {color:var(--pub-muted)}
+#mainContent #reserve .kx-reservation-help span {color:var(--grass)}
+#mainContent #fieldContent :focus-visible {outline:3px solid #3987c6;outline-offset:3px}
+@media(max-width:850px){
+  #fieldContent .kx-mobile-reserve {
+    padding-inline:14px 78px;gap:8px;min-height:76px;background:var(--paper);
+    padding-bottom:calc(10px + env(safe-area-inset-bottom))
+  }
+  #fieldContent .kx-mobile-reserve .kx-btn {padding-inline:12px;gap:6px;border-radius:11px}
+  #fieldContent .kx-mobile-reserve strong {font:800 18px/1.3 var(--pub-body)}
+  body.kx-venue-page:has(#fieldContent:not([hidden])) .ka-dock {
+    bottom:calc(6px + env(safe-area-inset-bottom));scale:.84;transform-origin:center
+  }
+  #mainContent #fieldContent .venue-booking-grid {display:flex;flex-direction:column;align-items:stretch;gap:18px}
+  #mainContent #fieldContent .venue-booking-grid :is(.kx-venue-gallery,.kx-venue-story,#reserve) {width:100%;min-width:0}
+  #mainContent #fieldContent .venue-information {display:contents}
+  #mainContent #fieldContent .kx-venue-story {order:3;margin:0}
+  #mainContent #fieldContent .kx-photo-tools {display:none}
+}
+@media(max-width:540px){
+  #mainContent #fieldContent .record-tabs {display:grid;grid-template-columns:1fr 1fr}
+  #mainContent #fieldContent .kx-venue-meta {gap:8px 12px}
+  #mainContent #fieldContent .kx-venue-grade small {display:none}
+  #mainContent #fieldContent .venue-page-heading {padding-bottom:16px}
+  #mainContent #fieldContent .kx-ground-facts {grid-template-columns:1fr}
+  #mainContent #fieldContent .kx-cover-expand {font-size:12px;inset:auto 9px 9px auto}
+  #mainContent #reserve .venue-booking-inputs {gap:8px}
+  #mainContent #reserve #timeSlots {gap:5px}
+  #mainContent #reserve #timeSlots label span {font-size:13px}
+  #mainContent #reserve #matchDays:lang(ar) span {font-size:10px}
+}
+@media(max-width:405px){
+  #mainContent #reserve .kx-reservation-head svg {display:none}
+  #mainContent #reserve #matchDays {gap:3px}
+  #mainContent #reserve #bookingDate {padding-inline:5px;font-size:14px}
+}
+@media(max-width:365px){
+  #fieldContent .kx-mobile-reserve .kx-icon {display:none}
+  #fieldContent .kx-mobile-reserve .kx-btn {padding-inline:8px;font-size:12px}
+  #mainContent #reserve #timeSlots {grid-template-columns:repeat(3,1fr)}
+  #mainContent #reserve .venue-booking-inputs {grid-template-columns:1fr}
+  #mainContent #reserve #matchDays {grid-template-columns:repeat(4,1fr)}
+}
 /* Pitch location action: independent of the assistant presentation. */
 .ka-field-map > button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;max-width:100%;margin-block:4px 0;padding:11px 18px;border:1px solid var(--premium-night,#07111f);border-radius:8px;background:var(--premium-night,#07111f);color:#f5f7fa;font:650 14px/1.5 var(--premium-body,Arial,sans-serif);text-align:center;cursor:pointer;transition:background-color .18s ease,border-color .18s ease}
 .ka-field-map > button::before{content:"";flex:0 0 20px;width:20px;height:20px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15'/%3E%3C/svg%3E") center/contain no-repeat}

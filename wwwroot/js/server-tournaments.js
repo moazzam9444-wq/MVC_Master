@@ -6,13 +6,195 @@
  const token=()=>JSON.parse($('kicks-auth-state').textContent).token,fd=o=>{const f=new FormData();for(const[k,v]of Object.entries(o))if(v!==null&&v!==undefined&&v!=='')f.set(k,v);return f;};
  async function request(url,data){if(data)data.set('__RequestVerificationToken',token());const r=await fetch(url,{credentials:'same-origin',cache:'no-store',...(data?{method:'POST',body:data}:{})});if(r.redirected)throw Error('Sign in with an Active account to continue.');const json=(r.headers.get('content-type')||'').includes('json')?await r.json():{};if(!r.ok)throw Error(json.message||'This action could not be completed. Refresh and retry.');return json;}
  let current=null,editing=false,matchAction=null,currentMatch=null,busy=false,page=1,generation=0,fieldPage=0;
- let mode=new URLSearchParams(location.search).get('mode')||'browse';const choices=[['browse','Browse Tournaments'],...(role==='owner'?[['mine','My Tournaments']]:role==='player'?[['registered','My Team Tournaments / History']]:[])];if(!choices.some(x=>x[0]===mode))mode='browse';$('tuMode').innerHTML=choices.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('');$('tuMode').value=mode;$('tuCreate').hidden=role!=='owner';$('tuListing').hidden=isDetail;
- function card(t){const date=new Date(t.startsAt),valid=!Number.isNaN(date.getTime()),fmt=options=>valid?esc(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Amman',...options}).format(date)):'—',count=Number(t.count)||0,capacity=Number(t.capacity)||0,fee=Number(t.entryFee),hasFee=Number.isFinite(fee);return `<article class="tournament-ticket" data-tournament-id="${t.id}"><div class="fixture-date"><span>${fmt({month:'short',year:'numeric'})}</span><strong>${fmt({day:'2-digit'})}</strong><span>${fmt({weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false})}</span><small>Amman time</small></div><div class="fixture-competition"><div class="fixture-labels"><span class="fixture-format">${esc(t.format)}</span><span class="fixture-status">${esc(t.status)}</span></div><h3><a href="tournament-details.html?id=${t.id}">${esc(t.name)}</a></h3><p>${esc(t.field||'Venue to be confirmed')}${t.city?' · '+esc(t.city):''}</p></div><div class="fixture-entry"><div><span>Entry / team</span><strong>${hasFee?(fee===0?'Free':fee.toFixed(2)+' <small>JOD</small>'):'Not specified'}</strong></div><div><span>Registered teams</span><strong>${count} <small>/ ${capacity}</small></strong></div></div><div class="fixture-cta"><a href="tournament-details.html?id=${t.id}" aria-label="Explore ${esc(t.name)}">Explore tournament <span aria-hidden="true">↗</span></a>${fee>0?'<span>Demo payment</span>':'<span>Free entry</span>'}</div></article>`; }
- window.addEventListener('kicks-nearby-change',()=>{page=1;list();});
- async function list(){const g=++generation;$('tuNotice').textContent='Loading tournaments…';try{const url='/api/tournaments?'+new URLSearchParams({Mode:mode,Page:page,Search:$('tuSearch').value});const data=window.KicksNearbyCatalogue?await window.KicksNearbyCatalogue.load('tournaments',url):await request(url);if(g!==generation)return;$('tuCards').innerHTML=data.items.map(x=>card(x).replace('</h3>','</h3>'+window.KicksNearbyCatalogue.badge(x.id))).join('')||'<p>No matching tournaments yet.</p>';$('tuNotice').textContent=`${data.total} ${data.total===1?'tournament':'tournaments'} · Page ${data.page}`;KicksPager.mount($('tuPages'),{page:data.page,total:data.total,size:data.pageSize||12,attribute:'data-tu-page',label:'tournaments'});}catch(e){$('tuNotice').textContent=e.message;}}
- function fixture(m,maxRound){const names=m.slots.map(s=>s.team|| (s.sourceMatchId?'Awaiting winner':'BYE')),score=m.homeScore===null?'':`${m.homeScore}–${m.awayScore}`+(m.homePenalties!==null?` · Penalties ${m.homePenalties}–${m.awayPenalties}`:'');return `<article class="tu-match" data-match-id="${m.id}"><h4>Match ${m.matchNumber}${m.isBye?' · Automatic bye':''}</h4>${m.slots.map((s,i)=>`<span class="tu-team ${s.registrationId===m.winnerRegistrationId?'tu-winner':''}">${esc(names[i])}</span>`).join('')}<p>${esc(m.status||'Legacy history')}${score?'<br><strong>'+esc(score)+'</strong>':''}<br>${m.startsAt?esc(local(m.startsAt))+'–'+esc(local(m.endsAt)):'Unscheduled · No field reserved'}</p>${m.status==='Scheduled'?'<small>Field reservation committed</small>':m.status==='Cancelled'?'<small>Reserved time released</small>':''}<div class="tu-actions">${m.canSchedule?`<button class="tu-btn" data-tu-schedule="${m.id}">${m.startsAt?'Reschedule':'Schedule match'}</button>`:''}${m.canResult?`<button class="tu-btn" data-tu-result="${m.id}">Enter result</button>`:''}${m.canCancel?`<button class="tu-btn secondary" data-tu-cancel-match="${m.id}">Cancel match</button>`:''}</div></article>`;}
+ const params=new URLSearchParams(location.search);
+ let mode=params.get('mode')||'browse';
+ const choices=[['browse','All tournaments'],...(role==='owner'?[['mine','My tournaments']]:role==='player'?[['registered','My team & history']]:[])];
+ if(!choices.some(x=>x[0]===mode))mode='browse';
+ $('tuMode').innerHTML=choices.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('');
+ $('tuMode').value=mode;
+ $('tuCreate').hidden=role!=='owner';
+ $('tuListing').hidden=isDetail;
+ if(isDetail){
+   params.delete('id');
+   $('cupBack').search=params.toString();
+   $('cupBack').hash='sqlTournaments';
+ }else{
+   page=Math.max(1,Math.min(100000,parseInt(params.get('page'),10)||1));
+   $('tuSearch').value=(params.get('search')||'').slice(0,120);
+   for(const [key,control] of [['stage','cupStage'],['format','cupSize'],['fee','cupCost']]){
+     $(control).value=params.get(key)||'';
+     if($(control).selectedIndex<0)$(control).selectedIndex=0;
+     $(control).onchange=()=>{page=1;list()};
+   }
+   $('cupModes').innerHTML=choices.map(([key,label])=>`<button data-cup-mode="${key}">${label}</button>`).join('');
+   $('cupModes').onclick=e=>{
+     if(!e.target.dataset.cupMode)return;
+     $('tuMode').value=e.target.dataset.cupMode;
+     $('tuMode').dispatchEvent(new Event('change',{bubbles:true}));
+   };
+ }
+ const fee=t=>Number(t.entryFee)>0?Number(t.entryFee).toFixed(2)+' JOD':'Free';
+ const capacity=t=>`<div class="season-count"><span>Teams registered</span><b>${t.count} / ${t.capacity}</b></div><progress max="${t.capacity}" value="${t.count}" aria-label="Teams registered"></progress>`;
+ const status=t=>`<span class="season-state ${t.status==='Registration Open'?'accepting':''}">${esc(t.status)}</span>`;
+ function card(t){
+   const link='tournament-details.html?'+esc(new URLSearchParams({id:t.id,...Object.fromEntries(params)}));
+   return `<article class="season-item" data-tournament-id="${t.id}">
+     <div class="season-cover"><img loading="lazy" alt="" src="${esc(t.image)}">${status(t)}<span>${esc(t.format)}</span></div>
+     <div class="season-summary">
+       <h3 dir="auto">${esc(t.name)}</h3>
+       ${window.KicksNearbyCatalogue?.badge(t.id)||''}
+       <p><i class="bi bi-geo-alt"></i><bdi>${esc(t.field)}</bdi> · ${esc(t.city)}</p>
+       <p><i class="bi bi-calendar3"></i>${esc(local(t.startsAt))}</p>
+       ${capacity(t)}
+       <div class="season-price"><div><small>Entry / team</small><strong>${fee(t)}</strong></div>
+       <a href="${link}" aria-label="Explore ${esc(t.name)}">${['Completed','In Progress','Scheduled'].includes(t.status)?'View bracket':'View details'} <i class="bi bi-arrow-up-right"></i></a></div>
+     </div></article>`;
+ }
+ window.addEventListener('kicks-nearby-change',()=>{if(!isDetail){page=1;list();}});
+ async function list(){
+   const g=++generation;
+   $('tuNotice').textContent='Loading tournaments…';
+   root.querySelectorAll('[data-cup-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cupMode===mode)));
+   const filters={Mode:mode,Page:page,Search:$('tuSearch').value.trim(),Stage:$('cupStage').value,Format:$('cupSize').value,Fee:$('cupCost').value};
+   try{
+     const url='/api/tournaments?'+new URLSearchParams(filters);
+     const data=window.KicksNearbyCatalogue?await window.KicksNearbyCatalogue.load('tournaments',url):await request(url);
+     if(g!==generation)return;
+     page=filters.Page=data.page;
+     for(const [name,value] of Object.entries(filters)){
+       const key=name.toLowerCase();
+       if(!value||key==='page'&&value===1||key==='mode'&&value==='browse')params.delete(key);
+       else params.set(key,value);
+     }
+     params.delete('id');
+     history.replaceState(history.state,'',location.pathname+(params.size?'?'+params:'')+location.hash);
+     $('tuCards').innerHTML=data.items.map(card).join('')||'<div class="season-empty"><h3>No matching tournaments</h3><p>Try another city or clear your filters.</p><button class="tu-btn" id="cupClear">Clear filters</button></div>';
+     if($('cupClear'))$('cupClear').onclick=()=>{for(const key of ['tuSearch','cupStage','cupCost','cupSize'])$(key).value='';$('tuMode').value='browse';$('tuMode').dispatchEvent(new Event('change',{bubbles:true}));};
+     $('tuNotice').textContent=`${data.total} ${data.total===1?'tournament':'tournaments'} · Amman time`;
+     $('tuPages').hidden=data.total<=(data.pageSize||12);
+     KicksPager.mount($('tuPages'),{page,total:data.total,size:data.pageSize||12,attribute:'data-tu-page',label:'tournaments'});
+   }catch(e){if(g===generation){$('tuNotice').textContent=e.message;$('tuCards').replaceChildren();$('tuPages').replaceChildren();}}
+ }
+ function crest(entry){
+   return entry?.badge?.startsWith('/media/teams/')?`<img class="season-badge" loading="lazy" src="${esc(entry.badge)}?crest=true" alt="">`:'<i class="bi bi-shield" aria-hidden="true"></i>';
+ }
+ function fixture(m){
+   return `<article class="tree-game" data-match-id="${m.id}">
+     <header><span>Match ${m.matchNumber}</span><span>${m.isBye?'Automatic bye':esc(m.status||'History')}</span></header>
+     ${m.slots.map((s,i)=>{
+       const source=current.matches.find(x=>x.id===s.sourceMatchId);
+       const name=s.team||(source?'Winner of match '+source.matchNumber:m.isBye?'BYE':'To be decided');
+       const win=s.registrationId!=null&&s.registrationId===m.winnerRegistrationId;
+       return `<div class="tree-slot ${win?'advancing':''}">${crest(current.entries.find(e=>e.id===s.registrationId))}<bdi>${esc(name)}</bdi><b>${(i?m.awayScore:m.homeScore)??'–'}</b></div>`;
+     }).join('')}
+     ${m.homePenalties!=null?`<small>Penalties · ${m.homePenalties} – ${m.awayPenalties}</small>`:''}
+     ${m.isBye?'':`<small>${m.startsAt?esc(local(m.startsAt))+' – '+esc(new Date(m.endsAt).toLocaleTimeString('en-GB',{timeZone:'Asia/Amman',hour:'2-digit',minute:'2-digit'})):'Unscheduled · No reservation'}</small>`}
+     ${m.status==='Scheduled'?'<small>Field booked</small>':m.status==='Cancelled'?'<small>Reserved time released</small>':''}
+     <div class="tu-actions">${m.canSchedule?`<button class="tu-btn" data-tu-schedule="${m.id}">${m.startsAt?'Reschedule':'Schedule match'}</button>`:''}${m.canResult?`<button class="tu-btn" data-tu-result="${m.id}">Enter result</button>`:''}${m.canCancel?`<button class="tu-btn secondary" data-tu-cancel-match="${m.id}">Cancel match</button>`:''}</div></article>`;
+ }
+ let treeObserver,visibility;
+ function connectTree(){
+   treeObserver?.disconnect();
+   visibility?.disconnect();
+   const tree=$('cupTree');
+   if(!tree)return;
+   const svg=tree.querySelector('svg');
+   const boxes=new Map([...tree.querySelectorAll('[data-match-id]')].map(node=>[Number(node.dataset.matchId),node]));
+   function draw(){
+     const origin=tree.getBoundingClientRect();
+     const rects=new Map([...boxes].map(([id,node])=>[id,node.getBoundingClientRect()]));
+     if(!origin.width)return;
+     const paths=[];
+     for(const match of current.matches){
+       const end=rects.get(match.id);
+       for(const slot of match.slots){
+         const start=rects.get(slot.sourceMatchId);
+         if(!start||!end)continue;
+         const x=start.right-origin.left,y=start.top+start.height/2-origin.top;
+         const u=end.left-origin.left,v=end.top+end.height/2-origin.top;
+         paths.push(`<path d="M${x} ${y}H${(x+u)/2}V${v}H${u}" pathLength="1" class="${slot.registrationId?'qualified':''}" style="--round:${match.roundNumber-2}"/>`);
+       }
+     }
+     const markup=paths.join('');
+     if(svg.dataset.layout!==markup){svg.innerHTML=markup;svg.dataset.layout=markup;}
+   }
+   treeObserver=new ResizeObserver(draw);
+   treeObserver.observe(tree);
+   boxes.forEach(node=>treeObserver.observe(node));
+   draw();
+   const viewport=tree.parentElement;
+   if('IntersectionObserver' in window){
+     visibility=new IntersectionObserver(entries=>{
+       if(entries.some(e=>e.isIntersecting)){
+         tree.classList.add('in-view');
+         visibility.disconnect();
+       }
+     });
+     visibility.observe(viewport);
+   } else tree.classList.add('in-view');
+   const controls=$('roundNav');
+   controls.onclick=event=>{
+     const button=event.target.closest('[data-round]');
+     if(!button)return;
+     const round=$(button.dataset.round);
+     const game=round.querySelector('.tree-game');
+     const behavior=matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth';
+     (game||round).scrollIntoView({block:'center',inline:'center',behavior});
+     controls.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+     round.focus({preventScroll:true});
+   };
+ }
+ function bracket(t,rounds){
+   const title=r=>r===rounds.length?'Final':r===rounds.length-1?'Semifinals':r===rounds.length-2?'Quarterfinals':'Round of '+2**(rounds.length-r+1);
+   if(!t.matches.length)return `<div class="season-wait"><i class="bi bi-diagram-3"></i><div><h3>${t.legacy||t.status==='Cancelled'?'No fixtures':'Waiting for the draw'}</h3><p>Matchups appear once the organizer locks the draw. No match time is reserved.</p></div></div>`;
+   return `<nav id="roundNav" aria-label="Jump to round">${rounds.map(r=>`<button data-round="round${r}">${title(r)}</button>`).join('')}</nav>
+    <div class="tree-window" tabindex="0" role="region" aria-label="Tournament bracket" dir="ltr">
+      <div id="cupTree">
+        <svg aria-hidden="true"></svg>
+        ${rounds.map(r=>`<section class="tree-column" tabindex="-1" id="round${r}"><h3>${title(r)}</h3><div>${t.matches.filter(m=>m.roundNumber===r).map(fixture).join('')}</div></section>`).join('')}
+      </div>
+    </div>`;
+ }
  async function details(){current=await request('/api/tournaments/'+id);const t=current;$('tuDetail').hidden=false;$('tuNotice').textContent='';const maxRound=Math.max(1,...t.matches.map(m=>m.roundNumber));const rounds=Array.from({length:maxRound},(_,i)=>i+1);const registered=t.entries.filter(e=>e.status==='Registered');
-  $('tuDetail').innerHTML=`<section class="tu-panel tu-intro"><img src="${esc(t.image)}" alt="${esc(t.field)}"><div><p class="eyebrow">${esc(t.format)} · ${esc(t.city)}</p><h1>${esc(t.name)}</h1><span class="tu-status">${esc(t.status)}</span><p>${esc(t.description)}</p><p><a href="../Fields/field-details.html?id=${t.fieldId}">${esc(t.field)}</a> · Organized by ${esc(t.organizer)}</p><p>${esc(local(t.startsAt))}–${esc(local(t.endsAt))}<br>${t.matchDurationMinutes||'Legacy'} minutes / match · Single elimination</p><p>Registration: ${esc(local(t.registrationOpensAt))}–${esc(local(t.registrationClosesAt))}</p><p>${Number(t.entryFee).toFixed(2)} JOD / team · <strong>${esc(t.payment)}</strong><br>${esc(t.prize)}</p><p>${t.count}/${t.capacity} teams registered</p>${t.ownPayment?`<p class="tu-payment-state">Sandbox payment: ${esc(t.ownPayment.status)} · ${t.ownPayment.isSimulated?Number(t.ownPayment.amountJod).toFixed(2)+" JOD · Local simulation":(t.ownPayment.amountUsdCents/100).toFixed(2)+" USD"}${t.ownPayment.financialReview?" · Manual financial review required; no automatic refund.":""}</p>`:""}${t.ownRegistration?'<p class="tu-own-entry">Your team: '+esc(t.ownRegistration.status)+(t.ownRegistration.status==='Registered'&&t.entryFee>0?(t.cliqDemoEnabled?' — Demo payment':' — paid online'):'')+'</p>':''}<div class="tu-actions">${t.paymentUrl?(t.paymentUrl.startsWith('/payments/cliq/')?`<a class="tu-btn" href="${esc(t.paymentUrl)}">Review payment</a>`:'<div id="tuPaymentSelection"></div>'):""}${t.canRegister?(t.entryFee>0?'<div id="tuPaymentSelection"></div>':'<button class="tu-btn" data-tu-register>Register Team</button>'):''}${t.canWithdraw?'<button class="tu-btn secondary" data-tu-withdraw>Withdraw Team</button>':''}${role==='anonymous'?'<a href="../Auth/login.html">Log in as your team captain</a>':''}${t.canManage?'<button class="tu-btn secondary" data-tu-edit>Edit Tournament</button><button class="tu-btn secondary" data-tu-cancel>Cancel Tournament</button>':''}${t.canGenerate?'<button class="tu-btn" data-tu-draw>Lock draw & create fixtures</button>':''}</div></div></section>${t.legacy?'<p>Legacy tournament history is read-only.</p>':''}${t.champion?'<section class="tu-champion" id="tuChampion">🏆 CHAMPION<strong>'+esc(t.champion.team)+'</strong></section>':''}<section class="tu-panel"><h2>Registered Teams (${t.count}/${t.capacity})</h2><p>Free entry confirms immediately. Paid entry holds a place for 30 minutes and confirms after the selected demo payment completes; no owner approval.</p><div class="tu-entries">${registered.map(e=>`<div class="tu-entry" data-registration-id="${e.id}"><strong>${esc(e.team)}</strong><p>Registered${t.entryFee>0?(t.cliqDemoEnabled?' — Demo payment':' — paid online'):''}<br>${e.rosterCount} roster player(s)</p></div>`).join('')||'<p>No teams registered yet.</p>'}</div></section><section class="tu-panel"><h2>Fixtures & bracket</h2><p>Only scheduled matches reserve field time. Teams are seeded by registration order. Draw lock prevents withdrawal.</p>${t.matches.length?'<div class="tu-scroll" tabindex="0" aria-label="Tournament bracket"><div class="tu-bracket">'+rounds.map(r=>'<section class="tu-round"><h3>'+(r===maxRound?'Final':r===maxRound-1?'Semifinals':r===maxRound-2?'Quarterfinals':'Round of '+2**(maxRound-r+1))+'</h3>'+t.matches.filter(m=>m.roundNumber===r).map(m=>fixture(m,maxRound)).join('')+'</section>').join('')+'</div></div>':'<p>The draw is not locked. No match time is reserved.</p>'}</section><section class="tu-panel"><h2>Standings · Tournament record</h2><p>Knockout results decide advancement. Shootout goals are separate. Champion first, then wins, goal difference, goals for and registration order.</p><div class="tu-scroll"><table class="tu-table"><thead><tr><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>Pts</th></tr></thead><tbody>${t.standings.map(s=>`<tr data-standing="${s.registrationId}"><td>${esc(s.team)}</td><td>${s.played}</td><td>${s.wins}</td><td>${s.draws}</td><td>${s.losses}</td><td>${s.goalsFor}</td><td>${s.goalsAgainst}</td><td>${s.goalDifference}</td><td>${s.points}</td></tr>`).join('')||'<tr><td colspan="9">No registered entries yet.</td></tr>'}</tbody></table></div></section><p>60/120-minute matches · 13:00–23:00 Amman. Completed results are final and cannot be corrected through this interface.</p>`;
+  $('tuDetail').innerHTML=`
+   <div class="season-head">
+    <section class="season-about">
+     <div class="season-photo"><img src="${esc(t.image)}" alt="${esc(t.field)}">${status(t)}</div>
+     <div class="season-copy"><h1 dir="auto">${esc(t.name)}</h1>
+     <a href="../Fields/field-details.html?id=${t.fieldId}"><i class="bi bi-geo-alt"></i> <bdi>${esc(t.field)}</bdi> · ${esc(t.city)}</a>
+     <p>Organized by <bdi>${esc(t.organizer)}</bdi></p>
+     ${t.description?`<p dir="auto">${esc(t.description)}</p>`:''}
+     ${t.prize?`<p><i class="bi bi-trophy"></i> <bdi>${esc(t.prize)}</bdi></p>`:''}</div>
+    </section>
+    <aside class="season-entry">
+      <h2>Tournament info</h2>
+      <dl>
+       <div><dt>Format</dt><dd>${esc(t.format)} · ${esc(t.system)}${t.matchDurationMinutes?' · '+t.matchDurationMinutes+' min':''}</dd></div>
+       <div><dt>Match dates · Amman</dt><dd>${esc(local(t.startsAt))} – ${esc(local(t.endsAt))}</dd></div>
+       <div><dt>Registration window</dt><dd>${esc(local(t.registrationOpensAt))} – ${esc(local(t.registrationClosesAt))}</dd></div>
+       <div><dt>Entry / team</dt><dd>${fee(t)}${t.entryFee>0?' · '+esc(t.payment):''}</dd></div>
+      </dl>
+      ${capacity(t)}
+      ${t.heldCount?'<p>'+t.heldCount+' places on hold</p>':''}
+      ${role==='player'&&!t.canRegister&&!t.ownRegistration&&t.status==='Registration Open'?`<p>Registration is for team captains with a ${esc(t.format)} squad.${t.entryFee>0?' Paid entry needs at least 30 minutes before registration closes.':''}</p>`:''}
+      ${t.ownPayment?`<p class="tu-payment-state">Sandbox payment: ${esc(t.ownPayment.status)} · ${t.ownPayment.isSimulated?Number(t.ownPayment.amountJod).toFixed(2)+" JOD · Local simulation":(t.ownPayment.amountUsdCents/100).toFixed(2)+" USD"}${t.ownPayment.financialReview?" · Manual financial review required; no automatic refund.":""}</p>`:""}${t.ownRegistration?'<p class="tu-own-entry">Your team: '+esc(t.ownRegistration.status)+(t.ownRegistration.status==='Registered'&&t.entryFee>0?(t.cliqDemoEnabled?' — Demo payment':' — paid online'):'')+'</p>':''}<div class="tu-actions">${t.paymentUrl?(t.paymentUrl.startsWith('/payments/cliq/')?`<a class="tu-btn" href="${esc(t.paymentUrl)}">Review payment</a>`:'<div id="tuPaymentSelection"></div>'):""}${t.canRegister?(t.entryFee>0?'<div id="tuPaymentSelection"></div>':'<button class="tu-btn" data-tu-register>Register Team</button>'):''}${t.canWithdraw?'<button class="tu-btn secondary" data-tu-withdraw>Withdraw Team</button>':''}${role==='anonymous'?'<a href="../Auth/login.html">Log in as your team captain</a>':''}${t.canManage?'<button class="tu-btn secondary" data-tu-edit>Edit Tournament</button><button class="tu-btn secondary" data-tu-cancel>Cancel Tournament</button>':''}${t.canGenerate?'<button class="tu-btn" data-tu-draw>Lock draw & create fixtures</button>':''}</div>
+    </aside>
+   </div>
+   ${t.legacy?'<p>Legacy tournament history is read-only.</p>':''}
+   ${t.champion?`<section class="season-champ" id="tuChampion"><img alt="" src="/assets/home-premium/glory-trophy.png"><div>Champion<strong dir="auto">${esc(t.champion.team)}</strong></div></section>`:''}
+   <section class="season-block">
+     <h2>Knockout bracket</h2>
+     <p>Teams are seeded by registration order. Locking the draw ends withdrawals. Only scheduled matches reserve a pitch.</p>
+     ${bracket(t,rounds)}
+   </section>
+   <section class="season-block">
+    <h2>Registered teams · ${t.count} / ${t.capacity}</h2>
+    <p>${t.entryFee>0?'Payment holds a place for 30 minutes. Complete the demo payment to confirm entry.':'Free entry confirms immediately.'}</p>
+    <div class="season-roster">${registered.map(e=>`<div data-registration-id="${e.id}">${crest(e)}<div><strong dir="auto">${esc(e.team)}</strong><small>${e.rosterCount} players</small></div></div>`).join('')||'<p>No teams registered yet.</p>'}</div>
+   </section>
+   <section class="season-block"><h2>Standings · Tournament record</h2><p>Knockout results decide advancement. Shootout goals are separate. Champion first, then wins, goal difference, goals for and registration order.</p><div class="tu-scroll"><table class="tu-table"><thead><tr><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>Pts</th></tr></thead><tbody>${t.standings.map(s=>`<tr data-standing="${s.registrationId}"><td>${esc(s.team)}</td><td>${s.played}</td><td>${s.wins}</td><td>${s.draws}</td><td>${s.losses}</td><td>${s.goalsFor}</td><td>${s.goalsAgainst}</td><td>${s.goalDifference}</td><td>${s.points}</td></tr>`).join('')||'<tr><td colspan="9">No registered entries yet.</td></tr>'}</tbody></table></div></section><p>60/120-minute matches · 13:00–23:00 Amman. Completed results are final and cannot be corrected through this interface.</p>`;
+
+  connectTree();
   const paymentHost=$('tuPaymentSelection');if(paymentHost){if(t.paymentUrl)KicksPayments.existing(paymentHost,t.paymentUrl);else KicksPayments.inline(paymentHost,{key:'tournament:'+id,amount:t.entryFee,summary:t.name+' · Team entry',create:()=>request('/tournaments/'+id+'/register',fd({}))},async()=>{await details();});}
  }
  function ammanInput(date){const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Amman',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(date).map(p=>[p.type,p.value]));return`${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`;}
@@ -25,6 +207,6 @@
  $('tuForm').onsubmit=async e=>{e.preventDefault();if(busy)return;busy=true;$('tuSave').disabled=true;try{const data=new FormData(e.target);if(editing){data.set('FieldId',current.fieldId);if(current.coreLocked)for(const[k,v]of Object.entries({RegistrationOpensLocal:current.registrationOpensAt.slice(0,16),RegistrationClosesLocal:current.registrationClosesAt.slice(0,16),StartsLocal:current.startsAt.slice(0,16),EndsLocal:current.endsAt.slice(0,16),Capacity:current.capacity,MatchDurationMinutes:current.matchDurationMinutes,EntryFee:current.entryFee,System:current.system}))data.set(k,v);data.set('Version',current.version);await request('/tournaments/'+id+'/edit',data);$('tuEditor').close();await details();}else{const q=await request('/tournaments/quote',data);confirm(`${local(q.startsAt)}–${local(q.endsAt)} · ${q.capacity} teams · ${q.matchDurationMinutes} min/match · ${Number(q.entryFee).toFixed(2)} JOD/team, paid online. Only scheduled matches reserve the field.`,async()=>{const result=await request('/tournaments',fd({Token:q.token}));location.assign('/Pages/Tournaments/tournament-details.html?id='+result.id);});}}catch(err){$('tuFormError').textContent=err.message;}finally{busy=false;$('tuSave').disabled=false;}};
  function matchEditor(match,action){const base=ammanInput(new Date(Date.now()+3600000));let defaultDay=[base.slice(0,10),current.startsAt.slice(0,10)].sort().at(-1),defaultHour=defaultDay===base.slice(0,10)?Math.max(13,Number(base.slice(11,13))):13;if(defaultHour+current.matchDurationMinutes/60>23){defaultDay=ammanInput(new Date(Date.parse(defaultDay+'T12:00:00+03:00')+86400000)).slice(0,10);defaultHour=13;}currentMatch=match;matchAction=action;$('tuMatchError').textContent='';$('tuMatchTitle').textContent=action==='schedule'?'Schedule match':'Finalize match result';$('tuMatchForm').innerHTML=action==='schedule'?`<p>${esc(current.field)} · ${current.matchDurationMinutes} minutes · 13:00–23:00 Amman</p><div class="tu-fields"><label>Date<input name="Date" type="date" value="${match.startsAt?.slice(0,10)||defaultDay}" required></label><label>Start / end<select name="Hour">${Array.from({length:11-current.matchDurationMinutes/60},(_,i)=>`<option value="${13+i}" ${13+i===defaultHour?'selected':''}>${13+i}:00–${13+i+current.matchDurationMinutes/60}:00</option>`).join('')}</select></label></div><p>Only a committed schedule reserves the field. Conflicts are checked again on confirmation.</p><button class="tu-btn" id="tuMatchSave">Confirm schedule</button>`:`<p>Finalization advances the winner and locks this result. Enter regulation/extra-time goals; for a tie, enter both shootout scores separately.</p><div class="tu-fields"><label>${esc(match.slots[0].team)} — goals<input name="HomeScore" type="number" min="0" max="99" required></label><label>${esc(match.slots[1].team)} — goals<input name="AwayScore" type="number" min="0" max="99" required></label><label>Home shootout (ties only)<input name="HomePenalties" type="number" min="0" max="99"></label><label>Away shootout (ties only)<input name="AwayPenalties" type="number" min="0" max="99"></label></div><div class="tu-actions"><button class="tu-btn" id="tuMatchSave">Finalize result</button></div>`;$('tuMatchEditor').showModal();}
  $('tuMatchForm').onsubmit=async e=>{e.preventDefault();if(busy)return;busy=true;$('tuMatchSave').disabled=true;try{const data=new FormData(e.target);data.set('Version',currentMatch.version);if(matchAction==='schedule')data.set('DurationMinutes',current.matchDurationMinutes);await request(`/tournaments/${id}/matches/${currentMatch.id}/${matchAction}`,data);$('tuMatchEditor').close();await details();}catch(err){$('tuMatchError').textContent=err.message;}finally{busy=false;$('tuMatchSave').disabled=false;}};
- document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;try{if(b.dataset.tuClose){$(b.dataset.tuClose).close();return;}if(b.id==='tuCreate'){await editor();return;}if(b.dataset.tuPage){page=Number(b.dataset.tuPage);await list();return;}if(b.hasAttribute('data-tu-edit')){await editor(true);return;}if(b.hasAttribute('data-tu-register')){if(busy)return;busy=true;b.disabled=true;try{if(current.entryFee>0)return;const result=await request('/tournaments/'+id+'/register',fd({}));await details();if(result&&!result.paymentUrl)$('tuNotice').textContent='Your team entry is registered.';}finally{busy=false;b.disabled=false;}return;}for(const[action,selector,text]of [['withdraw','data-tu-withdraw','Withdraw your team and release its place? If your team already paid, the admin refunds the entry.'],['cancel','data-tu-cancel','Cancel remaining tournament activity? Completed history stays. Teams that already paid are refunded by the admin.'],['draw','data-tu-draw','Lock entries and generate the seeded bracket? Teams can no longer withdraw; draft matches do not reserve the field.']])if(b.hasAttribute(selector)){confirm(text,async()=>{await request('/tournaments/'+id+'/'+action,fd({Version:current.version}));await details();});return;}if(b.dataset.tuSchedule||b.dataset.tuResult){const mid=Number(b.dataset.tuSchedule||b.dataset.tuResult);matchEditor(current.matches.find(m=>m.id===mid),b.dataset.tuSchedule?'schedule':'result');return;}if(b.dataset.tuCancelMatch){const mid=Number(b.dataset.tuCancelMatch),m=current.matches.find(m=>m.id===mid);confirm('Cancel this unplayed fixture and release its reserved field time?',async()=>{await request(`/tournaments/${id}/matches/${mid}/cancel`,fd({Version:m.version}));await details();});}}catch(err){$('tuNotice').textContent=err.message;}});
+ document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;try{if(b.dataset.tuClose){$(b.dataset.tuClose).close();return;}if(b.id==='tuCreate'){await editor();return;}if(b.dataset.tuPage){page=Number(b.dataset.tuPage);await list();root.scrollIntoView();return;}if(b.hasAttribute('data-tu-edit')){await editor(true);return;}if(b.hasAttribute('data-tu-register')){if(busy)return;busy=true;b.disabled=true;try{if(current.entryFee>0)return;const result=await request('/tournaments/'+id+'/register',fd({}));await details();if(result&&!result.paymentUrl)$('tuNotice').textContent='Your team entry is registered.';}finally{busy=false;b.disabled=false;}return;}for(const[action,selector,text]of [['withdraw','data-tu-withdraw','Withdraw your team and release its place? If your team already paid, the admin refunds the entry.'],['cancel','data-tu-cancel','Cancel remaining tournament activity? Completed history stays. Teams that already paid are refunded by the admin.'],['draw','data-tu-draw','Lock entries and generate the seeded bracket? Teams can no longer withdraw; draft matches do not reserve the field.']])if(b.hasAttribute(selector)){confirm(text,async()=>{await request('/tournaments/'+id+'/'+action,fd({Version:current.version}));await details();});return;}if(b.dataset.tuSchedule||b.dataset.tuResult){const mid=Number(b.dataset.tuSchedule||b.dataset.tuResult);matchEditor(current.matches.find(m=>m.id===mid),b.dataset.tuSchedule?'schedule':'result');return;}if(b.dataset.tuCancelMatch){const mid=Number(b.dataset.tuCancelMatch),m=current.matches.find(m=>m.id===mid);confirm('Cancel this unplayed fixture and release its reserved field time?',async()=>{await request(`/tournaments/${id}/matches/${mid}/cancel`,fd({Version:m.version}));await details();});}}catch(err){$('tuNotice').textContent=err.message;}});
  $('tuFilters').onsubmit=e=>{e.preventDefault();page=1;list();};$('tuMode').onchange=()=>{mode=$('tuMode').value;page=1;list();};if(isDetail){if(id>0)details().catch(e=>$('tuNotice').textContent=e.message);else $('tuNotice').textContent='Choose a tournament from the directory.';}else list();
 })();

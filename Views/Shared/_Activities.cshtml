@@ -1,9 +1,41 @@
 @model string
 <section class="sql-activities container" id="sqlActivities" data-kind="@Model" data-role="@(User.IsInRole("owner")?"owner":User.IsInRole("player")?"player":User.IsInRole("admin")?"admin":"anonymous")">
+ @if (Model == "challenges")
+ {
+    @if (ViewData["ChallengePage"] is true)
+    {
+        <a id="duelBack" href="/Pages/Challenges/challenges.html"><svg><use href="#i-arrow"/></svg>Back to challenges</a>
+        <p id="actNotice" role="status">Loading challenge…</p>
+        <div id="actDetailBody"></div>
+    }
+    else
+    {
+        <div id="duelModes" role="group" aria-label="Challenge board"></div>
+        <form id="duelFilters" role="search">
+          <label><svg><use href="#i-search"/></svg><input id="actSearch" type="search" maxlength="120" aria-label="Search by team, city or pitch" placeholder="Team, city or pitch"></label>
+          <select id="duelFormat" aria-label="Team size"><option value="">All formats</option><option>5v5</option><option>6v6</option><option>7v7</option></select>
+          <select id="duelTime" aria-label="Duration"><option value="">Any duration</option><option value="60">60 min</option><option value="120">120 min</option></select>
+          <label><input type="checkbox" id="duelPitch">Pitch selected</label>
+          <button class="act-btn">Search</button>
+          <button type="reset">Reset</button>
+        </form>
+        <p id="actNotice" role="status"></p>
+        <div id="actCards"></div>
+        <nav id="actPages" aria-label="Challenge pages"></nav>
+    }
+ }
+ else if (ViewData["GamePage"] is true)
+ {
+   <p id="actNotice" role="status" aria-live="polite">Loading activities…</p>
+   <div id="actDetailBody" class="match-layout"></div>
+ }
+ else
+ {
  <div class="act-heading"><div><p class="act-eyebrow">KICKS · PLAY. CONNECT. COMPETE.</p><h2>@(Model=="games"?"Open Games":"Team Challenges")</h2><p>13:00–23:00 Amman · 60 or 120 minutes · @(Model=="games"?"Prices per player":"Priced reservations are paid online")</p></div><button class="act-btn" id="actCreate" hidden>@(Model=="games"?"Create Open Game":"Publish challenge")</button></div>
  <form id="actFilters" class="act-tools"><label>Show<select id="actMode"></select></label><label>Search<input id="actSearch" maxlength="120" placeholder="Field, game or team" /></label><button class="act-btn secondary">Search</button></form>
  <p id="actNotice" role="status" aria-live="polite"></p><div id="actCards" class="act-grid"></div><nav id="actPages" class="act-tools" aria-label="Activity pages"></nav>
  <dialog id="actDetail"><button class="act-close" data-act-close="actDetail" aria-label="Close">×</button><div id="actDetailBody"></div></dialog>
+ }
  <dialog id="actEditor"><button class="act-close" data-act-close="actEditor" aria-label="Close">×</button><h2 id="actEditorTitle"></h2><form id="actForm"></form><p id="actFormError" role="alert"></p></dialog>
  <dialog id="actConfirm"><button class="act-close" data-act-close="actConfirm" aria-label="Close">×</button><h2 id="actConfirmTitle">Confirm</h2><p id="actConfirmText"></p><p id="actConfirmError" role="alert"></p><button class="act-btn" id="actConfirmButton">Confirm</button></dialog>
 </section>

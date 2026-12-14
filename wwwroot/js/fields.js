@@ -10,8 +10,39 @@ let applied = {};
 let page = 1;
 const pageSize = 12;
 
-function getResults() { return fields; }
+const pitchIcons = {
+  format: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M12 4v16M2 9h3v6H2m20-6h-3v6h3"/><circle cx="12" cy="12" r="3"/>',
+  Floodlights: '<path d="M9 18h6m-5 3h4M9 15c0-3-4-3-4-7a7 7 0 0 1 14 0c0 4-4 4-4 7Z"/>',
+  Parking: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 17V7h3a3 3 0 0 1 0 6h-3"/>',
+  'Changing rooms': '<path d="M9 4a3 3 0 0 0 6 0l7 4-3 5-3-2v10H8V11l-3 2-3-5Z"/>',
+  Showers: '<path d="M3 21V6a4 4 0 0 1 8 0M6 11a5 5 0 0 1 10 0Zm2 3v1m4-1v1m4-1v1m-6 3v1m4-1v1"/>',
+  check: '<path d="m4 12 5 5L20 6"/>',
+  arrow: '<path d="M4 12h16m-7-7 7 7-7 7"/>'
+};
+function pitchIcon(key) {
+  const path = Object.hasOwn(pitchIcons, key) ? pitchIcons[key] : pitchIcons.check;
+  return '<svg class="pitch-icon" viewBox="0 0 24 24" aria-hidden="true">' + path + '</svg>';
+}
+
+// Only split paired Arabic and English names. Keep other venue names intact.
+function venueName(name) {
+  const pair = name.split(' | ');
+  if (pair.length !== 2 || !/\p{Script=Arabic}/u.test(pair[0]) || !/[a-z]/i.test(pair[1]))
+    return '<bdi>' + KicksStore.escape(name) + '</bdi>';
+  return '<bdi lang="ar">' + KicksStore.escape(pair[0]) + '</bdi><bdi lang="en">' + KicksStore.escape(pair[1]) + '</bdi>';
+}
+
+const layouts = document.querySelectorAll('.pitch-layout button');
+layouts.forEach(button => button.addEventListener('click', () => {
+  grid.dataset.layout = button.dataset.layout;
+  layouts.forEach(option => option.setAttribute('aria-pressed', String(option === button)));
+}));
+
+
 async function render() {
+  for (const button of document.querySelectorAll('.pitch-sizes button')) {
+    button.setAttribute('aria-pressed', String(button.dataset.size === (applied.type || '')));
+  }
   const version = ++requestVersion;
   const parameters = new URLSearchParams({Search:search.value.trim(),Sort:sort.value === 'recommended' ? 'newest' : sort.value,Page:page});
   for (const [name,key] of [['location','City'],['type','Format'],['min','Min'],['max','Max'],['rating','Rating']]) if(applied[name]) parameters.set(key,applied[name]);
@@ -20,7 +51,7 @@ async function render() {
     fields=result.items.map(f=>({...f,amenities:f.amenities.map(a=>a.name).join(', ')}));total=result.total;page=result.page;
   } catch(error) { if(version!==requestVersion)return;grid.replaceChildren();document.querySelector('#resultsCount').textContent=error.message;return; }
 
-  const results = getResults();
+  const results = fields;
   const pages = Math.ceil(total / pageSize);
   page = Math.min(page, pages || 1);
   document.querySelector("#resultsCount").textContent =
@@ -29,34 +60,28 @@ async function render() {
     ? `Showing ${(page - 1) * pageSize + 1}–${Math.min(page * pageSize, total)} of ${total} fields`
     : "Try a different search or clear your filters.";
   let fieldCards = "";
-  const firstField = (page - 1) * pageSize;
-  const lastField = page * pageSize;
-  const visibleFields = results;
-  for (const field of visibleFields) {
-    let availability = "Published field";
-    let availabilityClass = "later";
-    if (field.now) {
-      availability = "Available now";
-      availabilityClass = "";
-    } else if (field.today) {
-      availability = "Available today";
-    }
-    const presentationAmenities = String(field.amenities || '').split(/[,\n]/).map(item => item.trim()).filter(Boolean).slice(0, 2);
-    const featured = visibleFields.indexOf(field) === 0;
+  for (const field of results) {
+    const availability = field.now ? "Available now" : field.today ? "Available today" : "";
+    const amenities = field.amenities.split(', ').filter(Boolean);
+    const hasRating = field.rating != null && Number.isFinite(Number(field.rating));
     const fieldHref = 'field-details.html?id=' + encodeURIComponent(field.id);
     fieldCards += `
       <article class="kx-venue catalog-card field-catalog-card">
         <a class="kx-venue-image catalog-image" href="${fieldHref}" aria-label="Explore ${KicksStore.escape(field.name)}">
-          <img src="${KicksAuth.fieldImage(field)}" alt="Football pitch at ${KicksStore.escape(field.name)}" loading="lazy" decoding="async">
-          <span class="kx-venue-format">${KicksStore.escape(field.type)}</span>
+          <img src="${KicksStore.escape(KicksAuth.fieldImage(field))}" alt="Football pitch at ${KicksStore.escape(field.name)}" loading="lazy" decoding="async">
+          <span class="kx-venue-format">${pitchIcon('format')}${KicksStore.escape(field.type)}</span>
+          ${hasRating ? `<span class="pitch-score"><span aria-hidden="true">★</span>${Number(field.rating).toFixed(1)}<span class="kx-sr-only"> out of 5</span></span>` : ''}
         </a>
         <div class="kx-venue-body catalog-body">
-          <div class="field-card-heading"><h3><a href="${fieldHref}">${KicksStore.escape(field.name)}</a></h3>${field.rating != null && Number.isFinite(Number(field.rating)) ? '<span class="kx-venue-rating"><span aria-hidden="true">&#9733;</span> ' + Number(field.rating).toFixed(1) + '<span class="kx-sr-only"> out of 5</span></span>' : ''}</div>
+          <h3><a href="${fieldHref}">${venueName(field.name)}</a></h3>
           <p class="kx-venue-location catalog-location">${KicksStore.escape([field.area,field.city].filter(Boolean).join(', '))}</p>
           ${window.KicksNearbyCatalogue?.badge(field.id) || ''}
-          ${availability!=='Published field'?'<span class="kx-badge kx-badge--positive">'+availability+'</span>':''}
-          <div class="kx-venue-amenities amenities">${presentationAmenities.map(item => '<span>' + KicksStore.escape(item) + '</span>').join('') || '<span>Facilities not listed</span>'}</div>
-          <footer class="kx-venue-footer"><p><strong>${KicksStore.escape(field.price)}</strong><span><b>JOD</b> / hour</span></p><a class="kx-btn kx-btn--ink view-field" href="${fieldHref}" aria-label="Explore venue: ${KicksStore.escape(field.name)}">View pitch <span aria-hidden="true">&#8599;</span></a></footer>
+          ${availability?'<span class="kx-badge kx-badge--positive">'+availability+'</span>':''}
+          <div class="pitch-facilities">
+            ${amenities.slice(0, 2).map(item => '<span>' + pitchIcon(item) + KicksStore.escape(item) + '</span>').join('') || '<span>Facilities not listed</span>'}
+            ${amenities.length > 2 ? '<span class="pitch-extra">+' + (amenities.length - 2) + '</span>' : ''}
+          </div>
+          <footer class="kx-venue-footer"><p><strong>${KicksStore.escape(field.price)}</strong><span><b>JOD</b> / hour</span></p><a class="view-field pitch-link" href="${fieldHref}" aria-label="Explore venue: ${KicksStore.escape(field.name)}">View pitch ${pitchIcon('arrow')}</a></footer>
         </div>
       </article>`;
   }
@@ -64,15 +89,17 @@ async function render() {
   document.querySelector("#emptyState").hidden = results.length > 0;
   KicksPager.mount(pagination,{page,total,size:pageSize,attribute:'data-page',label:'fields'});
 
-  let hasFilters = false;
-  for (const value of Object.values(applied)) {
-    if (value) hasFilters = true;
-  }
-  const filterMessage = document.querySelector("#activeFilters");
-  filterMessage.textContent = "All pitches. All possibilities.";
-  if (hasFilters)
-    filterMessage.textContent = "Filters applied · Clear to see all fields";
+  document.querySelector('#activeFilters').hidden = !search.value.trim() && !Object.values(applied).some(Boolean);
 }
+
+document.querySelectorAll('.pitch-sizes button').forEach(button => {
+  button.addEventListener('click', () => {
+    applied.type = button.dataset.size;
+    filterForm.elements.type.value = applied.type;
+    page = 1;
+    render();
+  });
+});
 
 filterForm.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -141,4 +168,3 @@ render();
 window.addEventListener("kicks-nearby-change", () => { page = 1; render(); });
 
 fetch('/api/field-cities',{cache:'no-store'}).then(r=>r.json()).then(cities=>{const select=document.getElementById('location');for(const city of cities)if(![...select.options].some(o=>o.value===city))select.add(new Option(city,city));}).catch(()=>{});
-

@@ -1,0 +1,57 @@
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+<!doctype html><html lang="en"><head>
+@await Html.PartialAsync("_ThemeAssets")
+@await Html.PartialAsync("_PublicShellAssets")
+@await Html.PartialAsync("_Phase8Head")
+@await Html.PartialAsync("_PublicPageIdentity")
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Card preview | KICKS</title>
+<link rel="stylesheet" href="/css/card-experience.css" asp-append-version="true">
+<script src="/js/card-experience.js" asp-append-version="true" defer></script>
+</head><body class="kicks-shell kicks-public-shell kicks-public-page">
+@await Html.PartialAsync("_PublicHeader")
+<main class="card-studio" id="mainContent">
+<a class="ce-back" href="/Pages/OpenGames/open-games.html">← <span data-ce-en="Back to open games" data-ce-ar="رجوع للمباريات المفتوحة">Back to open games</span></a>
+<header class="ce-heading"><span class="ce-tag" data-ce-en="Interactive preview" data-ce-ar="معاينة تفاعلية">Interactive preview</span><h1 data-ce-en="Your next match starts here." data-ce-ar="مباراتك الجاية بتبدأ من هون.">Your next match starts here.</h1><p data-ce-en="Try a sample card and explore the receipt design. This preview does not make a payment or reserve a place." data-ce-ar="جرّب بطاقة افتراضية وشوف تصميم الإيصال. المعاينة لا تنفّذ دفعة ولا تحجز مكان.">Try a sample card and explore the receipt design. This preview does not make a payment or reserve a place.</p></header>
+<div class="ce-layout">
+<section class="ce-visual">
+<div class="ce-perspective" aria-hidden="true" translate="no">
+<div class="ce-card" id="ceCard">
+<div class="ce-front">
+<header><b><em>/</em> KICKS</b><span>TEST CARD</span></header>
+<div class="ce-hardware"><svg width="45" height="33" viewBox="0 0 45 33"><rect x="1" y="1" width="43" height="31" rx="6" fill="#e1cf8e" stroke="#968350"/><path d="M15 1v9H1m43 0H30V1M15 32v-9H1m43 0H30v9M15 10h15v13H15ZM1 16h14m15 0h14" fill="none" stroke="#968350"/></svg><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 9q3 3 0 6m4-10q7 7 0 14m4-18q11 11 0 22"/></svg></div>
+<div class="ce-number" data-display="number">•••• •••• •••• ••••</div>
+<footer><div data-field="holder"><small>CARDHOLDER</small><strong data-display="holder">YOUR NAME</strong></div><div data-field="expire"><small>VALID THRU</small><strong data-display="expiry">MM / YY</strong></div><span class="ce-brand" data-display="brand">CARD</span></footer>
+</div>
+<div class="ce-back-face"><b>KICKS / TEST CARD</b><div class="ce-stripe"></div><small>SECURITY CODE</small><div class="ce-signature"><span data-display="cvv">•••</span></div><p>Interactive preview · No payment processed</p></div>
+</div></div>
+<div class="ce-visual-caption"><i aria-hidden="true">↻</i><p data-ce-en="Watch your card update as you type. Focus the security code to see the reverse." data-ce-ar="البطاقة بتتغيّر مع الإدخال. اختار رمز الأمان لتشوف الجهة الخلفية.">Watch your card update as you type. Focus the security code to see the reverse.</p></div>
+<button type="button" id="ceSample" class="ce-sample" data-ce-en="Fill sample details" data-ce-ar="تعبئة بيانات افتراضية">Fill sample details</button>
+</section>
+<section class="ce-panel">
+<form id="ceForm" novalidate autocomplete="off">
+<h2 data-ce-en="Card details" data-ce-ar="تفاصيل البطاقة">Card details</h2>
+<p class="ce-muted" data-ce-en="Use sample details only." data-ce-ar="استخدم بيانات افتراضية فقط.">Use sample details only.</p>
+<label for="ceNumber" data-ce-en="Card number" data-ce-ar="رقم البطاقة">Card number</label>
+<input id="ceNumber" inputmode="numeric" maxlength="23" placeholder="4242 4242 4242 4242" dir="ltr" data-focus="number" aria-describedby="ceNumberError">
+<small id="ceNumberError" class="ce-error"></small>
+<label for="ceHolder" data-ce-en="Name on card" data-ce-ar="الاسم على البطاقة">Name on card</label>
+<input id="ceHolder" maxlength="60" placeholder="YOUR NAME" data-focus="holder" aria-describedby="ceHolderError">
+<small id="ceHolderError" class="ce-error"></small>
+<div class="ce-form-row"><fieldset><legend data-ce-en="Expiration date" data-ce-ar="تاريخ الانتهاء">Expiration date</legend><div class="ce-dates"><select id="ceMonth" data-focus="expire" aria-label="Expiry month"><option value="">MM</option>@for(var m=1;m<=12;m++){<option value="@m.ToString("00")">@m.ToString("00")</option>}</select><select id="ceYear" data-focus="expire" aria-label="Expiry year"><option value="">YYYY</option>@for(var y=DateTime.UtcNow.Year;y<=DateTime.UtcNow.Year+12;y++){<option value="@y">@y</option>}</select></div></fieldset><div><label for="ceCvv">CVV</label><input id="ceCvv" type="password" inputmode="numeric" maxlength="4" placeholder="•••" data-focus="cvv"></div></div>
+<small id="ceExpiryError" class="ce-error"></small>
+<small id="ceCvvError" class="ce-error"></small>
+<button class="ce-primary" type="submit" data-ce-en="Preview receipt" data-ce-ar="معاينة الإيصال">Preview receipt</button>
+<p class="ce-muted ce-footnote" data-ce-en="Details stay in this page and are cleared when you leave." data-ce-ar="البيانات بتضل بهاي الصفحة وبتنمسح لما تغادرها.">Details stay in this page and are cleared when you leave.</p>
+</form>
+<section id="ceReceipt" class="ce-ticket" hidden aria-live="polite">
+<div class="ce-success" aria-hidden="true">✓</div><span class="ce-tag" data-ce-en="Sample receipt" data-ce-ar="إيصال افتراضي">Sample receipt</span>
+<h2 data-ce-en="Ready for kick-off." data-ce-ar="جاهز لصافرة البداية.">Ready for kick-off.</h2><p data-ce-en="Preview only. No payment was made." data-ce-ar="معاينة فقط. لم يتم أي دفع.">Preview only. No payment was made.</p>
+<dl><div><dt data-ce-en="Reference" data-ce-ar="المرجع">Reference</dt><dd>PREVIEW</dd></div><div><dt data-ce-en="Amount" data-ce-ar="المبلغ">Amount</dt><dd>0.00 JOD</dd></div><div><dt data-ce-en="Date & time" data-ce-ar="التاريخ والوقت">Date & time</dt><dd id="ceReceiptDate"></dd></div></dl>
+<div class="ce-receipt-card"><span class="ce-chip-small" aria-hidden="true">▣</span><div><strong id="ceReceiptHolder"></strong><span id="ceReceiptLast"></span></div></div>
+<div class="ce-ticket-art" aria-hidden="true"></div><small>PREVIEW · KICKS</small>
+<button type="button" class="ce-primary" id="ceEdit" data-ce-en="Edit card details" data-ce-ar="تعديل بيانات البطاقة">Edit card details</button>
+</section>
+</section></div></main>
+@await Html.PartialAsync("_PublicFooter")
+</body></html>

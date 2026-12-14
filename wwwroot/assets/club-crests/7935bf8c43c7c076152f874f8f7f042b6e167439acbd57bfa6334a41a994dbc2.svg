@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 112">
+<title>YF</title>
+<defs>
+<linearGradient id="metal" x2=".4" y2="1"><stop stop-color="#fff"/><stop offset=".45" stop-color="#c0fd54"/><stop offset=".65" stop-color="#fff5da"/><stop offset="1" stop-color="#c0fd54"/></linearGradient>
+<clipPath id="edge"><path d="M50 3L93 15V52Q92 92 50 108Q8 92 7 52V15Z"/></clipPath></defs>
+<path d="M50 3L93 15V52Q92 92 50 108Q8 92 7 52V15Z" fill="#0c2036" stroke="#0c2036" stroke-width="3" stroke-linejoin="round"/>
+<g clip-path="url(#edge)"><path d="M-5-4H50V114H-5Z" fill="#fff" opacity=".06"/><path d="M0 84L100 9V35L0 110Z" fill="#fff" opacity=".045"/>
+<path d="M50 3L93 15V52Q92 92 50 108Q8 92 7 52V15Z" fill="none" stroke="url(#metal)" stroke-width="10"/><path d="M50 3L93 15V52Q92 92 50 108Q8 92 7 52V15Z" fill="none" stroke="#0c2036" stroke-width="4"/></g>
+<path d="M33 19l2 2-2 2-2-2zm34 0 2 2-2 2-2-2zM50 11l2.1 5 5.4.4-4.2 3.6 1.3 5-4.6-2.9-4.6 2.9 1.3-5-4.2-3.6 5.4-.4Z" fill="#c0fd54"/>
+<path transform="translate(50 51) scale(0.88)" d="M-31-20L-5-13 0-21 13-20 21-12 9-11 3-3 32-21 24-5 10 1 23-1 13 10 4 10 10 21 0 17-10 21-4 8-20 6-28-4-9 0-24-7Z" fill="url(#metal)" fill-rule="evenodd"/>
+<text x="50" y="92" font-family="Arial,sans-serif" font-weight="900" letter-spacing="1" font-size="17" text-anchor="middle" fill="#fff">YF</text>
+</svg>

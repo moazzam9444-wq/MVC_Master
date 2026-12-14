@@ -5,8 +5,23 @@
 @await Html.PartialAsync("_ThemeAssets")<meta charset="utf-8" />
 @await Html.PartialAsync("_PublicShellAssets")<meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Payment | KICKS</title><link rel="stylesheet" href="/css/account.css" /><link rel="stylesheet" href="/css/server-payments.css" asp-append-version="true" />@await Html.PartialAsync("_Phase8Head")
-</head><body class="kicks-shell kicks-public-shell auth-page">
+<link rel="stylesheet" href="/css/card-experience.css" asp-append-version="true">
+</head><body class="kicks-shell kicks-public-shell @(Model.Status=="Paid"?"kicks-public-page":"auth-page")">
 @await Html.PartialAsync("_PublicHeader")
+@if(Model.Status=="Paid"){
+<main id="mainContent" class="receipt-stage">
+@await Html.PartialAsync("_PaymentTicket",Model)
+</main>
+}else if(active && Context.Request.Query["return"]=="stripe"){
+<main id="mainContent" class="receipt-stage" data-payment-id="@Model.Id">
+<section class="pay-ticket verifying">
+<span class="ce-tag" id="paymentStatus">@Model.Status</span>
+<img src="/assets/images/match-ball.svg" width="72" height="72" alt="">
+<h1 data-shell-en="Verifying payment" data-shell-ar="جارٍ التحقق من الدفع">Verifying payment</h1>
+<p role="status" id="paymentNotice">Waiting for Stripe confirmation. Please don’t pay again.</p>
+<a class="ce-back" href="/payments/@Model.Id">Payment details</a>
+</section></main>
+}else{
 <main class="auth-shell"><section class="auth-panel payment-review" data-payment-id="@Model.Id">
 <h1>@(active?"Complete payment":"Payment details")</h1>
 <p>@(Model.BookingId is int bid?"Field reservation #"+bid:Model.GameParticipantId is int gid?"Open Game place #"+gid:"Tournament team entry #"+Model.RegistrationId)</p>
@@ -16,9 +31,14 @@
 <p id="paymentNotice" role="status">@(Model.Status=="Refunded"?"This payment was refunded to you through Stripe test mode.":Model.FinancialReview?"Payment received; an administrator will review it and can refund it.":Model.Status=="Paid"?"Payment verified. Your place is confirmed.":active?"Complete payment before your hold expires to confirm your place.":"This hold is closed. No new payment can be started.")</p>
 @if(active){<div id="paymentActions"><div data-payment-selection="@System.Text.Json.JsonSerializer.Serialize(ViewData["PaymentSelection"],new System.Text.Json.JsonSerializerOptions(System.Text.Json.JsonSerializerDefaults.Web))"></div>
 <form class="payment-cancel-form" method="post" action="/payments/@Model.Id/cancel">@Html.AntiForgeryToken()<button class="kp-cancel" id="cancelStripeHold">Cancel unpaid hold</button></form></div>}
+
 <nav class="payment-return-links" aria-label="Return to your activity">
+@if(active){<a href="/Pages/Payments/card-preview.html" target="_blank" rel="noopener">Try the interactive card preview</a>}
 @if(Model.GameParticipantId!=null){<a href="/Pages/OpenGames/open-games.html?mode=joined">My Open Games</a>}
 else if(Model.RegistrationId!=null){<a href="/Pages/Tournaments/tournaments.html?mode=registered">My team tournaments</a>}
 else{<a href="/Pages/Dashboard/player.html#bookings">My bookings</a>}
-</nav></section></main><script src="/js/server-payments.js" asp-append-version="true" defer></script>@await Html.PartialAsync("_PublicFooter")
+</nav></section></main>
+}
+<script src="/js/server-payments.js" asp-append-version="true" defer></script>
+@await Html.PartialAsync("_PublicFooter")
 </body></html>

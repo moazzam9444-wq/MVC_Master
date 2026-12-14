@@ -1,0 +1,129 @@
+/* Campaign sections after the opening scene only. */
+.p01 .match-seam{
+  width:min(88%,1440px);margin:auto;display:flex;align-items:center;gap:22px;
+  height:clamp(46px,5vw,80px);color:var(--color-link);pointer-events:none;
+}
+.match-seam::before,.match-seam::after{
+  content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--color-control-border));transform-origin:right;
+}
+.match-seam::after{transform:rotate(180deg);transform-origin:center}
+.match-seam i{width:6px;height:18px;background:currentColor;box-shadow:-10px 0 currentColor,10px 0 currentColor;transform:skewX(-23deg);border-radius:1px;margin-inline:10px}
+@supports (animation-timeline:view()){
+ @media(prefers-reduced-motion:no-preference){
+ .p01:not(.static):not([data-flow-motion=still]) .match-seam{
+    animation:line-break linear both;animation-timeline:view();animation-range:entry 0% cover 20%
+ }
+ @keyframes line-break{from{transform:scaleX(.72);opacity:.2}to{transform:scaleX(1);opacity:1}}
+ }
+}
+.p01 #main>:is(.how,.grounds,.crafted-games,.football-world,.campaign-close){
+  padding-inline:max(6vw,calc((100% - 1440px)/2));scroll-margin-top:84px;
+}
+.p01 #main>:is(.how,.grounds,.crafted-games,.football-world){padding-block:clamp(28px,3vw,50px) clamp(30px,3.3vw,58px)}
+.p01 #main .football-world{background:transparent}
+.p01 #main :is(.flow-midfield,.fw-intake,.cg-handoff,.flow-formation){display:none}
+.p01 #main :is(.how-heading,.grounds-heading,.cg-heading,.fw-heading){align-items:center;margin-bottom:clamp(24px,2.6vw,42px)}
+.p01 #main :is(.how-heading,.grounds-heading,.cg-heading,.fw-heading) h2{
+ font:800 clamp(48px,5.1vw,80px)/.99 PhaseDisplay,KicksGameArabic,Arial,sans-serif;
+ text-transform:uppercase;letter-spacing:-.022em;margin:0;
+}
+.p01 #main .grounds-heading h2{white-space:normal;text-wrap:balance}
+[lang=ar] .p01 #main :is(.how-heading,.grounds-heading,.cg-heading,.fw-heading) h2{font-family:KicksGameArabic,Tahoma,sans-serif;font-size:clamp(34px,4vw,60px);line-height:1.32;letter-spacing:0}
+.p01 #main :is(.how-intro,.fw-heading>p,.cg-heading p){font-size:clamp(15px,1.2vw,18px);line-height:1.6}
+.p01 #main :is(.how-eyebrow,.grounds-kicker){display:flex;align-items:center;gap:10px;font:750 13px/1.5 PhaseBody,KicksGameArabic,sans-serif;color:var(--color-link);margin:0 0 13px}
+.p01 :is(.how-eyebrow,.grounds-kicker)::before{content:"";width:26px;height:4px;background:currentColor;transform:skewX(-20deg)}
+.p01 #main :is(.how-tile,.cg-match,.fw-experience){border-radius:24px}
+.p01 #main .how-connect{border:1px solid var(--color-border)}
+.p01 #main :is(.how-outro,.grounds-exit){border:0;padding:0;margin:24px 0 0}
+.p01 #main .grounds-directory{flex-shrink:0;gap:10px}
+.p01 #main .grounds-directory svg{width:18px;height:18px;stroke-width:2}
+[dir=rtl] .p01 .grounds-directory svg{transform:rotate(180deg)}
+.p01 #main .ground-index{grid-template-columns:minmax(0,1.38fr) minmax(400px,1fr);gap:clamp(20px,2.4vw,40px)}
+.p01 #main .ground-stage{position:relative;isolation:isolate;min-height:400px;border-radius:25px;overflow:hidden;background:#142438}
+.p01 #main .ground-photos{position:absolute;inset:0;aspect-ratio:auto;border-radius:inherit}
+.p01 #main .ground-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#04101df5,transparent 58%);pointer-events:none}
+.p01 #main .ground-frame .ground-rating,.p01 #main .ground-count{position:absolute;top:22px;z-index:1;border-radius:20px;font:750 13px/1.3 PhaseBody,Arial,sans-serif;padding:8px 13px}
+.p01 #main .ground-count{inset-inline-start:22px;background:#081926d9;color:white;font-variant-numeric:tabular-nums;letter-spacing:.07em}
+.p01 #main .ground-rating:empty{display:none}
+.p01 #main .ground-frame .ground-rating{inset-inline-end:22px;background:#fff;color:#102234}
+.p01 #main .ground-frame .ground-rating svg{color:#d79505}
+.p01 #main .ground-caption{position:relative;pointer-events:none;display:grid;margin-top:auto;gap:12px;padding:clamp(20px,2.5vw,38px);color:#fff;z-index:2}
+.p01 #main .ground-caption strong{font:800 clamp(30px,3vw,50px)/1.15 PhaseBody,KicksGameArabic,sans-serif;letter-spacing:-.03em;overflow-wrap:anywhere}
+.p01 #main .ground-location{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:15px;font-weight:550;white-space:normal;overflow-wrap:anywhere}
+.p01 #main .ground-location bdi{padding:5px 10px;background:#b6f942;color:#102234;font-size:13px;font-weight:800;border-radius:8px}
+.p01 #main img.ground-placeholder{object-fit:contain;padding:10%}
+.p01 #main .ground-selector{padding:0;justify-content:center}
+.p01 #main .ground-instruction{font:750 18px/1.4 PhaseBody,KicksGameArabic,sans-serif;margin-bottom:16px}
+.p01 #main .ground-choices{gap:12px;margin:0 0 18px}
+.p01 #main .ground-choice{
+  display:grid;grid-template-columns:clamp(64px,5.6vw,88px) minmax(0,1fr) auto;
+  padding:12px;gap:16px;align-items:center;border-radius:18px;
+  background:var(--color-elevated);border:1px solid var(--color-border);
+  color:var(--color-text);--ground-muted:var(--color-muted);
+  transition:background-color .26s,border-color .26s;
+}
+.p01 #main .ground-choice:hover{border-color:var(--color-link)}
+.p01 #main .ground-choice[aria-checked=true]{
+  border-color:var(--color-link);background:var(--color-selected);
+  box-shadow:inset 0 0 0 1px var(--color-link);color:var(--color-selected-text);
+  --ground-muted:var(--color-selected-text)
+}
+.p01 #main .ground-choice:focus-visible{outline:3px solid var(--color-link);outline-offset:3px}
+.p01 #main .ground-thumb{aspect-ratio:1;border-radius:11px;overflow:hidden;background:var(--color-section)}
+.p01 #main .ground-description{display:grid;gap:8px;min-width:0}
+.p01 #main .ground-choice-name{font:750 clamp(17px,1.45vw,23px)/1.25 PhaseBody,KicksGameArabic,sans-serif;letter-spacing:-.025em}
+.p01 #main .ground-choice-meta,.p01 #main .ground-choice-facts{display:flex;align-items:center;justify-content:start;gap:10px;flex-wrap:wrap;font-size:13px;font-weight:550}
+.p01 #main .ground-choice-facts::before{content:"";height:4px;width:4px;border-radius:50%;background:currentColor;opacity:.55}
+.p01 #main .ground-price{gap:5px;padding-inline-end:6px}
+.p01 #main .ground-price strong{font-size:clamp(22px,2.1vw,34px);color:inherit}
+.p01 #main .ground-selector .ground-action{margin:0;min-height:54px}
+.p01 #main .ground-action::after{content:"";width:9px;height:9px;border-block-start:2px solid;border-inline-end:2px solid;transform:rotate(45deg);margin-inline-start:14px}
+[dir=rtl] .p01 #main .ground-action::after{transform:rotate(-45deg)}
+[lang=ar] .p01 #main :is(.ground-choice-name,.ground-caption strong){letter-spacing:0;line-height:1.45}
+@media(max-width:940px){
+ .p01 #main .ground-index{display:flex;flex-direction:column;gap:17px}
+ .p01 #main .ground-selector{display:flex;margin-top:0}
+ .p01 #main .ground-stage{order:0;min-height:0;aspect-ratio:1.85}
+ .p01 #main .ground-thumb{width:100%}
+ .p01 #main .ground-choice{grid-template-columns:62px minmax(0,1fr) auto}
+}
+@media(max-width:760px){
+ .p01 #main .fw-stage{margin-inline:-5vw}
+ .p01 #main>:is(.how,.grounds,.crafted-games,.football-world,.campaign-close){padding-inline:5vw}
+ .p01 #main :is(.how-heading,.grounds-heading,.cg-heading,.fw-heading) h2{font-size:clamp(39px,9vw,56px)}
+ [lang=ar] .p01 #main :is(.how-heading,.grounds-heading,.cg-heading,.fw-heading) h2{font-size:clamp(30px,7.8vw,42px)}
+ .p01 #main :is(.how-heading,.grounds-heading,.cg-heading,.fw-heading){align-items:start}
+ .p01 #main .ground-stage{aspect-ratio:1.36;border-radius:19px}
+ .p01 #main .ground-choice{padding:10px;gap:10px;grid-template-columns:52px minmax(0,1fr) auto;border-radius:15px}
+ .p01 #main .ground-choice-name{font-size:16px}
+ .p01 #main .ground-choice-meta,.p01 #main .ground-choice-facts{gap:6px;font-size:11px}
+ .p01 #main .ground-price{padding:0}
+ .p01 #main .ground-caption{gap:7px;padding:17px}
+ .p01 #main .ground-location{font-size:12px}
+ .p01 #main .ground-caption strong{font-size:24px}
+ .p01 #main .ground-count,.p01 #main .ground-frame .ground-rating{top:14px}
+ .p01 #main .ground-count{inset-inline-start:14px}
+ .p01 #main .ground-frame .ground-rating{inset-inline-end:14px}
+ .p01 #main .ground-instruction{margin-bottom:12px;font-size:16px}
+ .p01 #main .ground-selector .ground-action{order:3}
+}
+/* A pair of fixtures should share the row instead of leaving an empty third slot. */
+@media(min-width:1001px){
+ .p01 #main .cg-matches:has(>:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .p01 #main .cg-match:only-child{grid-column:1/-1}
+ .p01 #main .cg-matches:not(:has(>:nth-child(3))) .cg-match{
+   grid-row:auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px;padding:clamp(22px,2.2vw,36px);
+ }
+ .p01 #main .cg-matches:not(:has(>:nth-child(3))) .cg-content{margin:0;align-self:center}
+ .p01 #main .cg-matches:not(:has(>:nth-child(3))) h3{font-size:clamp(26px,2.3vw,36px);max-width:none}
+ .p01 #main .cg-matches:not(:has(>:nth-child(3))) .cg-moment{margin:0;flex-direction:column;align-items:end;gap:12px;min-width:0}
+ .p01 #main .cg-matches:not(:has(>:nth-child(3))) .cg-format{align-items:end}
+ .p01 #main .cg-matches:not(:has(>:nth-child(3))) .cg-format-art{font-size:clamp(74px,6.7vw,108px)}
+ .p01 #main .cg-matches:not(:has(>:nth-child(3))) .cg-clock{flex-direction:row;align-items:baseline;gap:10px}
+ .p01 #main .cg-matches:not(:has(>:nth-child(3))) .cg-clock bdi{font-size:30px}
+ .p01 #main .cg-matches:not(:has(>:nth-child(3))) :is(.cg-roster,.cg-entry){grid-column:1/-1;width:100%;margin:0;border-top:1px solid var(--match-line);padding-top:16px}
+ .p01 #main .cg-matches:not(:has(>:nth-child(3))) .cg-people{max-height:48px;margin:10px 0 0}
+ .p01 #main .cg-matches:not(:has(>:nth-child(3))) :is(.cg-count strong,.cg-fee strong){font-size:19px}
+ .p01 #main .cg-matches:not(:has(>:nth-child(3))) .cg-entry .k-control{min-width:165px;min-height:52px}
+}
+

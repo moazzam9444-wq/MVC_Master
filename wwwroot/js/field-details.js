@@ -1,5 +1,63 @@
 (async () => {
  const select=id=>document.getElementById(id);
+ function showName(element, name) {
+   const pair = name.split(' | ');
+   if (pair.length !== 2 || !/\p{Script=Arabic}/u.test(pair[0]) || !/[a-z]/i.test(pair[1])) {
+     element.textContent = name;
+     return;
+   }
+   element.replaceChildren();
+   for (const [i, lang] of ['ar','en'].entries()) {
+     const part = document.createElement('bdi');
+     part.lang = lang;
+     part.textContent = pair[i];
+     element.append(part);
+   }
+ }
+
+ function mountDays() {
+   const date = select('bookingDate'), strip = select('matchDays');
+   if (!strip || !date.min) return;
+   const days = [];
+   const sync = () => {
+     for (const button of days) {
+       button.disabled = date.disabled;
+       button.setAttribute('aria-pressed', String(date.value === button.value));
+     }
+   };
+   const labelDays = () => {
+     const locale = document.documentElement.lang === 'ar' ? 'ar-JO' : 'en-GB';
+     const short = new Intl.DateTimeFormat(locale, { weekday:'short', timeZone:'UTC' });
+     const full = new Intl.DateTimeFormat(locale, { dateStyle:'full', timeZone:'UTC' });
+     for (const button of days) {
+       const day = new Date(button.value);
+       button.firstChild.textContent = short.format(day);
+       button.setAttribute('aria-label', full.format(day));
+     }
+   };
+   const day = new Date(date.min);
+   for (let i = 0; i < 7; i++) {
+     const button = document.createElement('button');
+     button.type = 'button';
+     button.value = day.toISOString().slice(0,10);
+     if (date.max && button.value > date.max) break;
+     button.append(document.createElement('span'), String(day.getUTCDate()));
+     button.addEventListener('click', () => {
+       if (date.disabled || date.value === button.value) return;
+       date.value = button.value;
+       date.dispatchEvent(new Event('change', { bubbles:true }));
+     });
+     days.push(button);
+     strip.append(button);
+     day.setUTCDate(day.getUTCDate() + 1);
+   }
+   labelDays();
+   sync();
+   date.addEventListener('input', sync);
+   date.addEventListener('change', sync);
+   new MutationObserver(sync).observe(date, {attributes:true, attributeFilter:['disabled']});
+   new MutationObserver(labelDays).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
+ }
  try {
   const id=new URLSearchParams(location.search).get('id'); if(!/^\d+$/.test(id||''))throw Error('Not found');
   const response=await fetch('/api/fields/'+id,{cache:'no-store'});if(!response.ok)throw Error('Not found');
@@ -9,7 +67,7 @@
   document.title = `${field.name} | KICKS`;
   const place = `${field.area}, ${field.city}`;
   for (const id of ["fieldName", "breadcrumbName"])
-    select(id).textContent = field.name;
+    showName(select(id), field.name);
   for (const id of ["fieldLocation", "mapLocation"])
     select(id).textContent = place;
   select("fieldRating").textContent = Number(field.rating || 0).toFixed(1);
@@ -41,11 +99,11 @@
 
   for(const [selector,text] of [['[data-kx-location]',place],['[data-kx-format]',field.type]])document.querySelector(selector).textContent=text;
   document.querySelector('[data-kx-owner]').closest('dl>div').hidden=true;
-  document.querySelectorAll('[data-kx-photo-crop]').forEach(image=>{image.src=field.photo;image.alt=field.name;});
   if(!field.images.length)document.querySelectorAll('.kx-photo-note,[data-kx-large-photo-note]').forEach(note=>note.textContent='Illustrative pitch image / no venue photograph uploaded.');
   document.querySelector('[data-kx-mobile-price]').textContent=field.price+' JOD';
   KicksBookings.mount(field);
-  const open=()=>select('photoDialog').showModal();select('enlargePhoto').onclick=open;document.querySelectorAll('[data-kx-photo]').forEach(b=>b.onclick=open);
+  select('enlargePhoto').onclick=()=>select('photoDialog').showModal();
+  mountDays();
   document.querySelector('[data-kx-mobile-label]').textContent='Per hour';
  }catch(error){select('missingField').hidden=false;select('fieldContent').hidden=true;}
 })();

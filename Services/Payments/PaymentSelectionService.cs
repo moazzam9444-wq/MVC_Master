@@ -33,7 +33,7 @@ public sealed class PaymentSelectionService(KicksDbContext db, StripePaymentServ
         if(method is not ("stripe" or "cliq"))throw new ActivityException("Select Stripe or CliQ.",400);
         var p=await stripe.Find(actor,id)??throw new ActivityException("Payment not found.",404);
         if(p.Status!="Pending"||p.HoldExpiresAt<=clock.GetUtcNow())throw new ActivityException("This payment hold has closed. Review its status.",409);
-        if(method=="stripe")return await stripe.Checkout(actor,id);
+        if(method=="stripe")return await stripe.Checkout(actor,id,embedded:true);
         await cliq.Start(actor,id);return "/payments/cliq/"+id;
     }
 }

@@ -1,0 +1,25 @@
+@model KicksMvc.Models.Entities.GatewayPayment
+@{
+    var game = Model.GameParticipantId != null;
+    var team = Model.RegistrationId != null;
+    var target = game ? "/Pages/OpenGames/open-games.html?mode=joined" : team ? "/Pages/Tournaments/tournaments.html?mode=registered" : "/Pages/Dashboard/player.html#bookings";
+}
+<section class="pay-ticket @(Model.FinancialReview?"reviewing":"verified")">
+<div class="ticket-top"><strong dir="ltr"><i>///</i> KICKS</strong><span>STRIPE TEST</span></div>
+<div class="ticket-mark" aria-hidden="true">
+<svg viewBox="0 0 96 96" fill="none"><circle cx="48" cy="48" r="44" stroke="currentColor" stroke-width="2" pathLength="1"/>
+<circle cx="48" cy="48" r="36" fill="currentColor"/>
+<path d="@(Model.FinancialReview?"M48 27V48L61 55":"M30 48L43 61L67 36")" stroke="#102234" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg>
+@if(!Model.FinancialReview){for(int i=0;i<12;i++){<i style="--n:@i"></i>}}
+</div>
+<h1 data-shell-en="@(Model.FinancialReview?"Payment under review":"Payment confirmed")" data-shell-ar="@(Model.FinancialReview?"الدفعة قيد المراجعة":"تم تأكيد الدفع")">@(Model.FinancialReview?"Payment under review":"Payment confirmed")</h1>
+<p data-shell-en="@(Model.FinancialReview?"Your payment is awaiting financial review.":"Your reservation is confirmed.")" data-shell-ar="@(Model.FinancialReview?"دفعتك بانتظار المراجعة المالية.":"تم تثبيت حجزك بنجاح.")">@(Model.FinancialReview?"Your payment is awaiting financial review.":"Your reservation is confirmed.")</p>
+<div class="ticket-sum" dir="ltr">@Model.AmountJod.ToString("0.00") <small>JOD</small></div>
+<div class="ticket-strip" dir="ltr"><b>stripe</b><span>TEST · USD @((Model.AmountUsdCents/100m).ToString("0.00"))</span></div>
+<dl>
+<div><dt data-shell-en="Reservation" data-shell-ar="الحجز">Reservation</dt><dd>@(game?"Open Game":team?"Tournament":"Field") #@(Model.GameParticipantId??Model.RegistrationId??Model.BookingId)</dd></div>
+@if(Model.PaidAt is DateTimeOffset paid){<div><dt data-shell-en="Time in Amman" data-shell-ar="توقيت عمّان">Time in Amman</dt><dd dir="ltr">@paid.ToOffset(TimeSpan.FromHours(3)).ToString("dd MMM yyyy · HH:mm")</dd></div>}
+<div><dt data-shell-en="Reference" data-shell-ar="رقم العملية">Reference</dt><dd dir="ltr">@Model.Id</dd></div>
+</dl>
+<a class="ce-primary" href="@target" data-shell-en="@(game?"My Open Games":team?"My team tournaments":"My bookings")" data-shell-ar="@(game?"مبارياتي المفتوحة":team?"بطولات فريقي":"حجوزاتي")">@(game?"My Open Games":team?"My team tournaments":"My bookings")</a>
+</section>

@@ -1,0 +1,47 @@
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@model KicksMvc.Models.Entities.GatewayPayment
+<!doctype html><html lang="en"><head>
+@await Html.PartialAsync("_ThemeAssets")
+@await Html.PartialAsync("_PublicShellAssets")
+@await Html.PartialAsync("_Phase8Head")
+@await Html.PartialAsync("_PublicPageIdentity")
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stripe test checkout | KICKS</title>
+<link rel="stylesheet" href="/css/card-experience.css" asp-append-version="true">
+<script src="https://js.stripe.com/endive/stripe.js" defer></script>
+<script src="/js/stripe-card-checkout.js" asp-append-version="true" defer></script>
+</head><body class="kicks-shell kicks-public-shell kicks-public-page">
+@await Html.PartialAsync("_PublicHeader")
+<main class="card-studio" id="mainContent" data-stripe-checkout="@Model.Id">
+<a class="ce-back" href="/payments/@Model.Id">← <span data-pay-en="Payment details" data-pay-ar="تفاصيل الدفع">Payment details</span></a>
+<header class="ce-heading"><span class="ce-tag">KICKS / STRIPE TEST</span>
+<h1 data-pay-en="Secure checkout" data-pay-ar="الدفع الآمن">Secure checkout</h1></header>
+<div class="ce-layout">
+<section class="ce-visual">
+<div class="pay-summary"><span data-pay-en="Reservation total" data-pay-ar="إجمالي الحجز">Reservation total</span><strong dir="ltr">@Model.AmountJod.ToString("0.00") JOD</strong></div>
+<div class="ce-perspective" aria-hidden="true"><div class="ce-card" id="stripeIllustration"><div class="ce-front">
+<header><b><em>/</em> KICKS</b><span>STRIPE TEST</span></header>
+<div class="ce-hardware"><svg width="45" height="33" viewBox="0 0 45 33"><rect x="1" y="1" width="43" height="31" rx="6" fill="#e1cf8e" stroke="#968350"/><path d="M15 1v9H1m43 0H30V1M15 32v-9H1m43 0H30v9M15 10h15v13H15ZM1 16h14m15 0h14" fill="none" stroke="#968350"/></svg></div>
+<div class="ce-number">4242 4242 4242 4242</div>
+<footer><div><small>TEST CARD</small><strong>KICKS PLAYER</strong></div><div><small>MODE</small><strong>SANDBOX</strong></div><span class="ce-brand">VISA</span></footer>
+</div></div></div>
+<div class="stripe-test-guide"><h2 data-pay-en="Use Stripe test details" data-pay-ar="استخدم بيانات Stripe التجريبية">Use Stripe test details</h2>
+<dl><div><dt data-pay-en="Card number" data-pay-ar="رقم البطاقة">Card number</dt><dd dir="ltr">4242 4242 4242 4242</dd></div><div><dt data-pay-en="Expiration" data-pay-ar="الانتهاء">Expiration</dt><dd data-pay-en="Any future date" data-pay-ar="أي تاريخ مستقبلي">Any future date</dd></div><div><dt>CVV</dt><dd data-pay-en="Any 3 digits" data-pay-ar="أي 3 أرقام">Any 3 digits</dd></div></dl>
+<p data-pay-en="No real money is charged. Enter card details only in the Stripe form." data-pay-ar="لن يتم خصم أموال حقيقية. أدخل بيانات البطاقة في نموذج Stripe فقط.">No real money is charged. Enter card details only in the Stripe form.</p></div>
+
+</section>
+<section class="ce-panel stripe-secure-panel"><div class="pay-title"><h2 data-pay-en="Payment details" data-pay-ar="بيانات الدفع">Payment details</h2><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v4"/></svg></div>
+<form id="payForm" method="post">
+<label hidden id="payContact"><span data-pay-en="Email address" data-pay-ar="البريد الإلكتروني">Email address</span>
+<input type="email" id="payEmail" autocomplete="email" placeholder="name@example.com" dir="ltr" value="@User.FindFirst(System.Security.Claims.ClaimTypes.Email)?.Value"></label>
+<div id="stripeCheckout"></div>
+<button class="ce-primary" id="paySubmit" type="submit" hidden disabled><span data-pay-en="Pay" data-pay-ar="ادفع">Pay</span> <bdi>@((Model.AmountUsdCents/100m).ToString("0.00")) USD</bdi></button>
+</form>
+<p id="stripeCheckoutNotice" role="status" aria-live="polite" data-pay-en="Loading secure checkout…" data-pay-ar="جاري تحميل الدفع الآمن…">Loading secure checkout…</p>
+<button type="button" class="ce-primary" id="stripeRetry" hidden data-pay-en="Retry loading" data-pay-ar="إعادة المحاولة">Retry loading</button>
+<div class="pay-powered"><span data-pay-en="Secure payment by" data-pay-ar="دفع آمن عبر">Secure payment by</span> <b>stripe</b></div></section>
+</div>
+<form hidden id="stripeToken">@Html.AntiForgeryToken()</form>
+</main>
+@await Html.PartialAsync("_PublicFooter")
+</body></html>

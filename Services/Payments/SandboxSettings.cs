@@ -26,6 +26,7 @@ public sealed class SandboxSettings(IConfiguration configuration)
         return(rate,checked((long)cents));
     }
     public StripeClient Client() { Rate(); return new StripeClient(configuration["Stripe:SecretKey"]); }
+    public string PublishableKey(){Rate();return configuration["Stripe:PublishableKey"]!;}
     public string SigningSecret()
     {
         Rate();var value=configuration["Stripe:WebhookSecret"];

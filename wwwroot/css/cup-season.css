@@ -1,0 +1,151 @@
+#mainContent.season{
+ --edge:var(--color-border);--paper:var(--color-elevated);--soft:var(--color-section);--dim:var(--color-muted);--lime:#b6fa42;--tint:color-mix(in srgb,var(--lime) 14%,var(--paper));--font:var(--pub-body,Inter,sans-serif);
+ width:min(1248px,92%);max-width:none;margin:auto;padding:0 0 80px;color:var(--color-text);font:500 16px/1.5 var(--font)
+}
+#mainContent.season #sqlTournaments{width:100%;max-width:none;margin:0;padding:0;color:inherit;scroll-margin-top:110px}
+#mainContent.season :is(h1,h2,h3,p,dl,dd){color:inherit;margin:0;overflow-wrap:anywhere;text-transform:none;letter-spacing:normal}
+#mainContent.season :is(button,select,a,input){font-family:inherit;text-decoration:none}
+#mainContent.season :is(h2,h3){font:800 24px/1.35 var(--font);letter-spacing:-.025em}
+#mainContent.season p{color:var(--dim);line-height:1.6;font-size:15px}
+#mainContent.season [hidden]{display:none!important}
+#mainContent.season :focus-visible{outline:3px solid var(--color-link);outline-offset:3px}
+.season .cup-hero{display:grid;grid-template-columns:1fr 1.06fr;gap:24px;align-items:center;padding:26px 0 36px}
+#mainContent.season .cup-hero h1{font:800 clamp(43px,4.65vw,72px)/1.1 var(--pub-display,Impact);letter-spacing:-.035em;text-transform:uppercase}
+#mainContent.season .cup-hero p{font-size:clamp(16px,1.4vw,20px);max-width:45ch;margin:18px 0 26px}
+.season .cup-hero a,#cupBack{display:inline-flex;gap:12px;color:inherit;font-weight:800;align-items:center}
+.season .cup-art{display:block;width:100%;height:auto;overflow:visible;color:color-mix(in srgb,var(--color-text),#82c82b 65%)}
+.cup-seed circle{stroke:var(--edge);fill:var(--paper)}
+.cup-seed.advances circle{stroke:#97d93d;fill:var(--tint)}
+.cup-silver{filter:drop-shadow(0 13px 9px #081b2026);transform-origin:center}
+@media(prefers-reduced-motion:no-preference){
+ .cup-seed{animation:cupEnter .5s var(--lag) cubic-bezier(.2,.85,.25,1.18) both}
+ .cup-art .path-one,.cup-art .path-two,#cupTree.in-view path{stroke-dasharray:1;animation:cupRoute .64s .35s ease-out both}
+ .cup-art .path-two{animation-delay:.9s}
+ .cup-silver{animation:cupLift .94s 1.12s cubic-bezier(.18,.88,.25,1.12) both}
+ #cupTree.in-view path{animation-delay:calc(var(--round) * .32s)}
+ @keyframes cupEnter{from{opacity:0;transform:scale(.38)}}
+ @keyframes cupRoute{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+ @keyframes cupLift{from{opacity:0;transform:translateY(24px) scale(.69)}}
+}
+#cupModes,.cup-nav{display:flex;gap:24px;align-items:center}
+.cup-nav{justify-content:space-between;border-bottom:1px solid var(--edge)}
+#cupModes button,#roundNav button{background:none;color:var(--dim);border:0;padding:14px 0;font-size:16px;font-weight:750}
+#cupModes button[aria-pressed=true]{color:var(--color-text);box-shadow:0 3px #91d52b}
+#mainContent #tuFilters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:24px 0 12px}
+#mainContent #tuFilters :is(select,.cup-search,button){display:flex;align-items:center;justify-content:center;gap:10px;background:var(--paper);color:inherit;font-size:15px;font-weight:650;border:1px solid var(--edge);height:50px;border-radius:14px;padding:0 16px;min-width:0;width:auto;margin:0}
+#mainContent #tuFilters .cup-search{flex:1 1 240px}
+#mainContent #tuSearch{border:0;outline:none;background:none;color:inherit;padding:0;box-shadow:none}
+#mainContent #tuFilters .cup-search:focus-within{border-color:var(--color-link)}
+#mainContent #tuFilters .ka-near-button[aria-pressed=true]{background:var(--tint);border-color:#92cc39}
+#mainContent.season .tu-btn,#mainContent #tuFilters .tu-btn,.season-price a{background:var(--lime);color:#102234;font-weight:800;font-size:15px;border-radius:13px;padding:12px 20px;border:0}
+#mainContent.season .tu-btn.secondary{background:var(--soft);border:1px solid var(--edge);color:inherit}
+#mainContent.season #tuNotice{margin:16px 0;font-size:14px}
+#tuCards,.season-roster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+:is(.season-item,.season-about,.season-entry,.season-block,.season-empty,.season-champ){border:1px solid var(--edge);border-radius:24px;background:var(--paper);box-shadow:0 8px 24px #10233406;min-width:0}
+.season-item,.season-about{overflow:hidden;display:flex;flex-direction:column}
+.season-cover,.season-photo{position:relative;height:166px;overflow:hidden;background:var(--soft);isolation:isolate;display:flex;align-items:start;justify-content:space-between;padding:16px;flex:none}
+.season-cover img,.season-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.season-cover:before,.season-photo:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(#071e2e55,transparent 65%)}
+.season-cover span,.season-state{background:#102234ed;color:#fff;padding:6px 12px;font-weight:750;font-size:13px;border-radius:30px}
+.season-state.accepting{color:#102234;background:var(--lime)}
+.season-summary{display:flex;flex-direction:column;flex:1;padding:20px}
+#mainContent.season .season-summary h3{font-size:21px;line-height:1.5;margin-bottom:8px}
+#mainContent.season .season-summary p{font-size:14px;margin-bottom:6px}
+.season-summary i,.season-copy i{margin-inline-end:7px}
+.season-count,.season-price{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.season-count{padding-top:13px;margin-top:auto;font-size:14px}
+.season progress{display:block;appearance:none;width:100%;height:7px;background:var(--soft);border:0;border-radius:8px;margin:10px 0 18px;overflow:hidden;accent-color:#86c927}
+.season progress::-webkit-progress-bar{background:var(--soft)}
+.season progress::-webkit-progress-value{background:#86c927;border-radius:8px}
+.season-price{border-top:1px solid var(--edge);padding-top:16px}
+.season-price small,.season-roster small{display:block;color:var(--dim);font-size:13px}
+.season-price a{background:var(--soft);color:inherit;border:1px solid var(--edge);padding:11px 14px}
+.season-price i{margin:0 0 0 6px}
+.season-item:hover .season-price a,.season-price a:focus-visible{background:var(--lime);color:#102234}
+@media(prefers-reduced-motion:no-preference){.season-cover img,.season-price a{transition:transform .38s,background .25s,color .25s}.season-item:hover img{transform:scale(1.045)}}
+.season-empty{text-align:center;grid-column:1/-1;padding:36px}
+.season-empty button{margin-top:16px}
+#cupBack{margin:24px 0}
+.season-head{display:grid;grid-template-columns:1.28fr 1fr;gap:22px;align-items:start}
+.season-photo{height:240px}
+.season-copy,.season-entry,.season-block,.season-champ{padding:26px}
+#mainContent.season .season-copy h1{font:800 clamp(26px,2.3vw,38px)/1.45 var(--font);margin-bottom:12px}
+.season-copy a{color:inherit;font-weight:750}
+#mainContent.season :is(.season-copy,.season-block,.season-entry) p{margin-top:9px}
+.season-entry dl>div{border-bottom:1px solid var(--edge);padding:12px 0;font-size:15px}
+.season-entry dt,.tree-game small,.tree-game header{color:var(--dim);font-size:13px;margin-bottom:4px}
+.season-entry .tu-actions:empty{display:none}
+#tuPaymentSelection{width:100%;min-width:0}
+.season-block,.season-champ{margin-top:22px}
+.season-champ,.season-wait{display:flex;gap:20px;align-items:center;background:var(--tint)}
+.season-champ img{width:62px}
+.season-champ strong{display:block;font-size:26px}
+.season-wait{padding:20px;margin-top:18px;border-radius:16px}
+.season-wait i{font-size:36px}
+.season-roster{margin-top:18px;gap:10px}
+.season-roster>div{background:var(--soft);display:flex;gap:12px;align-items:center;border-radius:14px;padding:14px}
+.season-badge{width:32px;height:34px;object-fit:contain}
+.season .tu-scroll{overflow:auto;margin-top:16px}
+.season .tu-table{min-width:660px;width:100%;color:inherit}
+.season .tu-table :is(td,th){text-align:start;padding:14px;border-bottom:1px solid var(--edge)}
+.season .tu-table th{background:var(--soft);color:inherit}
+
+#roundNav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+#roundNav button{border-radius:20px;background:var(--soft);border:1px solid var(--edge);padding:8px 15px;font-size:14px;color:inherit}
+#roundNav button[aria-pressed=true],#roundNav button:hover{background:var(--tint)}
+.tree-window{overflow:auto;max-height:78vh;scrollbar-color:var(--dim) transparent;overscroll-behavior-x:contain}
+#cupTree{position:relative;display:flex;gap:52px;min-width:100%;width:max-content;padding:0 3px 12px}
+#cupTree>svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--edge);stroke-width:2.5;pointer-events:none}
+#cupTree .qualified{stroke:#8fc93a}
+.tree-column{scroll-margin-top:80px;flex:1 0 270px;min-width:270px;max-width:480px;display:flex;flex-direction:column;position:relative}
+#mainContent.season .tree-column h3{position:sticky;top:0;background:var(--paper);z-index:1;line-height:44px;font-size:18px}
+.tree-column>div{display:grid;grid-auto-rows:1fr;align-items:center;gap:18px;flex:1}
+.tree-game{padding:13px;border:1px solid var(--edge);border-radius:16px;background:var(--paper);box-shadow:0 4px 12px #10223408}
+.tree-game header,.tree-slot{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.tree-slot{font-size:14px;font-weight:700;padding:7px;border-radius:9px}
+.tree-slot bdi{flex:1}
+.tree-slot.advancing{background:var(--tint);box-shadow:inset 3px 0 #92cb37}
+.tree-slot img{width:24px;height:26px}
+.tree-game small{display:block;margin:6px 0 0}
+.tree-game .tu-actions:empty{display:none}
+@media(max-width:1060px){
+ #tuCards,.season-roster{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #mainContent #tuFilters .cup-search{flex-basis:100%}
+ .season-head{grid-template-columns:1fr 1fr}
+}
+@media(max-width:800px){
+ .season .cup-hero,.season-head{grid-template-columns:1fr}
+ .season .cup-hero{text-align:center}
+ #mainContent.season .cup-hero p{margin:12px auto 16px}
+ .season .cup-art{max-width:480px;margin:auto}
+ .season-copy,.season-entry,.season-block,.season-champ,.season-summary{padding:16px}
+}
+@media(max-width:700px){
+ #tuCards,.season-roster{grid-template-columns:minmax(0,1fr)}
+ #mainContent #tuFilters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #mainContent #tuFilters :is(button,select,.cup-search){padding:0 9px;font-size:14px;width:100%}
+ #mainContent #tuFilters :is(.cup-search,#cupStage){grid-column:span 2}
+ #cupModes button{font-size:14px}
+ .cup-nav{flex-wrap:wrap;gap:10px}
+ .season-photo{height:185px}
+ .tree-column{min-width:245px;flex-basis:245px}
+ .season-price a{font-size:14px;padding:11px}
+}
+
+/* Keep the public canvas visible behind the knockout artwork. */
+#mainContent.season .cup-hero{background:none;color:inherit;border:none;overflow:visible}
+#mainContent.season .cup-hero:before,#mainContent.season .cup-hero:after{content:none}
+#mainContent.season .cup-hero h1{color:inherit}
+#mainContent.season .cup-art{filter:none}
+#mainContent.season .season-entry{margin:0}
+#mainContent #tuListing #tuFilters{margin:22px 0 12px!important;align-items:center!important}
+#mainContent #tuFilters select{inline-size:auto!important}
+#mainContent #tuFilters .cup-search{padding:0;border:0;background:none;height:auto;display:block!important}
+#mainContent #tuFilters .cup-search i{display:none}
+#mainContent #tuFilters #tuSearch{width:100%}
+#mainContent #tuFilters .ka-near-note:empty{display:none}
+#mainContent #tuFilters .ka-near-note{grid-column:1/-1}
+@media(max-width:700px){
+ #mainContent #tuListing #tuFilters{display:grid!important}
+ #mainContent #tuFilters select{inline-size:100%!important}
+}

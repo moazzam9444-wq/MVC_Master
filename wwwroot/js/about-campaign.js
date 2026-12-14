@@ -4,6 +4,21 @@
  localize();new MutationObserver(localize).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  page.querySelector('[data-about-assistant]')?.addEventListener('click',()=>{if(window.KicksAssistant?.open)window.KicksAssistant.open();else document.querySelector('.ka-launch')?.click()});
 
+ const modes=page.querySelector('.story-modes');
+ if(modes){
+   const buttons=[...modes.querySelectorAll('button')];
+   function select(button){
+     for(const item of buttons){
+       const active=item===button;
+       item.setAttribute('aria-pressed',String(active));
+       document.getElementById(item.getAttribute('aria-controls')).hidden=!active;
+     }
+   }
+   buttons.forEach(button=>button.addEventListener('click',()=>select(button)));
+   select(buttons[0]);
+   modes.hidden=false;
+ }
+
  // A short entrance and one-time scroll reveals. No scroll hijacking or animation loops.
  const reduced=matchMedia('(prefers-reduced-motion:reduce)'),active=new Set(),animations=new WeakMap();let observer;
  function reveal(node,delay=0){

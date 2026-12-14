@@ -41,7 +41,16 @@ public sealed class PaymentsController(StripePaymentService payments,SandboxSett
         var p=await payments.Find(Actor,id);return p is null?NotFound():Json(new{p.Id,p.Status,p.FinancialReview,p.HoldExpiresAt,HoldActive=p.Status=="Pending"&&p.HoldExpiresAt>clock.GetUtcNow()});
     }
     [Authorize(Roles="player"),HttpPost("/payments/{id:guid}/checkout")]
-    public async Task<IActionResult> Checkout(Guid id)=>await Run(async()=>Redirect(await payments.Checkout(Actor,id)));
+    public async Task<IActionResult> Checkout(Guid id)=>await Run(async()=>Redirect(await payments.Checkout(Actor,id,embedded:true)));
+    [Authorize(Roles="player"),HttpGet("/payments/{id:guid}/card")]
+    public async Task<IActionResult> Card(Guid id)
+    {
+        var payment=await payments.Find(Actor,id);if(payment is null)return NotFound();
+        if(payment.Status!="Pending"||payment.HoldExpiresAt<=clock.GetUtcNow())return Redirect("/payments/"+id);
+        return View("~/Views/Payments/CardCheckout.cshtml",payment);
+    }
+    [Authorize(Roles="player"),HttpPost("/payments/{id:guid}/embedded-session")]
+    public Task<IActionResult> EmbeddedSession(Guid id)=>Run(async()=>Json(await payments.EmbeddedSession(Actor,id)));
     [Authorize(Roles="player"),HttpPost("/payments/{id:guid}/cancel")]
     public async Task<IActionResult> Cancel(Guid id)=>await Run(async()=>{await payments.CancelUnpaid(Actor,id);return Redirect("/payments/"+id);});
     [AllowAnonymous,IgnoreAntiforgeryToken,HttpPost("/payments/stripe/webhook"),RequestSizeLimit(1048576)]

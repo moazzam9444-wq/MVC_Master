@@ -28,6 +28,10 @@
     const iso = s => `⁦${s}⁩`;
 
     const AR = {
+        'Find your squad.':'لاقِ فريقك.', 'Meet local teams, find your position and play together.':'تعرّف على الفرق القريبة منك، اختَر مركزك والعبوا سوا.',
+        'Team overview':'معلومات الفريق', 'Back to teams':'العودة للفرق', 'About the team':'عن الفريق', 'Squad':'التشكيلة',
+        'Schedule to be confirmed':'الموعد غير محدد', 'Recruitment closed':'الانضمام مغلق', 'Request pending':'طلبك قيد المراجعة',
+        'Each player may belong to one team.':'بإمكانك الانضمام لفريق واحد فقط.', 'Loading team…':'جارٍ تحميل الفريق…',
         // Shared
         'Home': 'الرئيسية', 'Fields': 'الملاعب', 'Teams': 'الفرق', 'Challenges': 'التحديات', 'Tournaments': 'البطولات', 'Open Games': 'المباريات المفتوحة',
         'Search': 'بحث', 'Clear all': 'مسح الكل', 'Previous': 'السابق', 'Next': 'التالي', 'Cancel': 'إلغاء', 'Close': 'إغلاق', 'Confirm': 'تأكيد', 'Show': 'عرض',
@@ -42,6 +46,16 @@
         'JOD': 'دينار', 'per hour': 'للساعة', '/ hour': '/ للساعة', 'View pitch': 'عرض الملعب', 'View field': 'عرض الملعب', 'Per hour': 'للساعة', 'out of 5': 'من 5', 'Venue rating': 'تقييم الملعب',
 
         // Fields directory
+        'Find your pitch.': 'لاقِ ملعبك.', 'Compare football fields across Jordan by location, size and hourly price.': 'قارن بين ملاعب الأردن حسب الموقع والحجم وسعر الساعة.',
+        'All fields': 'كل الملاعب', 'Filters': 'الفلاتر',
+        'Explore games': 'استكشف المباريات',
+        'Try the interactive card preview': 'جرّب معاينة البطاقة التفاعلية',
+        'Players pay online to confirm their place.': 'الدفع الإلكتروني بأكّد مكانك في المباراة.',
+        'Your playing position': 'مركزك في الملعب', 'Playing position': 'مركز اللعب',
+        'My Joined Games / History': 'مبارياتي والسجل', 'My Open Games': 'مبارياتي المفتوحة',
+        'Join Game': 'انضم للمباراة', 'Continue payment': 'متابعة الدفع',
+        'No team needed. Find your next match and join as a player.': 'اختار مباراتك الجاية وانضم كلاعب، حتى لو ما عندك فريق.',
+        'Grid view': 'عرض شبكي', 'List view': 'عرض قائمة', 'Results layout': 'طريقة عرض النتائج',
         'Your game.': 'لعبتك.', 'Your ground.': 'ملعبك.',
         'Good football starts with the right place. Find a pitch, choose your time and bring your people.': 'الكرة الحلوة بتبدأ من المكان الصح. لاقِ ملعبك، اختر وقتك وجيب جماعتك.',
         'Explore the pitches': 'استكشف الملاعب', 'Find your fit': 'اختر حجمك', 'The pitch is ready. Make it a match.': 'الملعب جاهز. خلّيها مباراة.',
@@ -207,6 +221,7 @@
         [/^(\d+) (open games?|games?|challenges?|teams?|tournaments?|fields?)$/, (m, n, k) => count(n, NOUN[KIND[k]])],
         [/^Page (\d+)$/, (m, n) => `الصفحة ${n}`],
         [/^(\d+(?:\.\d+)?) JOD$/, (m, n) => `${n} دينار`],
+        [/^(.+) · One player$/, (m, title) => `${title} · لاعب واحد`],
         [/^(\d+) spots? left$/, (m, n) => `تبقّى ${count(n, NOUN.spot)}`],
         [/^(\d+) \/ (\d+) players$/, (m, a, b) => `${a} / ${b} لاعبين`],
         [/^(\d+)\/(\d+) players$/, (m, a, b) => `${a}/${b} لاعبين`],

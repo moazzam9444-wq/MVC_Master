@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440">
+<defs>
+<linearGradient id="grass" x2="0" y2="1"><stop stop-color="#98de4e"/><stop offset="1" stop-color="#11975b"/></linearGradient>
+<linearGradient id="leaf" x2=".8" y2=".6"><stop stop-color="#b9eb47"/><stop offset=".6" stop-color="#44b85d"/><stop offset="1" stop-color="#097b56"/></linearGradient>
+<pattern id="turf" width="11" height="9" patternUnits="userSpaceOnUse">
+<path d="M1 3l1-2M7 7l1-2M4 8l1-1" stroke="#faffca" stroke-width=".9" opacity=".24"/>
+<path d="M4 5l1-2M9 3l1-2" stroke="#085631" opacity=".23"/>
+</pattern>
+<linearGradient id="base" x2="1" y2=".5"><stop stop-color="#467669"/><stop offset=".49" stop-color="#203c3a"/><stop offset=".5" stop-color="#173b37"/><stop offset="1" stop-color="#0c252e"/></linearGradient>
+<radialGradient id="shadow"><stop stop-color="#083a25" stop-opacity=".55"/><stop offset="1" stop-color="#104826" stop-opacity="0"/></radialGradient>
+<radialGradient id="light"><stop stop-color="#fffcea" stop-opacity=".55"/><stop offset="1" stop-color="#fffde0" stop-opacity="0"/></radialGradient>
+<filter id="blur" x="-50%" y="-80%" width="200%" height="270%"><feGaussianBlur stdDeviation="13"/></filter>
+<pattern id="mesh" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5V0H5" fill="none" stroke="white" stroke-width=".9"/></pattern>
+<g id="tree"><ellipse rx="19" ry="7" fill="#186047" opacity=".18"/><path d="M0 0v-35" stroke="#604934" stroke-width="5"/><path d="M-17-30Q-12-75 0-75T17-30C20-3-20-3-17-30" fill="url(#leaf)"/><path d="M0-71Q-2-31 3-12Q21-13 16-38L10-61Z" fill="#0f7144" opacity=".23"/><path d="M-12-34Q-10-53-4-62" fill="none" stroke="#efff89" stroke-width="3" stroke-linecap="round" opacity=".4"/></g>
+<g id="lamp"><ellipse cy="-115" rx="49" ry="38" fill="url(#light)"/><path d="M-14-104L0-82 14-95" fill="none" stroke="#334c50" stroke-width="3"/><ellipse rx="10" ry="4" fill="#245363"/><path d="M0 0v-98" stroke="#243d4c" stroke-width="5"/><path d="M-1 0v-98" stroke="#9cb8bc" stroke-width="2"/><g transform="translate(-19 -119) skewY(17)"><rect width="40" height="22" rx="3" fill="#122b39"/><rect width="38" height="20" x="-2" y="-2" rx="2" fill="#416374"/><circle cx="3" cy="3" r="3" fill="#fffde1"/><circle cx="10" cy="3" r="3" fill="#fffde1"/><circle cx="17" cy="3" r="3" fill="#fffde1"/><circle cx="24" cy="3" r="3" fill="#fffde1"/><circle cx="31" cy="3" r="3" fill="#fffde1"/><circle cx="3" cy="12" r="3" fill="#fffde1"/><circle cx="10" cy="12" r="3" fill="#fffde1"/><circle cx="17" cy="12" r="3" fill="#fffde1"/><circle cx="24" cy="12" r="3" fill="#fffde1"/><circle cx="31" cy="12" r="3" fill="#fffde1"/></g></g>
+<g id="goal" stroke-linecap="round" stroke-linejoin="round">
+<path d="M0 0l56 22-20 9-56-22Z" fill="#133929" opacity=".28"/>
+<path d="M0-31l56 22-20 14-56-22ZM-20-17L36 5v26L-20 9ZM36 5l20-14v31l-20 9Z" fill="url(#mesh)" stroke="#dbf6e8" stroke-width="1.6"/>
+<path d="M0 0v-31l56 22v31" fill="none" stroke="#15503a" stroke-width="5" opacity=".32"/>
+<path d="M0 0v-31l56 22v31" fill="none" stroke="#ffffff" stroke-width="3.8"/>
+</g>
+<g id="flag"><path d="M0 0v-22" stroke="white" stroke-width="2"/><path d="M0-23l14 4-14 5" fill="#ff672f"/></g>
+</defs>
+<path d="M25 278L416 132 702 230 302 416Z" fill="#226955" opacity=".24" filter="url(#blur)"/>
+<use href="#tree" transform="translate(487 164) scale(1.2)"/><use href="#tree" transform="translate(516 175) scale(0.8)"/><use href="#tree" transform="translate(132 246) scale(1.18)"/><use href="#tree" transform="translate(101 254) scale(0.8)"/>
+<g transform="matrix(.86 -.38 .86 .33 30 278)">
+<rect width="460" height="300" rx="22" y="28" x="-28" fill="url(#base)"/>
+<rect width="460" height="300" rx="22" y="20" x="-20" fill="#347359"/>
+<rect width="460" height="300" rx="22" y="13" x="-13" fill="#eff7eb"/>
+<rect width="460" height="300" rx="22" y="6" x="-6" fill="#279453"/>
+<rect width="460" height="300" rx="22" fill="url(#grass)"/>
+<rect x="30" y="24" width="33.33" height="252" fill="#086947" opacity=".14"/><rect x="96.66" y="24" width="33.33" height="252" fill="#086947" opacity=".14"/><rect x="163.32" y="24" width="33.33" height="252" fill="#086947" opacity=".14"/><rect x="229.98" y="24" width="33.33" height="252" fill="#086947" opacity=".14"/><rect x="296.64" y="24" width="33.33" height="252" fill="#086947" opacity=".14"/><rect x="363.29999999999995" y="24" width="33.33" height="252" fill="#086947" opacity=".14"/>
+<rect x="2" y="2" width="456" height="296" rx="20" fill="url(#turf)"/>
+<rect x="5" y="5" width="450" height="290" rx="18" fill="none" stroke="#edffd1" stroke-width="2" opacity=".42"/>
+<g fill="none" stroke="#fff" stroke-width="2.9"><path d="M30 24H430V276H30ZM230 24V276M30 78H95V222H30M30 117H56V183H30M430 78H365V222H430M430 117H404V183H430M95 121Q126 150 95 179M365 121Q334 150 365 179"/><circle cx="230" cy="150" r="48"/><path d="M30 36a12 12 0 0 0 12-12M418 24a12 12 0 0 0 12 12M30 264a12 12 0 0 1 12 12M418 276a12 12 0 0 1 12-12"/></g>
+<g fill="#fff"><circle cx="230" cy="150" r="4"/><circle cx="75" cy="150" r="3"/><circle cx="385" cy="150" r="3"/></g>
+<ellipse cx="230" cy="150" rx="52" ry="38" fill="url(#shadow)"/>
+</g>
+<use href="#lamp" transform="translate(209 202) scale(0.94)"/><use href="#lamp" transform="translate(425 112) scale(0.83)"/><use href="#lamp" transform="translate(597 178) scale(0.9)"/>
+<use href="#goal" transform="translate(156 305)"/>
+<g transform="translate(500 153)" stroke="#effff9" stroke-linejoin="round">
+<path d="M0 0l56 22 20-9-56-22Z" fill="#14452d" opacity=".32" stroke="none"/>
+<path d="M0 0v-31l20-3v25ZM20-34l56 22v25L20-9ZM0-31l56 22 20-3-56-22ZM56-9l20-3v25l-20 9Z" fill="url(#mesh)" stroke-width="1.6"/>
+<path d="M0 0v-31l56 22v31" stroke="white" stroke-width="3.8" fill="none"/>
+</g>
+<use href="#flag" transform="translate(77 275) scale(1)"/><use href="#flag" transform="translate(420 123) scale(1)"/><use href="#flag" transform="translate(636 206) scale(1)"/><use href="#flag" transform="translate(293 358) scale(1)"/>
+<use href="#tree" transform="translate(73 312) scale(0.7)"/><use href="#tree" transform="translate(120 344) scale(1)"/><use href="#tree" transform="translate(152 352) scale(0.65)"/><use href="#tree" transform="translate(620 277) scale(1.14)"/><use href="#tree" transform="translate(652 270) scale(0.83)"/><use href="#lamp" transform="translate(493 292) scale(1)"/>
+<g transform="matrix(.86 -.38 0 1 331 369)">
+<rect width="137" height="18" rx="3" fill="#102934" stroke="#447364" stroke-width="2"/>
+<path d="M10 5H45M91 5h35M17 11h28M91 11h28" stroke="#a9ee49" stroke-width="2.5"/>
+<text x="68" y="13" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-style="italic" font-size="11" fill="white">KICKS</text>
+</g>
+</svg>

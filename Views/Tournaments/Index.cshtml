@@ -57,11 +57,21 @@
 <script src="/js/secondary-presentation.js" asp-append-version="true" defer></script>
 <link rel="stylesheet" href="/css/table-pagination.css" asp-append-version="true"><script src="/js/table-pagination.js" asp-append-version="true" defer></script><link rel="stylesheet" href="/css/server-tournaments.css" asp-append-version="true"><script src="/js/server-tournaments.js" asp-append-version="true" defer></script>@await Html.PartialAsync("_Phase8Head")
 @await Html.PartialAsync("_PublicPageIdentity")
-<link rel="stylesheet" href="/css/tournaments-intro.css" asp-append-version="true"></head>
+<link rel="stylesheet" href="/css/cup-season.css" asp-append-version="true"></head>
   <body class="kicks-shell kicks-public-shell kicks-public-page kx-page kx-secondary">
     <a class="skip-link" href="#mainContent">Skip to content</a>
     @await Html.PartialAsync("_PublicHeader")
-    <main id="mainContent"><section class="tournament-intro" aria-labelledby="tournamentHeroTitle"><div class="tournament-shell"><div class="tournament-copy"><p class="tournament-label">KICKS tournaments</p><h1 id="tournamentHeroTitle">Your team.<br>Your moment.</h1><p class="tournament-description">From the first kick to the final whistle. Bring your squad, take on new rivals and make your next tournament a moment to remember.</p><a href="#sqlTournaments" class="tournament-action">Explore tournaments <span aria-hidden="true">↓</span></a><div class="tournament-notes"><span>Find a competition</span><span>Enter as a team</span><span>Make your mark</span></div></div><div class="tournament-scene"><img src="/assets/images/tournament-champions-v1.webp" alt="Football teammates celebrating together and lifting a tournament trophy under the floodlights" width="1536" height="1024" fetchpriority="high" decoding="async"><div class="tournament-scene-type" aria-hidden="true">ALL TO<br>PLAY FOR.</div><div class="tournament-scene-caption"><span></span>Play together. Celebrate together.</div></div></div></section>@await Html.PartialAsync("_Tournaments", "index")</main>
+    <main id="mainContent" class="season">
+      <section class="cup-hero">
+        <div>
+          <h1>Road to the cup.</h1>
+          <p>Find a tournament for your squad. Follow each knockout round from the first draw to the final.</p>
+          <a href="#sqlTournaments">Explore tournaments <i class="bi bi-arrow-down"></i></a>
+        </div>
+        @await Html.PartialAsync("_CupTree")
+      </section>
+      @await Html.PartialAsync("_Tournaments", "index")
+    </main>
     @await Html.PartialAsync("_PublicFooter")
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
   <script src="/js/site-polish.js" asp-append-version="true" defer></script>

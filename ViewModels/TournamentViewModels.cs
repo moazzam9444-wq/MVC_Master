@@ -35,6 +35,9 @@ public sealed class TournamentResultInput
 }
 public sealed class TournamentListInput
 {
+    [AllowedValues(null,"open","draw","complete")] public string? Stage {get;set;}
+    [AllowedValues(null,"5v5","6v6","7v7")] public string? Format {get;set;}
+    [AllowedValues(null,"free","paid")] public string? Fee {get;set;}
     [Range(1,100000)] public int Page {get;set;}=1;
     [StringLength(120)] public string? Search {get;set;}
     [RegularExpression("^(browse|mine|registered)$")] public string Mode {get;set;}="browse";

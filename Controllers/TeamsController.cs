@@ -13,7 +13,17 @@ public class TeamsController(TeamService teams,TeamLogoStore logos) : Controller
 {
     int Actor=>int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
     [AllowAnonymous,HttpGet("/Pages/Teams/teams.html")]
-    public IActionResult Index() => View();
+    public IActionResult Index(int? team = null) => team is > 0
+        ? Redirect("/Pages/Teams/team-details.html?id=" + team.Value)
+        : View();
+
+    [AllowAnonymous,HttpGet("/Pages/Teams/team-details.html")]
+    public IActionResult Profile(int id)
+    {
+        if (id < 1) return Redirect("/Pages/Teams/teams.html");
+        ViewData["TeamId"] = id;
+        return View("Index");
+    }
     [AllowAnonymous,HttpGet("/api/teams")] public Task<IActionResult> List([FromQuery]TeamListInput input)=>Run(async()=>Json(await teams.List(User.IsInRole("player")?Actor:0,User.IsInRole("player")?input:new TeamListInput{Search=input.Search,City=input.City,Level=input.Level,Format=input.Format,Recruiting=input.Recruiting,Sort=input.Sort,Page=input.Page})));
     [AllowAnonymous,HttpGet("/api/teams/{id:int}")] public Task<IActionResult> Details(int id,[FromQuery,System.ComponentModel.DataAnnotations.Range(1,100000)]int page=1)=>Run(async()=>Json(User.Identity?.IsAuthenticated==true?await teams.Detail(User.IsInRole("player")?Actor:0,id,page):PublicTeam(await teams.Detail(0,id,page))));
     [Authorize(Roles="player"),HttpPost("/teams")] public Task<IActionResult> Create(TeamInput input)=>Run(async()=>StatusCode(201,new{id=await teams.Create(Actor,input)}));
@@ -30,7 +40,22 @@ public class TeamsController(TeamService teams,TeamLogoStore logos) : Controller
         if(logo is null)return BadRequest(new{message="Choose an image."});string? key=null;
         try{key=await logos.Save(logo);var old=await teams.SetLogo(Actor,id,input.Version,"/media/teams/"+key);if(old is not null)logos.Delete(old.Split('/').Last());return Ok(new{message="Logo updated."});}catch{if(key is not null)logos.Delete(key);throw;}
     });
-    [AllowAnonymous,HttpGet("/media/teams/{key}")] public IActionResult Image(string key){try{var path=logos.PathFor(key);return System.IO.File.Exists(path)?PhysicalFile(path,Path.GetExtension(key) switch{".png"=>"image/png",".webp"=>"image/webp",_=>"image/jpeg"}):NotFound();}catch(InvalidDataException){return NotFound();}}
+    [AllowAnonymous,HttpGet("/media/teams/{key}")]
+    public IActionResult Image(string key, bool crest = false)
+    {
+        try
+        {
+            var path = logos.PathFor(key);
+            if (!System.IO.File.Exists(path)) return NotFound();
+            if (crest && logos.PresentationCrest(path) is string artwork)
+                return PhysicalFile(artwork, "image/svg+xml");
+            return PhysicalFile(path, Path.GetExtension(key) switch
+            {
+                ".png" => "image/png", ".webp" => "image/webp", _ => "image/jpeg"
+            });
+        }
+        catch (InvalidDataException) { return NotFound(); }
+    }
     // Guests receive the public roster, without action tokens, member IDs or request history.
     static object PublicTeam(object detail)
     {

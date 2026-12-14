@@ -101,16 +101,31 @@ public sealed class ChallengeService(KicksDbContext db,FieldService fields,Activ
             var payment=c.Booking is null||(!host&&!target)?null:paymentRows.Where(p=>p.BookingId==c.Booking.Id).Select(p=>new{p.Status,p.FinancialReview,p.AmountUsdCents}).SingleOrDefault();
             var simulation=c.Booking==null?null:simulations.Where(d=>d.BookingId==c.Booking.Id).Select(d=>d.Demo).SingleOrDefault();
             if(simulation!=null&&payment!=null)payment=new{Status=CliqDemoPayment.Label(simulation.Status),payment.FinancialReview,AmountUsdCents=0L};
-            cards.Add(new{c.Id,Host=c.HostTeam.Name,Target=c.OpponentTeam?.Name,c.HostTeamId,c.OpponentTeamId,c.StartsAt,EndsAt=c.StartsAt.AddMinutes(c.DurationMinutes),c.DurationMinutes,c.FieldId,Field=c.Field?.Name,c.City,c.Format,c.Level,c.QuotedPrice,c.Note,Status=status,IsHost=host,IsTarget=target,OpenPosting=openPosting,CanApply=openPosting&&ownTeam!=null&&ownTeam.Id!=c.HostTeamId&&ownTeam.Format==c.Format&&ownRequest?.Status!="Pending",CanWithdrawApplication=openPosting&&ownRequest?.Status=="Pending",Requests=requests,OwnRequest=ownRequest is null?null:new{ownRequest.Id,ownRequest.Status},CanRespond=target&&status=="Pending",CanWithdraw=host&&(status=="Pending"||status=="Open"),Version=host||target?Version(c):null,Reservation=c.Booking is null||(!host&&!target)?null:new{c.Booking.Id,c.Booking.Status,c.Booking.Price},Reserved=c.Booking?.Status=="Confirmed"||c.Booking?.Status=="Pending"&&c.Booking.PaymentDeadline>rules.Now,PaymentUrl=c.Booking?.Status=="Pending"&&payable.Contains(c.Booking.Id)?"/payments/booking/"+c.Booking.Id:null,Payment=payment,NoPayment=payment is null});
+            cards.Add(new{c.Id,Host=c.HostTeam.Name,HostBadge=c.HostTeam.BadgeUrl,TargetBadge=c.OpponentTeam?.BadgeUrl,Target=c.OpponentTeam?.Name,c.HostTeamId,c.OpponentTeamId,c.StartsAt,EndsAt=c.StartsAt.AddMinutes(c.DurationMinutes),c.DurationMinutes,c.FieldId,Field=c.Field?.Name,c.City,c.Format,c.Level,c.QuotedPrice,c.Note,Status=status,IsHost=host,IsTarget=target,OpenPosting=openPosting,CanApply=openPosting&&ownTeam!=null&&ownTeam.Id!=c.HostTeamId&&ownTeam.Format==c.Format&&ownRequest?.Status!="Pending",CanWithdrawApplication=openPosting&&ownRequest?.Status=="Pending",Requests=requests,OwnRequest=ownRequest is null?null:new{ownRequest.Id,ownRequest.Status},CanRespond=target&&status=="Pending",CanWithdraw=host&&(status=="Pending"||status=="Open"),Version=host||target?Version(c):null,Reservation=c.Booking is null||(!host&&!target)?null:new{c.Booking.Id,c.Booking.Status,c.Booking.Price},Reserved=c.Booking?.Status=="Confirmed"||c.Booking?.Status=="Pending"&&c.Booking.PaymentDeadline>rules.Now,PaymentUrl=c.Booking?.Status=="Pending"&&payable.Contains(c.Booking.Id)?"/payments/booking/"+c.Booking.Id:null,Payment=payment,NoPayment=payment is null});
         }
         return cards;
     }
+    private static IQueryable<Challenge> Filter(IQueryable<Challenge> query, ActivityListInput input)
+    {
+        if (input.ChallengeFormat is not null) query = query.Where(c => c.Format == input.ChallengeFormat);
+        if (input.ChallengeMinutes is not null) query = query.Where(c => c.DurationMinutes == input.ChallengeMinutes);
+        if (input.WithPitch) query = query.Where(c => c.FieldId != null);
+        if (!string.IsNullOrWhiteSpace(input.Search))
+        {
+            var term = input.Search.Trim();
+            query = query.Where(c => c.HostTeam.Name.Contains(term)
+                || c.OpponentTeam != null && c.OpponentTeam.Name.Contains(term)
+                || c.City.Contains(term) || c.Field != null && c.Field.Name.Contains(term));
+        }
+        return query;
+    }
+
     public async Task<object> List(int actor,ActivityListInput input)
     {
         // The open-posting test mirrors Cards (ActivityRules.Valid), so the total matches the cards shown.
         var q=db.Challenges.AsNoTracking().Where(c=>c.OpponentTeamId==null&&c.Status=="Open"&&c.StartsAt>rules.Now&&(c.DurationMinutes==60||c.DurationMinutes==120)&&c.StartsAt.Minute==0&&c.StartsAt.Second==0&&c.StartsAt.Hour>=13&&c.StartsAt.Hour+c.DurationMinutes/60<=23||c.HostTeam.CaptainId==actor||c.OpponentTeam!=null&&c.OpponentTeam.CaptainId==actor||c.Requests.Any(r=>r.Team.CaptainId==actor));
         if(input.Mode=="sent")q=q.Where(c=>c.HostTeam.CaptainId==actor);if(input.Mode=="received")q=q.Where(c=>c.OpponentTeam!=null&&c.OpponentTeam.CaptainId==actor||c.Requests.Any(r=>r.Team.CaptainId==actor));
-        if(!string.IsNullOrWhiteSpace(input.Search)){var s=input.Search.Trim();q=q.Where(c=>c.HostTeam.Name.Contains(s)||c.OpponentTeam!=null&&c.OpponentTeam.Name.Contains(s));}
+        q = Filter(q, input);
         var total=await q.CountAsync();var page=Math.Min(input.Page,Math.Max(1,(int)Math.Ceiling(total/12d)));var rows=await q.OrderByDescending(c=>c.Id).Skip((page-1)*12).Take(12).Include(c=>c.HostTeam).Include(c=>c.OpponentTeam).Include(c=>c.Field).Include(c=>c.Booking).Include(c=>c.Requests).AsSplitQuery().ToListAsync();var items=await Cards(actor,rows);return new{Items=items,Total=total,Page=page,PageSize=12,OwnTeam=await db.Teams.Where(t=>t.CaptainId==actor).Select(t=>new{t.Id,t.Name,t.Format}).SingleOrDefaultAsync()};
     }
     // Read-only community oversight. Never includes messages, payment links or action tokens.
@@ -121,12 +136,12 @@ public sealed class ChallengeService(KicksDbContext db,FieldService fields,Activ
     {
         var request=c.Requests.FirstOrDefault(r=>r.TeamId==c.OpponentTeamId);
         var status=c.Status=="Open"?(c.StartsAt<=rules.Now?"Expired":c.OpponentTeamId==null?"Open":"Pending"):c.Status is "Agreed" or "Booked"?"Accepted":request?.Status=="Declined"?"Rejected":c.Status=="Cancelled"?"Cancelled":c.Status;
-        return new{c.Id,Host=c.HostTeam.Name,Target=c.OpponentTeam?.Name,c.StartsAt,EndsAt=c.StartsAt.AddMinutes(c.DurationMinutes),c.DurationMinutes,c.FieldId,Field=c.Field?.Name,c.City,c.Format,Status=status,OpenPosting=c.OpponentTeamId==null&&c.Status=="Open"&&c.StartsAt>rules.Now,Reserved=c.Booking?.Status=="Confirmed"||c.Booking?.Status=="Pending"&&c.Booking.PaymentDeadline>rules.Now,ReadOnly=true,CanRespond=false,CanWithdraw=false};
+        return new{c.Id,Host=c.HostTeam.Name,HostBadge=c.HostTeam.BadgeUrl,TargetBadge=c.OpponentTeam?.BadgeUrl,Target=c.OpponentTeam?.Name,c.StartsAt,EndsAt=c.StartsAt.AddMinutes(c.DurationMinutes),c.DurationMinutes,c.FieldId,Field=c.Field?.Name,c.City,c.Format,Status=status,OpenPosting=c.OpponentTeamId==null&&c.Status=="Open"&&c.StartsAt>rules.Now,Reserved=c.Booking?.Status=="Confirmed"||c.Booking?.Status=="Pending"&&c.Booking.PaymentDeadline>rules.Now,ReadOnly=true,CanRespond=false,CanWithdraw=false};
     }
     public async Task<object> Observe(ActivityListInput input,bool everything=false)
     {
         var query=Visible(ObservationQuery(),everything);
-        if(!string.IsNullOrWhiteSpace(input.Search)){var search=input.Search.Trim();query=query.Where(c=>c.HostTeam.Name.Contains(search)||c.OpponentTeam!=null&&c.OpponentTeam.Name.Contains(search));}
+        query = Filter(query, input);
         var total=await query.CountAsync();var page=Math.Min(input.Page,Math.Max(1,(int)Math.Ceiling(total/12d)));
         var items=await query.OrderByDescending(c=>c.Id).Skip((page-1)*12).Take(12).ToListAsync();
         return new{Items=items.Select(Observation),Total=total,Page=page,PageSize=12,OwnTeam=(object?)null,ReadOnly=true};

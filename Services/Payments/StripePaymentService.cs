@@ -123,30 +123,40 @@ public sealed class StripePaymentService(KicksDbContext db, SandboxSettings sett
         if(p.Status=="Pending"){p.Status="Cancelled";await Release(p,false);await db.SaveChangesAsync();}await tx.CommitAsync();
         await CloseSessions(id);
     }
-    public async Task<string> Checkout(int actor,Guid id)
+    public async Task<string> Checkout(int actor,Guid id,bool embedded=false)
     {
         settings.SigningSecret();var baseUrl=settings.BaseUrl();var client=settings.Client();
         Guid attemptId;
         DateTimeOffset attemptCreated;
         GatewayPayment snapshot;
+        string? existingSession;
         await using(var tx=await db.Database.BeginTransactionAsync())
         {
             var p=await Gate(id);if(p.PayerId!=actor)throw new ActivityException("Payment not found.",404);
             if(demo?.Enabled==true&&await db.CliqDemoPayments.AnyAsync(c=>c.PaymentId==id))throw new ActivityException("This hold uses CliQ local simulation. Open its demo payment page.",409);
             if(!await CanFulfil(p))throw new ActivityException("This checkout hold is no longer available. Refresh its status.");
             var attempt=await db.StripeCheckoutAttempts.Where(a=>a.PaymentId==id&&(a.Status=="Creating"||a.Status=="Open")).OrderByDescending(a=>a.CreatedAt).FirstOrDefaultAsync();
+            // A session that never opened must have a fresh Stripe creation window.
+            // It has no published session URL and cannot be used by the customer.
+            if(attempt is {Status:"Creating",SessionId:null}&&attempt.CreatedAt<Now.AddMinutes(-1))
+            {
+                attempt.Status="Expired";
+                attempt=null;
+            }
             if(attempt is null){attempt=new(){PaymentId=id,CreatedAt=Now};db.StripeCheckoutAttempts.Add(attempt);await db.SaveChangesAsync();}
-            attemptId=attempt.Id;attemptCreated=attempt.CreatedAt;snapshot=p;await tx.CommitAsync();
+            attemptId=attempt.Id;attemptCreated=attempt.CreatedAt;existingSession=attempt.SessionId;snapshot=p;await tx.CommitAsync();
         }
         // Never hold a SQL transaction across the network. Retries always use this durable attempt key.
         Session session;
         try
         {
             var balance=await client.V1.Balance.GetAsync();if(balance.Livemode)throw new ActivityException("Only Stripe sandbox is permitted.",503);
-            session=await client.V1.Checkout.Sessions.CreateAsync(new SessionCreateOptions
+            session=existingSession is not null?await client.V1.Checkout.Sessions.GetAsync(existingSession):await client.V1.Checkout.Sessions.CreateAsync(new SessionCreateOptions
             {
                 Mode="payment",AllowedPaymentMethodTypes=["card"],AdaptivePricing=new(){Enabled=false},ClientReferenceId=id.ToString("N"),
-                SuccessUrl=baseUrl+"/payments/"+id+"?return=success",CancelUrl=baseUrl+"/payments/"+id+"?return=cancel",
+                UiMode=embedded?"elements":null,
+                SuccessUrl=embedded?null:baseUrl+"/payments/"+id+"?return=success",CancelUrl=embedded?null:baseUrl+"/payments/"+id+"?return=cancel",
+                ReturnUrl=embedded?baseUrl+"/payments/"+id+"?return=stripe":null,
                 // Stripe requires at least 30 minutes from API creation. SQL owns the exact 30-minute
                 // hold; the worker explicitly expires Checkout then. One minute is transport margin.
                 ExpiresAt=attemptCreated.AddMinutes(31).UtcDateTime,
@@ -154,11 +164,14 @@ public sealed class StripePaymentService(KicksDbContext db, SandboxSettings sett
                 PaymentIntentData=new(){Metadata=new(){{"kicks_payment",id.ToString("N")},{"kicks_attempt",attemptId.ToString("N")},{"kicks_scope",Scope}}},
                 LineItems=[new(){Quantity=1,PriceData=new(){Currency="usd",UnitAmount=snapshot.AmountUsdCents,
                     ProductData=new(){Name="KICKS sandbox reservation",Description=$"{snapshot.AmountJod:0.00} JOD at {snapshot.UsdPerJod:0.######} USD/JOD (test only)"}}}]
-            },new RequestOptions{IdempotencyKey="kicks-checkout-"+attemptId.ToString("N")});
+            },new RequestOptions{IdempotencyKey=(embedded?"kicks-checkout-elements-":"kicks-checkout-")+attemptId.ToString("N")});
         }
         catch(ActivityException){throw;}
         catch(Exception e){logger?.LogError("Stripe checkout could not open for payment {PaymentId}: {Reason}",id,PaymentLog.Describe(e));throw new ActivityException("The payment page could not open. Try again from this page.",503);}
-        if(session.Livemode||session.Currency!="usd"||session.AmountTotal!=snapshot.AmountUsdCents||string.IsNullOrWhiteSpace(session.Url)||!Uri.TryCreate(session.Url,UriKind.Absolute,out var checkoutUrl)||checkoutUrl.Scheme!="https"||checkoutUrl.Host!="checkout.stripe.com")throw new ActivityException("Stripe returned an unexpected sandbox session.",503);
+        if(session.Livemode||session.Currency!="usd"||session.AmountTotal!=snapshot.AmountUsdCents||
+           (session.UiMode is "elements" or "embedded_page" or "embedded"?string.IsNullOrWhiteSpace(session.ClientSecret):
+             string.IsNullOrWhiteSpace(session.Url)||!Uri.TryCreate(session.Url,UriKind.Absolute,out var checkoutUrl)||checkoutUrl.Scheme!="https"||checkoutUrl.Host!="checkout.stripe.com"))
+            throw new ActivityException("Stripe returned an unexpected sandbox session.",503);
         db.ChangeTracker.Clear(); // Reload state changed by webhooks/cancellation while the API call was in flight.
         await using(var tx=await db.Database.BeginTransactionAsync())
         {
@@ -168,7 +181,18 @@ public sealed class StripePaymentService(KicksDbContext db, SandboxSettings sett
             await db.SaveChangesAsync();await tx.CommitAsync();
             if(!await CanFulfil(p)){await CloseSessions(id);throw new ActivityException("The hold ended while checkout was opening. No reservation was confirmed.");}
         }
-        return session.Url;
+        return session.UiMode is "elements" or "embedded_page" or "embedded"?"/payments/"+id+"/card":session.Url;
+    }
+    public async Task<object> EmbeddedSession(int actor,Guid id)
+    {
+        var p=await Find(actor,id)??throw new ActivityException("Payment not found.",404);
+        if(p.Status!="Pending"||p.HoldExpiresAt<=Now)throw new ActivityException("This payment hold has closed. Review its status.",409);
+        var attempt=await db.StripeCheckoutAttempts.AsNoTracking().Where(a=>a.PaymentId==id&&a.Status=="Open"&&a.SessionId!=null).OrderByDescending(a=>a.CreatedAt).FirstOrDefaultAsync()
+            ??throw new ActivityException("Start checkout from your reservation first.",409);
+        var session=await settings.Client().V1.Checkout.Sessions.GetAsync(attempt.SessionId);
+        if(!Matches(session,p,attempt,Scope)||session.UiMode is not ("elements" or "embedded_page" or "embedded")||session.Status!="open"||string.IsNullOrWhiteSpace(session.ClientSecret))
+            throw new ActivityException("This checkout is unavailable. Review the payment status.",409);
+        return new{uiMode=session.UiMode,clientSecret=session.ClientSecret,publishableKey=settings.PublishableKey()};
     }
     static bool Matches(Session s,GatewayPayment p,StripeCheckoutAttempt a,string scope)=>!s.Livemode&&(a.SessionId is null||s.Id==a.SessionId)&&s.ClientReferenceId==p.Id.ToString("N")&&s.AmountTotal==p.AmountUsdCents&&s.Currency==p.Currency&&s.Metadata?.GetValueOrDefault("kicks_payment")==p.Id.ToString("N")&&s.Metadata?.GetValueOrDefault("kicks_attempt")==a.Id.ToString("N")&&s.Metadata?.GetValueOrDefault("kicks_payer")==p.PayerId.ToString(CultureInfo.InvariantCulture)&&s.Metadata?.GetValueOrDefault("kicks_scope")==scope;
 

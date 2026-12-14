@@ -1,8 +1,20 @@
 @model string
 <section id="sqlTournaments" class="sql-tournaments container" data-detail="@(Model=="details"?"true":"false")" data-role="@(User.IsInRole("owner")?"owner":User.IsInRole("player")?"player":User.IsInRole("admin")?"admin":"anonymous")">
- <div class="tu-heading"><div><p class="eyebrow">THE COMPETITION STARTS HERE</p><h2>@(Model=="details"?"Tournament matchday":"Find your next tournament.")</h2><p>Single elimination · 2–64 teams · Amman time</p></div><button class="tu-btn" id="tuCreate" hidden>Create Tournament</button></div>
+ <div id="tuListing" hidden>
+   <div class="cup-nav"><div id="cupModes" role="group" aria-label="Tournament view"></div><button class="tu-btn" id="tuCreate" hidden>Create Tournament</button></div>
+   <form id="tuFilters" role="search">
+     <select hidden id="tuMode" aria-label="Tournament view"></select>
+     <label class="cup-search"><i class="bi bi-search"></i><input type="search" id="tuSearch" maxlength="120" aria-label="Tournament, field or city" placeholder="Tournament, field or city" /></label>
+     <select id="cupStage" aria-label="Stage"><option value="">All stages</option><option value="open">Registration open</option><option value="draw">Draw available</option><option value="complete">Completed</option></select>
+     <select id="cupSize" aria-label="Format"><option value="">All formats</option><option>5v5</option><option>6v6</option><option>7v7</option></select>
+     <select id="cupCost" aria-label="Entry fee"><option value="">All fees</option><option value="free">Free entry</option><option value="paid">Paid entry</option></select>
+     <button class="tu-btn">Search</button>
+   </form>
+ </div>
  <p id="tuNotice" role="status" aria-live="polite"></p>
- <div id="tuListing"><form class="tu-tools" id="tuFilters"><label>Show<select id="tuMode"></select></label><label>Search<input id="tuSearch" maxlength="120" placeholder="Tournament, field or city" /></label><button class="tu-btn secondary">Search</button></form><div id="tuCards" class="cups-grid"></div><nav id="tuPages" class="tu-tools" aria-label="Tournament pages"></nav></div>
+ @if(Model!="details"){
+   <div id="tuCards"></div><nav id="tuPages" aria-label="Tournament pages"></nav>
+ }
  <div id="tuDetail" hidden></div>
  <dialog id="tuEditor" aria-labelledby="tuEditorTitle"><button class="tu-close" data-tu-close="tuEditor" aria-label="Close">×</button><h2 id="tuEditorTitle"></h2><form id="tuForm"></form><p id="tuFormError" role="alert"></p></dialog>
  <dialog id="tuMatchEditor" aria-labelledby="tuMatchTitle"><button class="tu-close" data-tu-close="tuMatchEditor" aria-label="Close">×</button><h2 id="tuMatchTitle"></h2><form id="tuMatchForm"></form><p id="tuMatchError" role="alert"></p></dialog>

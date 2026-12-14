@@ -120,3 +120,45 @@ html[data-theme-transition]::view-transition{pointer-events:none;}
 html[data-theme-transition]::view-transition-old(root),html[data-theme-transition]::view-transition-new(root){animation:none;mix-blend-mode:normal;}
 html[data-theme-transition]::view-transition-old(root){z-index:0;}
 html[data-theme-transition]::view-transition-new(root){z-index:1;}
+html[data-theme-transition]::view-transition-group(root){animation:none;}
+html[data-theme-transition]::view-transition-old(root),
+html[data-theme-transition]::view-transition-new(root){
+  width:100%;height:auto;object-position:top left;
+}
+
+/* Shared page canvas. The solid radial fade masks only the light streaks,
+   keeping the cards, photos and navigation on their own theme surfaces. */
+@media screen and (forced-colors: none) {
+  :root {
+    --canvas-base: #fff;
+    --canvas-ray: color-mix(in srgb, var(--color-accent) 4%, transparent);
+    --canvas-glow: color-mix(in srgb, var(--color-accent) 3%, transparent);
+    --canvas-dot: rgb(31 91 43 / 2%);
+  }
+  html[data-theme=dark] {
+    --canvas-base: var(--color-page);
+    --canvas-ray: color-mix(in srgb, var(--color-accent) 2.5%, transparent);
+    --canvas-glow: color-mix(in srgb, var(--color-accent) 3%, transparent);
+    --canvas-dot: rgb(228 255 198 / 2.5%);
+  }
+  html:root[data-theme] body {
+    background-color: var(--canvas-base) !important;
+    background-image:
+      radial-gradient(circle at 1px 1px, var(--canvas-dot) .8px, transparent 1px),
+      radial-gradient(ellipse 125% 100% at 0 0, transparent 0%, color-mix(in srgb, var(--canvas-base) 62%, transparent) 62%, var(--canvas-base) 100%),
+      linear-gradient(135deg, transparent 0%, var(--canvas-base) 85%),
+      linear-gradient(45deg, transparent 9%, var(--canvas-ray) 19%, transparent 23%, var(--canvas-ray) 36%, transparent 41%, var(--canvas-ray) 55%, transparent 62%),
+      linear-gradient(45deg, transparent 17%, var(--canvas-ray) 22%, transparent 25%, var(--canvas-ray) 34%, transparent 37%, var(--canvas-ray) 54%, transparent 57%),
+      linear-gradient(45deg, transparent 23%, var(--canvas-ray) 34%, transparent 42%, var(--canvas-ray) 48%, transparent 50%, var(--canvas-ray) 76%, transparent 85%),
+      linear-gradient(45deg, transparent 27%, var(--canvas-glow) 30%, transparent 31%, var(--canvas-ray) 46%, transparent 51%, var(--canvas-ray) 69%, transparent 74%),
+      linear-gradient(45deg, transparent 8%, var(--canvas-glow) 18%, transparent 24%, var(--canvas-ray) 44%, transparent 49%, var(--canvas-ray) 70%, transparent 80%),
+      radial-gradient(ellipse at top left, var(--canvas-glow), transparent 72%) !important;
+    background-size: 20px 20px, auto, auto, auto, auto, auto, auto, auto, auto !important;
+    background-repeat: repeat !important;
+    background-attachment: fixed !important;
+  }
+  html[data-theme] body.kicks-public-page main#mainContent,
+  html[data-theme] body.p01 #main :is(.how,.grounds,.crafted-games) {
+    background-color: transparent !important;
+  }
+}

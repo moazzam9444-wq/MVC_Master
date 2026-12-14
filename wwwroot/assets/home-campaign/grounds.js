@@ -13,6 +13,8 @@
     en:{title:'Good games\nstart here.',all:'View all fields',open:'Explore open games',loading:'Loading fields…',empty:'No fields are available right now.',error:'Fields could not be loaded. Try the field directory.',choose:'Choose your ground',view:'Explore this pitch',currency:'JOD',hour:'/ hour',rating:'out of 5',photo:'Football pitch at'},
     ar:{title:'اللعبة الحلوة\nبتبدأ هون.',all:'شوف كل الملاعب',open:'شوف المباريات المفتوحة',loading:'جاري تحميل الملاعب…',empty:'ما في ملاعب متاحة حاليًا.',error:'تعذّر تحميل الملاعب. جرّب دليل الملاعب.',choose:'اختار ملعبك',view:'اكتشف هالملعب',currency:'د.أ',hour:'/ ساعة',rating:'من 5',photo:'ملعب كرة قدم'}
   };
+  text.en.kicker='Featured fields';
+  text.ar.kicker='ملاعب مميزة';
   let data=[],selected=0,state='loading',animation;
   const ar=()=>root.lang==='ar';
   const copy=()=>text[ar()?'ar':'en'];
@@ -42,10 +44,11 @@
   function image(field){
     const node=element('img');
     const source=photo(field);
-    if(source)node.src=source;
+    const fallback=()=>{node.src='/assets/images/fields-island.svg';node.className='ground-placeholder';};
+    if(source)node.src=source;else fallback();
     node.alt=copy().photo+' '+name(field);node.width=1400;node.height=1050;
     node.loading='lazy';node.decoding='async';
-    node.addEventListener('error',()=>node.remove(),{once:true});
+    node.addEventListener('error',fallback,{once:true});
     return node;
   }
   function rating(field){
@@ -72,7 +75,10 @@
   function caption(field){
     const line=element('figcaption','ground-caption');
     const city=element('span','',[field.city,field.area].filter(Boolean).join(' · '));city.dir='auto';
-    line.append(city,element('span','',field.type||''));
+    const title=element('strong','',name(field));title.dir='auto';
+    const details=element('span','ground-location');
+    details.append(city,element('bdi','',field.type||''));
+    line.append(title,details);
     return line;
   }
   function indexView(){
@@ -85,6 +91,10 @@
       frame.append(image(field),rating(field));photos.append(frame);
     });
     figure.append(photos,caption(data[selected]));
+    const counter=element('span','ground-count');
+    counter.dir='ltr';counter.setAttribute('aria-hidden','true');
+    const count=()=>{counter.textContent=String(selected+1).padStart(2,'0')+' / '+String(data.length).padStart(2,'0');};
+    count();figure.append(counter);
     const side=element('div','ground-selector');
     const label=element('p','ground-instruction',copy().choose);
     const list=element('div','ground-choices');list.setAttribute('role','radiogroup');list.setAttribute('aria-label',copy().choose);
@@ -100,7 +110,11 @@
       facts.append(element('span','',field.type||''),rating(field));
       meta.append(element('span','',field.city),facts);
       const identity=element('span','ground-choice-name',name(field));identity.dir='auto';
-      button.append(meta,identity,price(field));
+      const thumbnail=element('span','ground-thumb');
+      const preview=image(field);preview.alt='';thumbnail.append(preview);
+      const description=element('span','ground-description');
+      description.append(identity,meta);
+      button.append(thumbnail,description,price(field));
       return button;
     });
     list.append(...buttons);
@@ -108,13 +122,15 @@
     const live=element('span','ground-live');live.setAttribute('role','status');
     function select(i){
       if(i===selected)return;
-      selected=i;
-      [...photos.children].forEach((frame,n)=>{frame.classList.toggle('is-current',i===n);frame.setAttribute('aria-hidden',String(i!==n));});
+      selected=i;count();
+      photos.querySelectorAll('.ground-frame').forEach((frame,n)=>{frame.classList.toggle('is-current',i===n);frame.setAttribute('aria-hidden',String(i!==n));});
       buttons.forEach((button,n)=>{
         button.setAttribute('aria-checked',String(n===i));
         button.tabIndex=n===i?0:-1;
       });
-      figure.querySelector('figcaption').replaceWith(caption(data[i]));
+      const nextCaption=caption(data[i]);
+      figure.querySelector('figcaption').replaceWith(nextCaption);
+      if(!still())nextCaption.animate?.([{opacity:0,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'});
       const replacement=link(data[i]);
       action.href=replacement.href;action.setAttribute('aria-label',replacement.getAttribute('aria-label'));
       live.textContent=name(data[i]);

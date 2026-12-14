@@ -1,4 +1,4 @@
-﻿/* Apply the existing saved preference synchronously before paint. */
+/* Apply the existing saved preference synchronously before paint. */
 (() => {
   'use strict';
   if(window.KicksTheme)return; // Multiple legacy asset bundles share one controller.
@@ -19,13 +19,57 @@
   function stop(){reveal?.cancel();transition?.skipTransition();reveal=transition=undefined;document.documentElement.removeAttribute?.('data-theme-transition');}
   function commit(value){choice=['light','dark'].includes(value)?value:null;try{if(choice)localStorage.setItem('kicks-theme',choice);else localStorage.removeItem('kicks-theme');}catch{}apply();}
   function set(value){revision++;stop();requested=null;commit(value);}
+  // Cache the three contours. The browser interpolates matching quadratic curves.
+  let ink;
+  function inkShape(progress){
+    const shape=[],tau=Math.PI*2;
+    const polar=(a,r)=>[Math.cos(a)*r,Math.sin(a)*r];
+    function loop(points){
+      const mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
+      shape.push(['M',...mid(points.at(-1),points[0])]);
+      points.forEach((p,i)=>shape.push(['Q',...p,...mid(p,points[(i+1)%points.length])]));
+      shape.push(['Z']);
+    }
+    const rim=[],drops=[];
+    for(let i=0;i<72;i++){
+      const a=tau*i/72,phase=a*7+progress*2;
+      const r=progress*(1+.042*Math.sin(5*a+progress)+.031*Math.sin(11*a-progress)+.019*Math.cos(23*a+phase));
+      rim.push(polar(a,r));
+      if(i%5!==1 && i%9!==3)continue;
+      // Each rounded lobe leads a small group of droplets, then overtakes them.
+      const reach=progress*(.05+.09*Math.cos(phase)**2);
+      rim.push(polar(a+.012,r),polar(a+.032,r+reach),polar(a+.054,r+reach*.75),polar(a+.074,r));
+      for(let j=0;j<1+i%2;j++){
+        const angle=a+.036+j*.031;
+        const size=progress===.5 ? .003+.004*Math.sin(i*3+j)**2 : 0;
+        const d=progress===0?0:.59+.048*Math.cos(phase)**2+j*.046;
+        drops.push([polar(angle,d-size*1.8),polar(angle-size,d),polar(angle,d+size*1.8),polar(angle+size,d)]);
+      }
+    }
+    loop(rim);
+    drops.forEach(loop);
+    return shape;
+  }
+  function inkFrames(x,y,radius){
+    ink??=[0,.5,1].map(inkShape);
+    return ink.map(shape=>{
+      let path='';
+      for(const [command,...coords] of shape){
+        path+=command+coords.map((v,i)=>((i%2?y:x)+v*radius).toFixed(1)).join(' ');
+      }
+      return 'path("'+path+'")';
+    });
+  }
   async function toggleFrom(button=toggle){
-    const next=(requested||theme())==='dark'?'light':'dark',id=++revision;
+    if(transition){set(requested==='dark'?'light':'dark');return;}
+    const next=theme()==='dark'?'light':'dark',id=++revision;
     stop();requested=next;
     const root=document.documentElement,reduced=matchMedia('(prefers-reduced-motion: reduce)');
     if(!button||button.isConnected===false||document.visibilityState==='hidden'||reduced.matches||typeof document.startViewTransition!=='function'||typeof root.animate!=='function'||!button.getBoundingClientRect){commit(next);requested=null;return;}
     const {left,top,width,height}=button.getBoundingClientRect(),x=left+width/2,y=top+height/2;
+    // Allow for the deepest indent in the rim, including the rounded joins.
     const radius=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    const frames=inkFrames(x,y,radius*1.13);
     root.setAttribute('data-theme-transition','');
     let current;const reduce=()=>{if(reduced.matches&&id===revision)stop();};
     reduced.addEventListener?.('change',reduce);
@@ -34,7 +78,8 @@
       void current.finished.catch(()=>{});await current.ready;
       if(id!==revision)return;
       if(reduced.matches||button.isConnected===false){current.skipTransition();return;}
-      reveal=root.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${radius}px at ${x}px ${y}px)`]},{duration:700,easing:'ease-in-out',pseudoElement:'::view-transition-new(root)'});
+      // Leave the viewport snapshot at its native dimensions, even on long pages.
+      reveal=root.animate({clipPath:frames},{duration:1150,easing:'cubic-bezier(.32,.38,.35,1)',pseudoElement:'::view-transition-new(root)'});
       await reveal.finished;await current.finished;
     }catch{current?.skipTransition();if(id===revision)commit(next);}
     finally{reduced.removeEventListener?.('change',reduce);if(id===revision){stop();requested=null;}}

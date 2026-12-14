@@ -36,6 +36,9 @@ public sealed class ChallengeApplicationInput
 }
 public sealed class ActivityListInput
 {
+    [RegularExpression("^(5v5|6v6|7v7)$")] public string? ChallengeFormat {get;set;}
+    [AllowedValues(null,60,120)] public int? ChallengeMinutes {get;set;}
+    public bool WithPitch {get;set;}
     public bool PaidOnly {get;set;}
     [Range(1,100000)] public int Page {get;set;}=1;
     [StringLength(120)] public string? Search {get;set;}

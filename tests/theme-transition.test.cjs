@@ -13,15 +13,20 @@ function fixture({reduced=false,unsupported=false,throws=false}={}){
 }
 test('real new-theme snapshot expands from the button center at reference timing',async()=>{
  const f=fixture(),work=f.api.toggleFrom(f.button);f.captures[0].capture();await new Promise(setImmediate);
- assert.equal(f.html.dataset.theme,'dark');const a=f.animations[0];assert.equal(a.options.duration,700);assert.equal(a.options.easing,'ease-in-out');assert.equal(a.options.pseudoElement,'::view-transition-new(root)');
- assert.equal(a.frames.clipPath[0],'circle(0px at 850px 50px)');assert.ok(a.frames.clipPath[1].includes(String(Math.hypot(850,650))));
+ assert.equal(f.html.dataset.theme,'dark');const a=f.animations[0];assert.equal(a.options.duration,1150);assert.equal(a.options.easing,'cubic-bezier(.32,.38,.35,1)');assert.equal(a.options.pseudoElement,'::view-transition-new(root)');
+ const paths=a.frames.clipPath;
+ assert.equal(paths.length,3);
+ assert.match(paths[0],/^path\("M850\.0 50\.0Q/);
+ for(const path of paths)assert.equal(path.replace(/[\d. -]+/g,''),paths[1].replace(/[\d. -]+/g,''));
+ assert.ok(paths[1].split('M').length>2,'includes detached ink droplets');
+ assert.ok(paths.every(path=>path.length<10000),'keep the reveal geometry compact');
  a.finish();f.captures[0].finish();await work;assert.equal(f.attrs.has('data-theme-transition'),false);
 });
 test('dark-to-light uses the same new-view reveal',async()=>{
  const f=fixture();f.api.set('dark');const work=f.api.toggleFrom(f.button);f.captures[0].capture();await new Promise(setImmediate);assert.equal(f.html.dataset.theme,'light');f.animations[0].finish();f.captures[0].finish();await work;
 });
 test('rapid toggles ignore skipped old capture callbacks',async()=>{
- const f=fixture(),first=f.api.toggleFrom(f.button),second=f.api.toggleFrom(f.button);f.captures[0].capture();f.captures[1].capture();await new Promise(setImmediate);assert.equal(f.html.dataset.theme,'light');f.animations.at(-1).finish();f.captures[1].finish();await Promise.all([first,second]);assert.equal(f.values.get('kicks-theme'),'light');assert.equal(f.attrs.size,0);
+ const f=fixture(),first=f.api.toggleFrom(f.button),second=f.api.toggleFrom(f.button);f.captures[0].capture();await new Promise(setImmediate);assert.equal(f.html.dataset.theme,'light');await Promise.all([first,second]);assert.equal(f.values.get('kicks-theme'),'light');assert.equal(f.attrs.size,0);
 });
 test('explicit set interrupts a pending transition without stale persistence',async()=>{
  const f=fixture(),work=f.api.toggleFrom(f.button);f.api.set('light');f.captures[0].capture();await work;assert.equal(f.html.dataset.theme,'light');assert.equal(f.attrs.size,0);

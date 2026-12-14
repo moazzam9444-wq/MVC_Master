@@ -1,3 +1,4 @@
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,39 +14,62 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@@400;500;600;700;800&family=Oswald:wght@@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../../css/style.css">
-    
 <script src="/js/dialogs.js" asp-append-version="true" defer></script>
-
-
-
-
-
 <script src="/js/fields.js" asp-append-version="true" defer></script>
 <link rel="stylesheet" href="/css/account.css" asp-append-version="true">
-
 <link rel="stylesheet" href="/css/footer.css" asp-append-version="true">
 <link rel="stylesheet" href="/css/discovery.css" asp-append-version="true">
 <link rel="stylesheet" href="/css/dialogs.css" asp-append-version="true">
 <link rel="stylesheet" href="/css/premium-shell.css" asp-append-version="true">
-<script src="../../assets/opendesign-football/js/vendor/gsap.min.js" defer></script>
-
 <link rel="stylesheet" href="/css/kicks-system.css" asp-append-version="true">
 <link rel="stylesheet" href="/css/kicks-fields.css" asp-append-version="true">
 <script src="/js/venue-presentation.js" asp-append-version="true" defer></script>
 <link rel="stylesheet" href="/css/focused-refinement.css" asp-append-version="true">
-<script src="../../assets/opendesign-football/js/vendor/ScrollTrigger.min.js" defer></script>
-<script src="/js/focused-motion.js" asp-append-version="true" defer></script>
 <link rel="stylesheet" href="/css/table-pagination.css" asp-append-version="true"><script src="/js/table-pagination.js" asp-append-version="true" defer></script>@await Html.PartialAsync("_Phase8Head")
 @await Html.PartialAsync("_PublicPageIdentity")
-<link rel="stylesheet" href="/css/fields-hero.css" asp-append-version="true"><link rel="stylesheet" href="/css/fields-directory.css" asp-append-version="true"></head>
+<link rel="stylesheet" href="/css/fields-directory.css" asp-append-version="true">
+<link rel="stylesheet" href="/css/fields-hero.css" asp-append-version="true">
+</head>
 <body class="kicks-shell kicks-public-shell kicks-public-page kx-page kx-fields-page kx-focused">
 <a class="skip-link" href="#results">Skip to fields</a>
 @await Html.PartialAsync("_PublicHeader")
 <main id="mainContent" class="kx-fields-main">
-  <section class="field-discovery-hero" aria-labelledby="fieldsTitle"><div class="field-hero-image"><img src="/assets/images/matchday-pitch.webp" width="1600" height="900" alt="A small football pitch under floodlights, ready for the next match" fetchpriority="high" decoding="async"></div><div class="field-hero-shell"><div class="field-hero-copy"><h1 id="fieldsTitle">Your game.<br>Your ground.</h1><p>Good football starts with the right place. Find a pitch, choose your time and bring your people.</p><a href="#results" class="field-hero-action">Explore the pitches <span aria-hidden="true">↓</span></a><div class="field-hero-formats"><span>Find your fit</span><span>5v5</span><span>6v6</span><span>7v7</span></div></div></div><p class="field-hero-caption">The pitch is ready. Make it a match.</p></section>
+  <section class="pitch-banner" aria-labelledby="fieldsTitle">
+    <div class="pitch-content">
+      <div class="pitch-copy">
+        <h1 id="fieldsTitle">Find your pitch.</h1>
+        <p>Compare football fields across Jordan by location, size and hourly price.</p>
+        <form id="searchForm" class="kx-search-command" role="search"><svg class="kx-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><div><label for="fieldSearch" class="kx-label">Search fields</label><input type="search" id="fieldSearch" placeholder="Field name, neighbourhood or city" autocomplete="off"></div><button class="kx-btn kx-btn--primary" type="submit">Search</button></form>
+      </div>
+      <div class="pitch-scene" aria-hidden="true">
+        <img src="/assets/images/fields-island.svg" asp-append-version="true" alt="" width="720" height="440" fetchpriority="high">
+        <span class="pitch-beacon"></span>
+        <div class="pitch-marker">
+          <svg viewBox="0 0 128 172" fill="none">
+            <defs>
+              <linearGradient id="marker-edge" x2=".3" y2="1"><stop stop-color="#8ac839"/><stop offset="1" stop-color="#368241"/></linearGradient>
+              <linearGradient id="marker-lime" x2=".6" y2="1"><stop stop-color="#f3ffae"/><stop offset=".5" stop-color="#b6f942"/><stop offset="1" stop-color="#91db21"/></linearGradient>
+            </defs>
+            <path fill="url(#marker-edge)" d="M64 171C49 151 7 103 7 65a60 60 0 1 1 120 0c0 38-46 88-63 106"/>
+            <path fill="url(#marker-lime)" stroke="#e6ff89" d="M64 166C49 146 2 97 2 61a60 60 0 1 1 120 0c0 36-41 84-58 105"/>
+            <circle cx="62" cy="61" r="46" fill="#30603e" stroke="#deff83" stroke-width="3"/>
+            <path d="M12 47A53 53 0 0 1 52 10" stroke="white" stroke-width="4" opacity=".65" stroke-linecap="round"/>
+          </svg>
+          <img src="/assets/images/match-ball.svg" alt="" width="86" height="86">
+        </div>
+      </div>
+    </div>
+  </section>
   <section class="kx-wrap kx-search-rail" aria-label="Find and filter fields">
-    <form id="searchForm" class="kx-search-command" role="search"><svg class="kx-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><div><label for="fieldSearch" class="kx-label">Search fields</label><input type="search" id="fieldSearch" placeholder="Field name, neighbourhood or city" autocomplete="off"></div><button class="kx-btn kx-btn--primary" type="submit">Search pitches <svg class="kx-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></form>
-    <div class="kx-refine-heading"><p>Filter your results</p><button id="filterToggle" class="kx-btn kx-btn--secondary kx-btn--small filter-toggle" aria-expanded="false" aria-controls="filterPanel" type="button"><svg class="kx-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18"/><circle cx="8" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></svg> Refine search</button></div>
+    <div class="pitch-controls">
+      <div class="pitch-sizes" role="group" aria-label="Match format">
+        <button type="button" data-size="" aria-pressed="true">All fields</button>
+        <button type="button" data-size="5v5" aria-pressed="false">5v5</button>
+        <button type="button" data-size="6v6" aria-pressed="false">6v6</button>
+        <button type="button" data-size="7v7" aria-pressed="false">7v7</button>
+      </div>
+      <button id="filterToggle" class="kx-btn kx-btn--secondary kx-btn--small filter-toggle" aria-expanded="false" aria-controls="filterPanel" type="button"><svg class="kx-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18"/><circle cx="8" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></svg> Filters</button>
+    </div>
     <section id="filterPanel" class="kx-filter-panel filter-panel" aria-label="Filter fields"><form id="filterForm">
       <div class="kx-filter-layout">
         <div><label class="kx-label" for="location">City</label><select class="kx-control" id="location" name="location"><option value="">All locations</option><option>Amman</option><option>Irbid</option><option>Zarqa</option><option>Ajloun</option><option>Jerash</option><option>Mafraq</option><option>Balqa</option><option>Madaba</option><option>Karak</option><option>Tafilah</option><option>Ma'an</option><option>Aqaba</option></select></div>
@@ -57,10 +81,19 @@
       <div class="kx-filter-actions"><p>Space for your team. A price that fits.</p><div><button type="button" class="kx-link clear-filters" data-clear>Clear filters</button><button type="submit" class="kx-btn kx-btn--ink kx-btn--small apply-filters">Apply filters <svg class="kx-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div></div>
     </form></section>
   </section>
-  <section class="kx-wrap kx-grounds" aria-labelledby="groundsTitle">
-    <header class="kx-split-heading catalog-intro"><div><h2 id="groundsTitle" class="kx-h2">Find your next ground.</h2><p class="kx-copy">Real pitches. Your next match.</p></div>@if(User.IsInRole("owner")){<a class="kx-btn kx-btn--primary" href="/Pages/Dashboard/owner.html?addField=1#fields"><svg class="kx-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add your field</a>}</header>
+  <section class="kx-wrap kx-grounds" aria-labelledby="resultsCount">
+    @if(User.IsInRole("owner")){<a class="kx-btn kx-btn--primary" href="/Pages/Dashboard/owner.html?addField=1#fields"><svg class="kx-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add your field</a>}
     <div id="results" class="kx-results results">
-      <div class="kx-results-tools results-toolbar"><div role="status" aria-live="polite"><h2 id="resultsCount"></h2><p id="activeFilters"></p></div><div class="kx-assistant-slot" data-kx-assistant-slot></div><div class="kx-sort sort-control"><label for="sortFields" class="kx-label">Sort by</label><select id="sortFields" class="kx-control" aria-label="Sort grounds"><option value="recommended">Recommended</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="rating">Top rated</option></select></div></div>
+      <div class="kx-results-tools results-toolbar"><div role="status" aria-live="polite"><h2 id="resultsCount"></h2><p id="activeFilters" hidden><button type="button" data-clear>Clear all</button></p></div><div class="kx-assistant-slot" data-kx-assistant-slot></div><div class="kx-sort sort-control"><label for="sortFields" class="kx-label">Sort by</label><select id="sortFields" class="kx-control" aria-label="Sort grounds"><option value="recommended">Recommended</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="rating">Top rated</option></select></div>
+        <div class="pitch-layout" role="group" aria-label="Results layout">
+          <button type="button" data-layout="grid" aria-label="Grid view" aria-pressed="true" aria-controls="fieldGrid">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          </button>
+          <button type="button" data-layout="list" aria-label="List view" aria-pressed="false" aria-controls="fieldGrid">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12"/></svg>
+          </button>
+        </div>
+      </div>
       <div id="fieldGrid" class="kx-ground-grid field-grid"></div>
       <div id="emptyState" class="kx-empty empty-state" hidden><svg class="kx-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><h3>No grounds found.</h3><p>Try another city, a wider price range or a different field name.</p><button type="button" class="kx-btn kx-btn--primary apply-filters" data-clear>Clear search &amp; filters <svg class="kx-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div>
       <div class="kx-results-bottom"><p id="resultsRange"></p><nav id="pagination" class="kx-pagination pagination-controls" aria-label="Field results pages"></nav></div>
@@ -70,15 +103,11 @@
   <noscript><div class="kx-wrap kx-empty"><h2>Find a field</h2><p>Enable JavaScript to load the venue catalogue and filters.</p></div></noscript>
 </main>
 @await Html.PartialAsync("_PublicFooter")
-
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 <script src="/js/site-polish.js" asp-append-version="true" defer></script>
 <script src="/js/jordan-places.js" asp-append-version="true" defer></script>
 <script src="/js/place-resolver.js" asp-append-version="true" defer></script>
 <script src="/js/discovery.js" asp-append-version="true" defer></script>
-
 <script src="/js/discovery-ui.js" asp-append-version="true" defer></script>
 </body>
 </html>
-
-

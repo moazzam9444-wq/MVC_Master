@@ -38,6 +38,7 @@
   <script src="/assets/home-campaign/integration.js" asp-append-version="true" defer></script>
   <script src="/js/assistant-location.js" asp-append-version="true" defer></script>
   <script src="/js/discovery-ui.js" asp-append-version="true" defer></script>
+  <link rel="stylesheet" href="/assets/home-campaign/matchday.css" asp-append-version="true">
 </head>
 <body class="p01">
   <a class="skip" href="#about" data-copy="skip">Skip to about KICKS</a>
@@ -48,10 +49,15 @@
   @await Html.PartialAsync("Campaign/_Header")
   <main id="main">
     @await Html.PartialAsync("Campaign/_Opening")
+    <div class="match-seam" aria-hidden="true"><i></i></div>
     @await Html.PartialAsync("Campaign/_HowItWorks")
+    <div class="match-seam" aria-hidden="true"><i></i></div>
     @await Html.PartialAsync("Campaign/_Fields")
+    <div class="match-seam" aria-hidden="true"><i></i></div>
     @await Html.PartialAsync("Campaign/_OpenGames")
+    <div class="match-seam" aria-hidden="true"><i></i></div>
     @await Html.PartialAsync("Campaign/_FootballWorld")
+    <div class="match-seam" aria-hidden="true"><i></i></div>
     @await Html.PartialAsync("Campaign/_Closing")
   </main>
 

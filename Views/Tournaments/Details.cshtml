@@ -10,7 +10,7 @@
       name="description"
       content="Explore KICKS football tournaments, match formats and team registration."
     />
-    <title>Tournaments | KICKS</title>
+    <title>Tournament details | KICKS</title>
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@@5.3.8/dist/css/bootstrap.min.css"
       rel="stylesheet"
@@ -61,11 +61,11 @@
 <script src="/js/secondary-presentation.js" asp-append-version="true" defer></script>
 <link rel="stylesheet" href="/css/table-pagination.css" asp-append-version="true"><script src="/js/table-pagination.js" asp-append-version="true" defer></script><link rel="stylesheet" href="/css/server-tournaments.css" asp-append-version="true"><script src="/js/server-tournaments.js" asp-append-version="true" defer></script>@await Html.PartialAsync("_Phase8Head")
 @await Html.PartialAsync("_PublicPageIdentity")
-<link rel="stylesheet" href="/css/tournament-details-v2.css" asp-append-version="true"><script src="/js/tournament-details-layout.js" asp-append-version="true" defer></script></head>
+<link rel="stylesheet" href="/css/cup-season.css" asp-append-version="true"></head>
   <body class="kicks-shell kicks-public-shell kicks-public-page kx-page kx-secondary">
     <a class="skip-link" href="#mainContent">Skip to content</a>
     @await Html.PartialAsync("_PublicHeader")
-    <main id="mainContent">@await Html.PartialAsync("_Tournaments", "details")</main>
+    <main id="mainContent" class="season"><a id="cupBack" href="tournaments.html"><i class="bi bi-arrow-left"></i> Back to tournaments</a>@await Html.PartialAsync("_Tournaments", "details")</main>
     @await Html.PartialAsync("_PublicFooter")
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
   <script src="/js/site-polish.js" asp-append-version="true" defer></script>

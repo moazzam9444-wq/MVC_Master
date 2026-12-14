@@ -30,20 +30,12 @@
     <link rel="stylesheet" href="../../css/fields.css" />
     <link rel="stylesheet" href="/css/open-games.css" asp-append-version="true" />
 
-    
-<script src="/js/dialogs.js" asp-append-version="true" defer></script>
-
-
-
-
-
+    <script src="/js/dialogs.js" asp-append-version="true" defer></script>
 
     <link rel="stylesheet" href="/css/creative.css" asp-append-version="true" />
   <link rel="stylesheet" href="/css/account.css" asp-append-version="true">
 
-
-
-<link rel="stylesheet" href="/css/footer.css" asp-append-version="true">
+    <link rel="stylesheet" href="/css/footer.css" asp-append-version="true">
 <link rel="stylesheet" href="/css/checkout.css" asp-append-version="true">
 
 <link rel="stylesheet" href="/css/discovery.css" asp-append-version="true">
@@ -52,18 +44,54 @@
 
 <link rel="stylesheet" href="/css/premium-shell.css" asp-append-version="true">
 
-<script src="../../assets/opendesign-football/js/vendor/gsap.min.js" defer></script>
-<script src="/js/visual-motion.js" asp-append-version="true" defer></script>
 <link rel="stylesheet" href="/css/kicks-system.css" asp-append-version="true">
 <link rel="stylesheet" href="/css/kicks-secondary.css" asp-append-version="true">
-<script src="/js/secondary-presentation.js" asp-append-version="true" defer></script>
 <link rel="stylesheet" href="/css/table-pagination.css" asp-append-version="true"><script src="/js/table-pagination.js" asp-append-version="true" defer></script><link rel="stylesheet" href="/css/server-activities.css" asp-append-version="true"><script src="/js/server-activities.js" asp-append-version="true" defer></script>@await Html.PartialAsync("_Phase8Head")
 @await Html.PartialAsync("_PublicPageIdentity")
 <link rel="stylesheet" href="/css/open-games-intro.css" asp-append-version="true"></head>
   <body class="kicks-shell kicks-public-shell kicks-public-page kx-page kx-secondary">
     <a class="skip-link" href="#mainContent">Skip to content</a>
     @await Html.PartialAsync("_PublicHeader")
-    <main><section class="games-intro" aria-labelledby="gamesHeroTitle"><div class="games-intro-shell"><div class="games-intro-copy"><p class="games-intro-label">Football. Open to you.</p><h1 id="gamesHeroTitle">Come solo.<br>Play together.</h1><p class="games-intro-description">A place on the pitch. New people to play with. Find an open game, choose your spot and make your next match happen.</p><a class="games-intro-action" href="#open-game-list">Find your next game <span aria-hidden="true">↓</span></a><div class="games-intro-notes"><span>No team needed</span><span>All levels welcome</span><span>Kick-off in Amman time</span></div></div><div class="games-night-atmosphere" aria-hidden="true"><span class="games-floodlight games-floodlight-one"></span><span class="games-floodlight games-floodlight-two"></span></div></div></section><div id="open-game-list"></div>@await Html.PartialAsync("_Activities", "games")</main>
+    <main id="mainContent" class="pickup">
+      <section class="pickup-banner" aria-labelledby="gamesHeroTitle">
+        <div>
+          <div class="pickup-copy">
+            <h1 id="gamesHeroTitle">Open Games</h1>
+            <p>No team needed. Find your next match and join as a player.</p>
+          </div>
+          <svg class="game-art" viewBox="0 0 640 260" aria-hidden="true" focusable="false">
+            <defs>
+
+              <radialGradient id="match-shadow">
+                <stop stop-color="#102234" stop-opacity=".54"/>
+                <stop offset="1" stop-color="#102234" stop-opacity="0"/>
+              </radialGradient>
+              <pattern id="match-halftone" width="7" height="7" patternUnits="userSpaceOnUse">
+                <circle cx="3" cy="3" r="1.35" fill="currentColor"/>
+              </pattern>
+
+            </defs>
+            <g fill="none" stroke="currentColor" stroke-width="2" opacity=".15" transform="rotate(-19 382 130)">
+              <circle cx="382" cy="130" r="154"/>
+              <path d="M382-140V420M600-43H540V303H600M540 66a72 72 0 0 0 0 128"/>
+            </g>
+            <path d="M105 203L406 8H601L349 232Z" fill="url(#match-halftone)" opacity=".17"/>
+            <path fill="#b6f942" d="M115 181L433 10 389 54 622-13 420 131 580 87 268 257 323 192 90 259 263 127Z"/>
+            <path fill="#102234" d="M179 184L503 20 368 128 595 44 371 186 429 127 154 242 276 155Z"/>
+            <path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                  stroke-dasharray="6 10" d="M34 159C165 214 243 56 160 53C82 50 108 176 301 98"/>
+            <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round">
+              <circle cx="30" cy="157" r="9"/><path d="M221 32l17 17m0-17-17 17M530 192l18 18m0-18-18 18"/>
+            </g>
+            <ellipse cx="374" cy="235" rx="118" ry="12" fill="url(#match-shadow)"/>
+            <image href="/assets/images/match-ball.svg" x="262" y="9" width="223" height="223"/>
+          </svg>
+        </div>
+      </section>
+      <div id="open-game-list">
+        @await Html.PartialAsync("_Activities", "games")
+      </div>
+    </main>
     @await Html.PartialAsync("_PublicFooter")
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
@@ -71,17 +99,5 @@
 <script src="/js/jordan-places.js" asp-append-version="true" defer></script>
 <script src="/js/place-resolver.js" asp-append-version="true" defer></script>
 
-
-
-</body>
+    </body>
 </html>
-
-
-
-
-
-
-
-
-
-
