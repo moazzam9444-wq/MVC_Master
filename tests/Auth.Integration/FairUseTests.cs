@@ -67,6 +67,17 @@ static class FairUseTests
    await stripe.CloseCancelled(reservations.Cancelled.Append(Guid.NewGuid()));
    db.ChangeTracker.Clear();Check(await db.GatewayPayments.AnyAsync(p=>p.Id==paymentId&&p.Status=="Cancelled"),"closing checkout pages leaves the cancelled payment cancelled");
    Check((await Book(paid[3],15,day)).Status=="Pending","after cancelling, the player can hold another time");
+   // Paid prices below Stripe's 0.50 JOD minimum are refused for fields, open games and tournaments; 0 (free) and 0.50 are accepted.
+   var games=scope.ServiceProvider.GetRequiredService<KicksMvc.Services.Activities.OpenGameService>();var cups=scope.ServiceProvider.GetRequiredService<KicksMvc.Services.Tournaments.TournamentService>();
+   FieldInputViewModel Pitch(decimal price)=>new(){Name="Price floor pitch",City="Amman",Area="QA",Description="Price floor test field",Format="5v5",HourlyPrice=price};
+   await Rejects(()=>fields.SaveAsync(owner.Id,null,Pitch(0.10m)),"at least 0.50","a field priced below 0.50 JOD is refused");db.ChangeTracker.Clear();
+   foreach(var ok in new[]{0m,0.50m}){var saved=await fields.SaveAsync(owner.Id,null,Pitch(ok));db.ChangeTracker.Clear();Check(saved!=null,"a field priced "+ok+" JOD is saved");fieldIds.Add(saved!.Id);}
+   GameInput Game(decimal fee)=>new(){FieldId=empty.Id,Date=day.AddDays(1),Hour=19,DurationMinutes=60,Capacity=10,Level="All levels",Title="Price floor game",PlayerFee=fee};
+   await Rejects(()=>games.QuoteGame(owner.Id,Game(0.25m)),"at least 0.50","an open game player price below 0.50 JOD is refused");db.ChangeTracker.Clear();
+   Check(await games.QuoteGame(owner.Id,Game(0.50m))!=null,"an open game player price of 0.50 JOD is accepted");db.ChangeTracker.Clear();
+   TournamentInput Cup(decimal fee)=>new(){FieldId=empty.Id,Name="Price floor cup",RegistrationOpensLocal=today.AddDays(1).ToDateTime(new TimeOnly(12,0)),RegistrationClosesLocal=today.AddDays(20).ToDateTime(new TimeOnly(12,0)),StartsLocal=today.AddDays(25).ToDateTime(new TimeOnly(18,0)),EndsLocal=today.AddDays(26).ToDateTime(new TimeOnly(22,0)),MatchDurationMinutes=60,Capacity=4,EntryFee=fee};
+   await Rejects(()=>cups.QuoteCreation(owner.Id,Cup(0.40m)),"at least 0.50","a tournament entry fee below 0.50 JOD is refused");db.ChangeTracker.Clear();
+   Check(await cups.QuoteCreation(owner.Id,Cup(0)) !=null,"a free tournament is accepted");db.ChangeTracker.Clear();
    // Refunds: only paid payments flagged for review, once. CliQ demo payments are marked refunded without Stripe.
    async Task<GatewayPayment> Paid(bool review,bool cliq,int hour)
    {
