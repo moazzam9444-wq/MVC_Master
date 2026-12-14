@@ -48,17 +48,19 @@ public sealed class AssistantConversationService(AssistantTurnPlanner planner,As
                 footballReply=arabicAsk?"حتى ألاقيلك أقرب الملاعب، اضغط زر «قريب مني» تحت خانة الكتابة واسمح للمتصفح يعرف موقعك.\nبنستعمل موقعك للبحث بس، وما بنحفظه.":"To find the nearest pitches, tap \"Near me\" under the message box and allow your browser to share your location.\nYour location is only used for this search and isn't saved.";
         }
         // "How much is the Capital Cup?" names one tournament: answer with its own fee instead of listing every tournament.
-        if(!refused&&!smallTalk&&footballReply==null&&Regex.IsMatch(request.Message,"رسوم|رسم|اشتراك|سعر|بكم|(?:^|\\s)كم(?:\\s|$)|\\bfee|\\bcost|\\bprice|entry",RegexOptions.IgnoreCase)&&Regex.IsMatch(request.Message,"كاس|كأس|درع|دوري|بطول|\\bcup\\b|league|shield|tournament",RegexOptions.IgnoreCase))
+        var askFee=Regex.IsMatch(request.Message,"رسوم|رسم|اشتراك|سعر|بكم|(?:^|\\s)كم(?:\\s|$)|\\bfee|\\bcost|\\bprice|entry|how much",RegexOptions.IgnoreCase);var askWhen=Regex.IsMatch(request.Message,"متى|امتى|إمتى|ايمتى|بتبلش|بتبلّش|بتبدا|بتبدأ|موعد|تاريخ|\\bwhen\\b|\\bstart|\\bbegin|\\bdate\\b",RegexOptions.IgnoreCase);var askAbout=Regex.IsMatch(request.Message,"احكيلي عن|احكي عن|شو هي|شو هو|معلومات|تفاصيل|tell me about|what is|what's|details|info",RegexOptions.IgnoreCase);
+        if(!refused&&!smallTalk&&footballReply==null&&(askFee||askWhen||askAbout)&&Regex.IsMatch(request.Message,"كاس|كأس|درع|دوري|بطول|\\bcup\\b|league|shield|tournament",RegexOptions.IgnoreCase))
         {
-            var said=AssistantSmallTalk.Normalize(request.Message);
+            var english=AssistantCupNames.ToArabic(request.Message);var said=AssistantSmallTalk.Normalize(request.Message+" "+english.Arabic);
             var cups=await website.Tournaments(new AssistantFilters{Kind="tournaments",Status="all"},null,ct,size:100);
             var cup=cups.Items.Select(t=>(Item:t,Base:AssistantSmallTalk.Normalize(t.Name.Split('—')[0]).Trim())).Where(t=>t.Base.Length>=4&&said.Contains(t.Base)).OrderByDescending(t=>t.Base.Length).Select(t=>t.Item).FirstOrDefault();
             if(cup!=null)
             {
-                var arabicAsk=Regex.IsMatch(request.Message,"[\\u0600-\\u06FF]");var name=cup.Name.Split('—')[0].Trim();var venueParts=cup.Area.Split('|');var venue=(arabicAsk||venueParts.Length<2?venueParts[0]:venueParts[1]).Trim();var when=cup.StartsAt?.ToOffset(TimeSpan.FromHours(3)).ToString("d MMMM yyyy",System.Globalization.CultureInfo.GetCultureInfo(arabicAsk?"ar-JO":"en-GB"));
-                footballReply=arabicAsk
-                    ?(cup.Price==0?$"التسجيل ب{name} مجاني.":$"رسوم التسجيل ب{name} {cup.Price:0.##} دينار للفريق.")+(when==null?"":$"\nالبطولة بتبلّش {when} في {venue}.")+"\nالتفاصيل والتسجيل من صفحة البطولة."
-                    :(cup.Price==0?$"Registration for {name} is free.":$"Registration for {name} is {cup.Price:0.##} JOD per team.")+(when==null?"":$"\nIt starts on {when} at {venue}.")+"\nSee the tournament page for details and registration.";
+                var arabicAsk=Regex.IsMatch(request.Message,"[\\u0600-\\u06FF]");var name=arabicAsk||english.English==null?cup.Name.Split('—')[0].Trim():"the "+english.English;var venueParts=cup.Area.Split('|');var venue=(arabicAsk||venueParts.Length<2?venueParts[0]:venueParts[1]).Trim();var when=cup.StartsAt?.ToOffset(TimeSpan.FromHours(3)).ToString("d MMMM yyyy",System.Globalization.CultureInfo.GetCultureInfo(arabicAsk?"ar-JO":"en-GB"));
+                var feeLine=arabicAsk?(cup.Price==0?$"التسجيل ب{name} مجاني.":$"رسوم التسجيل ب{name} {cup.Price:0.##} دينار للفريق."):(cup.Price==0?$"Registration for {name} is free.":$"Registration for {name} is {cup.Price:0.##} JOD per team.");
+                var whenLine=when==null?null:arabicAsk?(askWhen&&!askFee?$"{name} بتبلّش {when} في {venue}.":$"البطولة بتبلّش {when} في {venue}."):(askWhen&&!askFee?$"{char.ToUpper(name[0])+name[1..]} starts on {when} at {venue}.":$"It starts on {when} at {venue}.");
+                var lines=askWhen&&!askFee&&whenLine!=null?new[]{whenLine,feeLine}:new[]{feeLine,whenLine};
+                footballReply=string.Join("\n",lines.Where(l=>l!=null))+(arabicAsk?"\nالتفاصيل والتسجيل من صفحة البطولة.":"\nSee the tournament page for details and registration.");
             }
         }
         // Questions about the user's own records, and about cancelling a booking, are routed by fixed rules: the model sent them to search.
