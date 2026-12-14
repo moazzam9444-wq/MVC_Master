@@ -144,7 +144,7 @@
     if (control.tagName === 'SELECT') {
       const neutral = neutralOption(control);
       if (!control.selectedOptions[0] || control.selectedOptions[0] === neutral) return [];
-      return [{label: labelOf(control), value: clean(control.selectedOptions[0].text), reset: () => { control.value = neutral.value; }}];
+      return [{label: labelOf(control), value: clean(control.selectedOptions[0].text), option: control.selectedOptions[0], reset: () => { control.value = neutral.value; }}];
     }
     if (control.type === 'radio') {
       if (!control.checked) return [];
@@ -279,7 +279,19 @@
   new MutationObserver(() => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; mount(); }); })
     .observe(document.body, {childList: true, subtree: true});
   // A language switch rebuilds the chips so their words ("Search", "Price") follow the page language.
-  new MutationObserver(() => groups.forEach(g => { if (document.querySelector(g.form) && states.has(g)) snapshot(g, !g.extra); }))
+  // It waits a task, so the page translator has already switched option and label text, then re-reads each applied chip's words.
+  const relabel = chip => {
+    const c = chip.control;
+    if (c.tagName === 'SELECT') return {...chip, label: labelOf(c), value: clean((chip.option || c.selectedOptions[0])?.text)};
+    if (c.type === 'radio') return {...chip, label: labelOf(c), value: clean(c.labels?.[0]?.textContent)};
+    if (c.type === 'checkbox') return {...chip, value: clean(c.labels?.[0]?.textContent) || c.name};
+    return chip.label ? {...chip, label: labelOf(c)} : chip;
+  };
+  new MutationObserver(() => setTimeout(() => groups.forEach(g => {
+    if (!document.querySelector(g.form) || !states.has(g)) return;
+    if (g.formChips) g.formChips = g.formChips.map(relabel);
+    snapshot(g, !g.extra);
+  })))
     .observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
 })();
 

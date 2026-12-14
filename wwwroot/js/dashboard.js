@@ -396,19 +396,19 @@
         if (asTable && data.items.length) rows.replaceChildren(table(data.items)); else rows.replaceChildren(...data.items.map(row));
         panel.classList.toggle("kx-comp-as-table", asTable);
         status.textContent = data.total ? data.total+" "+(data.total === 1 ? "result" : "results")+" · Page "+data.page
-          : appliedSearch ? "No results for this search." : "Nothing to show in this view yet.";
+          : ""; // an empty view shows one message: the card below
         if (!data.total) {
           const empty = document.createElement("div");
           empty.className = "competition-empty";
           const heading = document.createElement("h3");
           heading.textContent = appliedSearch ? "Try a different search" : {
-            teams:"Your squad", games:"Game schedule", tournaments:"Tournament calendar", challenges:"Challenge inbox"
+            teams:"No teams yet", games:"No games yet", tournaments:"No tournaments yet", challenges:"No challenges yet"
           }[kind];
           const hint = document.createElement("p");
           hint.textContent = appliedSearch ? "Clear your search to see the full list." : {
-            teams:"Teams in the selected view will appear here.",
-            games:"Game dates, venues and player availability will appear here.",
-            tournaments:"Tournament entries, start dates and venues will appear here.",
+            teams:"Create a team or ask to join one, and it will show here.",
+            games:"Join an open game and it will show here, with its date and pitch.",
+            tournaments:"Enter your team in a tournament and it will show here.",
             challenges:"Select Sent or Received to review your team's challenges."
           }[kind];
           empty.append(heading,hint);
