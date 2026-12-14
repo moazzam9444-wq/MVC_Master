@@ -2,7 +2,7 @@
 @{
     var game = Model.GameParticipantId != null;
     var team = Model.RegistrationId != null;
-    var kindEn = game ? "Open Game" : team ? "Tournament" : "Field"; var kindAr = game ? "مباراة مفتوحة" : team ? "بطولة" : "ملعب";
+    var kindEn = game ? "Open Game place" : team ? "Tournament entry" : "Field booking"; var kindAr = game ? "مكان بمباراة مفتوحة" : team ? "تسجيل ببطولة" : "حجز ملعب";
     var refNo = Model.GameParticipantId ?? Model.RegistrationId ?? Model.BookingId;
     string[] monthsAr = ["كانون الثاني","شباط","آذار","نيسان","أيار","حزيران","تموز","آب","أيلول","تشرين الأول","تشرين الثاني","كانون الأول"];
     var target = game ? "/Pages/OpenGames/open-games.html?mode=joined" : team ? "/Pages/Tournaments/tournaments.html?mode=registered" : "/Pages/Dashboard/player.html#bookings";
