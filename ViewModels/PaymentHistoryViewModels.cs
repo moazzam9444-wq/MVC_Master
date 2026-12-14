@@ -8,7 +8,7 @@ public sealed record PaymentHistoryItem(Guid Id,int? BookingId,int? Registration
     public bool CommissionCredited { get; init; }
 }
 public sealed record PaymentHistoryPage(IReadOnlyList<PaymentHistoryItem> Items,int Total,int Page,int PageSize,
-    long PaidUsdCents,int ReviewCount,bool ReviewOnly)
+    decimal PaidJod,int ReviewCount,bool ReviewOnly)
 {
     public decimal PlatformCommissionJod { get; init; }
     public decimal VenueNetJod { get; init; }

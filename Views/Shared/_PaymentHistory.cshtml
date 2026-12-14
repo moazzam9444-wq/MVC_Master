@@ -17,7 +17,7 @@
 </div>
 
 <dl class="kx-pay-kpis">
- <div><dt data-ui-en="Collected" data-ui-ar="المبالغ المحصّلة">Collected</dt><dd><b>@((Model.PaidUsdCents/100m).ToString("0.00", inv))</b> <small>USD</small></dd></div>
+ <div><dt data-ui-en="Collected" data-ui-ar="المبالغ المحصّلة">Collected</dt><dd><b>@Model.PaidJod.ToString("0.00", inv)</b> <small>JOD</small></dd></div>
  <div><dt data-ui-en="Platform share" data-ui-ar="حصة الموقع">Platform share</dt><dd><b>@Model.PlatformCommissionJod.ToString("0.00", inv)</b> <small>JOD</small></dd></div>
  <div><dt data-ui-en="Field owners' share" data-ui-ar="حصة أصحاب الملاعب">Field owners' share</dt><dd><b>@Model.VenueNetJod.ToString("0.00", inv)</b> <small>JOD</small></dd></div>
  <div class="@(Model.ReviewCount > 0 ? "is-alert" : "")"><dt data-ui-en="Needs review" data-ui-ar="تحتاج مراجعة">Needs review</dt><dd><b>@Model.ReviewCount</b> <small data-ui-en="payments" data-ui-ar="دفعات">payments</small></dd></div>

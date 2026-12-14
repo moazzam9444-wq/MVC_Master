@@ -212,7 +212,18 @@
         'UP NEXT': 'التالي', 'View this game ↗': 'عرض المباراة ↗', 'New faces. Same love for football.': 'وجوه جديدة. ونفس الحب للكرة.', 'Find a game, field or city…': 'ابحث عن مباراة أو ملعب أو مدينة…',
         'Featured match': 'مباراة مميزة', 'No teams found.': 'ما في فرق مطابقة.', 'Your team journey starts here.': 'رحلة فريقك بتبدأ من هون.', 'No requests yet.': 'ما في طلبات لسا.',
         'Create a team or request to join an existing squad.': 'أنشئ فريقًا أو اطلب الانضمام لفريق موجود.', 'No matching teams are available to view.': 'ما في فرق مطابقة للعرض.',
-        'This account has viewing access only.': 'هذا الحساب للعرض فقط.', 'Each player may belong to one team.': 'كل لاعب بيقدر ينضم لفريق واحد بس.'
+        'This account has viewing access only.': 'هذا الحساب للعرض فقط.', 'Each player may belong to one team.': 'كل لاعب بيقدر ينضم لفريق واحد بس.',
+        // Tournaments list (redesigned header and filters)
+        'Road to the cup.': 'طريقك للكأس.', 'Find a tournament for your squad. Follow each knockout round from the first draw to the final.': 'لاقِ بطولة لفريقك، وتابع كل دور من القرعة للنهائي.',
+        'All tournaments': 'كل البطولات', 'My team & history': 'فريقي وسجلّه', 'Tournament view': 'عرض البطولات', 'All stages': 'كل المراحل', 'Stage': 'المرحلة',
+        'Registration open': 'التسجيل مفتوح', 'Draw available': 'القرعة جاهزة', 'All fees': 'كل الرسوم', 'Entry fee': 'رسوم الاشتراك', 'Paid entry': 'اشتراك مدفوع',
+        'Teams registered': 'الفرق المسجّلة', 'View bracket': 'شوف جدول الأدوار', 'No matching tournaments': 'ما في بطولات مطابقة', 'Try another city or clear your filters.': 'جرّب مدينة ثانية أو امسح الفلاتر.',
+        // Challenges list (redesigned header and filters)
+        'Find your rival.': 'لاقِ خصمك.', 'Pick a team to face, agree on a pitch and turn an open challenge into matchday.': 'اختار فريق تواجهه، اتفقوا على ملعب، وخلّوا التحدي المفتوح يوم مباراة.',
+        'Browse challenges': 'تصفّح التحديات', 'Challenge board': 'لوحة التحديات', 'My challenges': 'تحدياتي', 'Applications & invitations': 'الطلبات والدعوات',
+        'Any duration': 'أي مدة', 'Pitch selected': 'الملعب محدد', 'Reset': 'إعادة ضبط', 'Open spot': 'مكان فاضي', 'Team, city or pitch': 'فريق أو مدينة أو ملعب',
+        'Search by team, city or pitch': 'ابحث بالفريق أو المدينة أو الملعب', 'Team size': 'عدد اللاعبين', 'Challenge pages': 'صفحات التحديات',
+        'No challenges found': 'ما في تحديات', 'Pitch to be agreed': 'الملعب بيتفقوا عليه', 'Only team captains can post or apply': 'بس كابتن الفريق بيقدر ينشر تحدي أو يقدّم عليه', 'Try another city, team or format.': 'جرّب مدينة أو فريق أو نوع ملعب ثاني.'
     };
 
     const PATTERNS = [
@@ -223,6 +234,9 @@
         [/^Showing (\d+)–(\d+) of (\d+) (fields?|activities|activity|teams?|tournaments?|challenges?|results?)$/, (m, a, b, n, k) => `عرض ${a}–${b} من ${count(n, NOUN[KIND[k]])}`],
         [/^(\d+) (open games?|games?|challenges?|teams?|tournaments?|fields?)$/, (m, n, k) => count(n, NOUN[KIND[k]])],
         [/^Page (\d+)$/, (m, n) => `الصفحة ${n}`],
+        // "Sat, 9 Jan 2027" (challenge cards) and "· Aqaba" (tournament card city).
+        [new RegExp(`^${DOW}, (\\d{1,2}) ${MON} (\\d{4})$`), (m, d, n, mo, y) => `${DAY[d]}، ${n} ${MONTH[mo]} ${y}`],
+        [/^· (.+)$/, (m, rest) => (CITY[rest] || AR[rest]) ? `· ${CITY[rest] || AR[rest]}` : null],
         [/^(\d+(?:\.\d+)?) JOD$/, (m, n) => `${n} دينار`],
         [/^(.+) · One player$/, (m, title) => `${title} · لاعب واحد`],
         [/^(\d+) spots? left$/, (m, n) => `تبقّى ${count(n, NOUN.spot)}`],
