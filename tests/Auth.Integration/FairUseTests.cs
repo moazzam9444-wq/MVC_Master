@@ -127,7 +127,8 @@ static class FairUseTests
       var game=await db.GameParticipants.Where(x=>x.Id==g).Select(x=>x.GameId).SingleAsync();
       await reservations.Cancel(gameId:game);db.ChangeTracker.Clear();
       Check((await db.GatewayPayments.AsNoTracking().SingleAsync(p=>p.Id==gp.Id)) is {Status:"Paid",FinancialReview:true},"a paid player on a cancelled open game goes to admin review");
-      Check(await stripe.Refund(gp.Id)=="simulated","the admin can refund that game payment");
+      Check(await stripe.Refund(gp.Id,owner.Id)=="simulated","the admin can refund that game payment");
+      db.ChangeTracker.Clear();Check(await db.Messages.AnyAsync(m=>m.SenderId==owner.Id&&m.RecipientId==player.Id&&m.Body.Contains("3.00 JOD")&&m.Body.Contains("رجّعلك")),"the payer gets an inbox notice when the admin refunds");
      }
     }
     finally{db.ChangeTracker.Clear();await db.CliqDemoPayments.Where(x=>made.Contains(x.PaymentId)).ExecuteDeleteAsync();await db.GatewayPayments.Where(x=>made.Contains(x.Id)).ExecuteDeleteAsync();}
@@ -150,6 +151,19 @@ static class FairUseTests
     Check(refundId.StartsWith("re_")&&stripeRefund.PaymentIntentId==intent.Id&&stripeRefund.Amount==2820&&stripeRefund.Status is "succeeded" or "pending","Stripe holds a full refund for that payment");
     db.ChangeTracker.Clear();Check((await db.GatewayPayments.AsNoTracking().SingleAsync(p=>p.Id==real.Id)).Status=="Refunded","the payment is marked refunded after Stripe accepts the refund");
     await Rejects(()=>stripe.Refund(real.Id),"already refunded","a second click does not refund again");
+    // A late "checkout completed" event from Stripe must not turn the refunded payment back into Paid.
+    {
+     var attempt=await db.StripeCheckoutAttempts.AsNoTracking().SingleAsync(a=>a.PaymentId==real.Id);var conn=db.Database.GetDbConnection();
+     var scopeHash=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(conn.DataSource+"/"+conn.Database)));
+     var session=new Stripe.Checkout.Session{Id=attempt.SessionId!,Livemode=false,ClientReferenceId=real.Id.ToString("N"),AmountTotal=2820,Currency="usd",Status="complete",PaymentStatus="paid",PaymentIntentId=intent.Id,
+      Metadata=new(){["kicks_payment"]=real.Id.ToString("N"),["kicks_attempt"]=attempt.Id.ToString("N"),["kicks_payer"]=player.Id.ToString(System.Globalization.CultureInfo.InvariantCulture),["kicks_scope"]=scopeHash}};
+     var lateId="evt_test_late_"+real.Id.ToString("N");stripe.SessionLookup=_=>Task.FromResult(session);
+     try{await stripe.Receive(new Stripe.Event{Id=lateId,Type="checkout.session.completed",Livemode=false,Data=new Stripe.EventData{Object=session}});}finally{stripe.SessionLookup=null;}
+     db.ChangeTracker.Clear();var after=await db.GatewayPayments.AsNoTracking().SingleAsync(p=>p.Id==real.Id);
+     Check(after.Status=="Refunded"&&!after.FinancialReview,"a late Stripe completion event leaves the refunded payment refunded");
+     Check(await db.StripeWebhookEvents.AnyAsync(w=>w.EventId==lateId&&w.Outcome=="AlreadyRefunded"),"the late event is recorded as already refunded");
+     await db.StripeWebhookEvents.Where(w=>w.EventId==lateId).ExecuteDeleteAsync();
+    }
    }
   }
   finally

@@ -95,7 +95,9 @@ public sealed class StripePaymentService(KicksDbContext db, SandboxSettings sett
     }
     // Administrator resolves a payment flagged for review by refunding it. Stripe TEST keys only (SandboxSettings),
     // and the idempotency key makes a repeated click return the same refund instead of paying out twice.
-    public async Task<string> Refund(Guid id)
+    // Tests replace the Stripe session lookup; when it is null the service always asks Stripe.
+    public Func<string,Task<Session>>? SessionLookup { get; set; }
+    public async Task<string> Refund(Guid id,int? actor=null)
     {
         await using var tx=await db.Database.BeginTransactionAsync();
         var p=await db.GatewayPayments.FromSqlInterpolated($"SELECT * FROM dbo.gateway_payments WITH(UPDLOCK,HOLDLOCK) WHERE Id={id}").SingleOrDefaultAsync()??throw new ActivityException("Payment not found.",404);
@@ -112,7 +114,9 @@ public sealed class StripePaymentService(KicksDbContext db, SandboxSettings sett
             if(refund.Status is "failed" or "canceled")throw new ActivityException("Stripe did not complete this refund. Check it in the Stripe TEST dashboard.");
             refundId=refund.Id;
         }
-        p.Status="Refunded";p.FinancialReview=false;p.RefundedAt=Now;p.RefundId=refundId;await db.SaveChangesAsync();await tx.CommitAsync();
+        p.Status="Refunded";p.FinancialReview=false;p.RefundedAt=Now;p.RefundId=refundId;
+        if(actor is int admin)KicksMvc.Services.Notices.Send(db,admin,[p.PayerId],$"Your payment of {p.AmountJod:0.00} JOD was refunded by the KICKS admin. Card refunds usually reach your account within 5–10 business days.",$"رجّعلك أدمن KICKS دفعتك بقيمة {p.AmountJod:0.00} دينار. استرجاع البطاقة بيوصل حسابك عادةً خلال 5 لـ 10 أيام عمل.",Now);
+        await db.SaveChangesAsync();await tx.CommitAsync();
         return refundId;
     }
     public async Task CancelUnpaid(int actor,Guid id)
@@ -210,7 +214,7 @@ public sealed class StripePaymentService(KicksDbContext db, SandboxSettings sett
         Session? latest=null;
         if(attempt is not null)
         {
-            try{latest=await settings.Client().V1.Checkout.Sessions.GetAsync(supplied!.Id);}
+            try{latest=SessionLookup is null?await settings.Client().V1.Checkout.Sessions.GetAsync(supplied!.Id):await SessionLookup(supplied!.Id);}
             catch(Exception e){logger?.LogWarning("Stripe confirmation for event {EventId} failed; Stripe will retry: {Reason}",stripeEvent.Id,PaymentLog.Describe(e));throw new ActivityException("Sandbox confirmation is temporarily unavailable; delivery can be retried.",503);}
         }
         await using var tx=await db.Database.BeginTransactionAsync();
