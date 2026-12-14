@@ -76,21 +76,39 @@ public sealed class OpenGameService(KicksDbContext db,FieldService fields,Activi
     public async Task<object> Details(int actor,int id)
     {
         var g=await db.OpenGames.AsNoTracking().Include(g=>g.Field).SingleOrDefaultAsync(g=>g.Id==id)??throw new ActivityException("Game not found.",404);var owner=g.OrganizerId==actor&&g.Field.OwnerId==actor;var eligible=await fields.PublicFields.AnyAsync(f=>f.Id==g.FieldId);if(!eligible&&!owner&&!await db.GameParticipants.AnyAsync(p=>p.GameId==id&&p.UserId==actor))throw new ActivityException("Game not found.",404);
-        var count=await db.GameParticipants.CountAsync(p=>p.GameId==id&&p.Status=="Joined");var mine=await db.GameParticipants.Where(p=>p.GameId==id&&p.UserId==actor).Select(p=>p.Status).SingleOrDefaultAsync();var upcoming=g.StartsAt>rules.Now&&g.Status=="Scheduled";
-        var held=await db.GameParticipants.CountAsync(p=>p.GameId==id&&p.Status=="Pending"&&db.GatewayPayments.Any(payment=>payment.GameParticipantId==p.Id&&payment.Status=="Pending"&&payment.HoldExpiresAt>rules.Now));
-        var payment=actor>0?await db.GatewayPayments.Where(p=>p.GameParticipant!=null&&p.GameParticipant.GameId==id&&p.PayerId==actor&&p.Status=="Pending"&&p.HoldExpiresAt>rules.Now).Select(p=>new{p.Id,p.Status,p.HoldExpiresAt}).SingleOrDefaultAsync():null;
-        var ownHold=mine=="Pending"&&payment?.Status=="Pending"&&payment.HoldExpiresAt>rules.Now;
-        if(mine=="Pending"&&!ownHold)mine="Left";
-        var participants=owner?await db.GameParticipants.Where(p=>p.GameId==id&&p.Status=="Joined").OrderBy(p=>p.Id).Select(p=>new{Id=p.UserId,Name=p.User.FullName,p.Position,p.Status}).Take(30).ToListAsync():null;
-        var image=await db.FieldImages.Where(i=>i.FieldId==g.FieldId).OrderBy(i=>i.SortOrder).ThenBy(i=>i.Id).Select(i=>i.StorageUrl).FirstOrDefaultAsync();
-        return new{g.Id,g.Title,g.FieldId,Field=g.Field.Name,g.Field.City,g.Field.Format,Image=image is null?"/assets/images/field1.jpg":"/media/fields/"+Uri.EscapeDataString(image),g.StartsAt,g.EndsAt,g.DurationMinutes,g.Capacity,g.Level,g.PlayerFee,Count=count,HeldCount=held,AvailablePlaces=Math.Max(0,g.Capacity-count-held),Joined=mine=="Joined",Participation=mine,IsOwner=owner,Status=g.Status=="Cancelled"?"Cancelled":g.EndsAt<=rules.Now?"Completed":g.StartsAt<=rules.Now?"In progress":count+held>=g.Capacity?"Full":"Open",CanJoin=eligible&&upcoming&&rules.Valid(g.StartsAt,g.DurationMinutes)&&(g.PlayerFee==0||g.StartsAt>=rules.Now.AddMinutes(30)||ownHold)&&(count+held<g.Capacity||ownHold)&&mine!="Joined",CanLeave=upcoming&&mine=="Joined"&&g.StartsAt-rules.Now>=TimeSpan.FromHours(1),CanManage=owner&&upcoming,Version=owner?Version(g):null,Participants=participants,NoPayment=g.PlayerFee==0,PaymentUrl=payment is null?null:"/payments/"+payment.Id,PaymentPending=ownHold};
+        return(await Cards(actor,[g]))[0];
+    }
+    // Builds game cards with one query per kind of data for the whole page, instead of seven queries per game.
+    async Task<List<object>> Cards(int actor,List<OpenGame> games)
+    {
+        var now=rules.Now;var ids=games.Select(g=>g.Id).ToList();var fieldIds=games.Select(g=>g.FieldId).Distinct().ToList();
+        var publicIds=(await fields.PublicFields.Where(f=>fieldIds.Contains(f.Id)).Select(f=>f.Id).ToListAsync()).ToHashSet();
+        var joined=await db.GameParticipants.Where(p=>ids.Contains(p.GameId)&&p.Status=="Joined").GroupBy(p=>p.GameId).Select(x=>new{x.Key,Count=x.Count()}).ToDictionaryAsync(x=>x.Key,x=>x.Count);
+        var mineRows=await db.GameParticipants.Where(p=>ids.Contains(p.GameId)&&p.UserId==actor).Select(p=>new{p.GameId,p.Status}).ToListAsync();
+        var heldRows=await db.GameParticipants.Where(p=>ids.Contains(p.GameId)&&p.Status=="Pending"&&db.GatewayPayments.Any(payment=>payment.GameParticipantId==p.Id&&payment.Status=="Pending"&&payment.HoldExpiresAt>now)).GroupBy(p=>p.GameId).Select(x=>new{x.Key,Count=x.Count()}).ToDictionaryAsync(x=>x.Key,x=>x.Count);
+        var payments=actor>0?await db.GatewayPayments.Where(p=>p.GameParticipant!=null&&ids.Contains(p.GameParticipant.GameId)&&p.PayerId==actor&&p.Status=="Pending"&&p.HoldExpiresAt>now).Select(p=>new{p.GameParticipant!.GameId,p.Id,p.Status,p.HoldExpiresAt}).ToListAsync():[];
+        var ownedIds=games.Where(g=>g.OrganizerId==actor&&g.Field.OwnerId==actor).Select(g=>g.Id).ToList();
+        var roster=ownedIds.Count==0?[]:await db.GameParticipants.Where(p=>ownedIds.Contains(p.GameId)&&p.Status=="Joined").OrderBy(p=>p.Id).Select(p=>new{p.GameId,Id=p.UserId,Name=p.User.FullName,p.Position,p.Status}).ToListAsync();
+        var images=(await db.FieldImages.Where(i=>fieldIds.Contains(i.FieldId)).OrderBy(i=>i.SortOrder).ThenBy(i=>i.Id).Select(i=>new{i.FieldId,i.StorageUrl}).ToListAsync()).GroupBy(i=>i.FieldId).ToDictionary(x=>x.Key,x=>x.First().StorageUrl);
+        var cards=new List<object>();
+        foreach(var g in games)
+        {
+            var owner=g.OrganizerId==actor&&g.Field.OwnerId==actor;var eligible=publicIds.Contains(g.FieldId);var count=joined.GetValueOrDefault(g.Id);var mine=mineRows.Where(r=>r.GameId==g.Id).Select(r=>r.Status).SingleOrDefault();var upcoming=g.StartsAt>rules.Now&&g.Status=="Scheduled";
+            var held=heldRows.GetValueOrDefault(g.Id);var payment=payments.Where(p=>p.GameId==g.Id).Select(p=>new{p.Id,p.Status,p.HoldExpiresAt}).SingleOrDefault();
+            var ownHold=mine=="Pending"&&payment?.Status=="Pending"&&payment.HoldExpiresAt>rules.Now;
+            if(mine=="Pending"&&!ownHold)mine="Left";
+            var participants=owner?roster.Where(p=>p.GameId==g.Id).Take(30).Select(p=>new{p.Id,p.Name,p.Position,p.Status}).ToList():null;
+            var image=images.GetValueOrDefault(g.FieldId);
+            cards.Add(new{g.Id,g.Title,g.FieldId,Field=g.Field.Name,g.Field.City,g.Field.Format,Image=image is null?"/assets/images/field1.jpg":"/media/fields/"+Uri.EscapeDataString(image),g.StartsAt,g.EndsAt,g.DurationMinutes,g.Capacity,g.Level,g.PlayerFee,Count=count,HeldCount=held,AvailablePlaces=Math.Max(0,g.Capacity-count-held),Joined=mine=="Joined",Participation=mine,IsOwner=owner,Status=g.Status=="Cancelled"?"Cancelled":g.EndsAt<=rules.Now?"Completed":g.StartsAt<=rules.Now?"In progress":count+held>=g.Capacity?"Full":"Open",CanJoin=eligible&&upcoming&&rules.Valid(g.StartsAt,g.DurationMinutes)&&(g.PlayerFee==0||g.StartsAt>=rules.Now.AddMinutes(30)||ownHold)&&(count+held<g.Capacity||ownHold)&&mine!="Joined",CanLeave=upcoming&&mine=="Joined"&&g.StartsAt-rules.Now>=TimeSpan.FromHours(1),CanManage=owner&&upcoming,Version=owner?Version(g):null,Participants=participants,NoPayment=g.PlayerFee==0,PaymentUrl=payment is null?null:"/payments/"+payment.Id,PaymentPending=ownHold});
+        }
+        return cards;
     }
     public async Task<object> List(int actor,bool owner,ActivityListInput input)
     {
         var q=db.OpenGames.AsNoTracking();if(input.Mode=="mine"){if(!owner)throw new ActivityException("Owner access required.",403);q=q.Where(g=>g.OrganizerId==actor&&g.Field.OwnerId==actor);}else if(input.Mode=="joined")q=q.Where(g=>db.GameParticipants.Any(p=>p.GameId==g.Id&&p.UserId==actor));else q=q.Where(g=>g.Status=="Scheduled"&&g.StartsAt>rules.Now&&fields.PublicFields.Any(f=>f.Id==g.FieldId));
         if(input.Mode=="browse"&&input.PaidOnly)q=q.Where(g=>g.PlayerFee>0);
         if(!string.IsNullOrWhiteSpace(input.Search)){var s=input.Search.Trim();q=q.Where(g=>g.Title.Contains(s)||g.Field.Name.Contains(s)||g.Field.City.Contains(s));}
-        var total=await q.CountAsync();var page=Math.Min(input.Page,Math.Max(1,(int)Math.Ceiling(total/12d)));var ordered=input.Mode=="browse"?q.OrderBy(g=>g.StartsAt):q.OrderByDescending(g=>g.StartsAt);var ids=await ordered.ThenBy(g=>g.Id).Skip((page-1)*12).Take(12).Select(g=>g.Id).ToListAsync();var items=new List<object>();foreach(var id in ids)items.Add(await Details(actor,id));return new{Items=items,Total=total,Page=page,PageSize=12};
+        var total=await q.CountAsync();var page=Math.Min(input.Page,Math.Max(1,(int)Math.Ceiling(total/12d)));var ordered=input.Mode=="browse"?q.OrderBy(g=>g.StartsAt):q.OrderByDescending(g=>g.StartsAt);var games=await ordered.ThenBy(g=>g.Id).Skip((page-1)*12).Take(12).Include(g=>g.Field).ToListAsync();return new{Items=await Cards(actor,games),Total=total,Page=page,PageSize=12};
     }
     public async Task<object> Summary(int actor,bool owner)
     {

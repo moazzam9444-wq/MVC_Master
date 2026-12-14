@@ -1,8 +1,10 @@
+using KicksMvc.Data;
 using KicksMvc.Models.Entities;
 using KicksMvc.Models.Identity;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using System.Security.Claims;
 
@@ -18,13 +20,26 @@ public static class AccountAccess
         return roles.Count == 1 && IsRole(roles[0]);
     }
 
+    // Checked on every request with one query, so a password, status, lockout or role change ends other sessions at once.
     public static async Task ValidateCookieAsync(CookieValidatePrincipalContext context)
     {
-        await SecurityStampValidator.ValidatePrincipalAsync(context);
-        if (context.Principal?.Identity?.IsAuthenticated != true) return;
-        var users = context.HttpContext.RequestServices.GetRequiredService<UserManager<User>>();
-        var user = await users.GetUserAsync(context.Principal);
-        if (user is not null && await IsActiveAsync(user, users)) return;
+        var principal = context.Principal;
+        if (principal?.Identity?.IsAuthenticated != true) return;
+        var claims = context.HttpContext.RequestServices.GetRequiredService<IOptions<IdentityOptions>>().Value.ClaimsIdentity;
+        if (int.TryParse(principal.FindFirstValue(claims.UserIdClaimType), out var id))
+        {
+            var db = context.HttpContext.RequestServices.GetRequiredService<KicksDbContext>();
+            var now = DateTimeOffset.UtcNow;
+            var row = await db.Users.AsNoTracking().Where(u => u.Id == id).Select(u => new
+            {
+                u.SecurityStamp, u.Status, Locked = u.LockoutEnabled && u.LockoutEnd != null && u.LockoutEnd >= now,
+                Roles = db.UserRoles.Where(r => r.UserId == u.Id).Join(db.Roles, m => m.RoleId, r => r.Id, (m, r) => r.Name).ToList()
+            }).SingleOrDefaultAsync();
+            var cookieRoles = principal.FindAll(claims.RoleClaimType).Select(c => c.Value).ToList();
+            if (row is not null && row.Status == "Active" && !row.Locked && row.SecurityStamp is not null
+                && row.SecurityStamp == principal.FindFirstValue(claims.SecurityStampClaimType)
+                && row.Roles.Count == 1 && row.Roles[0] is { } role && IsRole(role) && cookieRoles.Count == 1 && cookieRoles[0] == role) return;
+        }
         context.RejectPrincipal();
         await context.HttpContext.SignOutAsync(IdentityConstants.ApplicationScheme);
     }
