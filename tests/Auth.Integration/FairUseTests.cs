@@ -62,7 +62,7 @@ static class FairUseTests
    db.ChangeTracker.Clear();var archivedVersion=(await fields.GetAsync(empty.Id,owner.Id))!.Version!;
    Check(await fields.SetArchivedAsync(owner.Id,empty.Id,archivedVersion,false),"an archived field can always be restored");
    var hold=holds[0];var paymentId=await db.GatewayPayments.Where(p=>p.BookingId==hold.Id).Select(p=>p.Id).SingleAsync();
-   Check(await bookings.ChangeStatusAsync(hold.Id,owner.Id,true,hold.Version,false),"the field owner cancels an unpaid hold");
+   Check(await bookings.CancelAsync(hold.Id,owner.Id,true,hold.Version),"the field owner cancels an unpaid hold");
    db.ChangeTracker.Clear();Check(await db.Messages.AnyAsync(m=>m.SenderId==owner.Id&&m.RecipientId==player.Id&&m.Body.Contains("#"+hold.Id)&&m.Body.Contains("انلغى حجزك")),"the player gets an inbox notice when the owner cancels their reservation");
    Check(reservations.Cancelled.Contains(paymentId),"the cancelled payment is queued for closing its checkout page");
    await stripe.CloseCancelled(reservations.Cancelled.Append(Guid.NewGuid()));
@@ -70,7 +70,7 @@ static class FairUseTests
    Check((await Book(paid[3],15,day)).Status=="Pending","after cancelling, the player can hold another time");
    var own=holds[1];var ownPayment=await db.GatewayPayments.Where(p=>p.BookingId==own.Id).Select(p=>p.Id).SingleAsync();
    Check(own.CanCancel,"the player sees Cancel on their own unpaid hold");
-   db.ChangeTracker.Clear();Check(await bookings.ChangeStatusAsync(own.Id,player.Id,false,own.Version,false),"the player cancels their own unpaid hold");
+   db.ChangeTracker.Clear();Check(await bookings.CancelAsync(own.Id,player.Id,false,own.Version),"the player cancels their own unpaid hold");
    db.ChangeTracker.Clear();Check(!await db.Messages.AnyAsync(m=>m.Body.Contains("#"+own.Id+" ")),"no notice when the player cancels their own reservation");
    db.ChangeTracker.Clear();Check(await db.Bookings.AnyAsync(b=>b.Id==own.Id&&b.Status=="Cancelled")&&await db.GatewayPayments.AnyAsync(p=>p.Id==ownPayment&&p.Status=="Cancelled"),"the hold and its payment are both cancelled");
    Check(reservations.Cancelled.Contains(ownPayment),"its checkout page is queued for closing");

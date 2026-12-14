@@ -1,7 +1,7 @@
 @model Tuple<string, DateTimeOffset?>
 @inject TimeProvider Clock
 @{
-    // A confirmed booking whose session is over reads "Ended" (played, not yet marked complete).
+    // A confirmed booking whose session is over reads "Ended" until PaymentExpiryWorker marks it Completed (within seconds).
     // data-status keeps the stored value: colours elsewhere, the charts and the scripts read it.
     var status = Model.Item1;
     var ended = status == "Confirmed" && Model.Item2 is DateTimeOffset end && end <= Clock.GetUtcNow();

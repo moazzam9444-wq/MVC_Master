@@ -59,13 +59,10 @@ public sealed class BookingsController(BookingService bookings) : Controller
         var booking = await bookings.GetAsync(id, UserId, Owner); return booking is null ? NotFound() : Json(booking);
     }
     [Authorize(Roles = "player,owner"), HttpPost("/bookings/{id:int}/cancel")]
-    public Task<IActionResult> Cancel(int id, BookingStatusInput input) => ChangeStatus(id, input, false);
-    [Authorize(Roles = "owner"), HttpPost("/bookings/{id:int}/complete")]
-    public Task<IActionResult> Complete(int id, BookingStatusInput input) => ChangeStatus(id, input, true);
-    private async Task<IActionResult> ChangeStatus(int id, BookingStatusInput input, bool complete)
+    public async Task<IActionResult> Cancel(int id, BookingStatusInput input)
     {
         if (!ModelState.IsValid) return InvalidInput();
-        return await Execute(async () => await bookings.ChangeStatusAsync(id, UserId, Owner, input.Version, complete) ? Json(new { message = complete ? "Reservation completed." : "Reservation cancelled. History retained; any paid amount requires manual financial review. No automatic refund." }) : NotFound());
+        return await Execute(async () => await bookings.CancelAsync(id, UserId, Owner, input.Version) ? Json(new { message = "Reservation cancelled. History retained; any paid amount requires manual financial review. No automatic refund." }) : NotFound());
     }
     private IActionResult InvalidInput() => BadRequest(new { message = "Check the date, 1- or 2-hour duration, page and submitted fields.", errors = ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage) });
     private async Task<IActionResult> Execute(Func<Task<IActionResult>> action)

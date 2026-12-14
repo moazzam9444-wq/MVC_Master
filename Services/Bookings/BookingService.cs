@@ -132,7 +132,7 @@ public sealed class BookingService(KicksDbContext db, FieldService fields, IData
         (b.ChallengeId is null && b.Teams.Count==0 || b.ChallengeId is not null && b.Teams.Count==2 && b.PaymentDeadline is not null);
     private BookingDisplay Display(Booking b, bool owner) => new(b.Id, b.FieldId, b.Field.Name, b.Field.City, b.Field.Area, b.Player.FullName, b.StartsAt, b.EndsAt, b.DurationMinutes, b.Price, b.Status, b.EndsAt <= Now,
         Simple(b) && (owner ? (b.Status is "Pending" or "Confirmed") && b.StartsAt > Now : (b.Status == "Pending" && b.StartsAt > Now || b.Status == "Confirmed" && b.StartsAt - Now >= TimeSpan.FromHours(3))),
-        Simple(b) && owner && b.Status == "Confirmed" && b.EndsAt <= Now, Version(b), b.CancellationReason, b.CancelledAt) { CommissionRate=b.CommissionRate,Commission=b.Commission,OwnerNet=b.OwnerNet };
+        Version(b), b.CancellationReason, b.CancelledAt) { CommissionRate=b.CommissionRate,Commission=b.Commission,OwnerNet=b.OwnerNet };
     public async Task<BookingDisplay?> GetAsync(int id, int userId, bool owner)
     {
         var booking = await Scoped(userId, owner).AsNoTracking().Include(b => b.Field).Include(b => b.Player).Include(b => b.Teams).Include(b => b.Shares).AsSplitQuery().SingleOrDefaultAsync(b => b.Id == id);
@@ -174,7 +174,10 @@ public sealed class BookingService(KicksDbContext db, FieldService fields, IData
         PaymentUrl=!owner&&cliq!=null?"/payments/cliq/"+cliq.PaymentId:!owner&&p?.Status=="Pending"&&p.HoldExpiresAt>Now?"/payments/"+p.Id:null
         };
     }
-    public async Task<bool> ChangeStatusAsync(int id, int actorId, bool owner, string version, bool complete)
+    // A confirmed session becomes "Completed" by itself once it ends; PaymentExpiryWorker runs this every 15 seconds
+    // with the site's real clock (static, so a test's fake booking clock can never complete future sessions).
+    public static Task<int> CompleteEndedAsync(KicksDbContext db, DateTimeOffset now) { return db.Bookings.Where(b => b.Status == "Confirmed" && b.EndsAt <= now).ExecuteUpdateAsync(s => s.SetProperty(b => b.Status, "Completed")); }
+    public async Task<bool> CancelAsync(int id, int actorId, bool owner, string version)
     {
         var fieldId = await Scoped(actorId, owner).Where(b => b.Id == id).Select(b => (int?)b.FieldId).SingleOrDefaultAsync();
         if (fieldId is null) return false;
@@ -184,24 +187,16 @@ public sealed class BookingService(KicksDbContext db, FieldService fields, IData
         try { if (versions.Unprotect(version) != Stamp(booking)) throw new BookingRuleException("This reservation changed. Refresh its details before trying again.", true); }
         catch (CryptographicException) { throw new BookingRuleException("This reservation changed. Refresh its details before trying again.", true); }
         if (!Simple(booking)) throw new BookingRuleException("Team and split-payment reservations must use their dedicated workflow.", true);
-        if (complete)
+        if (booking.Status is not ("Pending" or "Confirmed") || booking.StartsAt <= Now) throw new BookingRuleException("Only future active reservations can be cancelled.", true);
+        // A player may drop an unpaid hold at any time before kick-off; a confirmed one needs 3 hours.
+        if (!owner && booking.Status == "Confirmed" && booking.StartsAt - Now < TimeSpan.FromHours(3)) throw new BookingRuleException("Players can cancel their own confirmed reservation only when at least 3 hours remain before its Amman start time. Please contact the field owner.", true);
+        booking.Status = "Cancelled"; booking.CancellationReason = "Cancelled"; booking.CancelledBy = actorId; booking.CancelledAt = Now;
+        if(booking.ChallengeId is int cid){var challenge=await db.Challenges.SingleAsync(c=>c.Id==cid);if(challenge.Status is "Booked" or "Awaiting payment")challenge.Status="Cancelled";}
+        await payments.Cancel(bookingId:id);
+        if (owner && booking.UserId != actorId)
         {
-            if (!owner || booking.Status != "Confirmed" || booking.EndsAt > Now) throw new BookingRuleException("Only the field owner can complete a confirmed session after it ends.", true);
-            booking.Status = "Completed";
-        }
-        else
-        {
-            if (booking.Status is not ("Pending" or "Confirmed") || booking.StartsAt <= Now) throw new BookingRuleException("Only future active reservations can be cancelled.", true);
-            // A player may drop an unpaid hold at any time before kick-off; a confirmed one needs 3 hours.
-            if (!owner && booking.Status == "Confirmed" && booking.StartsAt - Now < TimeSpan.FromHours(3)) throw new BookingRuleException("Players can cancel their own confirmed reservation only when at least 3 hours remain before its Amman start time. Please contact the field owner.", true);
-            booking.Status = "Cancelled"; booking.CancellationReason = "Cancelled"; booking.CancelledBy = actorId; booking.CancelledAt = Now;
-            if(booking.ChallengeId is int cid){var challenge=await db.Challenges.SingleAsync(c=>c.Id==cid);if(challenge.Status is "Booked" or "Awaiting payment")challenge.Status="Cancelled";}
-            await payments.Cancel(bookingId:id);
-            if (owner && booking.UserId != actorId)
-            {
-                var field = await db.Fields.Where(f => f.Id == booking.FieldId).Select(f => f.Name).SingleAsync(); var when = Notices.When(booking.StartsAt);
-                Notices.Send(db, actorId, [booking.UserId], $"Your reservation #{booking.Id} at {field} on {when} (Amman time) was cancelled by the field owner. If you paid, the admin refunds you.", $"انلغى حجزك رقم {booking.Id} في {field} بتاريخ {when} (بتوقيت عمّان) من صاحب الملعب. إذا كنت دافع، الأدمن برجّعلك المبلغ.", Now);
-            }
+            var field = await db.Fields.Where(f => f.Id == booking.FieldId).Select(f => f.Name).SingleAsync(); var when = Notices.When(booking.StartsAt);
+            Notices.Send(db, actorId, [booking.UserId], $"Your reservation #{booking.Id} at {field} on {when} (Amman time) was cancelled by the field owner. If you paid, the admin refunds you.", $"انلغى حجزك رقم {booking.Id} في {field} بتاريخ {when} (بتوقيت عمّان) من صاحب الملعب. إذا كنت دافع، الأدمن برجّعلك المبلغ.", Now);
         }
         await db.SaveChangesAsync(); await transaction.CommitAsync(); return true;
     }

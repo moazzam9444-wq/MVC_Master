@@ -155,7 +155,7 @@
       "ar": "اللاعب بقدر يلغي حجزه المستقبلي المؤكد إذا ضايل ثلاث ساعات على الأقل بتوقيت عمّان. المالك بقدر يلغي الحجوزات المستقبلية الفعالة لملاعبه. المكتملة بتضل بالسجل. حجوزات الفرق والمقسمة إلها مسار خاص، والإلغاء مش وعد باسترداد تلقائي.",
       "href": "/Pages/Dashboard/player.html#bookings",
       "evidence": [
-        "Services/Bookings/BookingService.cs:ChangeStatusAsync",
+        "Services/Bookings/BookingService.cs:CancelAsync",
         "Services/Payments/StripePaymentService.cs:Release"
       ],
       "entity": "booking",
