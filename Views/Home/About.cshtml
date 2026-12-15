@@ -14,78 +14,112 @@
 <link rel="stylesheet" href="/css/dialogs.css" asp-append-version="true">
 <link rel="stylesheet" href="/css/premium-shell.css" asp-append-version="true">
 @await Html.PartialAsync("_PublicPageIdentity")
-<link rel="stylesheet" href="/css/kicks-story.css" asp-append-version="true">
+<link rel="stylesheet" href="/css/about-evening.css" asp-append-version="true">
 <script src="/js/dialogs.js" asp-append-version="true" defer></script>
 <script src="/js/about.js" asp-append-version="true" defer></script>
-<script src="/js/about-campaign.js" asp-append-version="true" defer></script>
+<script src="/js/about-evening.js" asp-append-version="true" defer></script>
 </head>
-<body class="kicks-shell kicks-public-shell ab-page" id="top">
+<body class="kicks-shell kicks-public-shell ae-page" id="top">
 <a class="skip-link" href="#mainContent" data-ab-en="Skip to content" data-ab-ar="انتقل للمحتوى">Skip to content</a>
 @await Html.PartialAsync("_PublicHeader")
-<main id="mainContent" class="ab-main match-story" translate="no">
-  <section class="story-cover" aria-labelledby="aboutTitle">
-    <img class="story-shot" alt="" fetchpriority="high" src="/assets/about-campaign/matchnight-1800.jpg" srcset="/assets/about-campaign/matchnight-1000.jpg 1000w, /assets/about-campaign/matchnight-1800.jpg 1800w" sizes="(max-width:800px) 160vw, 95vw">
-    <div class="story-title" data-ab-enter>
-      <div class="story-location"><svg viewBox="0 0 36 20" aria-hidden="true"><path fill="#080d13" d="M0 0h36v7H0z"/><path fill="#fff" d="M0 7h36v6H0z"/><path fill="#188754" d="M0 13h36v7H0z"/><path fill="#e63048" d="M0 0l18 10-18 10Z"/><path fill="#fff" d="M6 6.8l.7 1.9 1.8-.7-1 1.7 1.6 1-2 .2.3 2-1.4-1.4-1.4 1.4.3-2-2-.2 1.6-1-1-1.7 1.8.7Z"/></svg><span data-ab-en="Football in Jordan" data-ab-ar="كرة القدم في الأردن">Football in Jordan</span></div>
-      <h1 id="aboutTitle"><span data-ab-en="We are" data-ab-ar="نحن">We are</span> <bdi dir="ltr">KICKS<svg viewBox="0 0 370 41" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M6 32Q175-8 359 13Q241 11 112 34"/></svg></bdi></h1>
-      <p><span data-ab-en="One place to book a pitch, join a game and find the people you’ll play with next week." data-ab-ar="مكان واحد تحجز منه ملعب، تنضم لمباراة وتتعرّف على الناس اللي رح تلعب معهم الأسبوع الجاي.">One place to book a pitch, join a game and find the people you’ll play with next week.</span></p>
-      <a href="#our-story"><span data-ab-en="Our story" data-ab-ar="حكايتنا">Our story</span><svg class="story-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<main id="mainContent" class="ae" translate="no">
+
+  <section class="ae-cover" aria-labelledby="aboutTitle">
+    <div class="ae-cover-copy">
+      <p class="ae-place"><span data-ab-en="Football in Jordan" data-ab-ar="كرة القدم بالأردن">Football in Jordan</span></p>
+      <h1 id="aboutTitle"><span data-ab-en="From the group chat to kick-off." data-ab-ar="من الجروب للملعب.">From the group chat to kick-off.</span></h1>
+      <p class="ae-lede"><span data-ab-en="KICKS is where a football night gets organised. Book a pitch, fill the last spot and get everyone there on time." data-ab-ar="KICKS هو المكان اللي بتترتّب فيه ليلة الكورة. بتحجز ملعب، بتكمّل الناقص، وبتجمع الكل عالموعد.">KICKS is where a football night gets organised. Book a pitch, fill the last spot and get everyone there on time.</span></p>
+      <a class="ae-cue" href="#evening"><span data-ab-en="Follow one evening" data-ab-ar="تابع ليلة وحدة">Follow one evening</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
     </div>
+    <figure class="ae-cover-shot">
+      <img alt="" fetchpriority="high" src="/assets/about-campaign/matchnight-1800.jpg" srcset="/assets/about-campaign/matchnight-1000.jpg 1000w, /assets/about-campaign/matchnight-1800.jpg 1800w" sizes="(max-width:900px) 100vw, 60vw" width="1800" height="900">
+    </figure>
   </section>
-  <section class="story-why" id="our-story" data-ab-reveal>
-    <div><div class="story-kicker"><span data-ab-en="Why KICKS" data-ab-ar="ليش KICKS؟">Why KICKS</span></div>
-    <h2><span data-ab-en="It starts with a message." data-ab-ar="بتبدأ برسالة.">It starts with a message.</span></h2></div>
-    <div>
-      <p><span data-ab-en="“Who’s playing tonight?”" data-ab-ar="«مين بلعب الليلة؟»">“Who’s playing tonight?”</span></p>
-      <p><span data-ab-en="It’s a familiar question in group chats across Jordan. By the time someone finds a pitch, the keeper has other plans and three people still don’t know where to go." data-ab-ar="سؤال بنسمعه كثير بجروباتنا بالأردن. ولحدّ ما نلاقي ملعب، بيكون الحارس ارتبط بموعد ثاني ولسّه في لاعبين مش عارفين وين المباراة.">It’s a familiar question in group chats across Jordan. By the time someone finds a pitch, the keeper has other plans and three people still don’t know where to go.</span></p>
-      <p><span data-ab-en="We built KICKS so the details stay together. Compare pitches by location, size and price, see who needs a player and get everyone to the right place at kick-off." data-ab-ar="عملنا KICKS عشان نجمع تفاصيل المباراة بمكان واحد. قارن الملاعب حسب الموقع والحجم والسعر، شوف مين ناقصه لاعب، وخلّي الكل يوصل عالملعب بالوقت الصح.">We built KICKS so the details stay together. Compare pitches by location, size and price, see who needs a player and get everyone to the right place at kick-off.</span></p>
-      <a href="/Pages/Fields/fields.html"><span data-ab-en="Explore pitches" data-ab-ar="تصفّح الملاعب">Explore pitches</span><svg class="story-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-    </div>
-  </section>
-  <section class="story-people" aria-labelledby="peopleTitle">
-    <header><h2 id="peopleTitle"><span data-ab-en="Behind every game" data-ab-ar="ورا كل مباراة">Behind every game</span></h2>
-      <div class="story-modes" role="group" aria-labelledby="peopleTitle" hidden>
-        <button aria-controls="story-players" aria-pressed="true"><span data-ab-en="Players" data-ab-ar="اللاعبون">Players</span></button>
-        <button aria-controls="story-captains" aria-pressed="false"><span data-ab-en="Captains" data-ab-ar="الكباتن">Captains</span></button>
-        <button aria-controls="story-owners" aria-pressed="false"><span data-ab-en="Pitch owners" data-ab-ar="أصحاب الملاعب">Pitch owners</span></button>
-      </div>
+
+  <section class="ae-evening" id="evening" aria-labelledby="eveningTitle">
+    <header class="ae-evening-head">
+      <h2 id="eveningTitle"><span data-ab-en="One evening with KICKS." data-ab-ar="ليلة وحدة مع KICKS.">One evening with KICKS.</span></h2>
     </header>
-    <article id="story-players" class="story-profile">
-      <img loading="lazy" alt="" src="/assets/about-campaign/before-kickoff-800.jpg" width="800" height="530">
-      <div>
-        <div class="story-kicker"><span data-ab-en="Players" data-ab-ar="اللاعبون">Players</span></div>
-        <h3><span data-ab-en="One spot left." data-ab-ar="ناقصنا لاعب.">One spot left.</span></h3>
-        <p><span data-ab-en="You have an evening free but no team lined up. Check the time and price of an open game, pick your position and join the squad." data-ab-ar="فاضي الليلة وما عندك فريق؟ شوف موعد المباراة المفتوحة وتكلفة المشاركة، اختار مركزك وانضمّ للعب.">You have an evening free but no team lined up. Check the time and price of an open game, pick your position and join the squad.</span></p>
-        <div class="story-links"><a href="/Pages/OpenGames/open-games.html"><span data-ab-en="Join an open game" data-ab-ar="انضم لمباراة">Join an open game</span><svg class="story-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="/Pages/Teams/teams.html"><span data-ab-en="Find a team" data-ab-ar="دور على فريق">Find a team</span><svg class="story-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
-      </div>
-    </article>
-    <article id="story-captains" class="story-profile">
-      <img loading="lazy" alt="" src="/assets/home-premium/squad-800.webp" width="800" height="530">
-      <div>
-        <div class="story-kicker"><span data-ab-en="Captains" data-ab-ar="الكباتن">Captains</span></div>
-        <h3><span data-ab-en="Pick your rivals." data-ab-ar="اختار منافسك.">Pick your rivals.</span></h3>
-        <p><span data-ab-en="Your squad is ready. Find an opponent for a friendly or enter a knockout tournament and follow your team through the draw." data-ab-ar="فريقك جاهز؟ دور على منافس لمباراة ودّية، أو سجّل ببطولة خروج المغلوب وتابع مشوار فريقك من القرعة للنهائي.">Your squad is ready. Find an opponent for a friendly or enter a knockout tournament and follow your team through the draw.</span></p>
-        <div class="story-links"><a href="/Pages/Challenges/challenges.html"><span data-ab-en="Explore challenges" data-ab-ar="شوف التحديات">Explore challenges</span><svg class="story-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="/Pages/Tournaments/tournaments.html"><span data-ab-en="Browse tournaments" data-ab-ar="تصفّح البطولات">Browse tournaments</span><svg class="story-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
-      </div>
-    </article>
-    <article id="story-owners" class="story-profile">
-      <img loading="lazy" alt="" src="/assets/home-cinema/stadium-small.webp" width="800" height="530">
-      <div>
-        <div class="story-kicker"><span data-ab-en="Pitch owners" data-ab-ar="أصحاب الملاعب">Pitch owners</span></div>
-        <h3><span data-ab-en="Fill the floodlit hours." data-ab-ar="عمّر ملعبك.">Fill the floodlit hours.</span></h3>
-        <p><span data-ab-en="Give players a clear view of your pitch, hourly rates and available times. Manage bookings and host open games when you have space." data-ab-ar="عرّف اللاعبين بملعبك وسعر الساعة والأوقات المتاحة. نظّم الحجوزات واستضف مباريات مفتوحة بالأوقات الشاغرة.">Give players a clear view of your pitch, hourly rates and available times. Manage bookings and host open games when you have space.</span></p>
-        <div class="story-links"><a href="/Pages/Contact/contact.html"><span data-ab-en="Talk to our team" data-ab-ar="احكي مع فريقنا">Talk to our team</span><svg class="story-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
-      </div>
-    </article>
-  </section>
-  <section class="story-outro" data-ab-reveal>
-    <div>
-      <h2><span data-ab-en="Get in touch" data-ab-ar="تواصل معنا">Get in touch</span></h2>
-      <p><span data-ab-en="Have a question about a booking or an idea for KICKS? We’d love to hear it." data-ab-ar="عندك سؤال عن حجز أو فكرة بتحب تشوفها على KICKS؟ بنحب نسمع منك.">Have a question about a booking or an idea for KICKS? We’d love to hear it.</span></p>
-      <div class="story-links"><a href="/Pages/Contact/contact.html"><span data-ab-en="Contact us" data-ab-ar="احكي معنا">Contact us</span><svg class="story-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><button type="button" data-about-assistant aria-haspopup="dialog"><span data-ab-en="Ask KICKS" data-ab-ar="اسأل KICKS">Ask KICKS</span><svg class="story-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div>
-      <div class="story-info"><bdi id="aboutCity">Jordan</bdi><bdi id="aboutContact" hidden></bdi></div>
+    <div class="ae-evening-body">
+      <aside class="ae-clock" aria-hidden="true">
+        <div class="ae-clock-face"><span class="ae-clock-time" dir="ltr">17:04</span></div>
+        <div class="ae-clock-track"><i></i></div>
+        <div class="ae-clock-ends" dir="ltr"><span>17:00</span><span>20:00</span></div>
+      </aside>
+      <ol class="ae-steps">
+        <li class="ae-step" data-time="17:04" data-at="0.02">
+          <p class="ae-step-time" dir="ltr">17:04</p>
+          <h3><span data-ab-en="The message." data-ab-ar="الرسالة.">The message.</span></h3>
+          <p><span data-ab-en="Someone asks who’s playing tonight. Usually, that’s where the plan starts falling apart." data-ab-ar="حدا بيسأل مين بلعب الليلة. وعادةً من هون بتبلّش الخطة تخرب.">Someone asks who’s playing tonight. Usually, that’s where the plan starts falling apart.</span></p>
+          <div class="ae-chat" aria-hidden="true">
+            <p class="ae-bubble ae-bubble-out"><span data-ab-en="Who’s playing tonight?" data-ab-ar="مين بلعب الليلة؟">Who’s playing tonight?</span></p>
+            <p class="ae-bubble"><b data-ab-en="Omar" data-ab-ar="عمر">Omar</b><span data-ab-en="Me. Where though?" data-ab-ar="أنا. بس وين؟">Me. Where though?</span></p>
+            <p class="ae-bubble"><b data-ab-en="Zaid" data-ab-ar="زيد">Zaid</b><span data-ab-en="Maybe, what time?" data-ab-ar="يمكن، الساعة كم؟">Maybe, what time?</span></p>
+            <p class="ae-bubble"><b data-ab-en="Sami" data-ab-ar="سامي">Sami</b><span data-ab-en="We’re one short again" data-ab-ar="ناقصنا واحد كمان مرة">We’re one short again</span></p>
+          </div>
+        </li>
+        <li class="ae-step" data-time="17:12" data-at="0.07">
+          <p class="ae-step-time" dir="ltr">17:12</p>
+          <h3><span data-ab-en="The pitch." data-ab-ar="الملعب.">The pitch.</span></h3>
+          <p><span data-ab-en="Compare pitches by city, size and hourly price, then book the slot that works for everyone." data-ab-ar="قارن الملاعب حسب المدينة والحجم وسعر الساعة، واحجز الوقت اللي بيناسب الكل.">Compare pitches by city, size and hourly price, then book the slot that works for everyone.</span></p>
+          <ul class="ae-pitches" aria-hidden="true">
+            <li><span class="ae-pitch-name">Petra Football</span><span class="ae-pitch-meta">Madaba</span><bdi class="ae-pitch-size">6v6</bdi><span class="ae-pitch-price" dir="ltr">29 JOD</span></li>
+            <li><span class="ae-pitch-name">Nahda Arena</span><span class="ae-pitch-meta">Irbid</span><bdi class="ae-pitch-size">5v5</bdi><span class="ae-pitch-price" dir="ltr">24 JOD</span></li>
+            <li><span class="ae-pitch-name">Ghamdan Pitch</span><span class="ae-pitch-meta">Salt</span><bdi class="ae-pitch-size">5v5</bdi><span class="ae-pitch-price" dir="ltr">19 JOD</span></li>
+          </ul>
+        </li>
+        <li class="ae-step" data-time="17:40" data-at="0.22">
+          <p class="ae-step-time" dir="ltr">17:40</p>
+          <h3><span data-ab-en="The last spot." data-ab-ar="آخر مكان.">The last spot.</span></h3>
+          <p><span data-ab-en="Still a player short? Open the game. Someone nearby picks a position and joins the squad." data-ab-ar="لسّا ناقصكم لاعب؟ افتحوا المباراة، وحدا قريب بيختار مركزه وبينضم للفريق.">Still a player short? Open the game. Someone nearby picks a position and joins the squad.</span></p>
+          <div class="ae-squad" aria-hidden="true">
+            <div class="ae-squad-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="ae-last"></i></div>
+            <p class="ae-squad-count" dir="ltr"><b class="ae-squad-n">9</b>/10</p>
+          </div>
+        </li>
+        <li class="ae-step" data-time="20:00" data-at="1">
+          <p class="ae-step-time" dir="ltr">20:00</p>
+          <h3><span data-ab-en="Kick-off." data-ab-ar="صافرة البداية.">Kick-off.</span></h3>
+          <p><span data-ab-en="Paid, confirmed and in everyone’s messages. All that’s left is the football." data-ab-ar="مدفوع ومؤكد ووصل للكل. ما ضل إلا الكورة.">Paid, confirmed and in everyone’s messages. All that’s left is the football.</span></p>
+          <div class="ae-ticket" aria-hidden="true">
+            <p class="ae-ticket-state"><span data-ab-en="Booking confirmed" data-ab-ar="الحجز مؤكد">Booking confirmed</span></p>
+            <p class="ae-ticket-name">Petra Football</p>
+            <p class="ae-ticket-when" dir="ltr">20:00 – 21:00</p>
+          </div>
+        </li>
+      </ol>
     </div>
-    <div class="story-ball" aria-hidden="true"><img loading="lazy" width="421" height="431" src="/assets/home-cinema/ball.webp" alt=""></div>
+  </section>
+
+  <section class="ae-roles" aria-labelledby="rolesTitle">
+    <h2 id="rolesTitle"><span data-ab-en="Made for everyone on the teamsheet." data-ab-ar="معمول لكل حدا بالتشكيلة.">Made for everyone on the teamsheet.</span></h2>
+    <div class="ae-role">
+      <h3><span data-ab-en="Players" data-ab-ar="اللاعبين">Players</span></h3>
+      <p><span data-ab-en="Free tonight with no team? Find an open game, check the time and price, and take your spot." data-ab-ar="فاضي الليلة وما عندك فريق؟ لاقي مباراة مفتوحة، شوف الوقت والسعر، وخذ مكانك.">Free tonight with no team? Find an open game, check the time and price, and take your spot.</span></p>
+      <div class="ae-links"><a href="/Pages/OpenGames/open-games.html"><span data-ab-en="Join an open game" data-ab-ar="انضم لمباراة">Join an open game</span></a><a href="/Pages/Teams/teams.html"><span data-ab-en="Find a team" data-ab-ar="دوّر على فريق">Find a team</span></a></div>
+    </div>
+    <div class="ae-role">
+      <h3><span data-ab-en="Captains" data-ab-ar="الكباتن">Captains</span></h3>
+      <p><span data-ab-en="Your squad is ready. Challenge another team to a friendly, or enter a knockout cup and follow the draw." data-ab-ar="فريقك جاهز؟ تحدّى فريق ثاني بمباراة ودية، أو سجّل ببطولة خروج المغلوب وتابع القرعة.">Your squad is ready. Challenge another team to a friendly, or enter a knockout cup and follow the draw.</span></p>
+      <div class="ae-links"><a href="/Pages/Challenges/challenges.html"><span data-ab-en="See challenges" data-ab-ar="شوف التحديات">See challenges</span></a><a href="/Pages/Tournaments/tournaments.html"><span data-ab-en="Browse tournaments" data-ab-ar="تصفّح البطولات">Browse tournaments</span></a></div>
+    </div>
+    <div class="ae-role">
+      <h3><span data-ab-en="Pitch owners" data-ab-ar="أصحاب الملاعب">Pitch owners</span></h3>
+      <p><span data-ab-en="Show your pitch, hourly rate and free times. Manage bookings and fill the quiet evenings." data-ab-ar="اعرض ملعبك وسعر الساعة والأوقات الفاضية. نظّم حجوزاتك وعبّي الليالي الهادية.">Show your pitch, hourly rate and free times. Manage bookings and fill the quiet evenings.</span></p>
+      <div class="ae-links"><a href="/Pages/Auth/register.html"><span data-ab-en="List your pitch" data-ab-ar="سجّل ملعبك">List your pitch</span></a><a href="/Pages/Contact/contact.html"><span data-ab-en="Talk to our team" data-ab-ar="احكي مع فريقنا">Talk to our team</span></a></div>
+    </div>
+  </section>
+
+  <section class="ae-close" aria-labelledby="closeTitle">
+    <p class="ae-count" hidden></p>
+    <h2 id="closeTitle"><span data-ab-en="See you on the pitch." data-ab-ar="بنشوفك بالملعب.">See you on the pitch.</span></h2>
+    <p class="ae-close-copy"><span data-ab-en="A question about a booking, or an idea for KICKS? We read every message." data-ab-ar="عندك سؤال عن حجز، أو فكرة لـ KICKS؟ بنقرأ كل رسالة.">A question about a booking, or an idea for KICKS? We read every message.</span></p>
+    <div class="ae-actions">
+      <a class="ae-btn ae-btn-main" href="/Pages/Fields/fields.html"><span data-ab-en="Find a pitch" data-ab-ar="لاقِ ملعب">Find a pitch</span></a>
+      <a class="ae-btn" href="/Pages/Contact/contact.html"><span data-ab-en="Contact us" data-ab-ar="تواصل معنا">Contact us</span></a>
+      <button class="ae-btn" type="button" data-about-assistant aria-haspopup="dialog"><span data-ab-en="Ask KICKS" data-ab-ar="اسأل KICKS">Ask KICKS</span></button>
+    </div>
+    <p class="ae-info"><bdi id="aboutCity">Jordan</bdi><bdi id="aboutContact" hidden></bdi></p>
   </section>
 </main>
 @await Html.PartialAsync("_PublicFooter")
