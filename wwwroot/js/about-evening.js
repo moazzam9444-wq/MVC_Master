@@ -19,7 +19,7 @@
     row.querySelector('.ae-pitch-size').textContent=f.type||'';
     row.querySelector('.ae-pitch-price').textContent=Math.round(Number(f.price)||0)+(ar()?' د.أ':' JOD');
    });
-   page.querySelector('.ae-ticket-name').textContent=name(fields[0].name);
+
    const count=page.querySelector('.ae-count');
    const cities=new Set(fields.map(f=>f.city).filter(Boolean)).size,n=fields.length;
    const parts=ar()
@@ -49,6 +49,7 @@
 
  // The clock: whichever step sits in the middle of the screen sets the time.
  const steps=[...page.querySelectorAll('.ae-step')];
+ const visual=page.querySelector('.ae-visual');let joinTimer;
  const face=page.querySelector('.ae-clock-time'),track=page.querySelector('.ae-clock-track i');
  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
  const toMin=t=>{const[h,m]=t.split(':').map(Number);return h*60+m;};
@@ -64,12 +65,13 @@
  function activate(i){
   if(i===current)return;current=i;
   steps.forEach((s,n)=>{s.classList.toggle('is-now',n===i);s.classList.toggle('is-past',n<i);});
-  const squad=page.querySelector('.ae-squad-n');if(squad)squad.textContent=i>=2?'10':'9';
+  visual.dataset.step=String(i);clearTimeout(joinTimer);
+  const squad=page.querySelector('.ae-squad-n');if(squad){squad.textContent=i===3?'10/10':'9/10';if(i===2)joinTimer=setTimeout(()=>squad.textContent='10/10',reduced.matches?0:1500);}
   target=toMin(steps[i].dataset.time);run();
  }
  if(steps.length){
   paint(shown);
-  const pick=()=>{const mid=innerHeight*.5;let best=0;steps.forEach((s,n)=>{if(s.getBoundingClientRect().top<mid)best=n;});activate(best);};
+  const pick=()=>{const mid=innerHeight*.58;let best=0;steps.forEach((s,n)=>{if(s.getBoundingClientRect().top<mid)best=n;});activate(best);};
   addEventListener('scroll',()=>requestAnimationFrame(pick),{passive:true});
   addEventListener('resize',pick);
   pick();
