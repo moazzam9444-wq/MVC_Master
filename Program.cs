@@ -1,4 +1,5 @@
 using KicksMvc.Data;
+using KicksMvc.Services.WorldFootball;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.StaticFiles;
 using Microsoft.AspNetCore.Identity;
@@ -100,6 +101,13 @@ builder.Services.AddScoped<KicksMvc.Services.Activities.ChallengeService>();
 builder.Services.AddScoped<KicksMvc.Services.Tournaments.TournamentService>();
 builder.Services.AddScoped<FieldImageStore>();
 builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddMemoryCache();
+builder.Services.AddSingleton(sp => FootballDataSettings.Load(sp.GetRequiredService<IConfiguration>()));
+builder.Services.AddSingleton<WorldCache>();
+builder.Services.AddHttpClient<FootballDataClient>(http => http.Timeout = TimeSpan.FromSeconds(10))
+    .ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { AllowAutoRedirect = false, UseCookies = false })
+    .RemoveAllLoggers();
+builder.Services.AddTransient<WorldFootballService>();
 builder.Services.AddScoped<BookingService>();
 builder.Services.AddScoped<KicksMvc.Services.Workspace.WorkspaceService>();
 builder.Services.AddScoped<KicksMvc.Services.Payments.SandboxSettings>();
@@ -212,7 +220,8 @@ app.Use(async(context,next)=>
     context.Response.Headers["Referrer-Policy"]="strict-origin-when-cross-origin";
     // Narrow rules that the site's own pages already meet: no plugins, no foreign <base>, no framing,
     // and browser features only where a page uses them (location for "near me", camera and mic for Jitsi meetings).
-    context.Response.Headers.ContentSecurityPolicy="object-src 'none'; base-uri 'self'; frame-ancestors 'none'"+(context.RequestServices.GetRequiredService<IWebHostEnvironment>().IsDevelopment()?"":"; upgrade-insecure-requests");
+    var worldImages = context.Request.Path.StartsWithSegments("/Pages/World") ? "; img-src 'self' data: https://crests.football-data.org" : "";
+    context.Response.Headers.ContentSecurityPolicy="object-src 'none'; base-uri 'self'; frame-ancestors 'none'"+worldImages+(context.RequestServices.GetRequiredService<IWebHostEnvironment>().IsDevelopment()?"":"; upgrade-insecure-requests");
     context.Response.Headers["Permissions-Policy"]="geolocation=(self), camera=(self \"https://meet.jit.si\"), microphone=(self \"https://meet.jit.si\"), display-capture=(self \"https://meet.jit.si\"), fullscreen=(self \"https://meet.jit.si\"), payment=(), usb=(), serial=(), bluetooth=()";
     await next();
 });

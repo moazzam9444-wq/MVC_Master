@@ -1,0 +1,26 @@
+@model string
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>World football | KICKS</title>
+@await Html.PartialAsync("_ThemeAssets")
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/premium-shell.css">
+@await Html.PartialAsync("_PublicShellAssets")
+@await Html.PartialAsync("_PublicPageIdentity")
+<link rel="stylesheet" href="/css/world-football.css" asp-append-version="true">
+<script src="/js/world-football.js" asp-append-version="true" defer></script>
+</head>
+<body class="kicks-shell kicks-public-shell world-page">
+@await Html.PartialAsync("_PublicHeader")
+<main id="world" data-page="@Model" translate="no">
+    <div id="wf-live" aria-live="polite" class="wf-sr"></div>
+    <div id="wf-root" aria-busy="true"></div>
+    <p class="wf-source"><span data-shell-en="Data" data-shell-ar="البيانات">Data</span> · <a href="https://www.football-data.org/">football-data.org</a> · <span data-shell-en="Scores may be delayed" data-shell-ar="قد تتأخر النتائج">Scores may be delayed</span></p>
+</main>
+@await Html.PartialAsync("_PublicFooter")
+</body>
+</html>

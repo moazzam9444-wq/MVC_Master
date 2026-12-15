@@ -7,6 +7,7 @@
         ("Teams", "الفرق", "/Pages/Teams/teams.html", "play", true),
         ("Challenges", "التحديات", "/Pages/Challenges/challenges.html", "club", true),
         ("Tournaments", "البطولات", "/Pages/Tournaments/tournaments.html", "play", true),
+        ("World football", "كرة العالم", "/Pages/World/world.html", "play", true),
         ("About", "عن KICKS", "/Pages/About/about.html", "club", true),
         ("Contact", "تواصل معنا", "/Pages/Contact/contact.html", "club", true),
         ("FAQ", "الأسئلة الشائعة", "/index.html#faq", "club", false),
@@ -17,7 +18,7 @@
     var guestPrimary = primary && User.Identity?.IsAuthenticated != true;
     if (guestPrimary)
     {
-        links = links.Where(x => x.Item1 is "About" or "Fields" or "Open games" or "Contact")
+        links = links.Where(x => x.Item1 is "About" or "Fields" or "Open games" or "World football" or "Contact")
             .OrderBy(x => x.Item1 == "About" ? 0 : x.Item1 == "Fields" ? 1 : x.Item1 == "Open games" ? 2 : 3)
             .Select(x => x.Item1 == "Contact" ? (x.Item1, x.Item2, "/index.html#kicks-site-footer", x.Item4, x.Item5) : x)
             .ToArray();
