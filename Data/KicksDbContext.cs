@@ -16,6 +16,7 @@ public class KicksDbContext(DbContextOptions<KicksDbContext> options) : Identity
 {
     // Version 2 is deliberate: standard password/role tables, without unused passkey schema.
     protected override Version SchemaVersion => IdentitySchemaVersions.Version2;
+    public DbSet<Notification> Notifications => Set<Notification>();
     public DbSet<LegacyMeeting> LegacyMeetings => Set<LegacyMeeting>();
     public DbSet<OwnershipDocument> OwnershipDocuments => Set<OwnershipDocument>();
     public DbSet<Field> Fields => Set<Field>();
@@ -53,6 +54,15 @@ public class KicksDbContext(DbContextOptions<KicksDbContext> options) : Identity
     {
         base.OnModelCreating(modelBuilder);
         GatewayPaymentMapping.Configure(modelBuilder);
+        modelBuilder.Entity<Notification>(e =>
+        {
+            e.ToTable("notifications", "dbo");
+            e.Property(n => n.Type).HasMaxLength(48).IsUnicode(false);
+            e.Property(n => n.Data).HasMaxLength(4000);
+            e.Property(n => n.Link).HasMaxLength(256);
+            e.HasOne<User>().WithMany().HasForeignKey(n => n.UserId).OnDelete(DeleteBehavior.Cascade);
+            e.HasIndex(n => new { n.UserId, n.ReadAt, n.CreatedAt }).IsDescending(false, false, true);
+        });
         modelBuilder.UseCollation("Latin1_General_100_CI_AS_SC");
         modelBuilder.Entity<User>(e =>
         {
@@ -767,6 +777,7 @@ public class KicksDbContext(DbContextOptions<KicksDbContext> options) : Identity
         modelBuilder.Entity<IdentityUserToken<int>>().ToTable("AspNetUserTokens", "dbo");
         modelBuilder.Entity<IdentityRoleClaim<int>>().ToTable("AspNetRoleClaims", "dbo");
         foreach (var foreignKey in modelBuilder.Model.GetEntityTypes().SelectMany(e => e.GetForeignKeys()))
-            foreignKey.DeleteBehavior = DeleteBehavior.NoAction;
+            if (foreignKey.DeclaringEntityType.ClrType != typeof(Notification))
+                foreignKey.DeleteBehavior = DeleteBehavior.NoAction;
     }
 }

@@ -108,6 +108,7 @@ public sealed partial class TournamentService
         m.StartsAt = start;
         m.DurationMinutes = input.DurationMinutes;
         m.Status = "Scheduled";
+        await new NotificationService(db, actor).Tournament(t, "tournament.scheduled", players, start: start);
         m.UpdatedBy = actor;
         m.UpdatedAt = rules.Now;
         await db.SaveChangesAsync();
@@ -196,6 +197,7 @@ public sealed partial class TournamentService
         foreach (var s in outputs) s.RegistrationId = m.WinnerRegistrationId;
 
         await ResolveByes(actor, tournamentId);
+        await new NotificationService(db, actor).Tournament(t, "tournament.result", entries, m.WinnerRegistrationId);
         await db.SaveChangesAsync();
         await tx.CommitAsync();
     }

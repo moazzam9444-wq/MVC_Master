@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Data.SqlClient;
 using System.Text.RegularExpressions;
 
@@ -5,6 +6,23 @@ using System.Text.RegularExpressions;
 static class TestDatabase
 {
     public static string ConnectionString { get; private set; } = "";
+    public static bool IsPaymentFixture => new SqlConnectionStringBuilder(ConnectionString).InitialCatalog
+        is "Kicks_BookingTest_20261204_c39f2026" or "Kicks_BookingTest_20261213_ff31beec";
+
+    // Only remove notifications inserted by this test process, including those sent to existing admin fixtures.
+    static readonly System.Collections.Concurrent.ConcurrentBag<KicksMvc.Models.Entities.Notification> Notices = new();
+    public static void Capture(KicksMvc.Data.KicksDbContext db)
+    {
+        db.ChangeTracker.Tracked += (_, e) => {
+            if (e.Entry.State == EntityState.Added && e.Entry.Entity is KicksMvc.Models.Entities.Notification row)
+                Notices.Add(row);
+        };
+    }
+    public static async Task ClearNotifications(KicksMvc.Data.KicksDbContext db)
+    {
+        var ids = Notices.Select(n => n.Id).Where(id => id > 0).ToArray();
+        if (ids.Length > 0) await db.Notifications.Where(n => ids.Contains(n.Id)).ExecuteDeleteAsync();
+    }
     public static void RequireIsolated()
     {
         var value = Environment.GetEnvironmentVariable("KICKS_TEST_CONNECTION")

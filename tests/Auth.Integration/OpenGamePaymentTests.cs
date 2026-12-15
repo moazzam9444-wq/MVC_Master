@@ -16,7 +16,7 @@ static class OpenGamePaymentTests
 {
     public static async Task Run()
     {
-        if(!TestDatabase.ConnectionString.Contains("Kicks_BookingTest_20261204_c39f2026"))throw new Exception("Use the dedicated paid-game regression database.");
+        if(!TestDatabase.IsPaymentFixture)throw new Exception("Use the dedicated paid-game regression database.");
         using var factory=new AuthFactory();using var scope=factory.Services.CreateScope();
         var db=scope.ServiceProvider.GetRequiredService<KicksDbContext>();
         var config=new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string,string?> {
@@ -92,6 +92,7 @@ static class OpenGamePaymentTests
         }
         finally
         {
+            await TestDatabase.ClearNotifications(db);
             db.ChangeTracker.Clear();
             await db.CliqDemoPayments.Where(p=>p.Payment.GameParticipant!=null&&ids.Contains(p.Payment.GameParticipant.GameId)).ExecuteDeleteAsync();
             await db.GatewayPayments.Where(p=>p.GameParticipant!=null&&ids.Contains(p.GameParticipant.GameId)).ExecuteDeleteAsync();

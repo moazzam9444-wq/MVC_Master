@@ -17,7 +17,7 @@ static class PaymentSelectionTests
 {
     public static async Task Run()
     {
-        if(!TestDatabase.ConnectionString.Contains("Kicks_BookingTest_20261204_c39f2026"))throw new Exception("Use the separate payment regression database.");
+        if(!TestDatabase.IsPaymentFixture)throw new Exception("Use the separate payment regression database.");
         Environment.SetEnvironmentVariable("CliqDemo__Enabled","true");
         using var factory=new AuthFactory();using var scope=factory.Services.CreateScope();var sp=scope.ServiceProvider;var db=sp.GetRequiredService<KicksDbContext>();
         var booking=sp.GetRequiredService<BookingService>();var games=sp.GetRequiredService<OpenGameService>();var tournaments=sp.GetRequiredService<TournamentService>();var challenges=sp.GetRequiredService<ChallengeService>();var stripe=sp.GetRequiredService<StripePaymentService>();var cliq=sp.GetRequiredService<CliqDemoPaymentService>();var selection=sp.GetRequiredService<PaymentSelectionService>();
@@ -73,6 +73,7 @@ static class PaymentSelectionTests
         }
         finally
         {
+            await TestDatabase.ClearNotifications(db);
             db.ChangeTracker.Clear();var paymentIds=await db.GatewayPayments.Where(p=>p.Booking!=null&&p.Booking.FieldId==f.Id||p.GameParticipant!=null&&p.GameParticipant.Game.FieldId==f.Id||p.Registration!=null&&p.Registration.Tournament.FieldId==f.Id).Select(p=>p.Id).ToArrayAsync();
             await db.CliqDemoPayments.Where(c=>paymentIds.Contains(c.PaymentId)).ExecuteDeleteAsync();await db.StripeCheckoutAttempts.Where(a=>paymentIds.Contains(a.PaymentId)).ExecuteDeleteAsync();await db.GatewayPayments.Where(p=>paymentIds.Contains(p.Id)).ExecuteDeleteAsync();
             await db.BookingTeams.Where(t=>t.Booking.FieldId==f.Id).ExecuteDeleteAsync();await db.Bookings.Where(b=>b.FieldId==f.Id).ExecuteDeleteAsync();await db.ChallengeRequests.Where(r=>r.ChallengeId==challengeId).ExecuteDeleteAsync();await db.Challenges.Where(c=>c.Id==challengeId).ExecuteDeleteAsync();

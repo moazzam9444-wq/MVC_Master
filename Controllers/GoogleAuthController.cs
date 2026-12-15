@@ -125,6 +125,7 @@ public sealed class GoogleAuthController(UserManager<User> users, SignInManager<
             }
             if (proof is { } validated)
             {
+                await new KicksMvc.Services.NotificationService(db, user.Id).Admins("account.pending", new { id = user.Id }, "users");
                 storageKey = await documents.SaveAsync(validated.Bytes);
                 db.OwnershipDocuments.Add(new OwnershipDocument { UserId = user.Id, FileName = validated.Name,
                     StorageUrl = storageKey, MimeType = validated.Mime, ByteSize = validated.Bytes.Length });

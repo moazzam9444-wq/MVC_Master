@@ -21,7 +21,7 @@ static class JopaccTests
 {
     public static async Task Run()
     {
-        if (!TestDatabase.ConnectionString.Contains("Kicks_BookingTest_20261204_c39f2026")) throw new Exception("Use the separate payment regression database.");
+        if (!TestDatabase.IsPaymentFixture) throw new Exception("Use the separate payment regression database.");
         Environment.SetEnvironmentVariable("CliqDemo__Enabled", "true");
         Environment.SetEnvironmentVariable("JoPacc__Enabled", "true");
         var fake = new FakeJopacc();
@@ -81,6 +81,7 @@ static class JopaccTests
 
         try
         {
+            await NotificationTests.Start(db);
             // 1. Field booking: initiation is not payment.
             var (bid, pay) = await NewBooking();
             Check(await selection.Start(payer, pay, "jopacc") == "/payments/jopacc/" + pay, "choosing JoPACC opens its payment page");
@@ -118,6 +119,8 @@ static class JopaccTests
             Check(await BookingStatus(bid) == "Confirmed" && row.Payment.Status == "Paid" && row.Payment.PaidAt != null && row.Status == "Paid" && row.ConfirmationId != null, "booking confirmed and payment Paid only after verification");
             var calls = fake.Requests.Count;
             Check(await jopacc.Confirm(payer, pay) && fake.Requests.Count == calls, "confirming again does nothing and calls JoPACC no more");
+            await NotificationTests.Expect(db, "booking.confirmed", payer);
+            await NotificationTests.Expect(db, "booking.new", owner);
             await Reject(() => selection.Start(payer, pay, "jopacc"), "a paid hold cannot start again");
             Check(await BookingCommission.EligiblePayments(db, sp.GetRequiredService<JopaccSettings>()).AnyAsync(p => p.Id == pay), "a confirmed JoPACC payment counts in owner revenue and commission, like Stripe");
             Check(!await BookingCommission.EligiblePayments(db).AnyAsync(p => p.Id == pay), "with JoPACC off, the JoPACC table is not used");
@@ -128,6 +131,7 @@ static class JopaccTests
             Check((await stripe.History(1, true)).Items.Any(i => i.Id == pay && i.ViaJopacc), "admin history marks the payment as JoPACC, so it is not shown as a Stripe charge");
             Check(await stripe.Refund(pay) == "jopacc-sandbox", "admin refund of a JoPACC payment is recorded, not sent to Stripe");
             Check(await db.GatewayPayments.AnyAsync(p => p.Id == pay && p.Status == "Refunded"), "refunded JoPACC payment shows as Refunded");
+            await NotificationTests.Expect(db, "payment.refunded", payer);
 
             // 5. JoPACC refuses, times out, or rejects: the hold stays and a new attempt works.
             var (bid2, pay2) = await NewBooking();
@@ -171,6 +175,7 @@ static class JopaccTests
             fake.OnConfirm = null;
             row = await Row(pay3);
             Check(row.Payment.Status == "Paid" && row.Payment.FinancialReview && await BookingStatus(bid3) == "Cancelled", "late payment: booking released, payment flagged for admin review");
+            await NotificationTests.Admins(db,"payment.review");
 
             // 8. The same option works for open game places, tournament entries and challenge bookings.
             var gq = JsonSerializer.SerializeToElement(await games.QuoteGame(owner, new GameInput { FieldId = field.Id, Date = day, Hour = 15, DurationMinutes = 60, Capacity = 10, Level = "All levels", PlayerFee = 4, Title = "JoPACC payment fixture" }));
@@ -195,8 +200,10 @@ static class JopaccTests
 
             challengeId = await challenges.Create(payer, new ChallengeInput { FieldId = field.Id, Date = day.AddDays(2), Hour = 18, DurationMinutes = 60 });
             await challenges.Apply(other.CaptainId, challengeId.Value, "Fixture application");
+            await NotificationTests.Expect(db, "challenge.request", payer);
             var detail = JsonSerializer.SerializeToElement(await challenges.Detail(payer, challengeId.Value));
             await challenges.Respond(payer, challengeId.Value, "accept", detail.GetProperty("Version").GetString()!, detail.GetProperty("Requests")[0].GetProperty("Id").GetInt32());
+            await NotificationTests.Expect(db, "challenge.accepted", other.CaptainId);
             var challengeBooking = await db.Bookings.Where(b => b.ChallengeId == challengeId).Select(b => b.Id).SingleAsync();
             var challengePay = (await stripe.ForBooking(payer, challengeBooking))!.Value;
             await selection.Start(payer, challengePay, "jopacc");
@@ -237,12 +244,13 @@ static class JopaccTests
         }
         finally
         {
+            await TestDatabase.ClearNotifications(db);
             db.ChangeTracker.Clear();
             var paymentIds = await db.GatewayPayments.Where(p => p.Booking != null && p.Booking.FieldId == field.Id || p.GameParticipant != null && p.GameParticipant.Game.FieldId == field.Id || p.Registration != null && p.Registration.Tournament.FieldId == field.Id).Select(p => p.Id).ToArrayAsync();
             await db.JopaccPayments.Where(j => paymentIds.Contains(j.PaymentId)).ExecuteDeleteAsync();
             await db.CliqDemoPayments.Where(c => paymentIds.Contains(c.PaymentId)).ExecuteDeleteAsync();
             await db.StripeCheckoutAttempts.Where(a => paymentIds.Contains(a.PaymentId)).ExecuteDeleteAsync();
-            await db.Messages.Where(m => m.RecipientId == payer && m.Body.Contains("CliQ payment")).ExecuteDeleteAsync();
+
             await db.GatewayPayments.Where(p => paymentIds.Contains(p.Id)).ExecuteDeleteAsync();
             await db.BookingTeams.Where(t => t.Booking.FieldId == field.Id).ExecuteDeleteAsync();
             await db.Bookings.Where(b => b.FieldId == field.Id).ExecuteDeleteAsync();

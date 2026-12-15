@@ -310,10 +310,7 @@ public sealed partial class TournamentService(
             .Where(r => r.TournamentId == id && r.Status != "Withdrawn")
             .Select(r => r.CaptainId)
             .ToListAsync();
-        Notices.Send(db, actor, captains,
-            $"The tournament “{t.Name}” was cancelled by its organizer. If your team paid the entry fee, the admin refunds it.",
-            $"انلغت بطولة “{t.Name}” من المنظّم. إذا فريقك دافع رسوم الاشتراك، الأدمن برجّعلكم المبلغ.",
-            rules.Now);
+        new NotificationService(db, actor).Notify(captains, "tournament.cancelled", new { name = t.Name }, NotificationService.Cup(id));
 
         t.Status = "Cancelled";
         t.CancelledBy = actor;

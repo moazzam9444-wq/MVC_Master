@@ -45,6 +45,7 @@ public sealed partial class TournamentService
             existing.Status="Registered"; // Preserve original entry/roster snapshots and last withdrawal audit.
         }
         if(t.EntryFee>0){existing.Status="Pending";existing.PaymentDeadline=payments.Deadline(t.RegistrationClosesAt!.Value,t.EntryFee);}else{existing.Status="Registered";existing.PaymentDeadline=null;}
+        if (existing.Status == "Registered") await new NotificationService(db, actor).Registered(existing);
         await db.SaveChangesAsync();await payments.Add(existing,t.EntryFee,actor);await tx.CommitAsync();return false;
     }
     public async Task Withdraw(int actor,int id)
@@ -73,6 +74,7 @@ public sealed partial class TournamentService
             for(var i=0;i<current.Count;i++)for(var slot=0;slot<2;slot++)db.TournamentMatchSlots.Add(new(){TournamentId=id,MatchId=current[i].Id,SlotNumber=slot+1,RegistrationId=previous is null?seeds[i*2+slot]:null,SourceMatchId=previous?[i*2+slot].Id});
             await db.SaveChangesAsync();previous=current;
         }
+        await new NotificationService(db, actor).Tournament(t, "tournament.draw");
         t.DrawStartedAt=rules.Now;await ResolveByes(actor,id);await db.SaveChangesAsync();await tx.CommitAsync();
     }
     async Task ResolveByes(int actor,int id)

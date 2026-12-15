@@ -175,6 +175,11 @@ public sealed class BookingService(KicksDbContext db, FieldService fields, IData
         db.Bookings.Add(booking);
         await db.SaveChangesAsync();
         await payments.Add(booking);
+        if (booking.Status == "Confirmed")
+        {
+            await new NotificationService(db, playerId).BookingConfirmed(booking);
+            await db.SaveChangesAsync();
+        }
         await transaction.CommitAsync();
         return ((await GetAsync(booking.Id, playerId, false))!, false);
     }
@@ -354,16 +359,11 @@ public sealed class BookingService(KicksDbContext db, FieldService fields, IData
             if (challenge.Status is "Booked" or "Awaiting payment") challenge.Status = "Cancelled";
         }
         await payments.Cancel(bookingId:id);
-        // When the owner cancels, tell the player.
-        if (owner && booking.UserId != actorId)
-        {
-            var field = await db.Fields.Where(f => f.Id == booking.FieldId).Select(f => f.Name).SingleAsync();
-            var when = Notices.When(booking.StartsAt);
-            Notices.Send(db, actorId, [booking.UserId],
-                $"Your reservation #{booking.Id} at {field} on {when} (Amman time) was cancelled by the field owner. If you paid, the admin refunds you.",
-                $"انلغى حجزك رقم {booking.Id} في {field} بتاريخ {when} (بتوقيت عمّان) من صاحب الملعب. إذا كنت دافع، الأدمن برجّعلك المبلغ.",
-                Now);
-        }
+        var alerts = new NotificationService(db, actorId);
+        var fieldName = await db.Fields.Where(f => f.Id == booking.FieldId).Select(f => f.Name).SingleAsync();
+        var data = new { id = booking.Id, name = fieldName };
+        alerts.Notify([booking.UserId], "booking.cancelled", data, NotificationService.PlayerBookings);
+        alerts.Notify([booking.OwnerId], "booking.cancelled", data, NotificationService.OwnerBookings);
 
         await db.SaveChangesAsync();
         await transaction.CommitAsync();

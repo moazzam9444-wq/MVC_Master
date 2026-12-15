@@ -53,7 +53,11 @@ public sealed class PaymentReservations(KicksDbContext db, SandboxSettings setti
         var rows=await db.GatewayPayments.Where(p=>(bookingId!=null&&p.BookingId==bookingId)||(registrationId!=null&&p.RegistrationId==registrationId)||(tournamentId!=null&&p.Registration!=null&&p.Registration.TournamentId==tournamentId)||(gameParticipantId!=null&&p.GameParticipantId==gameParticipantId)||(gameId!=null&&p.GameParticipant!=null&&p.GameParticipant.GameId==gameId)).ToListAsync();
         foreach(var p in rows)
         {
-            if(p.Status=="Paid")p.FinancialReview=true;
+            if(p.Status=="Paid" && !p.FinancialReview)
+            {
+                await new NotificationService(db).Review(p);
+                p.FinancialReview=true;
+            }
             else if(p.Status=="Pending")
             {
                 p.Status="Cancelled";Cancelled.Add(p.Id);

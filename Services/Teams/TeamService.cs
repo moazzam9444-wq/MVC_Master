@@ -167,6 +167,7 @@ public sealed class TeamService(KicksDbContext db, IDataProtectionProvider prote
 
         var request = new TeamRequest { TeamId = id, UserId = actor, Position = input.Position, Message = input.Message?.Trim() };
         db.TeamRequests.Add(request);
+        new NotificationService(db, actor).Notify([team.CaptainId], "team.request", new { name = team.Name }, $"/Pages/Teams/team-details.html?id={id}");
         await db.SaveChangesAsync();
         await tx.CommitAsync();
         return request.Id;
@@ -218,6 +219,9 @@ public sealed class TeamService(KicksDbContext db, IDataProtectionProvider prote
             await CancelOtherPending(request.UserId);
         }
 
+        if (request.RequestType == "join")
+            new NotificationService(db, actor).Notify([request.UserId], accept ? "team.accepted" : "team.declined",
+                new { name = team.Name }, $"/Pages/Teams/team-details.html?id={id}");
         request.Status = accept ? "Accepted" : "Declined";
         request.ReviewedBy = actor;
         request.ReviewedAt = DateTimeOffset.UtcNow;

@@ -20,6 +20,7 @@ using Microsoft.AspNetCore.Mvc.Filters;
 using System.Security.Cryptography;
 
 TestDatabase.RequireIsolated();
+if(args.Contains("--notifications")){await NotificationTests.Run();return;}
 if(args.Contains("--owner-earnings")){await OwnerEarningsTests.Run();return;}
 if(args.Contains("--fair-use")){await FairUseTests.Run();return;}
 if(args.Contains("--commission")){await CommissionTests.Run();return;}
@@ -161,7 +162,9 @@ static class AuthTests
             Check(player.Status=="Pending" && player.RequestedRole=="player" && player.ReviewedBy==null && player.ReviewedAt==null && (await users.GetRolesAsync(player)).Count==0,"browser identity/status/approval injection ignored; player pending without role");
             Check(player.PasswordHash!=Password && users.PasswordHasher.VerifyHashedPassword(player,player.PasswordHash!,Password)!=PasswordVerificationResult.Failed,"SQL password uses verifiable Identity hash");
             using(var response=await Post(visitor,Register,Registration(playerEmail.ToUpperInvariant())))Check(response.StatusCode==HttpStatusCode.OK && (await response.Content.ReadAsStringAsync()).Contains("Unable to register"),"duplicate email blocked after normalization");
+            await NotificationTests.Start(db);
             using(var response=await Post(visitor,Register,Registration(ownerEmail,"owner"),proof:true))Check(response.StatusCode==HttpStatusCode.Redirect,"owner registration with proof succeeds");
+            await NotificationTests.Admins(db, "account.pending");
             var owner=await db.Users.SingleAsync(u=>u.Email==ownerEmail);createdIds.Add(owner.Id);
             var proofRow=await db.OwnershipDocuments.SingleAsync(d=>d.UserId==owner.Id);storedKeys.Add(proofRow.StorageUrl);
             Check(owner.Status=="Pending" && owner.RequestedRole=="owner" && (await users.GetRolesAsync(owner)).Count==0 && File.Exists(store.PathFor(proofRow.StorageUrl)),"owner remains pending; proof metadata in SQL and bytes private");
@@ -185,6 +188,7 @@ static class AuthTests
                 await db.Entry(user).ReloadAsync();
                 Check(response.StatusCode==HttpStatusCode.Redirect && user.Status=="Active" && user.ReviewedBy==factory.ReviewerId && user.ReviewedAt!=null && (await users.GetRolesAsync(user)).SequenceEqual(new[]{role}),"atomic approval and one Identity role: "+role);
             }
+            await NotificationTests.Expect(db, "account.approved", player.Id, owner.Id);
             using var playerClient=factory.NewClient();using var ownerClient=factory.NewClient();
             Check((await users.AddClaimAsync(player,new Claim(ClaimTypes.Role,"admin"))).Succeeded,"isolated role-shaped user claim fixture inserted");
             using(var response=await SignIn(playerClient,playerEmail,returnTo:"https://evil.example/"))Check(response.StatusCode==HttpStatusCode.Redirect && response.Headers.Location!.ToString()=="/index.html","valid player login rejects external return URL");
@@ -240,6 +244,7 @@ static class AuthTests
             var ids=await db.Users.Where(u=>u.Email!.StartsWith(marker)).Select(u=>u.Id).ToListAsync();
             storedKeys=await db.OwnershipDocuments.Where(d=>ids.Contains(d.UserId)).Select(d=>d.StorageUrl).ToListAsync();
             await using var transaction=await db.Database.BeginTransactionAsync();
+            await TestDatabase.ClearNotifications(db);
             await db.UserRoles.Where(r=>ids.Contains(r.UserId)).ExecuteDeleteAsync();
             await db.UserClaims.Where(r=>ids.Contains(r.UserId)).ExecuteDeleteAsync();
             await db.UserLogins.Where(r=>ids.Contains(r.UserId)).ExecuteDeleteAsync();
@@ -280,6 +285,14 @@ sealed class AuthFactory : WebApplicationFactory<KicksMvc.Controllers.AuthContro
         builder.ConfigureLogging(logging=>logging.ClearProviders());
         builder.ConfigureTestServices(services=>
         {
+            var registration = services.Last(s => s.ServiceType == typeof(KicksDbContext));
+            services.AddScoped(sp => {
+                var db = registration.ImplementationFactory is null
+                    ? ActivatorUtilities.CreateInstance<KicksDbContext>(sp)
+                    : (KicksDbContext)registration.ImplementationFactory(sp);
+                TestDatabase.Capture(db);
+                return db;
+            });
             services.AddSingleton(this);
             services.AddScoped<TemporaryAccountGuard>();
             services.Configure<MvcOptions>(options => options.Filters.AddService<TemporaryAccountGuard>());

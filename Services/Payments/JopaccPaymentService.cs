@@ -183,10 +183,12 @@ public sealed class JopaccPaymentService(KicksDbContext db, StripePaymentService
                 if (payment.RegistrationId is int registrationId)
                     (await db.TournamentRegistrations.SingleAsync(r => r.Id == registrationId)).Status = "Registered";
                 await holds.ConfirmGameSeat(payment);
+                await new NotificationService(db).Fulfilled(payment);
             }
             else
             {
                 if (payment.Status == "Pending") await holds.Release(payment, true);
+                await new NotificationService(db, actor).Review(payment);
                 payment.FinancialReview = true;
             }
             payment.Status = "Paid";

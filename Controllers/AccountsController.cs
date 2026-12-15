@@ -52,6 +52,8 @@ public class AccountsController(KicksDbContext db, UserManager<User> users, Owne
         user.Status = input.Decision == "approve" ? "Active" : "Rejected";
         user.ReviewedAt = DateTimeOffset.UtcNow;
         user.ReviewedBy = int.Parse(users.GetUserId(User)!);
+        if (input.Decision == "approve")
+            new KicksMvc.Services.NotificationService(db, user.ReviewedBy).Notify([user.Id], "account.approved", new { }, $"/Pages/Dashboard/{input.AssignedRole}.html");
         var result = await users.UpdateAsync(user);
         if (result.Succeeded && input.Decision == "approve") result = await users.AddToRoleAsync(user, input.AssignedRole);
         if (result.Succeeded) result = await users.UpdateSecurityStampAsync(user);

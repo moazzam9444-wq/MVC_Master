@@ -119,8 +119,7 @@ public sealed class StripePaymentService(KicksDbContext db, SandboxSettings sett
             refundId=refund.Id;
         }
         p.Status="Refunded";p.FinancialReview=false;p.RefundedAt=Now;p.RefundId=refundId;
-        if(actor is int jopaccAdmin&&viaJopacc)KicksMvc.Services.Notices.Send(db,jopaccAdmin,[p.PayerId],$"Your CliQ payment of {p.AmountJod:0.00} JOD was refunded by the KICKS admin.",$"رجّعلك أدمن KICKS دفعتك عبر CliQ بقيمة {p.AmountJod:0.00} دينار.",Now);
-        else if(actor is int admin)KicksMvc.Services.Notices.Send(db,admin,[p.PayerId],$"Your payment of {p.AmountJod:0.00} JOD was refunded by the KICKS admin. Card refunds usually reach your account within 5–10 business days.",$"رجّعلك أدمن KICKS دفعتك بقيمة {p.AmountJod:0.00} دينار. استرجاع البطاقة بيوصل حسابك عادةً خلال 5 لـ 10 أيام عمل.",Now);
+        new NotificationService(db, actor).Notify([p.PayerId], "payment.refunded", new { amount = p.AmountJod, paymentId = p.Id }, "/payments/" + p.Id);
         await db.SaveChangesAsync();await tx.CommitAsync();
         return refundId;
     }
@@ -244,8 +243,9 @@ public sealed class StripePaymentService(KicksDbContext db, SandboxSettings sett
                         if(b.ChallengeId is int cid){var c=await db.Challenges.SingleAsync(c=>c.Id==cid);c.Status="Booked";}}
                     if(p.RegistrationId is int rid){var r=await db.TournamentRegistrations.SingleAsync(r=>r.Id==rid);r.Status="Registered";}
                     await ConfirmGameSeat(p);
+                    await new NotificationService(db).Fulfilled(p);
                 }
-                else {await Release(p,true);p.FinancialReview=true;}
+                else {await Release(p,true);await new NotificationService(db).Review(p);p.FinancialReview=true;}
                 p.Status="Paid";p.PaidAt=Now;a.Status="Paid";a.PaymentIntentId=latest.PaymentIntentId;outcome=valid?"Fulfilled":"PaidNeedsManualReview";
             }
             else if(latest.Status=="expired")

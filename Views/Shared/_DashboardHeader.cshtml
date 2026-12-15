@@ -1,6 +1,7 @@
 <header class="dash-top">
     <button class="drawer-open-control" aria-controls="workspaceSidebar" aria-expanded="false" aria-label="Open navigation" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     <div class="workspace-heading"><a href="#overview">Workspace</a><span aria-hidden="true"> / </span><h1 id="viewTitle">Overview</h1></div>
+    @await Html.PartialAsync("_NotificationBell")
     <details class="ku-account ku-account--top" data-kicks-account>
         <summary class="avatar-link ku-profile" aria-label="Account options" data-ui-label-en="Account options" data-ui-label-ar="خيارات الحساب"><span id="avatarLetters" class="ku-avatar" dir="auto"></span><span class="ku-identity"><strong id="accountName"></strong><small id="accountRole"></small></span><svg class="ku-icon ku-chevron" aria-hidden="true"><use href="/assets/icons/kicks-ui.svg#chevron"/></svg></summary>
         @await Html.PartialAsync("_DashboardAccountMenu")

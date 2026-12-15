@@ -232,11 +232,7 @@ public sealed class OpenGameService(KicksDbContext db, FieldService fields, Acti
                 .Where(p => p.GameId == id && (p.Status == "Joined" || p.Status == "Pending"))
                 .Select(p => p.UserId)
                 .ToListAsync();
-            var when = Notices.When(game.StartsAt);
-            Notices.Send(db, actor, notify,
-                $"The open game “{game.Title}” on {when} (Amman time) was cancelled by its organizer. If you paid, the admin refunds you.",
-                $"انلغت المباراة المفتوحة “{game.Title}” بتاريخ {when} (بتوقيت عمّان) من المنظّم. إذا كنت دافع، الأدمن برجّعلك المبلغ.",
-                rules.Now);
+            new NotificationService(db, actor).Notify(notify, "game.cancelled", new { name = game.Title }, "/Pages/OpenGames/open-games.html");
             game.Status = "Cancelled";
             await payments.Cancel(gameId: id);
             foreach (var participant in await db.GameParticipants.Where(p => p.GameId == id && p.Status == "Pending").ToListAsync())

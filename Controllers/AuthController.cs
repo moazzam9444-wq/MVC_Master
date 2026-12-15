@@ -56,6 +56,7 @@ public class AuthController(UserManager<User> users, SignInManager<User> signIn,
             }
             if (proof is { } validated)
             {
+                await new KicksMvc.Services.NotificationService(db, user.Id).Admins("account.pending", new { id = user.Id }, "users");
                 key = await documents.SaveAsync(validated.Bytes);
                 db.OwnershipDocuments.Add(new OwnershipDocument { UserId = user.Id, FileName = validated.Name,
                     StorageUrl = key, MimeType = validated.Mime, ByteSize = validated.Bytes.Length });

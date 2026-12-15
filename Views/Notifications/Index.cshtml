@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notifications | KICKS</title>
+@await Html.PartialAsync("_ThemeAssets")
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/premium-shell.css">
+@await Html.PartialAsync("_PublicShellAssets")
+@await Html.PartialAsync("_PublicPageIdentity")
+</head>
+<body class="kicks-shell kicks-public-shell kicks-public-page kx-page">
+@await Html.PartialAsync("_PublicHeader")
+<main id="mainContent"><section id="kxHistory" class="kx-notices" tabindex="-1" aria-labelledby="kxHistoryTitle"></section></main>
+@await Html.PartialAsync("_PublicFooter")
+</body></html>

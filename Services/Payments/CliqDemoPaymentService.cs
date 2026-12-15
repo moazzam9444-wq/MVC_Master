@@ -68,6 +68,7 @@ public sealed class CliqDemoPaymentService(KicksDbContext db, StripePaymentServi
                 }
                 if (payment.RegistrationId is int rid) (await db.TournamentRegistrations.SingleAsync(r => r.Id == rid)).Status = "Registered";
                 await stripe.ConfirmGameSeat(payment);
+                await new NotificationService(db).Fulfilled(payment);
                 demo.Status = "SimulatedPaid";
                 // Close the unused Stripe option. Do NOT create a Paid gateway row/event/capture.
                 payment.Status = "Cancelled";
