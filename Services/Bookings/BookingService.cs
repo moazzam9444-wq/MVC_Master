@@ -16,7 +16,7 @@ public sealed class BookingRuleException(string message, bool conflict = false) 
     public bool Conflict { get; } = conflict;
 }
 
-public sealed class BookingService(KicksDbContext db, FieldService fields, IDataProtectionProvider protection, TimeProvider clock, PaymentReservations payments, CliqDemoSettings? demo = null, IConfiguration? config = null)
+public sealed class BookingService(KicksDbContext db, FieldService fields, IDataProtectionProvider protection, TimeProvider clock, PaymentReservations payments, CliqDemoSettings? demo = null, IConfiguration? config = null, JopaccSettings? jopacc = null)
 {
     private readonly IDataProtector quotes = protection.CreateProtector("Kicks.BookingQuote.v2");
     private readonly IDataProtector versions = protection.CreateProtector("Kicks.BookingVersion.v1");
@@ -221,7 +221,7 @@ public sealed class BookingService(KicksDbContext db, FieldService fields, IData
         var cliq = (owner || demo?.Enabled == true) && payment != null
             ? await db.CliqDemoPayments.AsNoTracking().SingleOrDefaultAsync(c => c.PaymentId == payment.Id)
             : null;
-        var included = owner && await BookingCommission.EligibleStripePayments(db).AnyAsync(p => p.BookingId == id);
+        var included = owner && await BookingCommission.EligiblePayments(db, jopacc).AnyAsync(p => p.BookingId == id);
         return WithPayment(Display(booking, owner), payment, owner, cliq, included);
     }
 
@@ -268,7 +268,7 @@ public sealed class BookingService(KicksDbContext db, FieldService fields, IData
         {
             // All-time totals, scoped exactly like the owner's booking history, before list filters/paging.
             var accessible = Scoped(userId, true).Select(b => b.Id);
-            var paid = BookingCommission.EligibleStripePayments(db).Where(p => accessible.Contains(p.BookingId!.Value));
+            var paid = BookingCommission.EligiblePayments(db, jopacc).Where(p => accessible.Contains(p.BookingId!.Value));
             earnings = await paid
                 .GroupBy(p => 1)
                 .Select(g => new BookingEarnings(g.Count(), g.Sum(p => p.Booking!.Price), g.Sum(p => p.Booking!.Commission), g.Sum(p => p.Booking!.OwnerNet)))

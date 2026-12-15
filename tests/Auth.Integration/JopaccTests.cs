@@ -119,7 +119,8 @@ static class JopaccTests
             var calls = fake.Requests.Count;
             Check(await jopacc.Confirm(payer, pay) && fake.Requests.Count == calls, "confirming again does nothing and calls JoPACC no more");
             await Reject(() => selection.Start(payer, pay, "jopacc"), "a paid hold cannot start again");
-            Check(!await BookingCommission.EligibleStripePayments(db).AnyAsync(p => p.Id == pay), "sandbox CliQ payment is kept out of owner revenue and commission");
+            Check(await BookingCommission.EligiblePayments(db, sp.GetRequiredService<JopaccSettings>()).AnyAsync(p => p.Id == pay), "a confirmed JoPACC payment counts in owner revenue and commission, like Stripe");
+            Check(!await BookingCommission.EligiblePayments(db).AnyAsync(p => p.Id == pay), "with JoPACC off, the JoPACC table is not used");
             Check(await db.Bookings.AnyAsync(b => b.Id == bid && b.Price == 25), "booking price unchanged");
 
             // 4. Refund after review: recorded without calling Stripe.

@@ -8,11 +8,18 @@ namespace KicksMvc.Services.Payments;
 public static class BookingCommission
 {
     // One eligibility definition for the admin ledger and owner revenue projections.
-    public static IQueryable<GatewayPayment> EligibleStripePayments(KicksDbContext db) =>
-        db.GatewayPayments.AsNoTracking().Where(p => p.Booking != null && p.Status == "Paid" && !p.FinancialReview
+    // A booking counts when it was paid through Stripe, or through the JoPACC sandbox with a confirmation.
+    // The local CliQ simulation never counts. JoPACC is only checked when it is on, because a database
+    // that never enabled it has no jopacc_payments table.
+    public static IQueryable<GatewayPayment> EligiblePayments(KicksDbContext db, JopaccSettings? jopacc = null)
+    {
+        var withJopacc = jopacc?.Enabled == true;
+        return db.GatewayPayments.AsNoTracking().Where(p => p.Booking != null && p.Status == "Paid" && !p.FinancialReview
             && (p.Booking.Status == "Confirmed" || p.Booking.Status == "Completed")
             && !db.CliqDemoPayments.Any(c => c.PaymentId == p.Id)
-            && p.Attempts.Any(a => a.Status == "Paid" && a.SessionId != null && a.PaymentIntentId != null));
+            && (p.Attempts.Any(a => a.Status == "Paid" && a.SessionId != null && a.PaymentIntentId != null)
+                || (withJopacc && db.JopaccPayments.Any(j => j.PaymentId == p.Id && j.Status == "Paid" && j.ConfirmationId != null))));
+    }
 
     public static async Task Apply(KicksDbContext db, Booking booking)
     {

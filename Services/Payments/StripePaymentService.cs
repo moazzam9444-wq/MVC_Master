@@ -32,7 +32,7 @@ public sealed class StripePaymentService(KicksDbContext db, SandboxSettings sett
         var all=db.GatewayPayments.AsNoTracking();
         all=all.Where(p=>!db.CliqDemoPayments.Any(c=>c.PaymentId==p.Id));
         var query=review?all.Where(p=>p.FinancialReview):all;
-        var credited=BookingCommission.EligibleStripePayments(db);
+        var credited=BookingCommission.EligiblePayments(db,jopacc);
         var total=await query.CountAsync();page=Math.Min(page,Math.Max(1,(int)Math.Ceiling(total/20d)));
         var rows=await query.OrderByDescending(p=>p.CreatedAt).ThenBy(p=>p.Id).Skip((page-1)*20).Take(20)
             .Select(p=>new PaymentHistoryItem(p.Id,p.BookingId,p.RegistrationId,p.Booking!=null?p.Booking.Field.Name:p.GameParticipant!=null?p.GameParticipant.Game.Title:p.Registration!.Tournament.Name,
