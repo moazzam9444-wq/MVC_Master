@@ -133,8 +133,14 @@ public sealed partial class TournamentService
         await tx.CommitAsync();
     }
 
-    // Saves the final score, picks the winner and moves them into the next round.
-    public async Task Result(int actor, int tournamentId, int matchId, TournamentResultInput input)
+    // Finalizes a match from scores or an organizer's direct winner selection.
+    public Task Result(int actor, int tournamentId, int matchId, TournamentResultInput input) =>
+        FinalizeMatch(actor, tournamentId, matchId, input, null);
+
+    public Task Advance(int actor, int tournamentId, int matchId, TournamentAdvanceInput input) =>
+        FinalizeMatch(actor, tournamentId, matchId, new TournamentResultInput { Version = input.Version }, input.WinnerRegistrationId);
+
+    async Task FinalizeMatch(int actor, int tournamentId, int matchId, TournamentResultInput input, int? selectedWinner)
     {
         await using var tx = await db.Database.BeginTransactionAsync();
         var (t, field) = await Gate(tournamentId);
@@ -146,25 +152,34 @@ public sealed partial class TournamentService
 
         if (m.Status != "Scheduled" || m.IsBye || m.EndsAt is null || m.EndsAt > rules.Now)
             throw new ActivityException("Finalize only an ended scheduled match. Completed results are immutable to protect advancement.");
-        if (input.HomeScore is null || input.AwayScore is null || input.HomeScore is < 0 or > 99 || input.AwayScore is < 0 or > 99)
-            throw new ActivityException("Enter scores from 0 to 99.", 400);
+        if (selectedWinner is int registrationId)
+        {
+            if (!entries.Contains(registrationId))
+                throw new ActivityException("Choose one of this match's two teams.", 400);
+            m.WinnerRegistrationId = registrationId;
+        }
+        else
+        {
+            if (input.HomeScore is null || input.AwayScore is null || input.HomeScore is < 0 or > 99 || input.AwayScore is < 0 or > 99)
+                throw new ActivityException("Enter scores from 0 to 99.", 400);
 
-        // A draw needs a penalty shootout with a winner; a non-draw must have no penalties.
-        var tied = input.HomeScore == input.AwayScore;
-        if (tied
-            ? (input.HomePenalties is null || input.AwayPenalties is null || input.HomePenalties == input.AwayPenalties)
-            : (input.HomePenalties != null || input.AwayPenalties != null))
-            throw new ActivityException("A tied knockout score requires unequal penalty shootout scores. Otherwise leave penalties empty.", 400);
-        if (input.HomePenalties is < 0 or > 99 || input.AwayPenalties is < 0 or > 99)
-            throw new ActivityException("Penalty scores must be from 0 to 99.", 400);
+            // A draw needs a penalty shootout with a winner; a non-draw must have no penalties.
+            var tied = input.HomeScore == input.AwayScore;
+            if (tied
+                ? (input.HomePenalties is null || input.AwayPenalties is null || input.HomePenalties == input.AwayPenalties)
+                : (input.HomePenalties != null || input.AwayPenalties != null))
+                throw new ActivityException("A tied knockout score requires unequal penalty shootout scores. Otherwise leave penalties empty.", 400);
+            if (input.HomePenalties is < 0 or > 99 || input.AwayPenalties is < 0 or > 99)
+                throw new ActivityException("Penalty scores must be from 0 to 99.", 400);
 
-        // winner = true means the home team won.
-        var winner = tied ? input.HomePenalties > input.AwayPenalties : input.HomeScore > input.AwayScore;
-        m.WinnerRegistrationId = entries[winner ? 0 : 1];
-        m.HomeScore = input.HomeScore;
-        m.AwayScore = input.AwayScore;
-        m.HomePenalties = input.HomePenalties;
-        m.AwayPenalties = input.AwayPenalties;
+            // winner = true means the home team won.
+            var winner = tied ? input.HomePenalties > input.AwayPenalties : input.HomeScore > input.AwayScore;
+            m.WinnerRegistrationId = entries[winner ? 0 : 1];
+            m.HomeScore = input.HomeScore;
+            m.AwayScore = input.AwayScore;
+            m.HomePenalties = input.HomePenalties;
+            m.AwayPenalties = input.AwayPenalties;
+        }
         m.Status = "Completed";
         m.UpdatedBy = actor;
         m.UpdatedAt = rules.Now;

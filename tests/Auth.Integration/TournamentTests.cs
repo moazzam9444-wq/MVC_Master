@@ -93,6 +93,46 @@ static class TournamentTests
             var scoreRace=await Race((owner,Url(cup,first,"result"),Score(first,3,1)),(owner,Url(cup,first,"result"),Score(first,2,0)));Check(scoreRace.Count(r=>r.IsSuccessStatusCode)==1&&scoreRace.Count(r=>r.StatusCode==HttpStatusCode.Conflict)==1,"simultaneous score finalization commits exactly once");foreach(var r in scoreRace)r.Dispose();await Expect(Post(owner,Url(cup,second,"result"),Score(second,2,1)),HttpStatusCode.OK,"second semifinal result advances winner");cupDto=await Detail(owner,cup);first=Match(cupDto);final=Match(cupDto,2);Check(final.GetProperty("slots").EnumerateArray().All(s=>s.GetProperty("registrationId").ValueKind==JsonValueKind.Number),"both winners persisted in final slots");
             var correctionRace=await Race((owner,Url(cup,first,"result"),Score(first,0,9)),(owner,Url(cup,final,"schedule"),Slot(final,day.AddDays(3),13)));Check(correctionRace[0].StatusCode==HttpStatusCode.Conflict&&correctionRace[1].IsSuccessStatusCode,"result correction racing advancement cannot corrupt finalized feeder");foreach(var r in correctionRace)r.Dispose();Check(await db.TournamentMatches.CountAsync(m=>m.TournamentId==cup)==3,"advancement creates no duplicate fixtures");
             cupDto=await Detail(owner,cup);final=Match(cupDto,2);clock.Value=final.GetProperty("endsAt").GetDateTimeOffset();var shootout=Score(final,2,2);shootout["HomePenalties"]="4";shootout["AwayPenalties"]="3";await Expect(Post(owner,Url(cup,final,"result"),shootout),HttpStatusCode.OK,"valid final shootout determines champion");cupDto=await Detail(owner,cup);var champ=cupDto.GetProperty("champion").GetProperty("id").GetInt32();Check(cupDto.GetProperty("status").GetString()=="Completed"&&await db.TournamentMatches.AnyAsync(m=>m.TournamentId==cup&&m.RoundNumber==2&&m.WinnerRegistrationId==champ&&m.Status=="Completed"),"champion and completed tournament derive from durable final result");var record=cupDto.GetProperty("standings").EnumerateArray().Single(s=>s.GetProperty("registrationId").GetInt32()==champ);Check(record.GetProperty("wins").GetInt32()==2&&record.GetProperty("played").GetInt32()==2&&record.GetProperty("points").GetInt32()==6&&record.GetProperty("goalDifference").GetInt32()==2,"SQL-backed knockout record has correct wins points and goal difference");Check(cupDto.GetProperty("standings")[0].GetProperty("registrationId").GetInt32()==champ,"deterministic standings put actual champion first");await Expect(Post(owner,$"/tournaments/{cup}/cancel",V(cupDto)),HttpStatusCode.Conflict,"completed tournament history cannot be cancelled");await Expect(Post(owner,Url(cup,Match(cupDto,2),"schedule"),Slot(Match(cupDto,2),day.AddDays(5))),HttpStatusCode.Conflict,"completed final cannot be rescheduled");clock.Value=realTime;
+            group="Manual bracket advancement";
+            var manualCup = await Full(day.AddDays(6), 4);
+            var manualDto = await Detail(owner, manualCup);
+            var manualFirst = Match(manualDto);
+            var manualSecond = Match(manualDto, 1);
+            Dictionary<string,string> Pick(JsonElement m, int slot = 0) => new()
+            {
+                ["Version"] = Version(m),
+                ["WinnerRegistrationId"] = m.GetProperty("slots")[slot].GetProperty("registrationId").GetInt32().ToString()
+            };
+            await Expect(Post(owner, Url(manualCup, manualFirst, "advance"), Pick(manualFirst)), HttpStatusCode.Conflict, "draft match cannot be advanced");
+            await Post(owner, Url(manualCup, manualFirst, "schedule"), Slot(manualFirst, day.AddDays(6), 13));
+            await Post(owner, Url(manualCup, manualSecond, "schedule"), Slot(manualSecond, day.AddDays(6), 14));
+            manualDto = await Detail(owner, manualCup);
+            manualFirst = Match(manualDto);
+            manualSecond = Match(manualDto, 1);
+            await Expect(Post(owner, Url(manualCup, manualFirst, "advance"), Pick(manualFirst)), HttpStatusCode.Conflict, "future match cannot be advanced");
+            clock.Value = new DateTimeOffset(day.AddDays(6).ToDateTime(new TimeOnly(15,0)), TimeSpan.FromHours(3));
+            Check(await Access.DeniedAsync(Post(outsider, Url(manualCup, manualFirst, "advance"), Pick(manualFirst))), "player cannot pick a winner");
+            await Expect(Post(otherOwner, Url(manualCup, manualFirst, "advance"), Pick(manualFirst)), HttpStatusCode.Forbidden, "another owner cannot pick a winner");
+            var invalidPick = Pick(manualFirst); invalidPick["WinnerRegistrationId"] = int.MaxValue.ToString();
+            await Expect(Post(owner, Url(manualCup, manualFirst, "advance"), invalidPick), HttpStatusCode.BadRequest, "team outside fixture cannot advance");
+            var manualRace = await Race((owner, Url(manualCup, manualFirst, "advance"), Pick(manualFirst)), (owner, Url(manualCup, manualFirst, "advance"), Pick(manualFirst, 1)));
+            Check(manualRace.Count(r=>r.IsSuccessStatusCode)==1 && manualRace.Count(r=>r.StatusCode==HttpStatusCode.Conflict)==1, "competing drag actions commit one winner");
+            foreach(var response in manualRace) response.Dispose();
+            await Expect(Post(owner, Url(manualCup, manualSecond, "advance"), Pick(manualSecond, 1)), HttpStatusCode.OK, "second winner advances without score entry");
+            manualDto = await Detail(owner, manualCup);
+            var manualFinal = Match(manualDto, 2);
+            Check(manualFinal.GetProperty("slots").EnumerateArray().All(s=>s.GetProperty("registrationId").ValueKind==JsonValueKind.Number), "manual winners persist in final slots");
+            Check(manualDto.GetProperty("matches").EnumerateArray().Where(m=>m.GetProperty("status").GetString()=="Completed").All(m=>m.GetProperty("homeScore").ValueKind==JsonValueKind.Null && m.GetProperty("awayScore").ValueKind==JsonValueKind.Null), "manual selection never fabricates scorelines");
+            await Expect(Post(owner, Url(manualCup, Match(manualDto), "advance"), Pick(Match(manualDto))), HttpStatusCode.Conflict, "completed manual winner cannot change");
+            await Expect(Post(owner, Url(manualCup, manualFinal, "schedule"), Slot(manualFinal, day.AddDays(7), 13)), HttpStatusCode.OK, "manual winners can schedule final");
+            manualFinal = Match(await Detail(owner, manualCup), 2);
+            clock.Value = manualFinal.GetProperty("endsAt").GetDateTimeOffset();
+            await Expect(Post(owner, Url(manualCup, manualFinal, "advance"), Pick(manualFinal, 1)), HttpStatusCode.OK, "manual final saves champion");
+            manualDto = await Detail(owner, manualCup);
+            Check(manualDto.GetProperty("champion").GetProperty("id").GetInt32()==manualFinal.GetProperty("slots")[1].GetProperty("registrationId").GetInt32() && manualDto.GetProperty("status").GetString()=="Completed", "chosen champion survives a fresh read");
+            var drawnEntries = await db.TournamentDrawEntries.Where(e=>e.TournamentId==manualCup).Select(e=>e.RegistrationId).ToListAsync();
+            Check(drawnEntries.Count==4 && drawnEntries.Distinct().Count()==4, "shuffle persists each registered team once");
+            clock.Value = realTime;
             group="Cross-module occupancy and concurrency";
             for(var n=0;n<4;n++)
             {

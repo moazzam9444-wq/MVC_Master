@@ -112,6 +112,13 @@ public sealed class TournamentApiController(TournamentService tournaments, Kicks
         return Ok(new { message = "Result finalized. Winner advanced in SQL." });
     });
 
+    [Authorize(Roles = "owner"), HttpPost("/tournaments/{id:int}/matches/{match:int}/advance")]
+    public Task<IActionResult> Advance(int id, int match, TournamentAdvanceInput input) => Run(async () =>
+    {
+        await tournaments.Advance(Actor, id, match, input);
+        return Ok(new { message = "Winner advanced." });
+    });
+
     // Runs an action and turns known errors into clear JSON responses.
     async Task<IActionResult> Run(Func<Task<IActionResult>> action)
     {

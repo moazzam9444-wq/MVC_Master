@@ -33,6 +33,11 @@ public sealed class TournamentResultInput
     [Range(0,99)] public int? AwayPenalties {get;set;}
     [Required,StringLength(4000)] public string Version {get;set;}="";
 }
+public sealed class TournamentAdvanceInput
+{
+    [Range(1,int.MaxValue)] public int WinnerRegistrationId {get;set;}
+    [Required,StringLength(4000)] public string Version {get;set;}="";
+}
 public sealed class TournamentListInput
 {
     [AllowedValues(null,"open","draw","complete")] public string? Stage {get;set;}

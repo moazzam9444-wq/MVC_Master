@@ -63,6 +63,7 @@ public sealed partial class TournamentService
         var entries=await db.TournamentRegistrations.Where(r=>r.TournamentId==id&&r.Status=="Registered").OrderBy(r=>r.CreatedAt).ThenBy(r=>r.Id).ToListAsync();
         if(t.DrawStartedAt!=null||await db.TournamentMatches.AnyAsync(m=>m.TournamentId==id)||entries.Count<2||entries.Count>t.Capacity||rules.Now>=t.StartsAt||rules.Now<t.RegistrationClosesAt&&entries.Count<t.Capacity)throw new ActivityException("Lock the draw after registration closes or capacity is full, with at least two teams, before tournament start.");
         if(entries.Any(r=>!locked.Any(team=>team.Id==r.TeamId)))throw new ActivityException("Entries changed. Refresh before locking the draw.");foreach(var team in locked){await ValidTeam(team);if(team.Format!=field.Format)throw new ActivityException("A registered team changed format. Resolve the entry before locking the draw.");}
+        var shuffled=entries.ToArray();Random.Shared.Shuffle(shuffled);entries=shuffled.ToList();
         var size=2;while(size<entries.Count)size*=2;var seeds=new int?[size];var half=size/2;
         for(var i=0;i<entries.Count;i++){var position=i<half?i*2:(i-half)*2+1;seeds[position]=entries[i].Id;db.TournamentDrawEntries.Add(new(){TournamentId=id,RegistrationId=entries[i].Id,SeedPosition=position+1});}
         List<TournamentMatche>? previous=null;var round=1;

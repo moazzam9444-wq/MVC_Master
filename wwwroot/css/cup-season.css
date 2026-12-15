@@ -104,6 +104,16 @@
 .tree-game header,.tree-slot{display:flex;align-items:center;gap:8px;justify-content:space-between}
 .tree-slot{font-size:14px;font-weight:700;padding:7px;border-radius:9px}
 .tree-slot bdi{flex:1}
+.tree-pick{width:100%;border:1px solid transparent;background:transparent;color:inherit;text-align:start;font:inherit;cursor:grab}
+.tree-pick:active{cursor:grabbing}
+.tree-pick:hover,.tree-pick[aria-pressed="true"]{background:var(--tint);border-color:var(--dim)}
+.tree-slot[data-advance-from]{border:2px dashed var(--edge);min-height:56px;cursor:pointer}
+.tree-slot.drop-ready{border-color:#619525;background:var(--tint);outline:2px solid var(--dim);outline-offset:3px}
+.tree-pick:focus-visible,.tree-slot[data-advance-from]:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.tree-champion .tree-slot{min-height:88px}
+.tree-champion .bi-trophy{font-size:28px}
+.tree-draw-actions{justify-content:center;padding-top:24px}
+#cupTree[aria-busy="true"]{opacity:.65;pointer-events:none}
 .tree-slot.advancing{background:var(--tint);box-shadow:inset 3px 0 #92cb37}
 .tree-slot img{width:24px;height:26px}
 .tree-game small{display:block;margin:6px 0 0}
