@@ -124,6 +124,7 @@ static class JopaccTests
 
             // 4. Refund after review: recorded without calling Stripe.
             await db.GatewayPayments.Where(p => p.Id == pay).ExecuteUpdateAsync(s => s.SetProperty(p => p.FinancialReview, true));
+            Check((await stripe.History(1, true)).Items.Any(i => i.Id == pay && i.ViaJopacc), "admin history marks the payment as JoPACC, so it is not shown as a Stripe charge");
             Check(await stripe.Refund(pay) == "jopacc-sandbox", "admin refund of a JoPACC payment is recorded, not sent to Stripe");
             Check(await db.GatewayPayments.AnyAsync(p => p.Id == pay && p.Status == "Refunded"), "refunded JoPACC payment shows as Refunded");
 

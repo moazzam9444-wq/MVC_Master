@@ -40,6 +40,7 @@ public sealed class StripePaymentService(KicksDbContext db, SandboxSettings sett
                 CommissionRate=p.Booking==null?null:p.Booking.CommissionRate,Commission=p.Booking==null?null:p.Booking.Commission,OwnerNet=p.Booking==null?null:p.Booking.OwnerNet,
                 CommissionCredited=credited.Any(c=>c.Id==p.Id)
             }).ToListAsync();
+        if(jopacc?.Enabled==true){var ids=rows.Select(r=>r.Id).ToArray();var viaJopacc=(await db.JopaccPayments.Where(j=>ids.Contains(j.PaymentId)).Select(j=>j.PaymentId).ToListAsync()).ToHashSet();rows=rows.Select(r=>viaJopacc.Contains(r.Id)?r with{ViaJopacc=true}:r).ToList();}
         return new(rows,total,page,20,await all.Where(p=>p.Status=="Paid").SumAsync(p=>(decimal?)p.AmountJod)??0m,await all.CountAsync(p=>p.FinancialReview),review) {
             PlatformCommissionJod=await credited.SumAsync(p=>(decimal?)p.Booking!.Commission)??0m,
             VenueNetJod=await credited.SumAsync(p=>(decimal?)p.Booking!.OwnerNet)??0m

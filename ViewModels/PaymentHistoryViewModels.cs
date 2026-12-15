@@ -6,6 +6,8 @@ public sealed record PaymentHistoryItem(Guid Id,int? BookingId,int? Registration
     public decimal? Commission { get; init; }
     public decimal? OwnerNet { get; init; }
     public bool CommissionCredited { get; init; }
+    // Paid with CliQ through the JoPACC sandbox (no Stripe charge, no USD amount).
+    public bool ViaJopacc { get; init; }
 }
 public sealed record PaymentHistoryPage(IReadOnlyList<PaymentHistoryItem> Items,int Total,int Page,int PageSize,
     decimal PaidJod,int ReviewCount,bool ReviewOnly)
