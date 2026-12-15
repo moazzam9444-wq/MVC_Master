@@ -57,25 +57,83 @@ public sealed class WorkspaceService(KicksDbContext db, TimeProvider clock)
 
     public async Task<WorkspaceLedger> Ledger(string kind,int page,string? search)
     {
-        page=Math.Clamp(page,1,100000);search=search?.Trim();if(search?.Length>120)search=search[..120];
-        if(kind=="fields")
+        // 20 rows per page; a page past the end shows the last page. Search is capped at 120 characters.
+        page = Math.Clamp(page, 1, 100000);
+        search = search?.Trim();
+        if (search?.Length > 120) search = search[..120];
+
+        if (kind == "fields")
         {
-            var fields=db.Fields.AsNoTracking();if(!string.IsNullOrEmpty(search))fields=fields.Where(f=>f.Name.Contains(search)||f.City.Contains(search)||f.Owner.FullName.Contains(search));
-            var total=await fields.CountAsync();page=Math.Min(page,Math.Max(1,(total+19)/20));
-            return new(kind,page,total,await fields.OrderByDescending(f=>f.Id).Skip((page-1)*20).Take(20).Select(f=>new WorkspaceRow(f.Name,f.City,f.CreatedAt,f.IsArchived?"Archived":f.Owner.Status=="Active"?"Published":"Owner inactive",f.IsArchived||f.Owner.Status!="Active"?null:"/Pages/Fields/field-details.html?id="+f.Id,f.Owner.FullName,f.Format,null,null,f.HourlyPrice,
-                f.Images.OrderBy(i=>i.SortOrder).Select(i=>"/media/fields/"+i.StorageUrl).FirstOrDefault()??"/assets/images/field1.jpg")).ToListAsync());
+            var fields = db.Fields.AsNoTracking();
+            if (!string.IsNullOrEmpty(search))
+                fields = fields.Where(f => f.Name.Contains(search) || f.City.Contains(search) || f.Owner.FullName.Contains(search));
+
+            var total = await fields.CountAsync();
+            page = Math.Min(page, Math.Max(1, (total + 19) / 20));
+
+            return new(kind, page, total, await fields
+                .OrderByDescending(f => f.Id)
+                .Skip((page - 1) * 20)
+                .Take(20)
+                .Select(f => new WorkspaceRow(
+                    f.Name,
+                    f.City,
+                    f.CreatedAt,
+                    f.IsArchived ? "Archived" : f.Owner.Status == "Active" ? "Published" : "Owner inactive",
+                    f.IsArchived || f.Owner.Status != "Active" ? null : "/Pages/Fields/field-details.html?id=" + f.Id,
+                    f.Owner.FullName,
+                    f.Format,
+                    null,
+                    null,
+                    f.HourlyPrice,
+                    f.Images.OrderBy(i => i.SortOrder).Select(i => "/media/fields/" + i.StorageUrl).FirstOrDefault() ?? "/assets/images/field1.jpg"))
+                .ToListAsync());
         }
-        if(kind=="feedback")
+
+        if (kind == "feedback")
         {
-            var q=db.Feedback.AsNoTracking();if(!string.IsNullOrEmpty(search))q=q.Where(f=>f.Name.Contains(search)||f.Message.Contains(search)||f.Email.Contains(search));
-            var total=await q.CountAsync();page=Math.Min(page,Math.Max(1,(total+19)/20));
-            var counts=await db.Feedback.AsNoTracking().GroupBy(f=>f.Rating).Select(g=>new{g.Key,Count=g.Count()}).ToListAsync();
-            var ratings=Enumerable.Range(1,5).Select(star=>counts.Where(c=>c.Key==star).Sum(c=>c.Count)).ToList();
-            return new(kind,page,total,await q.OrderByDescending(f=>f.Id).Skip((page-1)*20).Take(20).Select(f=>new WorkspaceRow(f.Name,f.Message,f.CreatedAt,f.Rating+" / 5",null,f.Email)).ToListAsync(),ratings);
+            var q = db.Feedback.AsNoTracking();
+            if (!string.IsNullOrEmpty(search))
+                q = q.Where(f => f.Name.Contains(search) || f.Message.Contains(search) || f.Email.Contains(search));
+
+            var total = await q.CountAsync();
+            page = Math.Min(page, Math.Max(1, (total + 19) / 20));
+
+            // How many reviews gave 1, 2, 3, 4 and 5 stars.
+            var counts = await db.Feedback.AsNoTracking().GroupBy(f => f.Rating).Select(g => new { g.Key, Count = g.Count() }).ToListAsync();
+            var ratings = Enumerable.Range(1, 5).Select(star => counts.Where(c => c.Key == star).Sum(c => c.Count)).ToList();
+
+            return new(kind, page, total, await q
+                .OrderByDescending(f => f.Id)
+                .Skip((page - 1) * 20)
+                .Take(20)
+                .Select(f => new WorkspaceRow(f.Name, f.Message, f.CreatedAt, f.Rating + " / 5", null, f.Email))
+                .ToListAsync(), ratings);
         }
-        var b=db.Bookings.AsNoTracking();if(!string.IsNullOrEmpty(search))b=b.Where(x=>x.Field.Name.Contains(search)||x.Player.FullName.Contains(search)||x.Status.Contains(search));
-        var count=await b.CountAsync();page=Math.Min(page,Math.Max(1,(count+19)/20));
-        return new("bookings",page,count,await b.OrderByDescending(x=>x.StartsAt).ThenByDescending(x=>x.Id).Skip((page-1)*20).Take(20).Select(x=>new WorkspaceRow(x.Field.Name,"#"+x.Id+" · "+x.Player.FullName+" · "+x.DurationMinutes+" min",x.StartsAt,x.Status,"/Pages/Fields/field-details.html?id="+x.FieldId,null,"#"+x.Id,x.Player.FullName,x.DurationMinutes)).ToListAsync());
+
+        // Anything else lists bookings.
+        var b = db.Bookings.AsNoTracking();
+        if (!string.IsNullOrEmpty(search))
+            b = b.Where(x => x.Field.Name.Contains(search) || x.Player.FullName.Contains(search) || x.Status.Contains(search));
+
+        var count = await b.CountAsync();
+        page = Math.Min(page, Math.Max(1, (count + 19) / 20));
+
+        return new("bookings", page, count, await b
+            .OrderByDescending(x => x.StartsAt).ThenByDescending(x => x.Id)
+            .Skip((page - 1) * 20)
+            .Take(20)
+            .Select(x => new WorkspaceRow(
+                x.Field.Name,
+                "#" + x.Id + " · " + x.Player.FullName + " · " + x.DurationMinutes + " min",
+                x.StartsAt,
+                x.Status,
+                "/Pages/Fields/field-details.html?id=" + x.FieldId,
+                null,
+                "#" + x.Id,
+                x.Player.FullName,
+                x.DurationMinutes))
+            .ToListAsync());
     }
 
     // Never let browser-provided roles, IDs, or message history grant contact access.

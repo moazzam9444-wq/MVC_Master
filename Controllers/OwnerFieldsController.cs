@@ -41,7 +41,11 @@ public sealed class OwnerFieldsController(FieldService fields, KicksDbContext db
         if (string.IsNullOrWhiteSpace(input.Description) || input.Description.Trim().Length < 10) ModelState.AddModelError("Description", "Describe the field in at least ten characters.");
         if (decimal.Round(input.HourlyPrice, 2) != input.HourlyPrice) ModelState.AddModelError("HourlyPrice", "Use at most two decimal places.");
         if (!ModelState.IsValid) return BadRequest(new { errors = ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage) });
-        try { var saved = await fields.SaveAsync(OwnerId, id, input); return saved is null ? NotFound() : Json(new { message = id == null ? "Field published." : "Field updated.", field = saved }); }
+        try
+        {
+            var saved = await fields.SaveAsync(OwnerId, id, input);
+            return saved is null ? NotFound() : Json(new { message = id == null ? "Field published." : "Field updated.", field = saved });
+        }
         catch (FieldConflictException) { return Conflict(new { message = "This field changed after you opened it. Close the editor, reload and try again." }); }
         catch (InvalidDataException error) { return BadRequest(new { message = error.Message }); }
         catch (DbUpdateException) { return Conflict(new { message = "The field could not be saved. Reload and try again." }); }
@@ -54,7 +58,12 @@ public sealed class OwnerFieldsController(FieldService fields, KicksDbContext db
     private async Task<IActionResult> ArchiveState(int id, FieldVersionInput input, bool archived)
     {
         if (!ModelState.IsValid) return BadRequest();
-        try { return await fields.SetArchivedAsync(OwnerId, id, input.Version, archived) ? Json(new { message = archived ? "Field archived. History retained." : "Field restored." }) : NotFound(); }
+        try
+        {
+            return await fields.SetArchivedAsync(OwnerId, id, input.Version, archived)
+                ? Json(new { message = archived ? "Field archived. History retained." : "Field restored." })
+                : NotFound();
+        }
         catch (FieldConflictException) { return Conflict(new { message = "This field changed. Reload and try again." }); }
         catch (InvalidDataException error) { return Conflict(new { message = error.Message }); }
         catch (DbUpdateException) { return Conflict(new { message = "The field could not be updated. Reload and try again." }); }
