@@ -108,6 +108,10 @@ builder.Services.AddScoped<KicksMvc.Services.Payments.StripePaymentService>();
 builder.Services.AddSingleton<KicksMvc.Services.Payments.CliqDemoSettings>();
 builder.Services.AddScoped<KicksMvc.Services.Payments.CliqDemoPaymentService>();
 builder.Services.AddScoped<KicksMvc.Services.Payments.PaymentSelectionService>();
+// JoPACC CliQ sandbox: off unless JoPacc:Enabled is true in Development (see JopaccSettings).
+builder.Services.AddSingleton<KicksMvc.Services.Payments.JopaccSettings>();
+builder.Services.AddHttpClient<KicksMvc.Services.Payments.JopaccClient>((sp,client)=>client.Timeout=TimeSpan.FromSeconds(sp.GetRequiredService<KicksMvc.Services.Payments.JopaccSettings>().TimeoutSeconds));
+builder.Services.AddScoped<KicksMvc.Services.Payments.JopaccPaymentService>();
 builder.Services.AddHostedService<KicksMvc.Services.Payments.PaymentExpiryWorker>();
 // Explicit reference-data initialization only; no account or schema changes.
 if(args.Contains("--initialize-field-amenities"))

@@ -28,6 +28,7 @@ try {
  $env:KICKS_TEST_CONNECTION=$env:ConnectionStrings__DefaultConnection
  $env:Stripe__PublicBaseUrl=$presentationUrl
  $env:CliqDemo__Enabled='true'
+ $env:JoPacc__Enabled='true'
  if(!$NoBuild){& dotnet build KicksMvc.csproj -c Release -o bin/PresentationPreview --nologo;if($LASTEXITCODE -ne 0){throw 'Presentation preview build failed.'}}
  if(!(Test-Path -LiteralPath $presentationDll)){throw 'Presentation preview binary is missing.'}
  # Existing read-only preflight verifies test credentials/mode; no transaction or database access.

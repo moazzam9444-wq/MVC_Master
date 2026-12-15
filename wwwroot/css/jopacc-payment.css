@@ -1,0 +1,10 @@
+/* JoPACC payment page: built on the CliQ page styles (cliq-demo.css). Only the action buttons differ,
+   because here each action is its own form. */
+[data-jopacc-payment] .cliq-actions form{display:grid;margin:0}
+[data-jopacc-payment] .cliq-actions button{width:100%}
+/* The site-wide button style (.ku-btn) colours buttons through these variables. */
+[data-jopacc-payment] .cliq-actions .cliq-primary{--btn-bg:#b6ff48;--btn-color:#07111f;--btn-border:#b6ff48;min-height:52px;background:#b6ff48;border-color:#b6ff48;color:#07111f}
+[data-jopacc-payment] .cliq-actions .cliq-primary:hover:not(:disabled){--btn-bg:#a5f030;--btn-border:#a5f030}
+/* While a payment is waiting, the pay button is the one main action on the page. */
+[data-jopacc-payment][data-status="Initiated"] .cliq-links a:first-child,
+[data-jopacc-payment][data-status="Failed"] .cliq-links a:first-child{background:var(--cliq-surface);border-color:var(--cliq-line);color:var(--cliq-ink)}

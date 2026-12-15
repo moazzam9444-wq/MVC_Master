@@ -18,7 +18,7 @@ namespace KicksMvc.Data.Migrations
 #pragma warning disable 612, 618
             modelBuilder
                 .UseCollation("Latin1_General_100_CI_AS_SC")
-                .HasAnnotation("ProductVersion", "10.0.14")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -839,6 +839,68 @@ namespace KicksMvc.Data.Migrations
                             t.HasCheckConstraint("CK_gateway_status", "[Status] IN ('Pending','Paid','Expired','Cancelled','Refunded')");
 
                             t.HasCheckConstraint("CK_gateway_target", "CASE WHEN [BookingId] IS NULL THEN 0 ELSE 1 END + CASE WHEN [RegistrationId] IS NULL THEN 0 ELSE 1 END + CASE WHEN [GameParticipantId] IS NULL THEN 0 ELSE 1 END = 1");
+                        });
+                });
+
+            modelBuilder.Entity("KicksMvc.Models.Entities.JopaccPayment", b =>
+                {
+                    b.Property<Guid>("PaymentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Attempts")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ConfirmationId")
+                        .HasMaxLength(100)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("EndToEndId")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(64)");
+
+                    b.Property<string>("InstructionId")
+                        .HasMaxLength(100)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("LastError")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("MessageId")
+                        .HasMaxLength(100)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(16)");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.HasKey("PaymentId");
+
+                    b.HasIndex("EndToEndId")
+                        .IsUnique();
+
+                    b.HasIndex("MessageId")
+                        .IsUnique()
+                        .HasFilter("[MessageId] IS NOT NULL");
+
+                    b.ToTable("jopacc_payments", "dbo", t =>
+                        {
+                            t.HasCheckConstraint("CK_jopacc_attempts", "[Attempts] >= 1");
+
+                            t.HasCheckConstraint("CK_jopacc_status", "[Status] IN ('Creating','Initiated','Confirming','Paid','Failed','Cancelled','Expired')");
                         });
                 });
 
@@ -2600,6 +2662,17 @@ namespace KicksMvc.Data.Migrations
                     b.Navigation("GameParticipant");
 
                     b.Navigation("Registration");
+                });
+
+            modelBuilder.Entity("KicksMvc.Models.Entities.JopaccPayment", b =>
+                {
+                    b.HasOne("KicksMvc.Models.Entities.GatewayPayment", "Payment")
+                        .WithOne()
+                        .HasForeignKey("KicksMvc.Models.Entities.JopaccPayment", "PaymentId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("Payment");
                 });
 
             modelBuilder.Entity("KicksMvc.Models.Entities.Message", b =>

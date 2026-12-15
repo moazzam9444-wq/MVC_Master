@@ -90,7 +90,7 @@
         'Use a player account to reserve.': 'استخدم حساب لاعب للحجز.', 'Log in to book': 'سجّل الدخول للحجز', 'Session length': 'مدة الجلسة', 'Session time': 'وقت الجلسة',
         'Your total': 'المجموع', 'Total': 'المجموع', 'Payment method': 'طريقة الدفع', 'Credit / Debit Card': 'بطاقة ائتمان / خصم', 'Test mode': 'وضع تجريبي',
         'Instant Bank Transfer': 'تحويل بنكي فوري', 'Local simulation': 'محاكاة محلية', 'Demo payment · No real money will be charged.': 'دفع تجريبي · ما رح ينخصم أي مبلغ حقيقي.',
-        'Continue with Stripe': 'المتابعة عبر Stripe', 'Continue with CliQ': 'المتابعة عبر CliQ', 'Review this payment': 'مراجعة هذه الدفعة',
+        'Continue with Stripe': 'المتابعة عبر Stripe', 'Continue with CliQ': 'المتابعة عبر CliQ', 'Continue with JoPACC': 'المتابعة عبر JoPACC', 'CliQ via JoPACC': 'كليك عبر JoPACC', 'Sandbox': 'بيئة تجريبية', 'Review this payment': 'مراجعة هذه الدفعة',
         'Choose an available session, then continue with your preferred payment method.': 'اختر موعدًا متاحًا، وبعدين كمّل بطريقة الدفع اللي بتناسبك.',
         'Need teammates first?': 'بدك لاعبين أول؟', 'Find an open game ↗': 'لاقِ مباراة مفتوحة ↗', 'Choose your time': 'اختر وقتك', 'Venue photograph': 'صورة الملعب',
         'YOUR MATCH PLAN': 'خطة مباراتك', 'Reservation confirmed': 'تم تأكيد الحجز', 'Back to field': 'رجوع للملعب', 'Enlarge venue photograph': 'تكبير صورة الملعب',

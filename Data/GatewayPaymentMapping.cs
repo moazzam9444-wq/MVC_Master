@@ -20,6 +20,24 @@ internal static class GatewayPaymentMapping
             e.Property(p => p.Status).HasMaxLength(16);
             e.HasOne(p => p.Payment).WithOne().HasForeignKey<CliqDemoPayment>(p => p.PaymentId).OnDelete(DeleteBehavior.NoAction);
         });
+        model.Entity<JopaccPayment>(e =>
+        {
+            e.ToTable("jopacc_payments", "dbo", t =>
+            {
+                t.HasCheckConstraint("CK_jopacc_status", "[Status] IN ('Creating','Initiated','Confirming','Paid','Failed','Cancelled','Expired')");
+                t.HasCheckConstraint("CK_jopacc_attempts", "[Attempts] >= 1");
+            });
+            e.HasKey(p => p.PaymentId);
+            e.Property(p => p.EndToEndId).HasMaxLength(64).IsUnicode(false);
+            e.HasIndex(p => p.EndToEndId).IsUnique();
+            e.Property(p => p.MessageId).HasMaxLength(100).IsUnicode(false);
+            e.HasIndex(p => p.MessageId).IsUnique().HasFilter("[MessageId] IS NOT NULL");
+            e.Property(p => p.InstructionId).HasMaxLength(100).IsUnicode(false);
+            e.Property(p => p.ConfirmationId).HasMaxLength(100).IsUnicode(false);
+            e.Property(p => p.Status).HasMaxLength(16).IsUnicode(false);
+            e.Property(p => p.LastError).HasMaxLength(200);
+            e.HasOne(p => p.Payment).WithOne().HasForeignKey<JopaccPayment>(p => p.PaymentId).OnDelete(DeleteBehavior.NoAction);
+        });
         model.Entity<GatewayPayment>(e =>
         {
             e.ToTable("gateway_payments", "dbo", t =>

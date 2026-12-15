@@ -1,0 +1,131 @@
+@model KicksMvc.Models.Entities.JopaccPayment
+@{
+    var status = ViewData["JopaccStatus"] as string ?? Model.Status;
+    var payment = Model.Payment;
+    var holdOpen = status is "Creating" or "Initiated" or "Confirming" or "Failed";
+    var stale = Model.UpdatedAt < DateTimeOffset.UtcNow.AddMinutes(-1);
+    var canConfirm = status == "Initiated" || status == "Confirming" && stale;
+    var canResend = status == "Failed" || status == "Creating" && stale;
+    var reservation = payment.BookingId is int bookingId ? ("#" + bookingId, "#" + bookingId)
+        : payment.GameParticipantId is int seatId ? ("Open game place #" + seatId, "مكان في مباراة مفتوحة #" + seatId)
+        : ("Team entry #" + payment.RegistrationId, "تسجيل فريق #" + payment.RegistrationId);
+
+    // What the player sees for each step, in English and Arabic.
+    var (notice, arabic) = status switch
+    {
+        "Creating" => ("Sending your payment request to JoPACC…", "جارٍ إرسال طلب الدفع إلى JoPACC…"),
+        "Initiated" when Model.LastError != null => ("JoPACC did not confirm the payment. Nothing was charged and your place is still held. Try again.", "لم تؤكّد JoPACC الدفع. لم يُخصم أي مبلغ ومكانك ما زال محجوزًا. حاول مجددًا."),
+        "Initiated" => ("JoPACC accepted your payment request. It is not paid yet: approve it below to pay. Your place is held until the timer ends.", "قبلت JoPACC طلب الدفع، لكنه لم يُدفع بعد. وافق عليه بالأسفل لإتمام الدفع. مكانك محجوز حتى ينتهي الوقت."),
+        "Confirming" => ("Confirming your payment with JoPACC…", "جارٍ تأكيد الدفع مع JoPACC…"),
+        "Paid" => ("Payment confirmed through the JoPACC sandbox. Your place is confirmed. No real money was moved.", "تم تأكيد الدفع عبر بيئة JoPACC التجريبية وتأكيد مكانك. لم يتم تحويل أموال حقيقية."),
+        "Failed" => ("JoPACC could not start this payment. Nothing was charged and your place is still held. Send the request again.", "تعذّر على JoPACC بدء هذا الدفع. لم يُخصم أي مبلغ ومكانك ما زال محجوزًا. أرسل الطلب مجددًا."),
+        "Cancelled" => ("Payment cancelled. The reserved place has been released.", "تم إلغاء الدفع وإتاحة المكان مجددًا."),
+        "Expired" => ("This hold has expired. Choose a new available time to try again.", "انتهت مهلة الحجز. اختر موعدًا متاحًا جديدًا للمحاولة."),
+        _ => (status, status)
+    };
+    if (status == "Paid" && payment.FinancialReview)
+    {
+        notice = "JoPACC confirmed the payment after your hold closed. The KICKS admin will review it and refund you.";
+        arabic = "أكّدت JoPACC الدفع بعد انتهاء مهلة الحجز. سيراجعه أدمن KICKS ويعيد لك المبلغ.";
+    }
+    var statusLabel = status switch
+    {
+        "Creating" => ("Sending request", "جارٍ الإرسال"),
+        "Initiated" => ("Waiting for your approval", "بانتظار موافقتك"),
+        "Confirming" => ("Confirming", "جارٍ التأكيد"),
+        "Paid" => ("Paid", "مدفوع"),
+        "Failed" => ("Request failed", "فشل الطلب"),
+        "Cancelled" => ("Cancelled", "ملغى"),
+        "Expired" => ("Expired", "منتهي"),
+        _ => (status, status)
+    };
+}
+<!doctype html>
+<html lang="en">
+<head>
+    @await Html.PartialAsync("_ThemeAssets")
+    <meta charset="utf-8" />
+    @await Html.PartialAsync("_PublicShellAssets")
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>JoPACC CliQ payment | KICKS</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/cliq-demo.css" asp-append-version="true" />
+    <link rel="stylesheet" href="/css/jopacc-payment.css" asp-append-version="true" />
+    @await Html.PartialAsync("_Phase8Head")
+</head>
+<body class="kicks-shell kicks-public-shell">
+@await Html.PartialAsync("_PublicHeader")
+<main class="cliq-shell">
+    <section class="cliq-demo" data-jopacc-payment="@Model.PaymentId" data-status="@status" data-expires="@payment.HoldExpiresAt.ToString("O")" data-refresh="@(status is "Creating" or "Confirming" ? "true" : "false")">
+        <header class="cliq-heading">
+            <span class="cliq-wordmark">JoPACC</span>
+            <span class="cliq-badge" data-demo-en="CliQ · Sandbox" data-demo-ar="CliQ · بيئة تجريبية">CliQ · Sandbox</span>
+        </header>
+        <h1 data-demo-en="Pay with CliQ" data-demo-ar="ادفع عبر CliQ">Pay with CliQ</h1>
+        <p class="cliq-intro" data-demo-en="Sent through the JoPACC sandbox. Test environment only; no real bank account is charged." data-demo-ar="يُرسل عبر بيئة JoPACC التجريبية. بيئة اختبار فقط ولا يُخصم من أي حساب بنكي حقيقي.">Sent through the JoPACC sandbox. Test environment only; no real bank account is charged.</p>
+
+        <div class="cliq-amount">
+            <span data-demo-en="Amount to pay" data-demo-ar="المبلغ المطلوب">Amount to pay</span>
+            <strong>@payment.AmountJod.ToString("0.00") <small>JOD</small></strong>
+        </div>
+
+        <dl class="cliq-facts">
+            <div><dt data-demo-en="Reservation" data-demo-ar="الحجز">Reservation</dt><dd data-demo-en="@reservation.Item1" data-demo-ar="@reservation.Item2">@reservation.Item1</dd></div>
+            <div><dt data-demo-en="Payment status" data-demo-ar="حالة الدفع">Payment status</dt><dd data-demo-en="@statusLabel.Item1" data-demo-ar="@statusLabel.Item2">@statusLabel.Item1</dd></div>
+            <div><dt data-demo-en="Hold expires" data-demo-ar="ينتهي الحجز المؤقت">Hold expires</dt><dd>@payment.HoldExpiresAt.ToOffset(TimeSpan.FromHours(3)).ToString("dd MMM yyyy · HH:mm")</dd></div>
+            @if (holdOpen)
+            {
+                <div><dt data-demo-en="Time remaining" data-demo-ar="الوقت المتبقي">Time remaining</dt><dd><time id="jopaccCountdown">—</time></dd></div>
+            }
+        </dl>
+
+        <div class="cliq-feedback">
+            <div class="cliq-state-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/>@if (status == "Paid") {<path d="m8 12 3 3 5-6"/>} else {<path d="M12 7v6m0 3v1"/>}</svg>
+            </div>
+            <p class="cliq-notice" role="status" data-demo-en="@notice" data-demo-ar="@arabic">@notice</p>
+        </div>
+
+        @if (canConfirm || canResend)
+        {
+            <div class="cliq-actions">
+                @if (canConfirm)
+                {
+                    <form method="post" action="/payments/jopacc/@Model.PaymentId/confirm">
+                        @Html.AntiForgeryToken()
+                        <button class="cliq-primary" data-demo-en="Approve and pay @payment.AmountJod.ToString("0.00") JOD" data-demo-ar="وافق وادفع @payment.AmountJod.ToString("0.00") دينار">Approve and pay @payment.AmountJod.ToString("0.00") JOD</button>
+                    </form>
+                }
+                @if (canResend)
+                {
+                    <form method="post" action="/payments/@Model.PaymentId/jopacc">
+                        @Html.AntiForgeryToken()
+                        <button class="cliq-primary" data-demo-en="Send the payment request again" data-demo-ar="أرسل طلب الدفع مجددًا">Send the payment request again</button>
+                    </form>
+                }
+                <form method="post" action="/payments/@Model.PaymentId/cancel" class="cliq-other">
+                    @Html.AntiForgeryToken()
+                    <button data-demo-en="Cancel payment and release my place" data-demo-ar="ألغِ الدفع وحرّر مكاني">Cancel payment and release my place</button>
+                </form>
+            </div>
+        }
+
+        <nav class="cliq-links" aria-label="Reservation navigation">
+            <a href="/Pages/Dashboard/player.html#@(payment.BookingId != null ? "bookings" : payment.GameParticipantId != null ? "memberships" : "registrations")" data-demo-en="View my reservations" data-demo-ar="عرض حجوزاتي">View my reservations</a>
+            <a href="/Pages/Fields/fields.html" data-demo-en="Find a pitch" data-demo-ar="ابحث عن ملعب">Find a pitch</a>
+        </nav>
+
+        @if (Model.MessageId != null)
+        {
+            <footer class="cliq-reference">
+                <span data-demo-en="JoPACC reference" data-demo-ar="مرجع JoPACC">JoPACC reference</span>
+                <code dir="ltr">@Model.MessageId</code>
+                <p data-demo-en="Kept for checking this payment with JoPACC. Stripe payments are separate." data-demo-ar="يُحفظ للتحقق من هذا الدفع مع JoPACC. دفعات Stripe منفصلة.">Kept for checking this payment with JoPACC. Stripe payments are separate.</p>
+            </footer>
+        }
+    </section>
+</main>
+<script src="/js/jopacc-payment.js" asp-append-version="true" defer></script>
+@await Html.PartialAsync("_PublicFooter")
+</body>
+</html>

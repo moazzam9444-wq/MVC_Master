@@ -8,7 +8,7 @@ using Stripe;
 namespace KicksMvc.Controllers;
 
 [ResponseCache(NoStore=true,Location=ResponseCacheLocation.None)]
-public sealed class PaymentsController(StripePaymentService payments,SandboxSettings settings,TimeProvider clock,CliqDemoSettings demo,CliqDemoPaymentService cliq,PaymentSelectionService selection,ILogger<PaymentsController> logger):Controller
+public sealed class PaymentsController(StripePaymentService payments,SandboxSettings settings,TimeProvider clock,CliqDemoSettings demo,CliqDemoPaymentService cliq,PaymentSelectionService selection,ILogger<PaymentsController> logger,JopaccPaymentService jopacc):Controller
 {
     int Actor=>int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
     [Authorize(Roles="player"),HttpGet("/api/payments/selection")]
@@ -29,6 +29,7 @@ public sealed class PaymentsController(StripePaymentService payments,SandboxSett
     public async Task<IActionResult> Review(Guid id)
     {
         if(demo.Enabled&&await cliq.Find(Actor,id) is not null)return Redirect("/payments/cliq/"+id);
+        if(await jopacc.Find(Actor,id) is not null)return Redirect("/payments/jopacc/"+id);
         var payment=await payments.Find(Actor,id);if(payment is null)return NotFound();
         ViewData["HoldActive"]=payment.Status=="Pending"&&payment.HoldExpiresAt>clock.GetUtcNow();
         ViewData["CliqDemoAvailable"]=await cliq.CanStart(id);

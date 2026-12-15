@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace KicksMvc.Services.Payments;
 
-public sealed class CliqDemoPaymentService(KicksDbContext db, StripePaymentService stripe, CliqDemoSettings settings, TimeProvider clock)
+public sealed class CliqDemoPaymentService(KicksDbContext db, StripePaymentService stripe, CliqDemoSettings settings, TimeProvider clock, JopaccSettings? jopacc = null)
 {
     DateTimeOffset Now => clock.GetUtcNow();
     void Enabled() { if (!settings.Enabled) throw new ActivityException("CliQ simulation is unavailable.", 404); }
@@ -15,7 +15,9 @@ public sealed class CliqDemoPaymentService(KicksDbContext db, StripePaymentServi
         Enabled();
         return await db.CliqDemoPayments.AsNoTracking().Include(p => p.Payment).ThenInclude(p=>p.Booking).Include(p=>p.Payment).ThenInclude(p=>p.Registration).Include(p=>p.Payment).ThenInclude(p=>p.GameParticipant).SingleOrDefaultAsync(p => p.PaymentId == id && p.Payment.PayerId == actor);
     }
-    public async Task<bool> CanStart(Guid id) => settings.Enabled && !await db.StripeCheckoutAttempts.AnyAsync(a => a.PaymentId == id);
+    public async Task<bool> CanStart(Guid id) => settings.Enabled && !await db.StripeCheckoutAttempts.AnyAsync(a => a.PaymentId == id) && !await UsesJopacc(id);
+    // A hold paid or being paid through JoPACC must never also be simulated.
+    async Task<bool> UsesJopacc(Guid id) => jopacc?.Enabled == true && await db.JopaccPayments.AnyAsync(j => j.PaymentId == id);
 
     public static string EffectiveStatus(CliqDemoPayment p, DateTimeOffset now) => p.Status is "Pending" or "Failed"
         ? p.Payment.Status == "Expired" || p.Payment.HoldExpiresAt <= now ? "Expired" : p.Payment.Status != "Pending" ? "Cancelled" : p.Status
@@ -32,6 +34,7 @@ public sealed class CliqDemoPaymentService(KicksDbContext db, StripePaymentServi
         // Any Stripe attempt may still receive a delayed callback. Never race it with a simulator.
         if (await db.StripeCheckoutAttempts.AnyAsync(a => a.PaymentId == id))
             throw new ActivityException("Stripe checkout has already started. Cancel that unpaid hold and create a new reservation to choose CliQ demo.", 409);
+        if (await UsesJopacc(id)) throw new ActivityException("This hold uses JoPACC CliQ. Open its payment page.", 409);
         db.CliqDemoPayments.Add(new() { PaymentId = id, CreatedAt = Now, UpdatedAt = Now });
         await db.SaveChangesAsync(); await tx.CommitAsync();
     }
@@ -46,6 +49,7 @@ public sealed class CliqDemoPaymentService(KicksDbContext db, StripePaymentServi
         var demo = await db.CliqDemoPayments.SingleOrDefaultAsync(p => p.PaymentId == id) ?? throw new ActivityException("CliQ demo not found.", 404);
         if (demo.Status is not ("Pending" or "Failed") || demo.Attempts != expectedAttempt) { await tx.CommitAsync(); return; }
         if(await db.StripeCheckoutAttempts.AnyAsync(a=>a.PaymentId==id))throw new ActivityException("Stripe checkout already exists for this hold; local simulation cannot confirm it.",409);
+        if (await UsesJopacc(id)) throw new ActivityException("This hold uses JoPACC CliQ; local simulation cannot confirm it.", 409);
         if (!await stripe.CanFulfil(payment))
         {
             demo.Status = payment.HoldExpiresAt <= Now || payment.Status == "Expired" ? "Expired" : "Cancelled";

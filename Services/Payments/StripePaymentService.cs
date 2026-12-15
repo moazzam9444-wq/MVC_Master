@@ -13,7 +13,7 @@ using KicksMvc.ViewModels;
 
 namespace KicksMvc.Services.Payments;
 
-public sealed class StripePaymentService(KicksDbContext db, SandboxSettings settings, FieldService fields, TimeProvider clock, CliqDemoSettings? demo = null, ILogger<StripePaymentService>? logger = null)
+public sealed class StripePaymentService(KicksDbContext db, SandboxSettings settings, FieldService fields, TimeProvider clock, CliqDemoSettings? demo = null, ILogger<StripePaymentService>? logger = null, JopaccSettings? jopacc = null)
 {
     DateTimeOffset Now=>clock.GetUtcNow();
     string Scope=>Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(db.Database.GetDbConnection().DataSource+"/"+db.Database.GetDbConnection().Database)));
@@ -104,7 +104,10 @@ public sealed class StripePaymentService(KicksDbContext db, SandboxSettings sett
         if(p.Status=="Refunded")throw new ActivityException("This payment was already refunded.");
         if(p.Status!="Paid"||!p.FinancialReview)throw new ActivityException("Only paid payments that need review can be refunded here.");
         string refundId;
+        var viaJopacc=jopacc?.Enabled==true&&await db.JopaccPayments.AnyAsync(j=>j.PaymentId==p.Id&&j.Status=="Paid");
         if(await db.CliqDemoPayments.AnyAsync(d=>d.PaymentId==p.Id))refundId="simulated";
+        // The JoPACC sandbox has no refund call, so the admin's refund is recorded here only.
+        else if(viaJopacc)refundId="jopacc-sandbox";
         else
         {
             var intent=await db.StripeCheckoutAttempts.Where(a=>a.PaymentId==p.Id&&a.Status=="Paid"&&a.PaymentIntentId!=null).Select(a=>a.PaymentIntentId).FirstOrDefaultAsync()
@@ -115,7 +118,8 @@ public sealed class StripePaymentService(KicksDbContext db, SandboxSettings sett
             refundId=refund.Id;
         }
         p.Status="Refunded";p.FinancialReview=false;p.RefundedAt=Now;p.RefundId=refundId;
-        if(actor is int admin)KicksMvc.Services.Notices.Send(db,admin,[p.PayerId],$"Your payment of {p.AmountJod:0.00} JOD was refunded by the KICKS admin. Card refunds usually reach your account within 5–10 business days.",$"رجّعلك أدمن KICKS دفعتك بقيمة {p.AmountJod:0.00} دينار. استرجاع البطاقة بيوصل حسابك عادةً خلال 5 لـ 10 أيام عمل.",Now);
+        if(actor is int jopaccAdmin&&viaJopacc)KicksMvc.Services.Notices.Send(db,jopaccAdmin,[p.PayerId],$"Your CliQ payment of {p.AmountJod:0.00} JOD was refunded by the KICKS admin.",$"رجّعلك أدمن KICKS دفعتك عبر CliQ بقيمة {p.AmountJod:0.00} دينار.",Now);
+        else if(actor is int admin)KicksMvc.Services.Notices.Send(db,admin,[p.PayerId],$"Your payment of {p.AmountJod:0.00} JOD was refunded by the KICKS admin. Card refunds usually reach your account within 5–10 business days.",$"رجّعلك أدمن KICKS دفعتك بقيمة {p.AmountJod:0.00} دينار. استرجاع البطاقة بيوصل حسابك عادةً خلال 5 لـ 10 أيام عمل.",Now);
         await db.SaveChangesAsync();await tx.CommitAsync();
         return refundId;
     }
@@ -138,6 +142,7 @@ public sealed class StripePaymentService(KicksDbContext db, SandboxSettings sett
         {
             var p=await Gate(id);if(p.PayerId!=actor)throw new ActivityException("Payment not found.",404);
             if(demo?.Enabled==true&&await db.CliqDemoPayments.AnyAsync(c=>c.PaymentId==id))throw new ActivityException("This hold uses CliQ local simulation. Open its demo payment page.",409);
+            if(jopacc?.Enabled==true&&await db.JopaccPayments.AnyAsync(j=>j.PaymentId==id))throw new ActivityException("This hold uses JoPACC CliQ. Open its payment page.",409);
             if(!await CanFulfil(p))throw new ActivityException("This checkout hold is no longer available. Refresh its status.");
             var attempt=await db.StripeCheckoutAttempts.Where(a=>a.PaymentId==id&&(a.Status=="Creating"||a.Status=="Open")).OrderByDescending(a=>a.CreatedAt).FirstOrDefaultAsync();
             // A session that never opened must have a fresh Stripe creation window.

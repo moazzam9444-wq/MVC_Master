@@ -42,6 +42,7 @@ public class KicksDbContext(DbContextOptions<KicksDbContext> options) : Identity
     public DbSet<Payment> Payments => Set<Payment>();
     public DbSet<GatewayPayment> GatewayPayments => Set<GatewayPayment>();
     public DbSet<CliqDemoPayment> CliqDemoPayments => Set<CliqDemoPayment>();
+    public DbSet<JopaccPayment> JopaccPayments => Set<JopaccPayment>();
     public DbSet<StripeCheckoutAttempt> StripeCheckoutAttempts => Set<StripeCheckoutAttempt>();
     public DbSet<StripeWebhookEvent> StripeWebhookEvents => Set<StripeWebhookEvent>();
     public DbSet<Message> Messages => Set<Message>();

@@ -28,6 +28,7 @@ if(args.Contains("--data-presentation")){await DataPresentationTests.Run();retur
 if(args.Contains("--dashboard-design")){await DashboardDesignTests.Run();return;}
 if(args.Contains("--home-campaign")){await HomeCampaignTests.Run();return;}
 if(args.Contains("--payment-selection-core")){await PaymentSelectionTests.Run();return;}
+if(args.Contains("--jopacc")){await JopaccTests.Run();return;}
 if(args.Contains("--payment-selection")){await PaymentSelectionTests.Run();await OpenChallengeTests.Run();await OpenGamePaymentTests.Run();return;}
 if(args.Contains("--community-regression")){await OpenChallengeTests.Run();await OpenGamePaymentTests.Run();return;}
 if(args.Contains("--open-game-payments")){await OpenGamePaymentTests.Run();return;}
