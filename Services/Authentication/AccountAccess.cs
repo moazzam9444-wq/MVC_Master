@@ -47,6 +47,18 @@ public static class AccountAccess
     public static string Home(ClaimsPrincipal user) => user.IsInRole(KicksRoles.Admin)
         ? "/Pages/Dashboard/admin.html" : user.IsInRole(KicksRoles.Owner)
         ? "/Pages/Dashboard/owner.html" : "/index.html";
+
+    // Where to go after signing in. A page saved before login is kept, unless it is another role's
+    // dashboard (for example the owner dashboard for an admin), which would only show Access denied.
+    public static string AfterSignIn(ClaimsPrincipal user, string? localReturnTo)
+    {
+        if (string.IsNullOrEmpty(localReturnTo)) return Home(user);
+        var path = localReturnTo.Split('?', '#')[0];
+        if (!path.StartsWith("/Pages/Dashboard/", StringComparison.OrdinalIgnoreCase)) return localReturnTo;
+        var own = user.IsInRole(KicksRoles.Admin) ? "/Pages/Dashboard/admin.html"
+            : user.IsInRole(KicksRoles.Owner) ? "/Pages/Dashboard/owner.html" : "/Pages/Dashboard/player.html";
+        return string.Equals(path, own, StringComparison.OrdinalIgnoreCase) ? localReturnTo : Home(user);
+    }
 }
 
 public sealed class KicksSignInManager(UserManager<User> users, IHttpContextAccessor accessor,

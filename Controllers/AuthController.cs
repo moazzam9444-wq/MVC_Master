@@ -91,7 +91,7 @@ public class AuthController(UserManager<User> users, SignInManager<User> signIn,
                 if (result.Succeeded)
                 {
                     var principal = await signIn.CreateUserPrincipalAsync(user);
-                    return LocalRedirect(Url.IsLocalUrl(input.ReturnTo) ? input.ReturnTo! : AccountAccess.Home(principal));
+                    return LocalRedirect(AccountAccess.AfterSignIn(principal, Url.IsLocalUrl(input.ReturnTo) ? input.ReturnTo : null));
                 }
             }
             ModelState.AddModelError("", "Unable to sign in. Check your credentials and account approval, or try again later.");

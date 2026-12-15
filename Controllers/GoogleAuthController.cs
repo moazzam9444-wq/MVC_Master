@@ -172,7 +172,7 @@ public sealed class GoogleAuthController(UserManager<User> users, SignInManager<
         string? returnTo = null;
         info.AuthenticationProperties?.Items.TryGetValue("Kicks.ReturnTo", out returnTo);
         await HttpContext.SignOutAsync(IdentityConstants.ExternalScheme);
-        return LocalRedirect(Url.IsLocalUrl(returnTo) ? returnTo! : AccountAccess.Home(await signIn.CreateUserPrincipalAsync(user)));
+        return LocalRedirect(AccountAccess.AfterSignIn(await signIn.CreateUserPrincipalAsync(user), Url.IsLocalUrl(returnTo) ? returnTo : null));
     }
 
     private async Task<IActionResult> Notice(string message)
