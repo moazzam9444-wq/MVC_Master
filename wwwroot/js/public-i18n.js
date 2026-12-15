@@ -247,10 +247,53 @@
         'Team applications': 'طلبات الفرق', 'Teams & responses': 'الفرق والردود', 'Choose this team': 'اختار هالفريق', 'Decline': 'رفض',
         'No teams have applied yet. Your open challenge can be found on the challenge board.': 'لسا ما قدّم ولا فريق. تحدّيك المفتوح ظاهر على لوحة التحديات.',
         'Close challenge': 'سكّر التحدي', 'Withdraw application': 'اسحب الطلب', 'Complete test payment': 'كمّل الدفعة التجريبية',
-        'No challenges found': 'ما في تحديات', 'Pitch to be agreed': 'الملعب بيتفقوا عليه', 'Only team captains can post or apply': 'بس كابتن الفريق بيقدر ينشر تحدي أو يقدّم عليه', 'Try another city, team or format.': 'جرّب مدينة أو فريق أو نوع ملعب ثاني.'
+        'No challenges found': 'ما في تحديات', 'Pitch to be agreed': 'الملعب بيتفقوا عليه', 'Only team captains can post or apply': 'بس كابتن الفريق بيقدر ينشر تحدي أو يقدّم عليه', 'Try another city, team or format.': 'جرّب مدينة أو فريق أو نوع ملعب ثاني.',
+        // Team page (captain tools, requests, confirmations).
+        'Edit team': 'عدّل الفريق', 'Edit your team.': 'عدّل فريقك.', 'Membership requests': 'طلبات الانضمام', 'Your request history': 'سجل طلباتك',
+        'Make captain': 'خلّيه كابتن', 'Remove': 'إزالة', 'Accept': 'قبول', 'Reject': 'رفض', 'Cancel request': 'إلغاء الطلب', 'Leave team': 'اطلع من الفريق',
+        'Accepted': 'مقبول', 'Declined': 'مرفوض', 'Withdrawn': 'مسحوب', 'Member removed by captain.': 'الكابتن شال اللاعب من الفريق.',
+        'No requests to show.': 'ما في طلبات.', 'Loading teams…': 'عم نحمّل الفرق…', 'Choose a logo up to 1 MB.': 'اختار شعار حجمه 1 ميغا أو أقل.',
+        'Team saved.': 'انحفظ الفريق.', 'Request saved. The captain will review it.': 'انحفظ طلبك. الكابتن رح يراجعه.',
+        'Remove this ordinary member? Membership history is retained.': 'تشيل هاللاعب من الفريق؟ سجل عضويته بيضل محفوظ.',
+        'Transfer captaincy to this member? You will remain an ordinary member.': 'تنقل الكابتنية لهاللاعب؟ إنت رح تضل لاعب عادي بالفريق.',
+        'Leave this team? Past requests and match history remain.': 'تطلع من هالفريق؟ طلباتك القديمة وسجل مبارياتك بيضلوا.',
+        'Please sign in with an Active player account.': 'سجّل دخول بحساب لاعب فعّال.', 'Unable to complete this action. Refresh and retry.': 'ما زبطت العملية. حدّث الصفحة وجرّب كمان مرة.',
+        // Open games.
+        'Joined': 'منضم', 'Leave Game': 'اطلع من المباراة', 'Log in to join': 'سجّل دخول لتنضم', 'You previously left this game.': 'إنت طلعت من هالمباراة قبل.',
+        'Current joined players': 'اللاعبين المنضمين', 'Edit details': 'عدّل التفاصيل', 'Cancel Game': 'ألغِ المباراة', 'Save details': 'احفظ التفاصيل',
+        'Review session': 'راجع الجلسة', 'Game title': 'اسم المباراة', 'Maximum players': 'أقصى عدد لاعبين', 'Player skill level': 'مستوى اللاعبين',
+        'Select player level': 'اختار مستوى اللاعبين', 'Price per player (JOD)': 'السعر لكل لاعب (دينار)', 'Loading activities…': 'عم نحمّل الأنشطة…',
+        'No matching activities yet.': 'لسا ما في أنشطة مطابقة.', 'Browse upcoming games or create one on your field.': 'تصفّح المباريات الجاية أو اعمل وحدة على ملعبك.',
+        'Field, start and duration are fixed to preserve participant history. Cancel and recreate to change the schedule.': 'الملعب والبداية والمدة ثابتين عشان يضل سجل اللاعبين صحيح. لتغيّر الموعد، ألغِ المباراة واعمل وحدة جديدة.',
+        '0 = free. Players pay online to confirm their place.': '0 = مجاني. اللاعبين بيدفعوا أونلاين ليثبّتوا مكانهم.',
+        // Challenges.
+        'Publish a challenge': 'انشر تحدي', 'Field (optional)': 'الملعب (اختياري)', 'No field — agreement only': 'بدون ملعب — بالاتفاق', 'More fields': 'ملاعب أكثر',
+        'Date (Amman)': 'التاريخ (توقيت عمّان)', 'Start / end': 'البداية / النهاية', 'Message': 'رسالة', 'Your field': 'ملعبك', 'Select your field': 'اختار ملعبك',
+        'Loading challenges…': 'عم نحمّل التحديات…', 'My applications / invitations': 'طلباتي / دعواتي',
+        'Publish your challenge and let teams apply. Choose an opponent from the applications. If you select a pitch, its availability is checked again and your captain completes the test payment. Posting alone does not reserve a pitch.': 'انشر تحدّيك وخلّي الفرق تقدّم عليه، وبعدين اختار خصمك من الطلبات. إذا اخترت ملعب، بنتأكد إنه فاضي كمان مرة والكابتن بيكمّل الدفعة التجريبية. النشر لحاله ما بيحجز ملعب.',
+        'Accept this challenge? A priced pitch is held until the host captain completes demo payment.': 'تقبل هالتحدي؟ الملعب المدفوع بيضل محجوز لحد ما كابتن الفريق المضيف يكمّل الدفعة التجريبية.',
+        'Choosing a team rechecks the pitch and price. Complete any required test payment to confirm.': 'لما تختار فريق، بنتأكد من الملعب والسعر كمان مرة. كمّل الدفعة التجريبية إذا مطلوبة لتثبّت.',
+        // Tournaments.
+        'My tournaments': 'بطولاتي', 'Loading tournaments…': 'عم نحمّل البطولات…', 'Sign in with an Active account to continue.': 'سجّل دخول بحساب فعّال لتكمل.',
+        'Edit Tournament': 'عدّل البطولة', 'Cancel Tournament': 'ألغِ البطولة', 'Review Tournament': 'راجع البطولة', 'Lock draw & create fixtures': 'اقفل القرعة واعمل المباريات',
+        'Tournament name': 'اسم البطولة', 'Description': 'الوصف', 'Choose your field': 'اختار ملعبك', 'Registration opens (Amman)': 'بداية التسجيل (توقيت عمّان)',
+        'Registration closes (Amman)': 'نهاية التسجيل (توقيت عمّان)', 'Event starts (Amman)': 'بداية البطولة (توقيت عمّان)', 'Event ends (Amman)': 'نهاية البطولة (توقيت عمّان)',
+        'Maximum teams': 'أقصى عدد فرق', 'Registration fee (JOD)': 'رسوم التسجيل (دينار)', 'Prize description': 'وصف الجائزة', 'Date': 'التاريخ',
+        'Enter result': 'أدخل النتيجة', 'Cancel match': 'ألغِ المباراة', 'Schedule match': 'جدول المباراة', 'Confirm schedule': 'ثبّت الموعد',
+        'Finalize match result': 'ثبّت نتيجة المباراة', 'Finalize result': 'ثبّت النتيجة', 'Home shootout (ties only)': 'ترجيح المضيف (للتعادل بس)', 'Away shootout (ties only)': 'ترجيح الضيف (للتعادل بس)',
+        '2–64 teams; automatic byes where needed. Registration locks at the deadline or when a full draw is finalized. Paid team entry is paid online; free entry is confirmed straight away. Field and match settings become fixed after the first entry.': 'من 2 لـ 64 فريق، وبعض الفرق بتتأهل مباشرة إذا لزم. التسجيل بيتسكّر بآخر موعد أو لما تنقفل القرعة كاملة. الاشتراك المدفوع بيندفع أونلاين، والمجاني بيتثبّت فوراً. إعدادات الملعب والمباريات بتثبت بعد أول تسجيل.',
+        'Only a committed schedule reserves the field. Conflicts are checked again on confirmation.': 'الملعب بينحجز بس لما تثبّت الموعد، وبنتأكد من التعارض كمان مرة وقت التثبيت.',
+        'Finalization advances the winner and locks this result. Enter regulation/extra-time goals; for a tie, enter both shootout scores separately.': 'التثبيت بيأهّل الفائز وبيقفل النتيجة. اكتب أهداف الوقت الأصلي والإضافي، وإذا تعادل اكتب نتيجة الترجيح لكل فريق.',
+        'Lock entries and generate the seeded bracket? Teams can no longer withdraw; draft matches do not reserve the field.': 'تقفل التسجيل وتعمل جدول المباريات؟ الفرق ما عاد بتقدر تنسحب، والمباريات قبل الجدولة ما بتحجز الملعب.',
+        'Cancel this unplayed fixture and release its reserved field time?': 'تلغي هالمباراة اللي ما انلعبت وتفضّي وقت الملعب المحجوز؟',
     };
 
     const PATTERNS = [
+        // "Your team: Registered" on the tournament page.
+        [/^Your team: (\w+)$/, (m, st) => `فريقك: ${arabic(st) || st}`],
+        [/^Team saved\. Logo upload failed: (.+)$/, (m, e) => `انحفظ الفريق، بس رفع الشعار ما زبط: ${e}`],
+        // "13:00–14:00" keeps its left-to-right order inside Arabic text and selects.
+        [/^\d{1,2}:\d{2}–\d{1,2}:\d{2}$/, (m) => iso(m)],
         [/^Field reservation #(\d+)$/, (m, n) => `حجز ملعب #${n}`],
         [/^Open Game place #(\d+)$/, (m, n) => `مكان بمباراة مفتوحة #${n}`],
         [/^Tournament team entry #(\d+)$/, (m, n) => `اشتراك فريق ببطولة #${n}`],
@@ -366,7 +409,7 @@
             if (o.closest(SKIP)) return;
             if (!toArabic) { if (o.dataset.kxEn != null) { o.text = o.dataset.kxEn; delete o.dataset.kxEn; } return; }
             if (o.dataset.kxEn != null && o.text === o.__kxAr) return;
-            const en = o.text.trim(), t = /[A-Za-z]/.test(en) ? arabic(en) : null;
+            const en = o.text.trim(), t = /[A-Za-z]/.test(en) || /^\d{1,2}:\d{2}–\d{1,2}:\d{2}$/.test(en) ? arabic(en) : null;
             if (!t) return;
             // An option without a value submits its text: pin the English value first, so filters and forms send what they did before.
             if (!o.hasAttribute('value')) o.setAttribute('value', en);
