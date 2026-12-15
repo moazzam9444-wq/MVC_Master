@@ -274,8 +274,7 @@ html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) :is(#sort,#sor
 html[data-theme] body.kx-dashboard #sqlBookings #sqlBookingFilters select{background-image:var(--kf-chevron)!important;background-repeat:no-repeat!important;background-size:16px!important;background-position:right 14px center!important;padding-inline-end:40px!important}
 html[dir=rtl] body.kx-dashboard #sqlBookings #sqlBookingFilters select{background-position:left 14px center!important}
 
-/* Overview insights (workspace.js): an analytics board in KICKS colours. Series colours validated for colour-blind
-   separation in both modes. Green is active reservations everywhere; Completed and Cancelled reuse the status colours. */
+/* Overview insights (workspace.js) */
 html[data-theme] body.kx-dashboard{--ki-confirmed:#2E8B57;--ki-completed:#2F6FD0;--ki-pending:#C98A14;--ki-cancelled:#C2415A;
   --ki-c1:#3F7A1C;--ki-c2:#C07F05;--ki-c3:#2F6FD0;--ki-c4:#0E8F7A;--ki-grid:rgba(16,28,44,.07);--ki-tick:#5A687A;--ki-surface:#FFFFFF;--ki-track:#E8EDF3;--ki-tip-bg:#101C2C;--ki-tip-text:#F4F7FB;
   --ki-bar:#3F7A1C;--ki-bar-soft:rgba(63,122,28,.3);
@@ -286,6 +285,17 @@ html[data-theme=dark] body.kx-dashboard{--ki-confirmed:#36A872;--ki-completed:#5
   --ki-c1:#6FAE24;--ki-c2:#C98A1E;--ki-c3:#6A96E8;--ki-c4:#22A38D;--ki-grid:rgba(244,247,251,.07);--ki-tick:#A9B7C7;--ki-surface:#13233A;--ki-track:rgba(244,247,251,.08);--ki-tip-bg:#F4F7FB;--ki-tip-text:#101C2C;
   --ki-bar:#B5FF36;--ki-bar-soft:rgba(181,255,54,.3)}
 html[data-theme] body.kx-dashboard #sqlOverview .kx-insights{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(14px,1.6vw,20px);margin:0}
+html[data-theme] body:is([data-dashboard=owner],[data-dashboard=admin]) #sqlOverview .kx-insights{
+  --ki-c1:#13834e;--ki-c2:#d96111;--ki-c3:#1377cc;--ki-c4:#7844d5;--ki-completed:#2268dc;
+  & .kx-insight-trend{--accent:var(--ki-c1)}
+  & .kx-insight-rhythm{--accent:var(--ki-c4)}
+  & .kx-insight-hours{--accent:var(--ki-c2)}
+  & .kx-insight-figure strong{color:color-mix(in srgb,var(--accent) 82%,var(--color-text))}
+  & .kx-share-bar{background:linear-gradient(115deg,var(--bar),color-mix(in srgb,var(--bar) 75%,white))}
+}
+html[data-theme=dark] body:is([data-dashboard=owner],[data-dashboard=admin]) #sqlOverview .kx-insights{
+  --ki-c1:#b6ff48;--ki-c2:#ffac55;--ki-c3:#49c8ff;--ki-c4:#ba97ff;--ki-completed:#71adff;
+}
 html[data-theme] body.kx-dashboard #sqlOverview .kx-insight{grid-column:span 12;display:flex;flex-direction:column;gap:14px;min-inline-size:0;margin:0;padding:clamp(18px,2vw,24px)}
 html[data-theme] body.kx-dashboard #sqlOverview .kx-insight-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
 html[data-theme] body.kx-dashboard #sqlOverview .kx-insight-head h2{margin:0;font-size:clamp(16px,1.3vw,18px);line-height:1.25;letter-spacing:0}

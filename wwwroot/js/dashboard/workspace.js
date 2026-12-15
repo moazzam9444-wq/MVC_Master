@@ -305,8 +305,27 @@
     const load = () => { if (!cache || Date.now() - cache.at > 60000) cache = {at: Date.now(), data: (role === 'admin' ? fromRecords() : fromApi()).catch(() => null)}; return cache.data; };
     // Bilingual field names ("الحصن | Al Husn Pitch") show the half that matches the page language.
     const fieldName = name => { const [a, b] = String(name).split('|').map(s => s.trim()); return b ? (ar() ? a : b) : a; };
+    const featured = role === 'owner' || role === 'admin';
     const charts = [];
-    const destroy = () => { charts.splice(0).forEach(c => c.destroy()); };
+    const pending = new Map();
+    const observer = featured && 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+        for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            observer.unobserve(entry.target);
+            if (entry.target.isConnected) pending.get(entry.target)?.();
+            pending.delete(entry.target);
+        }
+    }, {threshold: .12}) : null;
+    function reveal(node, paint) {
+        if (!observer || reduced.matches) return paint();
+        pending.set(node, paint);
+        observer.observe(node);
+    }
+    const destroy = () => {
+        observer?.disconnect();
+        pending.clear();
+        charts.splice(0).forEach(c => c.destroy());
+    };
     function tokens(node) {
         const s = getComputedStyle(node), v = n => s.getPropertyValue(n).trim();
         return {c1: v('--ki-c1'), c2: v('--ki-c2'), c3: v('--ki-c3'), c4: v('--ki-c4'), done: v('--ki-completed'), cancelled: v('--ki-cancelled'), grid: v('--ki-grid'), tick: v('--ki-tick'), surface: v('--ki-surface'),
@@ -347,11 +366,11 @@
         const category = {ticks: {color: t.tick, font: {family: t.font, size: 11}, autoSkip: true, maxRotation: 0, padding: 6}, grid: {display: false}, border: {display: false}, reverse: rtl && !horizontal};
         return horizontal ? {x: {...value, reverse: rtl}, y: {...category, position: rtl ? 'right' : 'left'}} : {x: category, y: {...value, position: rtl ? 'right' : 'left'}};
     }
-    const base = () => ({responsive: true, maintainAspectRatio: false, animation: reduced.matches ? false : {duration: 600, easing: 'easeOutQuart'}, layout: {padding: {top: 6}}});
+    const base = () => ({responsive: true, maintainAspectRatio: false, animation: reduced.matches ? false : {duration: featured ? 1150 : 600, easing: featured ? 'easeOutCubic' : 'easeOutQuart'}, layout: {padding: {top: 6}}});
     function draw(section, config, label) {
         const canvas = section.querySelector('canvas');
         canvas.setAttribute('aria-label', label);
-        charts.push(new Chart(canvas, config));
+        reveal(canvas.parentElement, () => charts.push(new Chart(canvas, config)));
     }
     function empty(section) { section.querySelector('.kx-insight-plot').hidden = true; const p = section.querySelector('.kx-insight-empty'); p.hidden = false; p.textContent = words().empty; }
     let building = 0;
@@ -367,8 +386,12 @@
         const wrap = document.createElement('section');
         wrap.className = 'kx-insights';
         wrap.setAttribute('aria-label', w.region);
-        // Analytics come after what needs doing (next booking, upcoming bookings, activity): just before the footnote.
-        const place = () => { const note = overview.querySelector('.phase8-footnote'); note ? note.before(wrap) : overview.append(wrap); };
+        const place = () => {
+            const intro = overview.querySelector('.workspace-intro');
+            if (featured && intro && rows.length >= FEW) return intro.after(wrap);
+            const note = overview.querySelector('.phase8-footnote');
+            note ? note.before(wrap) : overview.append(wrap);
+        };
         // A handful of reservations makes a radar with one point and a single bar: say so in one line instead of charting.
         if (rows.length < FEW) {
             const few = document.createElement('p'); few.className = 'kx-insights-few'; few.textContent = w.few(rows.length);
@@ -404,13 +427,14 @@
 
         // (No separate "reservation mix": the Booking status card already shows every status with its count.)
 
-        // 2. Weekly rhythm: radar of active reservations over the seven days, in the same green as Active.
+        // 2. Weekly rhythm
+        const radar = featured ? t.c4 : t.c1;
         const dayIndex = r => (new Date(r.day).getUTCDay() + 1) % 7; // 0 = Saturday
         const perDay = w.days.map((_, i) => rows.filter(r => dayIndex(r) === i).length);
         if (rows.length) {
             figure(rhythm, w.days[perDay.indexOf(Math.max(...perDay))], w.busiestDay);
             draw(rhythm, {type: 'radar', data: {labels: w.days, datasets: [
-                {label: w.active, data: perDay, borderColor: t.c1, backgroundColor: alpha(t.c1, .24), borderWidth: 2, pointRadius: 3.5, pointBackgroundColor: t.c1, pointBorderColor: t.surface, pointBorderWidth: 1.5, pointHoverRadius: 6}]},
+                {label: w.active, data: perDay, borderColor: radar, backgroundColor: alpha(radar, .24), borderWidth: 2, pointRadius: 3.5, pointBackgroundColor: radar, pointBorderColor: t.surface, pointBorderWidth: 1.5, pointHoverRadius: 6}]},
                 options: {...base(), scales: {r: {beginAtZero: true, angleLines: {color: t.grid}, grid: {color: t.grid}, ticks: {display: false, precision: 0, maxTicksLimit: 4},
                     pointLabels: {color: t.tick, font: {family: t.font, size: 11, weight: '600'}}}},
                     plugins: {legend: {display: false}, tooltip: {...tooltip(t), callbacks: {label: item => ' ' + item.dataset.label + ': ' + item.parsed.r}}}}},
@@ -423,33 +447,37 @@
         if (perHour.some(Boolean)) {
             const busiest = hourList[perHour.indexOf(Math.max(...perHour))];
             figure(hours, String(busiest).padStart(2, '0') + ':00', w.peak);
-            draw(hours, {type: 'bar', data: {labels: hourList.map(h => h + ':00'), datasets: [{label: w.hours, data: perHour, backgroundColor: fade(t.c1, 1, .35), hoverBackgroundColor: t.c1, borderRadius: 6, borderSkipped: 'start', maxBarThickness: 22, categoryPercentage: .72}]},
+            const column = i => perHour[i] === Math.max(...perHour) ? t.c2 : t.c3;
+            draw(hours, {type: 'bar', data: {labels: hourList.map(h => h + ':00'), datasets: [{label: w.hours, data: perHour,
+                backgroundColor: featured ? ctx => fade(column(ctx.dataIndex), 1, .58)(ctx) : fade(t.c1, 1, .35),
+                hoverBackgroundColor: featured ? ctx => column(ctx.dataIndex) : t.c1, borderRadius: 6, borderSkipped: 'start', maxBarThickness: 22, categoryPercentage: .72}]},
                 options: {...base(), scales: axes(t, false), plugins: {legend: {display: false}, tooltip: {...tooltip(t), displayColors: false, callbacks: {label: item => w.bookings(item.parsed.y)}}}}},
                 w.hours + ': ' + hourList.map((h, i) => h + ':00 ' + perHour[i]).join(', '));
         } else empty(hours);
 
-        // 4. Top fields: one-hue share bars (names are written beside each bar), values written out.
+        // 4. Top fields
         fields.querySelector('.kx-insight-plot').remove();
         const counts = new Map();
         rows.forEach(r => counts.set(r.field, (counts.get(r.field) || 0) + 1));
         const leaders = [...counts].sort((a, b) => b[1] - a[1]).slice(0, 4);
         if (leaders.length) {
             const list = document.createElement('ol'); list.className = 'kx-share-list';
-            leaders.forEach(([name, count]) => {
+            const colors = [t.c1, t.c4, t.c3, t.c2];
+            leaders.forEach(([name, count], index) => {
                 const share = Math.round(count / rows.length * 100), li = document.createElement('li');
                 li.innerHTML = '<div class="kx-share-row"><span class="kx-share-name"><bdi></bdi></span><span class="kx-share-value"></span></div><div class="kx-share-track"><span class="kx-share-bar"></span></div>';
                 li.querySelector('bdi').textContent = fieldName(name);
                 li.querySelector('.kx-share-value').textContent = w.share(share) + ' · ' + count;
-                const bar = li.querySelector('.kx-share-bar'); bar.style.setProperty('--share', share + '%'); bar.style.setProperty('--bar', t.c1);
+                const bar = li.querySelector('.kx-share-bar'); bar.style.setProperty('--share', share + '%'); bar.style.setProperty('--bar', featured ? colors[index] : t.c1);
                 li.setAttribute('aria-label', fieldName(name) + ': ' + w.bookings(count) + ', ' + w.share(share));
                 list.append(li);
             });
             fields.querySelector('.kx-insight-head').after(list);
-            requestAnimationFrame(() => list.classList.add('is-drawn'));
+            reveal(list, () => requestAnimationFrame(() => list.classList.add('is-drawn')));
         } else { const p = fields.querySelector('.kx-insight-empty'); p.hidden = false; p.textContent = w.empty; }
     }
     let queued = false;
-    const schedule = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; const o = view.querySelector('#sqlOverview'); if (o && !o.querySelector('.kx-insights')) build(); }); };
+    const schedule = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; const o = view.querySelector('#sqlOverview'); if (!o) destroy(); else if (!o.querySelector('.kx-insights')) build(); }); };
     new MutationObserver(schedule).observe(view, {childList: true});
     new MutationObserver(() => { if (view.querySelector('#sqlOverview .kx-insights')) build(); }).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme', 'lang', 'dir']});
     const start = () => window.Chart ? schedule() : setTimeout(start, 120);
