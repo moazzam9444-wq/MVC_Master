@@ -72,27 +72,52 @@
   const hasScore = s => s?.home != null && s?.away != null;
   const score = s => hasScore(s) ? `<span class="wf-pair"><bdi>${s.home}</bdi> – <bdi>${s.away}</bdi></span>` : t('vs','ضد');
   const round = m => m.matchday ? t('Matchday ','الجولة ')+m.matchday : '';
+  const icon = paths => `<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
+  const clockIcon = icon('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>');
+  const searchIcon = icon('<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>');
+  let term = '';
   function row(m, withDate=false) {
     const s = m.score, played = hasScore(s), final = played && m.status === 'FINISHED';
     const side = (name,won) => `<span class="wf-side ${won?'wf-winner':''}">${club(m[name])}<strong>${played?s[name]:'–'}</strong></span>`;
-    return `<a class="wf-row" href="${source}match.html?id=${m.id}">
-      <span class="wf-when">${withDate?short(m.kickoff):''}<time dir="ltr">${time(m.kickoff)}</time>${status(m.status)}</span>
-      ${side('home',final && s.home>s.away)}<span class="wf-score ${played?'':'wf-vs'}">${score(s)}</span>
-      ${side('away',final && s.away>s.home)}</a>`;
+    const scheduled = !played && !status(m.status);
+    const kickoff = `<time datetime="${esc(m.kickoff)}" dir="ltr">${time(m.kickoff)}</time>`;
+    const result = scheduled ? kickoff : score(s);
+    return `<a class="wf-row ${scheduled?'wf-scheduled':''}" href="${source}match.html?id=${m.id}">
+      <span class="wf-when">${withDate?short(m.kickoff):''}${kickoff}${status(m.status)}</span>
+      ${side('home',final && s.home>s.away)}<span class="wf-score ${played?'':'wf-vs'}">${result}</span>
+      ${side('away',final && s.away>s.home)}${arrow}</a>`;
   }
   function groups(data) {
-    if (!data.matches.length) return `<div class="wf-card wf-state"><h2>${t('No matches on this day','ما في مباريات بهاليوم')}</h2>
-      <div class="wf-next">${data.next.map(d=>button('day',dayName(d)+' '+short(d),d)).join('')}</div></div>`;
+    if (!data.matches.length) return `<div class="wf-card wf-state">
+      ${clockIcon}<h2>${t('No matches on this day','ما في مباريات بهاليوم')}</h2>
+      <p>${esc(comp?leagueName(comp):t('All competitions','كل البطولات'))} · ${short(date)}</p>
+      ${data.next.length?`<div class="wf-next">${data.next.map((d,i)=>button('day',(i?'':t('Next matches · ','أقرب مباريات · '))+dayName(d)+' '+short(d),d,i?'':'wf-first')).join('')}</div>`:''}
+      ${comp?button('comp',t('Show all competitions','عرض كل البطولات'),'','wf-reset'):date!==today()?button('day',t('Back to today','العودة لليوم'),today(),'wf-reset'):''}</div>`;
+    return `<div class="wf-tools"><label>${searchIcon}<input type="search" aria-label="${t('Find a team','ابحث عن فريق')}" placeholder="${t('Find a team','ابحث عن فريق')}" value="${esc(term)}"></label>
+      <span role="status" id="wf-count"></span></div><div id="wf-results"></div>`;
+  }
+  let currentMatches = [];
+  function filterMatches(){
+    const host=root.querySelector('#wf-results');
+    if(!host)return;
+    const key=term.trim().toLowerCase();
+    const matches=currentMatches.filter(m=>[m.home.name,m.away.name].some(n=>n.toLowerCase().includes(key)));
+    root.querySelector('#wf-count').textContent=t(matches.length===1?'1 match':matches.length+' matches','المباريات ('+matches.length+')');
+    if(!matches.length){
+      host.innerHTML=`<div class="wf-card wf-state"><h2>${t('No team found','ما لقينا الفريق')}</h2>
+        ${button('clear',t('Clear search','مسح البحث'),'','wf-primary')}</div>`;
+      return;
+    }
     const groups = new Map();
-    for (const m of data.matches) {
+    for (const m of matches) {
       const key = m.competition.code;
       if (!groups.has(key)) groups.set(key,[]);
       groups.get(key).push(m);
     }
-    return [...groups].map(([code,list],i)=>{
+    host.innerHTML=[...groups].map(([code,list],i)=>{
       const first=list[0];
       return `<section class="wf-card">
-        ${button('table',club(first.competition)+'<small>'+round(first)+'</small>'+arrow,code,'wf-league')}
+        ${button('table',club(first.competition)+'<small>'+round(first)+'</small><span class="wf-view">'+t('Table','الترتيب')+'</span>'+arrow,code,'wf-league')}
         ${list.map(m=>row(m)).join('')}</section>`+
         (i===Math.min(1,groups.size-1)?`<a class="wf-primary wf-tonight" href="${booking}">${t('Book a pitch tonight','احجز ملعب الليلة')}${arrow}</a>`:'');
     }).join('');
@@ -109,6 +134,7 @@
     const details = t('W / D / L','ف / ت / خ');
     const recent = t('Form','آخر 5');
     return sections.map(({group,rows})=>{
+      const groupName = data.length>1 && group && group!=='Matchday' ? group : '';
       const line = (r,i) => {
         const zone = places && rows.length>=16 ? (i<places[0]?'wf-top':i>=rows.length-places[1]?'wf-bottom':'') : '';
         const record = `<bdi dir="ltr">${r.won} / ${r.draw} / ${r.lost}</bdi>`;
@@ -119,7 +145,7 @@
           <div class="wf-extra" hidden>${details} ${record} <span>${recent} ${form(r.form)}</span>${teamLink(r.team)}</div></div>`;
       };
       return `<section class="wf-card wf-standings ${mini?'wf-mini':''}">
-        ${!mini || group?`<h2>${esc(group||leagueName(code))}</h2>`:''}
+        ${!mini || groupName?`<h2>${esc(groupName||leagueName(code))}</h2>`:''}
         <div class="wf-rank wf-labels">${headers.map((h,i)=>`<span title="${titles[i]}">${h}</span>`+(!mini&&i===2?`<span class="wf-wide">${details}</span>`:'')).join('')}${mini?'':'<span class="wf-wide">'+recent+'</span>'}</div>
         ${rows.slice(0,mini?6:rows.length).map(line).join('')}</section>`;
     }).join('');
@@ -131,13 +157,14 @@
   function matchPage(data) {
     const {match:m,goals,half,venue,referee}=data.detail;
     const day=dayKey(new Date(m.kickoff));
+    const scheduled = !hasScore(m.score) && !status(m.status);
     const results = t('Last five','آخر خمس نتائج');
     return `<a class="wf-back" href="${source}world.html?date=${day}">${arrow}${t('Matches','المباريات')} · ${short(day)}</a>
       <section class="wf-card wf-board">
         ${button('table',esc(m.competition.name)+' · '+round(m)+arrow,m.competition.code,'wf-caption')}
-        <div class="wf-duel">${teamLink(m.home)}<div><h1>${score(m.score)}</h1>${status(m.status,true)}
+        <div class="wf-duel">${teamLink(m.home)}<div><h1>${scheduled?`<time dir="ltr">${time(m.kickoff)}</time>`:score(m.score)}</h1>${status(m.status,true)}
         ${hasScore(half)?`<small>${t('Half time','استراحة')} ${score(half)}</small>`:''}</div>${teamLink(m.away)}</div>
-        <p>${short(day)} · ${time(m.kickoff)} ${t('Amman time','بتوقيت عمّان')}${venue?' · '+esc(venue):''}${referee?' · '+t('Referee ','الحكم ')+esc(referee):''}</p>
+        <p>${short(day)} · ${scheduled?'':time(m.kickoff)+' '}${t('Amman time','بتوقيت عمّان')}${venue?' · '+esc(venue):''}${referee?' · '+t('Referee ','الحكم ')+esc(referee):''}</p>
       </section>
       ${section(t('Goals','الأهداف'),goals.map(g=>`<div class="wf-info"><bdi>${g.minute??''}${g.added?'+'+g.added:''}′</bdi><bdi>${esc(g.scorer)}</bdi><bdi>${esc(g.side)}</bdi></div>`).join(''))}
       ${fixtures(m.home.name+' · '+results,data.homeResults)}${fixtures(m.away.name+' · '+results,data.awayResults)}
@@ -160,28 +187,31 @@
       ${[...positions].map(([key,names])=>section(key,names.map(n=>'<p class="wf-info">'+esc(n)+'</p>').join(''))).join('')}`;
   }
   const heading = () => `<div class="wf-heading"><h1>${t('World football','كرة العالم')}</h1>
-    <span>${t('Amman time · Scores may be delayed','بتوقيت عمّان · قد تتأخر النتائج')}</span></div>`;
+    <span>${clockIcon}${t('Amman time · Scores may be delayed','بتوقيت عمّان · قد تتأخر النتائج')}</span>
+    ${date===today()?'':button('day',t('Back to today','العودة لليوم'),today(),'wf-today')}</div>`;
   function controls() {
-    const start = date < shift(today(),-6)?-7:date > shift(today(),4)?3:Math.round((Date.parse(date)-Date.parse(today()))/86400000)-1;
+    const offset=Math.round((Date.parse(date)-Date.parse(today()))/86400000);
+    const start=Math.max(-7,Math.min(1,offset-3));
+    const step = n => `<button class="wf-step" data-day="${shift(date,n)}" aria-label="${n<0?t('Previous day','اليوم السابق'):t('Next day','اليوم التالي')}" ${Math.abs(offset+n)>7?'disabled':''}>${arrow}</button>`;
     const days = Array.from({length:15},(_,i)=>{
       const d=shift(today(),i-7);
-      return `<button data-day="${d}" aria-pressed="${d===date}" class="${i-7<start||i-7>=start+5?'wf-overflow':''}">${dayName(d)} <small>${short(d)}</small></button>`;
+      return `<button data-day="${d}" aria-pressed="${d===date}" class="${i-7<start||i-7>=start+7?'wf-overflow':''}">${dayName(d)} <small>${short(d)}</small></button>`;
     }).join('');
     const calendar = t('Choose date','اختر التاريخ');
-    return `<div class="wf-filters"><div class="wf-date"><div class="wf-scroll">${days}</div>
+    return `<div class="wf-filters"><div class="wf-date">${step(-1)}<div class="wf-scroll">${days}</div>${step(1)}
       <label class="wf-calendar"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 2v6m10-6v6M3 11h18m-13 4h3m2 0h3"/></svg>
       <input aria-label="${calendar}" type="date" min="${shift(today(),-7)}" max="${shift(today(),7)}" value="${date}"></label></div>
       <nav class="wf-card wf-comps" aria-label="${t('Competitions','البطولات')}"><h2>${t('Competitions','البطولات')}</h2>
-        ${[{code:'',name:t('All','الكل')},...leagues].map(c=>`<button data-comp="${c.code}" aria-pressed="${c.code===comp}">${c.code?crest(c):'<span class="wf-all" aria-hidden="true">⊞</span>'}<bdi>${esc(c.name)}</bdi></button>`).join('')}</nav></div>`;
+        ${[...(tables?[]:[{code:'',name:t('All','الكل')}]),...leagues].map(c=>`<button data-comp="${c.code}" aria-pressed="${c.code===(tables?comp||'PL':comp)}">${c.code?crest(c):'<span class="wf-all" aria-hidden="true">⊞</span>'}<bdi>${esc(c.name)}</bdi></button>`).join('')}</nav></div>`;
   }
   function layout() {
     const code=comp||'PL';
-    return heading()+`<div class="wf-grid">${controls()}<div class="wf-main">
+    return heading()+`<div class="wf-grid ${tables?'wf-tables':''}">${controls()}<div class="wf-main">
       <div class="wf-tabs" role="tablist" aria-label="${t('World football','كرة العالم')}">
       ${[t('Matches','المباريات'),t('Tables','الترتيب')].map((s,i)=>`<button id="wf-tab${i}" role="tab" data-tab="${i}" aria-controls="wf-panel" aria-selected="${i===+tables}" tabindex="${i===+tables?0:-1}">${s}</button>`).join('')}</div>
       <div id="wf-panel" role="tabpanel" aria-labelledby="wf-tab${+tables}">${skeleton}</div></div>
       <aside class="wf-aside"><div class="wf-card wf-summary"><div class="wf-select"><h2>${t('Table','الترتيب')}</h2>
-      <select aria-label="${t('Competition','البطولة')}">${[...new Set([code,...leagues.map(c=>c.code)])].map(c=>`<option value="${c}">${c}</option>`).join('')}</select></div>
+      <select aria-label="${t('Competition','البطولة')}">${[...new Set([code,...leagues.map(c=>c.code)])].map(c=>`<option value="${c}">${esc(leagueName(c))}</option>`).join('')}</select></div>
       <div id="wf-mini">${skeleton}</div>${button('table',t('Full table','الترتيب الكامل')+arrow,code,'wf-full')}</div>${cta()}</aside></div>`;
   }
   function fill(feed,host,render) {
@@ -199,7 +229,7 @@
     const name=t('World football','كرة العالم');
     document.title=name+' | KICKS';
     root.setAttribute('aria-busy','true');
-    if(!refresh) root.innerHTML=heading()+skeleton;
+    if(!refresh && (page!=='world' || !root.querySelector('.wf-grid'))) root.innerHTML=heading()+skeleton;
     if(page!=='world'){
       const match=page==='match';
       const result=await get((match?'matches/':'teams/')+id);
@@ -207,7 +237,7 @@
       root.innerHTML='<div class="wf-detail">'+notice(result)+(result.data?(match?matchPage(result.data):teamPage(result.data)):'')+'</div>';
     }else{
       const code=comp||'PL';
-      const table=get('standings/'+code);
+      const table=tables || !matchMedia('(max-width:699px)').matches ? get('standings/'+code) : null;
       const main=tables?table:get('matches?date='+date+(comp?'&comp='+comp:''));
       const competitions=leagues.length?null:await get('competitions');
       if(seq!==version)return;
@@ -229,14 +259,19 @@
         const host=root.querySelector(selector);
         if(refresh && host.contains(document.activeElement))return;
         fill(response,host,fn);
+        if(fn===groups && response.data){
+          currentMatches=response.data.matches;
+          filterMatches();
+        }
       };
-      await Promise.all([show(main,'#wf-panel',tables?d=>standings(d):groups),show(table,'#wf-mini',d=>standings(d,true))]);
+      await Promise.all([show(main,'#wf-panel',tables?d=>standings(d):groups),!tables && table && show(table,'#wf-mini',d=>standings(d,true))]);
       if(seq!==version)return;
       live.textContent=dayName(date)+' '+short(date)+' '+leagueName(comp);
     }
     root.setAttribute('aria-busy','false');
   }
   function update(focus) {
+    term='';
     const url=source+'world.html?date='+date+(comp?'&comp='+comp:'')+(tables?'&tab=tables':'');
     if(page!=='world') return location.assign(url);
     history.replaceState(null,'',url);
@@ -247,11 +282,16 @@
     const b=e.target.closest('button');
     if(!b)return;
     const d=b.dataset;
-    if('expand' in d){
+    if('clear' in d){
+      const input=root.querySelector('input[type=search]');
+      term=input.value='';
+      filterMatches();
+      input.focus();
+    }else if('expand' in d){
       const extra=b.parentElement.querySelector('.wf-extra');
       extra.hidden=!extra.hidden;
       b.setAttribute('aria-expanded',String(!extra.hidden));
-    }else if('day' in d){date=d.day;tables=false;update('[data-day="'+date+'"]');}
+    }else if('day' in d){date=d.day;tables=false;update('.wf-scroll [data-day="'+date+'"]');}
     else if('comp' in d){comp=d.comp;update('[data-comp="'+comp+'"]');}
     else if('table' in d || 'tab' in d){
       if(d.table)comp=d.table;
@@ -259,9 +299,15 @@
       root.querySelector('.wf-tabs')?.scrollIntoView({block:'nearest'});
     }else if('retry' in d)render();
   });
+  root.addEventListener('input',e=>{
+    if(e.target.matches('input[type=search]')){
+      term=e.target.value;
+      filterMatches();
+    }
+  });
   root.addEventListener('change',e=>{
     if(e.target.matches('select')){comp=e.target.value;update('select');}
-    if(e.target.matches('input')&&e.target.value&&e.target.validity.valid){date=e.target.value;tables=false;update('input');}
+    if(e.target.matches('input[type=date]')&&e.target.value&&e.target.validity.valid){date=e.target.value;tables=false;update('input[type=date]');}
   });
   root.addEventListener('keydown',e=>{
     if(e.target.matches('[role=tab]') && ['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){
@@ -280,6 +326,9 @@
       },60000);
     }
   }
+  matchMedia('(max-width:699px)').addEventListener('change',e=>{
+    if(!e.matches && page==='world' && !tables)render();
+  });
   window.addEventListener('resize',align);
   document.addEventListener('visibilitychange',poll);
   new MutationObserver(()=>render()).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
