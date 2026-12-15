@@ -190,7 +190,10 @@ public sealed partial class TournamentService
                 && m.InputSlots.Count == 2
                 && m.InputSlots.All(s => s.RegistrationId != null && (s.SourceMatchId == null || s.SourceMatch?.Status == "Completed")),
             CanCancel = manage && !m.IsBye && (m.Status == "Draft" || m.Status == "Scheduled" && m.StartsAt > rules.Now),
-            CanResult = manage && m.Status == "Scheduled" && m.EndsAt <= rules.Now && !m.IsBye
+            CanResult = manage && m.Status == "Scheduled" && m.EndsAt <= rules.Now && !m.IsBye,
+            CanAdvance = manage && !m.IsBye && (m.Status == "Draft" || m.Status == "Scheduled")
+                && m.InputSlots.Count == 2
+                && m.InputSlots.All(s => s.RegistrationId != null && (s.SourceMatchId == null || s.SourceMatch?.Status == "Completed"))
         }).ToList();
 
         var image = await db.FieldImages

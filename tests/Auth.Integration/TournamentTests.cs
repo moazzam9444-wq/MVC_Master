@@ -103,14 +103,13 @@ static class TournamentTests
                 ["Version"] = Version(m),
                 ["WinnerRegistrationId"] = m.GetProperty("slots")[slot].GetProperty("registrationId").GetInt32().ToString()
             };
-            await Expect(Post(owner, Url(manualCup, manualFirst, "advance"), Pick(manualFirst)), HttpStatusCode.Conflict, "draft match cannot be advanced");
-            await Post(owner, Url(manualCup, manualFirst, "schedule"), Slot(manualFirst, day.AddDays(6), 13));
+            var unresolvedFinal = Match(manualDto, 2);
+            var unresolvedPick = new Dictionary<string,string> { ["Version"] = Version(unresolvedFinal), ["WinnerRegistrationId"] = manualFirst.GetProperty("slots")[0].GetProperty("registrationId").GetInt32().ToString() };
+            await Expect(Post(owner, Url(manualCup, unresolvedFinal, "advance"), unresolvedPick), HttpStatusCode.Conflict, "unresolved final cannot advance a guessed team");
+            Check(manualFirst.GetProperty("canAdvance").GetBoolean(), "draft match exposes direct advancement without scheduling");
             await Post(owner, Url(manualCup, manualSecond, "schedule"), Slot(manualSecond, day.AddDays(6), 14));
-            manualDto = await Detail(owner, manualCup);
-            manualFirst = Match(manualDto);
-            manualSecond = Match(manualDto, 1);
-            await Expect(Post(owner, Url(manualCup, manualFirst, "advance"), Pick(manualFirst)), HttpStatusCode.Conflict, "future match cannot be advanced");
-            clock.Value = new DateTimeOffset(day.AddDays(6).ToDateTime(new TimeOnly(15,0)), TimeSpan.FromHours(3));
+            manualSecond = Match(await Detail(owner, manualCup), 1);
+            Check(manualSecond.GetProperty("canAdvance").GetBoolean(), "scheduled match permits direct owner selection before kickoff");
             Check(await Access.DeniedAsync(Post(outsider, Url(manualCup, manualFirst, "advance"), Pick(manualFirst))), "player cannot pick a winner");
             await Expect(Post(otherOwner, Url(manualCup, manualFirst, "advance"), Pick(manualFirst)), HttpStatusCode.Forbidden, "another owner cannot pick a winner");
             var invalidPick = Pick(manualFirst); invalidPick["WinnerRegistrationId"] = int.MaxValue.ToString();
@@ -124,12 +123,11 @@ static class TournamentTests
             Check(manualFinal.GetProperty("slots").EnumerateArray().All(s=>s.GetProperty("registrationId").ValueKind==JsonValueKind.Number), "manual winners persist in final slots");
             Check(manualDto.GetProperty("matches").EnumerateArray().Where(m=>m.GetProperty("status").GetString()=="Completed").All(m=>m.GetProperty("homeScore").ValueKind==JsonValueKind.Null && m.GetProperty("awayScore").ValueKind==JsonValueKind.Null), "manual selection never fabricates scorelines");
             await Expect(Post(owner, Url(manualCup, Match(manualDto), "advance"), Pick(Match(manualDto))), HttpStatusCode.Conflict, "completed manual winner cannot change");
-            await Expect(Post(owner, Url(manualCup, manualFinal, "schedule"), Slot(manualFinal, day.AddDays(7), 13)), HttpStatusCode.OK, "manual winners can schedule final");
-            manualFinal = Match(await Detail(owner, manualCup), 2);
-            clock.Value = manualFinal.GetProperty("endsAt").GetDateTimeOffset();
+            Check(manualFinal.GetProperty("canAdvance").GetBoolean(), "resolved final can advance without scheduling");
             await Expect(Post(owner, Url(manualCup, manualFinal, "advance"), Pick(manualFinal, 1)), HttpStatusCode.OK, "manual final saves champion");
             manualDto = await Detail(owner, manualCup);
             Check(manualDto.GetProperty("champion").GetProperty("id").GetInt32()==manualFinal.GetProperty("slots")[1].GetProperty("registrationId").GetInt32() && manualDto.GetProperty("status").GetString()=="Completed", "chosen champion survives a fresh read");
+            Check(await db.TournamentMatches.Where(m=>m.TournamentId==manualCup && m.RoundNumber==2).AllAsync(m=>m.StartsAt==null && m.HomeScore==null && m.AwayScore==null), "direct final does not fabricate a schedule or score");
             var drawnEntries = await db.TournamentDrawEntries.Where(e=>e.TournamentId==manualCup).Select(e=>e.RegistrationId).ToListAsync();
             Check(drawnEntries.Count==4 && drawnEntries.Distinct().Count()==4, "shuffle persists each registered team once");
             clock.Value = realTime;

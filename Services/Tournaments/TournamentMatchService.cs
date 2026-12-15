@@ -150,8 +150,10 @@ public sealed partial class TournamentService
         rules.Check(input.Version, MatchVersion(m));
         var entries = Participants(m);
 
-        if (m.Status != "Scheduled" || m.IsBye || m.EndsAt is null || m.EndsAt > rules.Now)
-            throw new ActivityException("Finalize only an ended scheduled match. Completed results are immutable to protect advancement.");
+        if (m.IsBye || (selectedWinner != null
+                ? m.Status is not ("Draft" or "Scheduled")
+                : m.Status != "Scheduled" || m.EndsAt is null || m.EndsAt > rules.Now))
+            throw new ActivityException("Choose an unresolved match with two known teams. Score entry requires an ended scheduled match; saved winners cannot change.");
         if (selectedWinner is int registrationId)
         {
             if (!entries.Contains(registrationId))

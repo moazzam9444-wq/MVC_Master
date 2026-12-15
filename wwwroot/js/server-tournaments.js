@@ -85,14 +85,14 @@
        const source=current.matches.find(x=>x.id===s.sourceMatchId);
        const name=s.team||(source?'Winner of match '+source.matchNumber:m.isBye?'BYE':'To be decided');
        const win=s.registrationId!=null&&s.registrationId===m.winnerRegistrationId;
-       const target=source?.canResult&&m.status==='Draft'?` data-advance-from="${source.id}" role="button" tabindex="0" aria-label="Advance winner of match ${source.matchNumber} here"`:'';
+       const target=source?.canAdvance&&m.status==='Draft'?` data-advance-from="${source.id}" role="button" tabindex="0" aria-label="Advance winner of match ${source.matchNumber} here"`:'';
        const content=`${crest(current.entries.find(e=>e.id===s.registrationId))}<bdi>${esc(name)}</bdi><b>${(i?m.awayScore:m.homeScore)??(win?'✓':'–')}</b>`;
-       return m.canResult?`<button type="button" class="tree-slot tree-pick" draggable="true" data-advance-match="${m.id}" data-advance-team="${s.registrationId}" aria-pressed="false" aria-label="Select ${esc(name)} as winner">${content}</button>`:`<div class="tree-slot ${win?'advancing':''}"${target}>${content}</div>`;
+       return m.canAdvance?`<button type="button" class="tree-slot tree-pick" draggable="true" data-advance-match="${m.id}" data-advance-team="${s.registrationId}" aria-pressed="false" aria-label="Select ${esc(name)} as winner">${content}</button>`:`<div class="tree-slot ${win?'advancing':''}"${target}>${content}</div>`;
      }).join('')}
      ${m.homePenalties!=null?`<small>Penalties · ${m.homePenalties} – ${m.awayPenalties}</small>`:''}
-     ${m.isBye?'':`<small>${m.startsAt?esc(local(m.startsAt))+' – '+esc(new Date(m.endsAt).toLocaleTimeString('en-GB',{timeZone:'Asia/Amman',hour:'2-digit',minute:'2-digit'})):'Unscheduled · No reservation'}</small>`}
+     ${m.isBye?'':`<small>${m.startsAt?esc(local(m.startsAt))+' – '+esc(new Date(m.endsAt).toLocaleTimeString('en-GB',{timeZone:'Asia/Amman',hour:'2-digit',minute:'2-digit'})):m.status==='Completed'?'Winner selected':'Choose a winner to advance'}</small>`}
      ${m.status==='Scheduled'?'<small>Field booked</small>':m.status==='Cancelled'?'<small>Reserved time released</small>':''}
-     <div class="tu-actions">${m.canSchedule?`<button class="tu-btn" data-tu-schedule="${m.id}">${m.startsAt?'Reschedule':'Schedule match'}</button>`:''}${m.canCancel?`<button class="tu-btn secondary" data-tu-cancel-match="${m.id}">Cancel match</button>`:''}</div></article>`;
+     <div class="tu-actions">${m.canCancel?`<button class="tu-btn secondary" data-tu-cancel-match="${m.id}">Cancel match</button>`:''}</div></article>`;
  }
  let treeObserver,visibility,selectedAdvance=null;
  function connectTree(){
@@ -165,7 +165,7 @@
    async function save(target){
      if(busy||!selectedAdvance||Number(target.dataset.advanceFrom)!==selectedAdvance.match)return;
      const selection=selectedAdvance,match=current.matches.find(m=>m.id===selection.match);
-     if(!match?.canResult||!match.slots.some(s=>s.registrationId===selection.team))return;
+     if(!match?.canAdvance||!match.slots.some(s=>s.registrationId===selection.team))return;
      busy=true;tree.setAttribute('aria-busy','true');
      try{await request('/tournaments/'+id+'/matches/'+match.id+'/advance',fd({Version:match.version,WinnerRegistrationId:selection.team}));await details();$('tuNotice').textContent='Winner saved and advanced.';}
      catch(error){$('tuNotice').textContent=error.message;}
@@ -185,7 +185,7 @@
       <div id="cupTree">
         <svg aria-hidden="true"></svg>
         ${rounds.map(r=>`<section class="tree-column" tabindex="-1" id="round${r}"><h3>${title(r)}</h3><div>${t.matches.filter(m=>m.roundNumber===r).map(fixture).join('')}</div></section>`).join('')}
-        <section class="tree-column tree-champion"><h3>Champion</h3><div><div class="tree-game"><div class="tree-slot advancing" ${t.matches.find(m=>m.roundNumber===rounds.length)?.canResult?'data-advance-from="'+t.matches.find(m=>m.roundNumber===rounds.length).id+'" role="button" tabindex="0" aria-label="Choose tournament champion"':''}><i class="bi bi-trophy" aria-hidden="true"></i><bdi>${esc(t.champion?.team||'Drop the final winner here')}</bdi></div></div></div></section>
+        <section class="tree-column tree-champion"><h3>Champion</h3><div><div class="tree-game"><div class="tree-slot advancing" ${t.matches.find(m=>m.roundNumber===rounds.length)?.canAdvance?'data-advance-from="'+t.matches.find(m=>m.roundNumber===rounds.length).id+'" role="button" tabindex="0" aria-label="Choose tournament champion"':''}><i class="bi bi-trophy" aria-hidden="true"></i><bdi>${esc(t.champion?.team||'Drop the final winner here')}</bdi></div></div></div></section>
       </div>
     </div>`;
  }
@@ -223,7 +223,7 @@
    </section>
    <section class="season-block" id="tuBracketSection">
      <h2>Knockout bracket</h2>
-     <p>Shuffle teams to create the bracket. After a scheduled match ends, drag its winner to the highlighted next-round place. On mobile or keyboard, select the team, then its destination. Winners are saved immediately and cannot be changed.</p>
+     <p>Shuffle teams to create the bracket. Drag a team to the highlighted next-round place to choose the winner. No schedule or score entry is required. On mobile or keyboard, select the team, then its destination. Winners are saved immediately and cannot be changed.</p>
      ${bracket(t,rounds)}
      ${t.canGenerate?'<div class="tu-actions tree-draw-actions"><button class="tu-btn" data-tu-draw><i class="bi bi-shuffle" aria-hidden="true"></i> Shuffle teams & show bracket</button></div>':''}
    </section>`;
