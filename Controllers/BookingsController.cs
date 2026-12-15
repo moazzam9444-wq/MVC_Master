@@ -20,12 +20,14 @@ public sealed class BookingsController(BookingService bookings) : Controller
         if (!ModelState.IsValid || date is null || id < 1) return BadRequest(new { message = "Choose a valid date and field." });
         return await Execute(async () => Json(await bookings.AvailabilityAsync(id, date.Value, durationMinutes)));
     }
+
     [Authorize(Roles = "player"), HttpGet("/bookings/quote")]
     public async Task<IActionResult> Quote([FromQuery] BookingSlotInput input)
     {
         if (!ModelState.IsValid) return InvalidInput();
         return await Execute(async () => Json(await bookings.QuoteAsync(UserId, input)));
     }
+
     [Authorize(Roles = "player"), HttpPost("/bookings"), Microsoft.AspNetCore.RateLimiting.EnableRateLimiting("bookings")]
     public async Task<IActionResult> Create(BookingCreateInput input)
     {
@@ -41,30 +43,46 @@ public sealed class BookingsController(BookingService bookings) : Controller
                 paymentUrl = result.Booking.Status == "Pending" && result.Booking.Price > 0 ? $"/payments/booking/{result.Booking.Id}" : null });
         });
     }
+
     [Authorize(Roles = "player,owner"), HttpGet("/bookings")]
     public async Task<IActionResult> Index([FromQuery] BookingListInput input)
     {
         if (!ModelState.IsValid) return InvalidInput();
-        ViewData["BookingOwner"] = Owner; ViewData["BookingSearch"] = input.Search;
+        ViewData["BookingOwner"] = Owner;
+        ViewData["BookingSearch"] = input.Search;
         return PartialView("_Bookings", await bookings.ListAsync(UserId, Owner, input));
     }
+
     [Authorize(Roles = "player,owner"), HttpGet("/bookings/data")]
     public async Task<IActionResult> Data([FromQuery] BookingListInput input)
     {
-        if (!ModelState.IsValid) return InvalidInput(); return Json(await bookings.ListAsync(UserId, Owner, input));
+        if (!ModelState.IsValid) return InvalidInput();
+        return Json(await bookings.ListAsync(UserId, Owner, input));
     }
+
     [Authorize(Roles = "player,owner"), HttpGet("/bookings/{id:int}")]
     public async Task<IActionResult> Details(int id)
     {
-        var booking = await bookings.GetAsync(id, UserId, Owner); return booking is null ? NotFound() : Json(booking);
+        var booking = await bookings.GetAsync(id, UserId, Owner);
+        return booking is null ? NotFound() : Json(booking);
     }
+
     [Authorize(Roles = "player,owner"), HttpPost("/bookings/{id:int}/cancel")]
     public async Task<IActionResult> Cancel(int id, BookingStatusInput input)
     {
         if (!ModelState.IsValid) return InvalidInput();
-        return await Execute(async () => await bookings.CancelAsync(id, UserId, Owner, input.Version) ? Json(new { message = "Reservation cancelled. History retained; any paid amount requires manual financial review. No automatic refund." }) : NotFound());
+        return await Execute(async () => await bookings.CancelAsync(id, UserId, Owner, input.Version)
+            ? Json(new { message = "Reservation cancelled. History retained; any paid amount requires manual financial review. No automatic refund." })
+            : NotFound());
     }
-    private IActionResult InvalidInput() => BadRequest(new { message = "Check the date, 1- or 2-hour duration, page and submitted fields.", errors = ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage) });
+
+    private IActionResult InvalidInput() => BadRequest(new
+    {
+        message = "Check the date, 1- or 2-hour duration, page and submitted fields.",
+        errors = ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage)
+    });
+
+    // Runs an action and turns known errors into clear JSON responses.
     private async Task<IActionResult> Execute(Func<Task<IActionResult>> action)
     {
         try { return await action(); }
