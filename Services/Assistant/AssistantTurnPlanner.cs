@@ -33,7 +33,7 @@ public sealed record AssistantTurnTrace(string Model,string ModelIntent,string? 
 public sealed class AssistantTurnPlanner(HttpClient http,IConfiguration config,AssistantKnowledgeService knowledge,AssistantHybridRetrieval? retrieval=null)
 {
     static readonly JsonSerializerOptions Json=new(){PropertyNameCaseInsensitive=true,Encoder=System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping};
-    public string Model=>config["Assistant:Model"]??"qwen3:8b";
+    public string Model=>config["Assistant:Model"]??"qwen2.5:7b";
     static readonly string[] Intents=["search","guide","greeting","private","general","clarify","refuse","nearby"];
     internal static readonly SemaphoreSlim InferenceGate=new(1,1);
     public void Normalize(AssistantTurnPlan plan,AssistantRequest input,AssistantConversationState state)

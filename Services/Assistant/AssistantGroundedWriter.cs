@@ -26,7 +26,7 @@ public sealed class AssistantGroundedWriter(HttpClient http,IConfiguration confi
  {
   using var timeout=CancellationTokenSource.CreateLinkedTokenSource(ct);timeout.CancelAfter(TimeSpan.FromSeconds(30));
   await Gate.WaitAsync(timeout.Token);try{
-   using var response=await http.PostAsJsonAsync("api/chat",new{model=config["Assistant:Model"]??"qwen3:8b",think=false,stream=false,keep_alive="10m",format=schema,options=new{temperature=0,num_ctx=8192,num_predict=850,seed=42},messages=new[]{new{role="system",content=system},new{role="user",content=JsonSerializer.Serialize(data)}}},timeout.Token);response.EnsureSuccessStatusCode();var body=await response.Content.ReadFromJsonAsync<JsonElement>(timeout.Token);return JsonSerializer.Deserialize<T>(body.GetProperty("message").GetProperty("content").GetString()!,Json)??throw new JsonException();
+   using var response=await http.PostAsJsonAsync("api/chat",new{model=config["Assistant:Model"]??"qwen2.5:7b",think=false,stream=false,keep_alive="10m",format=schema,options=new{temperature=0,num_ctx=8192,num_predict=850,seed=42},messages=new[]{new{role="system",content=system},new{role="user",content=JsonSerializer.Serialize(data)}}},timeout.Token);response.EnsureSuccessStatusCode();var body=await response.Content.ReadFromJsonAsync<JsonElement>(timeout.Token);return JsonSerializer.Deserialize<T>(body.GetProperty("message").GetProperty("content").GetString()!,Json)??throw new JsonException();
   }finally{Gate.Release();}
  }
  public async Task<AssistantGroundedText> Write(string question,string? goal,AssistantAction action,CancellationToken ct,TimeSpan? budget=null)

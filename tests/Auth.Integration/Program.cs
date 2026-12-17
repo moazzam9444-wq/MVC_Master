@@ -20,6 +20,7 @@ using Microsoft.AspNetCore.Mvc.Filters;
 using System.Security.Cryptography;
 
 TestDatabase.RequireIsolated();
+if(args.Contains("--assistant-full-comparison")){await AssistantFullConversationTests.Run();return;}
 if(args.Contains("--world-football")){await WorldFootballTests.Run();return;}
 if(args.Contains("--notifications")){await NotificationTests.Run();return;}
 if(args.Contains("--owner-earnings")){await OwnerEarningsTests.Run();return;}

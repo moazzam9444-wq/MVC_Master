@@ -7,7 +7,7 @@ namespace KicksMvc.Services.Assistant;
 // RegexInterpret and ApplyPriceComparison remain shared deterministic filter guards.
 public sealed class AssistantAiService(HttpClient http,IConfiguration config,ILogger<AssistantAiService> logger)
 {
-    public const string Model="qwen3:4b";
+    public const string Model="qwen2.5:7b";
     static readonly JsonSerializerOptions Json=new(){PropertyNameCaseInsensitive=true,Encoder=System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping};
     public async Task<(AssistantFilters Filters,string Intent,bool Fallback)> Interpret(AssistantRequest input,CancellationToken ct)
     {

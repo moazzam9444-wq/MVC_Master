@@ -20,7 +20,7 @@ public sealed class AssistantPlan
 public sealed class AssistantPlanner(HttpClient http,IConfiguration config,AssistantKnowledgeService knowledge,IWebHostEnvironment environment,ILogger<AssistantPlanner> logger)
 {
     static readonly JsonSerializerOptions Json=new(){PropertyNameCaseInsensitive=true,Encoder=System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping};
-    public const string DefaultModel="qwen3:8b";
+    public const string DefaultModel="qwen2.5:7b";
     static readonly string[] Intents=["greeting","guide","search","nearby","private","general","clarify","refuse"];
     static readonly SemaphoreSlim Gate=new(1,1);
     public static string Redact(string text)

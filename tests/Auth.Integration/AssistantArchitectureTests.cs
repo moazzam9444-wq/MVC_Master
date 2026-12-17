@@ -21,6 +21,11 @@ static class AssistantArchitectureTests
   p=new(){Context="reset",Actions=[new(){Type=AssistantOperation.Clarify}]};d=policy.Decide(p,new(){Message="Start over"},new(){Intent="recommend",Filters=new(){Kind="games",City="Irbid",MaxPrice=30}}).Single();Check(d.Filters.Kind==null&&d.Filters.City==null&&d.Filters.MaxPrice==null,"explicit reset discards preferences");
   state=new(){Actor="alice",Filters=new(){Kind="fields",City="Irbid"}};var token=store.Write(state);Check(store.Read(token,"bob").Filters.City==null&&store.Read(token+"broken","alice").Filters.City==null,"actor-bound context rejects cross-user replay and tampering");
   p=new(){Actions=[new(){Type=AssistantOperation.Search,Kind="fields",Players=10}]};state=new();d=policy.Decide(p,new(){Message="We are 10 players in Irbid, budget 25"},state).Single();Check(d.Filters.MinPlayers==10&&d.Filters.Format==null&&d.Provenance["minPlayers"].Origin=="shared","group capacity is a minimum, not an invented exact format");
+  foreach(var question in new[]{"أنا ساكن بإربد وما عندي فريق ولا بعرف ناس ألعب معهم. كيف ممكن أستفيد من الموقع؟","ما عندي فريق وما بعرف ناس، كيف أستفيد؟"}){
+   state=new();p=new(){Actions=[new(){Type=AssistantOperation.Search,Kind="teams",RequestQuote=question}]};d=policy.Decide(p,new(){Message=question},state).Single();
+   Check(d.Action.Type==AssistantOperation.Recommend&&d.Action.Goal==AssistantGoal.PlayWithExistingPlayers&&d.Action.Topics.Contains("game")&&state.Goal!=null,"solo participation advice overrides incidental team noun");
+  }
+  var listing="ما عندي فريق وما بعرف ناس، اعرض مباريات بإربد";state=new();p=new(){Actions=[new(){Type=AssistantOperation.Search,Kind="games",Target="records",RequestQuote=listing}]};d=policy.Decide(p,new(){Message=listing},state).Single();Check(d.Action.Type==AssistantOperation.Search,"explicit listing remains a search");
   var config=new Microsoft.Extensions.Configuration.ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string,string?>{["Assistant:Model"]="qwen3:8b"}).Build();
   var handler=new GroundingHandler();var writer=new AssistantGroundedWriter(new HttpClient(handler){BaseAddress=new Uri("http://localhost/")},config,kb);
   // Guide and Compare answers are now written from the KB without the model; an open recommendation still goes through generation and verification.
