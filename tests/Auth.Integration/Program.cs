@@ -20,6 +20,7 @@ using Microsoft.AspNetCore.Mvc.Filters;
 using System.Security.Cryptography;
 
 TestDatabase.RequireIsolated();
+if(args.Contains("--playground-scenario")){await PlaygroundScenarioTests.Run();return;}
 if(args.Contains("--nearby")){await NearbyTests.Run();return;}
 if(args.Contains("--nearby-fixture")){await NearbyTests.Fixture(args[^2],args[^1]);return;}
 if(args.Contains("--pitch-planner")){await PitchPlannerTests.Run();return;}

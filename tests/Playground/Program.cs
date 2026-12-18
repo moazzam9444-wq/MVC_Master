@@ -17,12 +17,14 @@ using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.FileProviders;
 
-if (!args.Contains("--reset"))
+var replaceAll = args.Contains("--replace-all");
+string? Option(string name) => Array.IndexOf(args, name) is var i && i >= 0 && i + 1 < args.Length ? args[i + 1] : null;
+if (!args.Contains("--reset") && !replaceAll)
 {
-    Console.WriteLine("Use: dotnet run --project tests/Playground -- --reset");
+    Console.WriteLine("Use --reset (scenario accounts only), or --replace-all --database <name> [--backup-manifest <path>].");
     return 1;
 }
-await Playground.Reset();
+await Playground.Reset(replaceAll, Option("--database") ?? "Kicks", Option("--backup-manifest"));
 return 0;
 
 sealed class PlaygroundEnvironment(string root) : IWebHostEnvironment
@@ -37,7 +39,7 @@ sealed class PlaygroundEnvironment(string root) : IWebHostEnvironment
 
 static class Playground
 {
-    const string Database = "Kicks";
+    static string Database = "Kicks";
     const string Domain = "@kicks.test";
     const string Password = "Kicks123";
 
@@ -49,45 +51,25 @@ static class Playground
     // A time in Amman, `day` days from today.
     static DateTimeOffset At(int day, int hour) => new(Today.AddDays(day).AddHours(hour), TimeSpan.FromHours(3));
 
-    public static async Task Reset()
+    public static async Task Reset(bool replaceAll, string database, string? backupManifest)
     {
-        var connection = $"Server=localhost;Database={Database};Trusted_Connection=True;TrustServerCertificate=True";
+        Database = database;
+        ScenarioRefresh.ValidateTarget(database);
+        var connection = new SqlConnectionStringBuilder { DataSource = "localhost", InitialCatalog = database,
+            IntegratedSecurity = true, TrustServerCertificate = true }.ConnectionString;
         using var db = new KicksDbContext(new DbContextOptionsBuilder<KicksDbContext>().UseSqlServer(connection).Options);
         db.Database.SetCommandTimeout(120);
-        if (new SqlConnectionStringBuilder(db.Database.GetConnectionString()).InitialCatalog != Database)
-            throw new Exception("The playground only runs on the Kicks database.");
-
+        if (replaceAll && database == "Kicks") await ScenarioRefresh.RequireVerifiedBackup(db, backupManifest);
         var env = new PlaygroundEnvironment(Root);
         var images = new FieldImageStore(env);
-        var logos = new TeamLogoStore(env, images);
-        var oldFiles = await StoredFiles(db);
-        var oldLogos = await db.Teams.Where(t => t.Captain.Email!.EndsWith(Domain) && t.BadgeUrl != null).Select(t => t.BadgeUrl!).ToListAsync();
-
-        await using (var tx = await db.Database.BeginTransactionAsync())
-        {
-            await DeletePlaygroundData(db);
-            await Seed(db, env, images);
-            await tx.CommitAsync();
-        }
-
-        // Only after the new data is saved: remove the old playground photos from disk.
-        foreach (var key in oldFiles)
-        {
-            try { images.Delete(key); } catch { /* Already gone; nothing to clean. */ }
-        }
-        foreach (var url in oldLogos)
-        {
-            try { File.Delete(logos.PathFor(url.Split('/').Last())); } catch { /* Already gone; nothing to clean. */ }
-        }
+        // Files may also be referenced by the presentation database. Retain old uploads.
+        await using var tx = await db.Database.BeginTransactionAsync();
+        if (replaceAll) await ScenarioRefresh.DeleteAllActivity(db);
+        else await DeletePlaygroundData(db);
+        await Seed(db, env, images);
+        await ScenarioRefresh.ValidateScenario(db);
+        await tx.CommitAsync();
         await PrintSummary(db);
-    }
-
-    // Photo, avatar and logo files that belong to the current playground data.
-    static async Task<List<string>> StoredFiles(KicksDbContext db)
-    {
-        var fieldPhotos = await db.FieldImages.Where(i => i.Field.Owner.Email!.EndsWith(Domain)).Select(i => i.StorageUrl).ToListAsync();
-        var avatars = await db.Users.Where(u => u.Email!.EndsWith(Domain) && u.AvatarUrl != null).Select(u => u.AvatarUrl!).ToListAsync();
-        return fieldPhotos.Concat(avatars).Select(url => url.Split('/').Last()).Where(key => key.Length > 0).ToList();
     }
 
     // Deletes, in foreign key order, everything that belongs to a playground account.
@@ -110,6 +92,8 @@ static class Playground
             INSERT @pay SELECT Id FROM gateway_payments WHERE BookingId IN (SELECT id FROM @b) OR RegistrationId IN (SELECT id FROM @reg)
                 OR GameParticipantId IN (SELECT id FROM @gp) OR PayerId IN (SELECT id FROM @u);
 
+            DELETE FROM notifications WHERE UserId IN (SELECT id FROM @u);
+            DELETE FROM feedback WHERE email LIKE '%@kicks.test';
             -- Payments
             DELETE FROM jopacc_payments WHERE PaymentId IN (SELECT id FROM @pay);
             DELETE FROM cliq_demo_payments WHERE PaymentId IN (SELECT id FROM @pay);
@@ -224,25 +208,27 @@ static class Playground
         db.OwnershipDocuments.Add(new() { UserId = owner2.Id, FileName = "ownership-proof.pdf", MimeType = "application/pdf", ByteSize = pdf.Length, StorageUrl = await new OwnershipDocumentStore(env).SaveAsync(pdf), CreatedAt = At(-1, 12) });
         await db.SaveChangesAsync();
 
-        string[] first = ["عمر", "أحمد", "يوسف", "ليث", "حمزة", "زيد", "سامي", "معتز", "علي", "أنس", "يزن", "عبدالله", "مالك", "قيس", "سيف", "محمد", "فارس", "مروان", "عدي", "هشام", "رائد", "إياد", "نور", "باسل", "طارق"];
+        string[] first = ["عمر", "أحمد", "يوسف", "ليث", "حمزة", "زيد", "سامي", "معتز", "علي", "أنس", "يزن", "عبدالله", "مالك", "قيس", "سيف", "محمد", "فارس", "مروان", "عدي", "هشام", "رائد", "إياد", "نور", "باسل", "طارق", "رامي", "بلال", "كريم", "حسام", "نادر"];
         string[] last = ["الزعبي", "الخطيب", "الرواشدة", "النسور", "العبادي", "الطراونة", "العموش", "الشوابكة", "القضاة", "العياصرة"];
         var players = new List<User>();
-        for (var i = 0; i < 25; i++)
+        for (var i = 0; i < 30; i++)
         {
-            players.Add(await Account($"p{i + 1}", first[i] + " " + last[i % last.Length], "player", i < 15 ? "Amman" : "Irbid", admin.Id));
+            players.Add(await Account($"p{i + 1}", first[i] + " " + last[i % last.Length], "player", (i >= 5 && i < 10 || i >= 15 && i < 20) ? "Irbid" : "Amman", admin.Id));
         }
         User P(int number) => players[number - 1];
 
-        // ---------- Fields: each one with its own two photos ----------
+        // ---------- Verified venue names/pins, real gallery photos and selected illustrative covers ----------
         var amenities = await db.Amenities.OrderBy(a => a.Id).ToListAsync();
-        var fieldSpecs = new (User Owner, string Name, string City, string Area, string Format, decimal Price, string[] Photos)[]
+        // Names and pins are from the individually cited listings in venues/sources.json.
+        // Covers marked illustrative are deliberately different from the real listing photos.
+        var fieldSpecs = new (User Owner, string Name, string City, string Area, string Format, decimal Price, decimal Lat, decimal Lon, string Key, string? Cover)[]
         {
-            (owner1, "النخبة | Elite Arena", "Amman", "University district", "5v5", 20, ["images/field1-home.webp", "opendesign-football/assets/stock/venue-lead.jpg"]),
-            (owner1, "الشروق | Sunrise Pitch", "Amman", "Residential district", "6v6", 25, ["images/field3-home.webp", "images/field4-home.webp"]),
-            (owner1, "الأولمبي | Olympic Ground", "Amman", "Town centre", "7v7", 35, ["images/matchday-pitch.webp", "home-refinement/kicks-night-floodlights-v1.webp"]),
-            (owner3, "الربيع | Spring Field", "Irbid", "University district", "5v5", 18, ["home-refinement/kicks-evening-pitch.webp", "home-premium/closing-matchday-1600.jpg"]),
-            (owner3, "الوادي | Valley Pitch", "Irbid", "Residential district", "5v5", 22, ["opendesign-football/assets/stock/venue-small-1.jpg", "home-v2/step-play.webp"]),
-            (owner3, "النجوم | Stars Arena", "Irbid", "Town centre", "6v6", 28, ["home-refinement/kicks-night-stadium-v2.webp", "images/hero-stadium.png"]),
+            (owner1, "ملاعب مرار | Marar Football Pitches", "Amman", "القويسمة — دوار الشرق الأوسط", "5v5", 20, 31.9216421322m, 35.9419946812m, "marar", null),
+            (owner1, "ملاعب شمال عمان | North Amman Sports", "Amman", "شفا بدران — قرب مبنى البلدية", "6v6", 25, 32.0378553605m, 35.9110222738m, "north-amman", null),
+            (owner1, "أكاديمية 6 يارد | 6 Yard", "Amman", "طريق المطار", "5v5", 25, 31.8364144256m, 35.8834085742m, "six-yard", "images/matchday-pitch.webp"),
+            (owner3, "ملعب الميدان | Al Midan Field", "Irbid", "شارع عمّان", "5v5", 18, 32.5800233m, 35.8919339m, "midan", "home-refinement/kicks-evening-pitch.webp"),
+            (owner3, "ملعب الكوفحي | Al Kofahi Field", "Irbid", "شارع القدس", "5v5", 20, 32.5624315m, 35.8297872m, "kofahi", "home-premium/closing-matchday-1600.jpg"),
+            (owner3, "ملاعب الوطنية | Al Wataniya Fields", "Irbid", "طريق الحصن", "5v5", 22, 32.5103594m, 35.8762545m, "wataniya", "home-refinement/kicks-night-floodlights-v1.webp"),
         };
         var fields = new List<Field>();
         foreach (var (spec, index) in fieldSpecs.Select((s, i) => (s, i)))
@@ -250,18 +236,24 @@ static class Playground
             var field = new Field
             {
                 OwnerId = spec.Owner.Id, Name = spec.Name, City = spec.City, Area = spec.Area, Format = spec.Format, HourlyPrice = spec.Price,
-                Rating = 4.2m + index % 4 * .2m, LocationPrecision = "city", CreatedAt = At(-50, 12),
-                Latitude = spec.City == "Amman" ? 31.9539m : 32.5568m, Longitude = spec.City == "Amman" ? 35.9106m : 35.8469m,
-                Description = "ملعب تجريبي بعشب صناعي وإضاءة مسائية. Playground test venue for trying KICKS by hand."
+                Rating = 0, LocationPrecision = "exact", CreatedAt = At(-50, 12),
+                Latitude = spec.Lat, Longitude = spec.Lon,
+                Description = $"{spec.Name} — {spec.Area}. " +
+                    (spec.Cover is null ? "صور الملعب من دليله المنشور. Photos from the venue listing." :
+                    "صورة الغلاف توضيحية؛ باقي الصور من دليل الملعب المنشور. Cover is illustrative; additional photos are from the venue listing.")
             };
             db.Fields.Add(field);
             await db.SaveChangesAsync();
-            foreach (var (photo, order) in spec.Photos.Select((p, i) => (p, i)))
+            var photos = Directory.GetFiles(Path.Combine(Root, "tests", "Playground", "assets", "venues"), spec.Key + "-*.jpg").Order().ToList();
+            if (spec.Key == "six-yard") photos = photos.Take(1).ToList(); // Keep a venue view, not the portrait of a child.
+            if (spec.Key == "marar") photos.Reverse(); // Wider, higher-resolution photo first.
+            if (spec.Cover != null) photos.Insert(0, Path.Combine(Root, "wwwroot", "assets", spec.Cover));
+            foreach (var (photo, order) in photos.Select((p, i) => (p, i)))
             {
-                var (bytes, ext) = await images.ValidateAsync(Upload(Path.Combine(Root, "wwwroot", "assets", photo)));
+                var (bytes, ext) = await images.ValidateAsync(Upload(photo));
                 db.FieldImages.Add(new() { FieldId = field.Id, SortOrder = order, StorageUrl = await images.SaveAsync(bytes, ext) });
             }
-            foreach (var amenity in amenities.Take(3 + index % 4)) db.FieldAmenities.Add(new() { FieldId = field.Id, AmenityId = amenity.Id });
+            foreach (var amenity in amenities.Where(a => a.Name == "Floodlights" || spec.Key == "north-amman" && new[] { "Changing rooms", "Showers", "Seating", "Water" }.Contains(a.Name))) db.FieldAmenities.Add(new() { FieldId = field.Id, AmenityId = amenity.Id });
             await db.SaveChangesAsync();
             fields.Add(field);
         }
@@ -275,7 +267,7 @@ static class Playground
                 CaptainId = P(members[0]).Id, Name = name, Initials = initials, City = city, Area = "Local football community", Format = "5v5",
                 Level = "Intermediate", Capacity = capacity, IsRecruiting = members.Length < capacity, UsualMatchday = "Friday evenings",
                 Color = new[] { "navy", "teal", "gold", "forest", "clay" }[logo % 5], CreatedAt = At(-40, 12),
-                Bio = "فريق تجريبي جاهز للتجربة. Playground team ready for testing."
+                Bio = "نجتمع على حب كرة القدم واللعب بروح الفريق. نبحث عن مباريات ودية وتحديات جديدة. A local football community built on teamwork and friendly competition."
             };
             team.BadgeUrl = "/media/teams/" + await logos.Save(Upload(Path.Combine(Assets, $"team-{logo:00}.png")));
             db.Teams.Add(team);
@@ -288,22 +280,23 @@ static class Playground
             return team;
         }
 
-        var falcons = await Team("Amman Falcons", "AF", "Amman", [1, 2, 3, 4, 5], 8, 1);
-        var lions = await Team("Irbid Lions", "IL", "Irbid", [6, 7, 8, 9, 10], 8, 2);
-        var stars = await Team("Zarqa Stars", "ZS", "Amman", [11, 12, 13, 14, 15], 8, 3);
-        var eagles = await Team("Jerash Eagles", "JE", "Irbid", [16, 17, 18, 19, 20], 8, 4);
-        var rookies = await Team("Salt Rookies", "SR", "Amman", [21, 22], 8, 5);
+        var falcons = await Team("Amman Falcons", "AF", "Amman", [1, 2, 3, 4, 5], 5, 1);
+        var lions = await Team("Irbid Lions", "IL", "Irbid", [6, 7, 8, 9, 10], 5, 2);
+        var stars = await Team("Zarqa Stars", "ZS", "Amman", [11, 12, 13, 14, 15], 5, 3);
+        var eagles = await Team("Jerash Eagles", "JE", "Irbid", [16, 17, 18, 19, 20], 5, 4);
+        var rookies = await Team("Salt Rovers", "SR", "Amman", [21, 22, 26, 27], 5, 5);
+        db.TeamRecruitingPositions.Add(new() { TeamId = rookies.Id, Position = "Forward" });
         var fullTeams = new List<Team> { falcons, lions, stars, eagles };
 
-        // p23 asked to join the half team; p24 and p25 have no team yet.
-        db.TeamRequests.Add(new() { TeamId = rookies.Id, UserId = P(23).Id, Position = "Goalkeeper", Message = "حارس مرمى، متاح أيام الجمعة.", CreatedAt = Now.AddHours(-5) });
+        // p23 asked for the last place; p24, p25 and p28-p30 have no team.
+        db.TeamRequests.Add(new() { TeamId = rookies.Id, UserId = P(23).Id, Position = "Forward", Message = "مهاجم، متاح للمباريات المسائية وبنهاية الأسبوع.", CreatedAt = Now.AddHours(-5) });
         await db.SaveChangesAsync();
 
-        // ---------- Booking history (so owners see real earnings) and upcoming bookings ----------
-        for (var i = 0; i < 12; i++)
+        // ---------- Scenario booking history and upcoming bookings (no actual money moved) ----------
+        for (var i = 0; i < 24; i++)
         {
             var field = fields[i % fields.Count];
-            var start = At(-20 + i, 17 + i % 4);
+            var start = At(-54 + i * 2, 17 + i % 4);
             var booking = new Booking { FieldId = field.Id, OwnerId = field.OwnerId, UserId = P(1 + i % 10).Id, StartsAt = start, DurationMinutes = 60, Price = field.HourlyPrice, Status = "Completed", CreatedAt = start.AddDays(-3) };
             booking.CommissionRate = 10;
             booking.Commission = decimal.Round(booking.Price * 0.10m, 2);
@@ -314,7 +307,7 @@ static class Playground
         }
         for (var i = 0; i < 4; i++)
         {
-            var field = fields[i % 2 == 0 ? 0 : 3];
+            var field = fields[i % 2 == 0 ? 0 : 5]; // Avoid the running cup reservation on Al Midan.
             var commission = decimal.Round(field.HourlyPrice * 0.10m, 2);
             db.Bookings.Add(new() { FieldId = field.Id, OwnerId = field.OwnerId, UserId = P(2 + i).Id, StartsAt = At(2 + i, 20), DurationMinutes = 60, Price = field.HourlyPrice, CommissionRate = 10, Commission = commission, OwnerNet = field.HourlyPrice - commission, Status = "Confirmed", CreatedAt = Now.AddDays(-1) });
         }
@@ -328,7 +321,7 @@ static class Playground
             await db.SaveChangesAsync();
             for (var n = 0; n < joined; n++)
             {
-                var player = players[(n * 3 + day) % players.Count];
+                var player = players[n]; // p23-p25 always remain available to try joining by hand.
                 var seat = new GameParticipant { GameId = game.Id, UserId = player.Id, Position = positions[n % positions.Length], Status = "Joined", CreatedAt = game.CreatedAt.AddHours(1) };
                 db.GameParticipants.Add(seat);
                 await db.SaveChangesAsync();
@@ -337,17 +330,18 @@ static class Playground
                     // Paid with the local CliQ simulation: the same records a real simulated payment leaves.
                     var payment = new GatewayPayment { PayerId = player.Id, GameParticipantId = seat.Id, AmountJod = fee, UsdPerJod = 1.4m, AmountUsdCents = (long)(fee * 140), Status = "Cancelled", CreatedAt = seat.CreatedAt, HoldExpiresAt = seat.CreatedAt.AddMinutes(30) };
                     db.GatewayPayments.Add(payment);
-                    db.CliqDemoPayments.Add(new() { PaymentId = payment.Id, MessageId = "KICKS-CLIQ-DEMO-PLAYGROUND-" + Guid.NewGuid().ToString("N"), Status = "SimulatedPaid", Attempts = 1, CreatedAt = seat.CreatedAt, UpdatedAt = seat.CreatedAt.AddMinutes(2) });
+                    db.CliqDemoPayments.Add(new() { PaymentId = payment.Id, MessageId = "KICKS-CLIQ-DEMO-SCENARIO-" + Guid.NewGuid().ToString("N"), Status = "SimulatedPaid", Attempts = 1, CreatedAt = seat.CreatedAt, UpdatedAt = seat.CreatedAt.AddMinutes(2) });
                     await db.SaveChangesAsync();
                 }
             }
         }
-        await Game(fields[1], "مباراة الجمعة — ضايل مكان واحد", 4, 19, 12, 11, 0, "All levels");
-        await Game(fields[4], "كرة بعد الدوام", 3, 18, 10, 0, 0, "Casual");
-        await Game(fields[0], "سهرة مدفوعة", 5, 21, 10, 4, 3, "Intermediate");
+        await Game(fields[1], "لمة شمال عمّان — ضايل لاعب", 4, 19, 12, 11, 0, "All levels");
+        await Game(fields[4], "تحدي إربد المسائي — ضايل لاعبين", 3, 18, 10, 8, 0, "Casual");
+        await Game(fields[0], "سهرة مرار — ضايل لاعبين", 5, 21, 10, 8, 3, "Intermediate");
+        await Game(fields[3], "لمة الميدان — ضايل لاعب", 6, 19, 10, 9, 0, "All levels");
 
         // ---------- Challenges ----------
-        db.Challenges.Add(new() { HostTeamId = lions.Id, PostedBy = lions.CaptainId, City = "Amman", Format = "5v5", Level = "Intermediate", StartsAt = At(7, 18), DurationMinutes = 60, PaymentMode = "Legacy full", CostAgreement = "Host team pays", Status = "Open", Note = "تحدي مفتوح — مين جاهز؟", CreatedAt = Now.AddDays(-1) });
+        db.Challenges.Add(new() { HostTeamId = lions.Id, PostedBy = lions.CaptainId, City = "Irbid", Format = "5v5", Level = "Intermediate", StartsAt = At(7, 18), DurationMinutes = 60, PaymentMode = "Legacy full", CostAgreement = "Host team pays", Status = "Open", Note = "تحدي مفتوح — مين جاهز؟", CreatedAt = Now.AddDays(-1) });
         var withRequest = new Challenge { HostTeamId = stars.Id, PostedBy = stars.CaptainId, City = "Amman", Format = "5v5", Level = "Intermediate", StartsAt = At(9, 19), DurationMinutes = 60, PaymentMode = "Legacy full", CostAgreement = "Host team pays", Status = "Open", Note = "ودية الأسبوع الجاي.", CreatedAt = Now.AddDays(-2) };
         db.Challenges.Add(withRequest);
         await db.SaveChangesAsync();
@@ -359,7 +353,7 @@ static class Playground
         {
             var cup = new Tournament
             {
-                CreatedBy = field.OwnerId, FieldId = field.Id, Name = name, Description = "بطولة تجريبية للتجربة اليدوية.",
+                CreatedBy = field.OwnerId, FieldId = field.Id, Name = name, Description = "أربع فرق، منافسة بروح رياضية، وبطل واحد. Four teams, fair play and one champion.",
                 StartsAt = At(startDay, 13), DurationMinutes = durationDays * 1440 + 600, RegistrationOpensAt = At(opensDay, 12), RegistrationClosesAt = At(closesDay, 12),
                 MatchDurationMinutes = 60, CreationKey = Guid.NewGuid(), Capacity = 4, EntryFee = 0, Prize = "كأس البطولة", System = "Single elimination",
                 Level = "All levels", Status = "Scheduled", CreatedAt = At(opensDay - 1, 12)
@@ -425,21 +419,23 @@ static class Playground
         }
 
         // Registration open: 3 of 4 teams are in; Amman Falcons (p1) registers by hand, then owner1 runs the draw.
-        await Cup("كأس النخبة — التسجيل مفتوح", fields[0], 12, 1, [lions, stars, eagles], -3, 10);
+        await Cup("كأس عمّان", fields[0], 12, 1, [lions, stars, eagles], -3, 10);
 
         // Running: the semi-finals were played yesterday; owner3 enters the results and the final.
-        var running = await Cup("دوري الربيع — جارية", fields[3], -1, 6, fullTeams.ToArray(), -15, -3);
+        var running = await Cup("كأس إربد", fields[3], -1, 6, fullTeams.ToArray(), -15, -3);
         await Bracket(running.Cup, running.Entries, -1, finished: false);
 
         // Finished: Amman Falcons are champions.
-        var done = await Cup("كأس الوادي — مخلّصة", fields[4], -12, 1, fullTeams.ToArray(), -30, -14);
+        var done = await Cup("كأس الشمال", fields[4], -12, 1, fullTeams.ToArray(), -30, -14);
         await Bracket(done.Cup, done.Entries, -12, finished: true);
 
-        // ---------- A welcome message for each player ----------
-        foreach (var player in players)
-        {
-            db.Messages.Add(new() { SenderId = admin.Id, RecipientId = player.Id, Body = "أهلاً فيك بملعب تجارب KICKS! جرّب الحجز والفرق والبطولات براحتك.", CreatedAt = Now.AddHours(-1) });
-        }
+        // Real conversation samples only: automatic notices belong in notifications.
+        db.Messages.AddRange(
+            new Message { SenderId = P(1).Id, RecipientId = P(6).Id, Body = "مرحبا زيد، مناسب نلعب ودية الأسبوع الجاي؟", CreatedAt = Now.AddHours(-3) },
+            new Message { SenderId = P(6).Id, RecipientId = P(1).Id, Body = "أهلين عمر، أكيد! ابعث طلب التحدي وبنرتب الموعد.", CreatedAt = Now.AddHours(-2) });
+        var notices = new KicksMvc.Services.NotificationService(db, P(23).Id);
+        notices.Notify([P(21).Id], "team.request", new { name = rookies.Name, player = P(23).FullName }, $"/Pages/Teams/team-details.html?id={rookies.Id}");
+        await new KicksMvc.Services.NotificationService(db, owner2.Id).Admins("account.pending", new { name = owner2.FullName }, "users");
         await db.SaveChangesAsync();
     }
 

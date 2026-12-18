@@ -1,0 +1,164 @@
+[
+  {
+    "key": "marar",
+    "city": "Amman",
+    "url": "https://tashatgo.com/listing/%D9%85%D9%84%D8%A7%D8%B9%D9%80%D8%A8-%D9%85%D8%B1%D8%A7%D8%B1-%D9%84%D9%83%D8%B1%D8%A9-%D8%A7%D9%84%D9%82%D8%AF%D9%85/",
+    "photos": [
+      {
+        "file": "tests/Playground/assets/venues/marar-1.jpg",
+        "source": "https://tashatgo.com/wp-content/uploads/2023/02/101825327_277594490289800_4352504120409828268_n.jpg",
+        "sha256": "76f7a509b3663c319a8f38625e4f50d57587c84d9bf91de9e11c92fba6da5b0c",
+        "width": 768,
+        "height": 773
+      },
+      {
+        "file": "tests/Playground/assets/venues/marar-2.jpg",
+        "source": "https://tashatgo.com/wp-content/uploads/2023/02/101988329_277549873627595_6465765082758747224_n.jpg",
+        "sha256": "3878f29e9ecde76c1581c0f4a6022ea749a2c193dd9af725e67f0dfabab2e49a",
+        "width": 960,
+        "height": 720
+      }
+    ],
+    "latitude": 31.921642132210877,
+    "longitude": 35.94199468123539,
+    "verifiedOn": "2026-12-18",
+    "coordinateSource": "Individual venue listing: directions destination (Tashat GO) or LocalBusiness JSON-LD geo (Irbid Now). Not the directory footer city map.",
+    "rights": "Source attribution only; ownership/reuse license has not been established. Confirm permission before public deployment.",
+    "cover": {
+      "kind": "venue-listing",
+      "file": "tests/Playground/assets/venues/marar-2.jpg"
+    },
+    "configurationNote": "Prices, availability, teams, venue ownership accounts and events are controlled KICKS scenario data, not official business offers. Formats are scenario configuration except published 5v5 Marar and 6v6 North Amman."
+  },
+  {
+    "key": "north-amman",
+    "city": "Amman",
+    "url": "https://tashatgo.com/listing/malaib-amman/",
+    "photos": [
+      {
+        "file": "tests/Playground/assets/venues/north-amman-1.jpg",
+        "source": "https://tashatgo.com/wp-content/uploads/2021/01/1-57.jpg",
+        "sha256": "8d00af9091fb708d3f49bb5d45bc22f9eb9c8b70716201c7026d7d73221f3e55",
+        "width": 960,
+        "height": 639
+      },
+      {
+        "file": "tests/Playground/assets/venues/north-amman-2.jpg",
+        "source": "https://tashatgo.com/wp-content/uploads/2021/01/2-57.jpg",
+        "sha256": "c716e1ae0b3c7156dd809d12f9c06a0937c2e9c63a254f35790d2cd4c5b4b62b",
+        "width": 960,
+        "height": 640
+      }
+    ],
+    "latitude": 32.037855360450564,
+    "longitude": 35.911022273771074,
+    "verifiedOn": "2026-12-18",
+    "coordinateSource": "Individual venue listing: directions destination (Tashat GO) or LocalBusiness JSON-LD geo (Irbid Now). Not the directory footer city map.",
+    "rights": "Source attribution only; ownership/reuse license has not been established. Confirm permission before public deployment.",
+    "cover": {
+      "kind": "venue-listing",
+      "file": "tests/Playground/assets/venues/north-amman-1.jpg"
+    },
+    "configurationNote": "Prices, availability, teams, venue ownership accounts and events are controlled KICKS scenario data, not official business offers. Formats are scenario configuration except published 5v5 Marar and 6v6 North Amman."
+  },
+  {
+    "key": "six-yard",
+    "city": "Amman",
+    "url": "https://tashatgo.com/listing/6-yard/",
+    "photos": [
+      {
+        "file": "tests/Playground/assets/venues/six-yard-1.jpg",
+        "source": "https://tashatgo.com/wp-content/uploads/2021/02/8-23.jpg",
+        "sha256": "b772a54858453d642467740824d393ad83f81df3f918d75d58632878ec72e877",
+        "width": 960,
+        "height": 540
+      }
+    ],
+    "latitude": 31.8364144255689,
+    "longitude": 35.883408574223274,
+    "verifiedOn": "2026-12-18",
+    "coordinateSource": "Individual venue listing: directions destination (Tashat GO) or LocalBusiness JSON-LD geo (Irbid Now). Not the directory footer city map.",
+    "rights": "Source attribution only; ownership/reuse license has not been established. Confirm permission before public deployment.",
+    "cover": {
+      "kind": "illustrative",
+      "file": "wwwroot/assets/images/matchday-pitch.webp",
+      "note": "Existing KICKS artwork/stock; not a photograph of this named venue."
+    },
+    "configurationNote": "Prices, availability, teams, venue ownership accounts and events are controlled KICKS scenario data, not official business offers. Formats are scenario configuration except published 5v5 Marar and 6v6 North Amman."
+  },
+  {
+    "key": "midan",
+    "city": "Irbid",
+    "url": "https://irbid-now.com/provider/%D9%85%D9%84%D8%B9%D8%A8-%D8%A7%D9%84%D9%85%D9%8A%D8%AF%D8%A7%D9%86-%D9%84%D9%83%D8%B1%D8%A9-%D8%A7%D9%84%D9%82%D8%AF%D9%85-stadiums",
+    "photos": [
+      {
+        "file": "tests/Playground/assets/venues/midan-1.jpg",
+        "source": "https://irbid-now.com/media/providers/%D9%85%D9%84%D8%B9%D8%A8-%D8%A7%D9%84%D9%85%D9%8A%D8%AF%D8%A7%D9%86-%D9%84%D9%83%D8%B1%D8%A9-%D8%A7%D9%84%D9%82%D8%AF%D9%85-stadiums-g26yBSFRH97YRPZ1H5EShXo10WV1Po.jpg",
+        "sha256": "d590834bb78c9ba42474f5cc3e732575999e4edb6b0d111dc62939a23c6b3e88",
+        "width": 595,
+        "height": 600
+      }
+    ],
+    "latitude": 32.5800233,
+    "longitude": 35.8919339,
+    "verifiedOn": "2026-12-18",
+    "coordinateSource": "Individual venue listing: directions destination (Tashat GO) or LocalBusiness JSON-LD geo (Irbid Now). Not the directory footer city map.",
+    "rights": "Source attribution only; ownership/reuse license has not been established. Confirm permission before public deployment.",
+    "cover": {
+      "kind": "illustrative",
+      "file": "wwwroot/assets/home-refinement/kicks-evening-pitch.webp",
+      "note": "Existing KICKS artwork/stock; not a photograph of this named venue."
+    },
+    "configurationNote": "Prices, availability, teams, venue ownership accounts and events are controlled KICKS scenario data, not official business offers. Formats are scenario configuration except published 5v5 Marar and 6v6 North Amman."
+  },
+  {
+    "key": "kofahi",
+    "city": "Irbid",
+    "url": "https://irbid-now.com/provider/%D9%85%D9%84%D8%B9%D8%A8-%D8%A7%D9%84%D9%83%D9%88%D9%81%D8%AD%D9%8A-stadiums",
+    "photos": [
+      {
+        "file": "tests/Playground/assets/venues/kofahi-1.jpg",
+        "source": "https://irbid-now.com/media/providers/%D9%85%D9%84%D8%B9%D8%A8-%D8%A7%D9%84%D9%83%D9%88%D9%81%D8%AD%D9%8A-stadiums-0UmLvgFXZ4O8NgDENk8xVw9m406MHz.jpg",
+        "sha256": "c7bddba53dc3b85a7a5df2f05c08ab9d342804257746a6089873b4b80c66eba3",
+        "width": 720,
+        "height": 402
+      }
+    ],
+    "latitude": 32.5624315,
+    "longitude": 35.8297872,
+    "verifiedOn": "2026-12-18",
+    "coordinateSource": "Individual venue listing: directions destination (Tashat GO) or LocalBusiness JSON-LD geo (Irbid Now). Not the directory footer city map.",
+    "rights": "Source attribution only; ownership/reuse license has not been established. Confirm permission before public deployment.",
+    "cover": {
+      "kind": "illustrative",
+      "file": "wwwroot/assets/home-premium/closing-matchday-1600.jpg",
+      "note": "Existing KICKS artwork/stock; not a photograph of this named venue."
+    },
+    "configurationNote": "Prices, availability, teams, venue ownership accounts and events are controlled KICKS scenario data, not official business offers. Formats are scenario configuration except published 5v5 Marar and 6v6 North Amman."
+  },
+  {
+    "key": "wataniya",
+    "city": "Irbid",
+    "url": "https://irbid-now.com/provider/%D9%85%D9%84%D8%A7%D8%B9%D8%A8-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D8%A9-%D8%A7%D8%B1%D8%A8%D8%AF-stadiums",
+    "photos": [
+      {
+        "file": "tests/Playground/assets/venues/wataniya-1.jpg",
+        "source": "https://irbid-now.com/media/providers/%D9%85%D9%84%D8%A7%D8%B9%D8%A8-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D8%A9-%D8%A7%D8%B1%D8%A8%D8%AF-stadiums-e17meyBHLVZb8jJv86k86Pb7MdCkA1.jpg",
+        "sha256": "f48e0c984985cd0de0053a2e919dbb5a7bc6dec8d06776a18a8909b95d3deeb6",
+        "width": 800,
+        "height": 600
+      }
+    ],
+    "latitude": 32.5103594,
+    "longitude": 35.8762545,
+    "verifiedOn": "2026-12-18",
+    "coordinateSource": "Individual venue listing: directions destination (Tashat GO) or LocalBusiness JSON-LD geo (Irbid Now). Not the directory footer city map.",
+    "rights": "Source attribution only; ownership/reuse license has not been established. Confirm permission before public deployment.",
+    "cover": {
+      "kind": "illustrative",
+      "file": "wwwroot/assets/home-refinement/kicks-night-floodlights-v1.webp",
+      "note": "Existing KICKS artwork/stock; not a photograph of this named venue."
+    },
+    "configurationNote": "Prices, availability, teams, venue ownership accounts and events are controlled KICKS scenario data, not official business offers. Formats are scenario configuration except published 5v5 Marar and 6v6 North Amman."
+  }
+]

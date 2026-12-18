@@ -1,53 +1,114 @@
-# KICKS playground (test data in the original `Kicks` database)
+# KICKS — دليل التجربة الكاملة
 
-Easy accounts and ready data for trying every part of KICKS by hand.
+تم تحديث سيناريو البيانات بتاريخ 18 ديسمبر 2026 على قاعدة `Kicks` الأصلية، بعد نسخة احتياطية كاملة تم فحصها. توجد أسماء ستة ملاعب أردنية ومواقعها كما وردت في أدلة الأماكن المنشورة. الحسابات وأصحاب الملاعب والفرق والمواعيد والنتائج والأسعار بيانات معدّة لتشغيل تجربة KICKS؛ لا تمثل تعاملات فعلية أو ملكية حقيقية لهذه الملاعب.
 
-## Start
+## التشغيل
 
 ```powershell
 .\tests\Playground\Start-Playground.ps1
+# http://localhost:5630
+# للإيقاف:
+.\tests\Playground\Start-Playground.ps1 -Stop
 ```
 
-Opens on http://localhost:5630 with Stripe TEST (card 4242 4242 4242 4242), the CliQ simulation and the JoPACC sandbox.
-Stop it with `.\tests\Playground\Start-Playground.ps1 -Stop`.
+الدفع يبقى Stripe TEST / محاكاة CliQ / JoPACC sandbox. بطاقة Stripe: `4242 4242 4242 4242`، تاريخ مستقبلي ورمز من ثلاثة أرقام. لا توجد تسوية مالية فعلية.
 
-## Refill the data (fresh dates, everything back to the start)
+كلمة مرور جميع الحسابات: **`Kicks123`**.
+
+## الحسابات الرئيسية
+
+| الحساب | الاسم | الاستخدام |
+|---|---|---|
+| `admin@kicks.test` | أدمن KICKS | الموافقات، متابعة المدفوعات والاسترداد |
+| `owner1@kicks.test` | سامر الحداد | إدارة ملاعب عمّان الثلاثة وكأس عمّان |
+| `owner3@kicks.test` | خالد المومني | إدارة ملاعب إربد الثلاثة وكأسي إربد والشمال |
+| `owner2@kicks.test` | مراد الحوامدة | ينتظر موافقة الأدمن؛ المستند المرفق نموذج غير حقيقي |
+| `p24@kicks.test` | باسل النسور | لاعب حر للحجز والدفع وإنشاء فريق |
+| `p25@kicks.test` | طارق العبادي | لاعب حر للانضمام للمباريات وطلبات الفرق |
+| `p23@kicks.test` | نور الرواشدة | طلبه للانضمام إلى Salt Rovers بانتظار الكابتن |
+
+## الملاعب
+
+| صاحب الحساب | الملعب | المدينة | التنسيق في KICKS | السعر المخصص للسيناريو/ساعة |
+|---|---|---|---|---|
+| owner1 | ملاعب مرار / Marar Football Pitches | عمّان — القويسمة | 5v5 | 20 JOD |
+| owner1 | ملاعب شمال عمّان / North Amman Sports | عمّان — شفا بدران | 6v6 | 25 JOD |
+| owner1 | أكاديمية 6 يارد / 6 Yard | عمّان — طريق المطار | 5v5 | 25 JOD |
+| owner3 | ملعب الميدان / Al Midan Field | إربد — شارع عمّان | 5v5 | 18 JOD |
+| owner3 | ملعب الكوفحي / Al Kofahi Field | إربد — شارع القدس | 5v5 | 20 JOD |
+| owner3 | ملاعب الوطنية / Al Wataniya Fields | إربد — طريق الحصن | 5v5 | 22 JOD |
+
+لكل ملعب دبوس موقع مستقل وصورتان مختلفتان. مرار وشمال عمّان بصور من القوائم المنشورة. بقية الملاعب لها غلاف توضيحي عالي الدقة، وصورة إضافية من قائمة الملعب الحقيقي؛ وصف الملعب يوضح ذلك. لم نرفع دقة صورة صغيرة بشكل مصطنع. المصادر والإحداثيات وأبعاد الصور وبصماتها محفوظة في [sources.json](../tests/Playground/assets/venues/sources.json). الإحداثيات موثقة من الأدلة وليست مسحًا ميدانيًا. يلزم التحقق من إذن استخدام صور الأدلة قبل النشر العام.
+
+## الفرق والكباتن
+
+| الفريق | الكابتن | الحساب | الأعضاء | الحالة |
+|---|---|---|---|---|
+| Amman Falcons | عمر الزعبي | p1 | p1–p5 | 5/5 |
+| Irbid Lions | زيد الطراونة | p6 | p6–p10 | 5/5 |
+| Zarqa Stars | يزن الزعبي | p11 | p11–p15 | 5/5 |
+| Jerash Eagles | محمد الطراونة | p16 | p16–p20 | 5/5 |
+| Salt Rovers | رائد الزعبي | p21 | p21، p22، p26، p27 | 4/5؛ يبحث عن مهاجم؛ p23 طلب الانضمام |
+
+اللاعبون p24 وp25 وp28 وp29 وp30 بلا فريق، وp23 بلا فريق حتى قبول طلبه.
+
+## السايكل المقترح — خطوة بخطوة
+
+1. ادخل كأدمن ووافق على `owner2`، ثم افتح حسابه لتتأكد من الصلاحية والإشعار.
+2. ادخل `p24` واحجز ملعب مرار بموعد متاح وادفع ببطاقة Stripe TEST، ثم احجز موعدًا آخر وادفع بـJoPACC. سجّل رقم الحجز الذي دفعته.
+3. ادخل `owner1` وألغِ الحجز المدفوع. ادخل الأدمن إلى المدفوعات التي تحتاج مراجعة واعمل الاسترداد، ثم ارجع إلى `p24` وتأكد من الحالة والإشعار.
+4. ادخل `p21` وافتح Salt Rovers واقبل طلب `p23`: تصبح القائمة 5/5. احذف عضوًا إذا أردت تجربة طلب جديد من `p25`. يستطيع `p24` إنشاء فريق جديد.
+5. ادخل `p25` وانضم إلى «لمة شمال عمّان — ضايل لاعب» لتكتمل 12/12. جرّب كذلك «تحدي إربد المسائي — ضايل لاعبين» أو «لمة الميدان — ضايل لاعب». «سهرة مرار — ضايل لاعبين» رسومها 3 JOD للفرد لتجربة الدفع. `p24` و`p25` غير مشاركين مسبقًا في أي مباراة. جرّب المغادرة قبل مهلة الإلغاء.
+6. ادخل `p1` وقدّم طلبًا لتحدي Irbid Lions، ثم `p6` لقبوله. تحدي Zarqa Stars لديه طلب جاهز من Jerash Eagles؛ أجب عنه كـ`p11`، ثم جرّب إنشاء تحدٍّ جديد.
+7. «كأس عمّان»: 3 فرق من 4 مسجلة، سجّل Amman Falcons كـ`p1`، ثم ادخل `owner1` واضغط الخلط لتظهر الشجرة. جرّب اعتماد الفائز بالسحب والإفلات حسب الواجهة الحالية.
+8. «كأس إربد»: الشجرة جاهزة ونصفا النهائي بالأمس؛ ادخل `owner3` لاعتماد الفائزين وإكمال النهائي. «كأس الشمال» مثال مكتمل وفيه Amman Falcons بطلًا، والنهائي حُسم بركلات الترجيح.
+9. جرّب Near Me من موقعك الحقيقي: نطاق 40 كم، ترتيب الأقرب أولًا، والمسافة على الكارد. لا تفعّل محاكاة موقع المتصفح. جرّب العربية والإنجليزية والليلي والفاتح والهاتف والإشعارات والشات بوت.
+
+كل مواعيد المباريات تتجدد نسبيًا يوم إعادة التعبئة. توجد 24 حجزًا مكتملًا للتاريخ ولوحات البيانات و4 حجوزات قادمة؛ السجلات المالية السابقة مصطنعة وليست أموالًا محصلة.
+
+## إعادة التعبئة
+
+لإعادة حسابات السيناريو فقط وتواريخها مع الاحتفاظ بأي حساب آخر، أوقف السيرفر أولًا:
 
 ```powershell
 dotnet run --project tests/Playground -- --reset
 ```
 
-It deletes only accounts ending in `@kicks.test` and what belongs to them. Other accounts are not touched.
+هذا يحذف حسابات `@kicks.test` وما يتبعها، بما فيها تجاربك عليها. إعادة استبدال **كل** بيانات Kicks تتطلب أمر صيانة منفصلًا `--replace-all --database Kicks --backup-manifest <path>` ونسخة احتياطية حديثة تم التحقق منها؛ ليست جزءًا من التشغيل العادي. الملفات القديمة لا تُحذف لأن قاعدة العرض قد تشاركها.
 
-## Accounts — password for all: `Kicks123`
+الاختبارات الآلية تعمل على نسخة SQL معزولة فقط؛ لا تُشغّلها على Kicks أو قاعدة العرض `Kicks_BookingTest_20261205_d50f2026`.
 
-| Email | Who |
+## دليل اللاعبين
+
+| الحساب | الاسم |
 |---|---|
-| `admin@kicks.test` | Admin |
-| `owner1@kicks.test` | Field owner, Amman: Elite Arena (5v5), Sunrise Pitch (6v6), Olympic Ground (7v7) |
-| `owner3@kicks.test` | Field owner, Irbid: Spring Field (5v5), Valley Pitch (5v5), Stars Arena (6v6) |
-| `owner2@kicks.test` | Field owner waiting for the admin to approve the account |
-| `p1` … `p25@kicks.test` | Players |
-
-## Teams (5v5)
-
-| Team | Captain | Players |
-|---|---|---|
-| Amman Falcons | p1 | p2–p5 |
-| Irbid Lions | p6 | p7–p10 |
-| Zarqa Stars | p11 | p12–p15 |
-| Jerash Eagles | p16 | p17–p20 |
-| Salt Rookies (half team) | p21 | p22 — p23 asked to join |
-
-p24 and p25 have no team.
-
-## What is ready to try
-
-- **Tournaments**
-  - *كأس النخبة — التسجيل مفتوح* (owner1): 3 of 4 teams in. Register Amman Falcons as p1, then run the draw as owner1.
-  - *دوري الربيع — جارية* (owner3): semi-finals played yesterday. Enter the results as owner3, then schedule and score the final.
-  - *كأس الوادي — مخلّصة*: finished, Amman Falcons are champions.
-- **Challenges**: an open challenge from Irbid Lions (accept it as p1), and one from Zarqa Stars with a pending request from Jerash Eagles (answer it as p11).
-- **Open games**: one with a single place left, one empty, one paid (3 JOD).
-- **Teams**: p23's join request to Salt Rookies (answer as p21); p24/p25 can ask to join any team.
-- **Bookings**: past completed bookings for both owners, and upcoming ones. Book a pitch yourself and pay with 4242 or JoPACC to try cancelling and refunds.
+| `p1@kicks.test` | عمر الزعبي |
+| `p2@kicks.test` | أحمد الخطيب |
+| `p3@kicks.test` | يوسف الرواشدة |
+| `p4@kicks.test` | ليث النسور |
+| `p5@kicks.test` | حمزة العبادي |
+| `p6@kicks.test` | زيد الطراونة |
+| `p7@kicks.test` | سامي العموش |
+| `p8@kicks.test` | معتز الشوابكة |
+| `p9@kicks.test` | علي القضاة |
+| `p10@kicks.test` | أنس العياصرة |
+| `p11@kicks.test` | يزن الزعبي |
+| `p12@kicks.test` | عبدالله الخطيب |
+| `p13@kicks.test` | مالك الرواشدة |
+| `p14@kicks.test` | قيس النسور |
+| `p15@kicks.test` | سيف العبادي |
+| `p16@kicks.test` | محمد الطراونة |
+| `p17@kicks.test` | فارس العموش |
+| `p18@kicks.test` | مروان الشوابكة |
+| `p19@kicks.test` | عدي القضاة |
+| `p20@kicks.test` | هشام العياصرة |
+| `p21@kicks.test` | رائد الزعبي |
+| `p22@kicks.test` | إياد الخطيب |
+| `p23@kicks.test` | نور الرواشدة |
+| `p24@kicks.test` | باسل النسور |
+| `p25@kicks.test` | طارق العبادي |
+| `p26@kicks.test` | رامي الطراونة |
+| `p27@kicks.test` | بلال العموش |
+| `p28@kicks.test` | كريم الشوابكة |
+| `p29@kicks.test` | حسام القضاة |
+| `p30@kicks.test` | نادر العياصرة |
