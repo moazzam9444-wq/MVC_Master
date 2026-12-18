@@ -265,7 +265,7 @@ public static class AssistantFootball
     {
         var q = AssistantSmallTalk.Normalize(message);
         if (q.Length == 0) return null;
-        if (SiteWords.IsMatch(q) && !(RuleWords.IsMatch(q) && !BookingWords.IsMatch(q))) return null;
+        if ((SiteWords.IsMatch(q)||Regex.IsMatch(q,@"tournament|bracket|بطول|قرعه|خلط",Opt|RegexOptions.IgnoreCase)) && !(RuleWords.IsMatch(q) && !BookingWords.IsMatch(q))) return null;
         if (CityWords.IsMatch(q)) return null;
         return Entries.FirstOrDefault(e => Regex.IsMatch(q, e.Pattern, Opt))?.Visual;
     }
@@ -297,7 +297,7 @@ public static class AssistantFootball
     {
         var q = AssistantSmallTalk.Normalize(message);
         if (q.Length == 0) return null;
-        if (SiteWords.IsMatch(q) && !(RuleWords.IsMatch(q) && !BookingWords.IsMatch(q))) return null;
+        if ((SiteWords.IsMatch(q)||Regex.IsMatch(q,@"tournament|bracket|بطول|قرعه|خلط",Opt|RegexOptions.IgnoreCase)) && !(RuleWords.IsMatch(q) && !BookingWords.IsMatch(q))) return null;
         if (CityWords.IsMatch(q)) return null;
         var ar = Regex.IsMatch(message, @"[؀-ۿ]");
         var entry = Entries.FirstOrDefault(e => Regex.IsMatch(q, e.Pattern, Opt));
@@ -309,8 +309,8 @@ public static class AssistantFootball
             return ar ? person.Ar : person.En;
         if (Current.IsMatch(q))
             return ar
-                ? "ما بتابع نتائج المباريات وترتيب الدوريات وأخبار اللاعبين والانتقالات، فما بقدر أعطيك معلومة دقيقة عنها.\nبقدر أشرحلك قوانين اللعبة ومراكز اللاعبين وخطط اللعب، أو أساعدك تلاقي ملعب أو مباراة على KICKS."
-                : "I don't follow match results, league tables, player news or transfers, so I can't give you a reliable answer on that.\nI can explain the laws of the game, player positions and formations, or help you find a pitch or a game on KICKS.";
+                ? "ما بقدر أؤكد نتيجة أو ترتيب حالي من داخل الشات. افتح قسم World Football من القائمة الرئيسية للمباريات الحقيقية والنتائج وترتيب الدوريات من المصدر الخارجي، حسب توفر بياناته.\nبقدر أشرحلك قوانين اللعبة أو أساعدك تلاقي ملعب أو مباراة على KICKS."
+                : "I cannot verify a current score or ranking inside this chat. Open World Football in the main navigation for real fixtures, results and league tables from the external provider, subject to its coverage.\nI can explain football rules or help you find a pitch or a game on KICKS.";
         return null;
     }
 }

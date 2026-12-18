@@ -20,6 +20,22 @@ public sealed class AssistantDecisionPolicy(AssistantKnowledgeService knowledge)
  {
   var raw=input.Message;var q=Q(raw);var requested=AssistantRequestConstraints.Goals(raw);var shared=AssistantRequestConstraints.Shared(raw,plan.Actions);
   var work=plan.Actions.ToList();
+  // A preference for ongoing membership asks which feature fits, rather than
+  // requesting a catalogue of teams or an organised competition.
+  if(!requested.Results&&!requested.Compare&&Regex.IsMatch(q,"suit me|right for me|feature.*fits|تنصح|بناسبني|يناسبني")
+     &&Regex.IsMatch(q,"regular|ongoing|long.term|دائم|منتظم|مستمر")&&Regex.IsMatch(q,"membership|belong|part of|عضويه|انضم")&&Regex.IsMatch(q,"group|team|players|فريق|مجموعه")){
+   plan.Context="reset";plan.GoalQuote=AssistantPlanner.Redact(raw);
+   work=[new(){Type=AssistantOperation.Recommend,Target="features",Goal=AssistantGoal.JoinTeamMembership,RequestQuote=raw,Topics=["join-team"]}];
+  }
+  // A compound question's explanation can name a different category from its
+  // listing request. Bind the search to its explicit clause, including on model timeout.
+  var listingMatch=Regex.Match(raw,@"(?:\bthen\s+|[,،;؛]\s*(?:then\s+)?|(?:ثم|بعدين|وبعدين)\s+)(?<clause>(?:show|find|list|search|اعرض(?:لي)?|ورجيني|لاقيل(?:ي)?)\s+.+)$",RegexOptions.IgnoreCase);
+  var listingClause=listingMatch.Success?listingMatch.Groups["clause"].Value:raw;
+  var listingKind=listingMatch.Success?AssistantRequestConstraints.Parse(listingClause).Kind:null;
+  if(listingKind!=null)foreach(var action in work.Where(a=>a.Type==AssistantOperation.Search)){action.Kind=listingKind;action.RequestQuote=listingClause;}
+  // "Show notifications/World Football/AI Tools" names a section, not one of
+  // the supported catalogue tools. Keep its reviewed guidance instead of inventing a search.
+  if(plan.Source=="policy"&&AssistantIntentPolicy.FeatureTopic(raw) is {} feature&&Kind(knowledge.Find(feature))==null&&work.All(a=>a.Type==AssistantOperation.Guide))requested=(false,false,false);
   if(plan.Source!="policy"&&AssistantKnowledgeService.IsOverview(raw)&&!requested.Compare&&!requested.Results)work=[new(){Type=AssistantOperation.Guide,RequestQuote=raw,Topics=["overview"]}];
   var explicitEdit=AssistantRequestConstraints.Parse(raw);
   if(plan.Source!="policy"&&state.Filters.Kind!=null&&explicitEdit.Kind==null&&!knowledge.IsGuidance(raw)&&ReferenceEquals(AssistantPlanner.ContextFor(new(){Message=raw,Context=state.Filters}),state.Filters)&&(explicitEdit.MinPrice!=null||explicitEdit.MaxPrice!=null||explicitEdit.City!=null||explicitEdit.Date!=null||explicitEdit.After!=null)){
@@ -29,7 +45,7 @@ public sealed class AssistantDecisionPolicy(AssistantKnowledgeService knowledge)
   if(requested.Compare&&!work.Any(a=>a.Type==AssistantOperation.Compare))work.Insert(0,new(){Type=AssistantOperation.Compare,RequestQuote=raw,Topics=knowledge.GuidanceTopics(raw).Select(e=>e.Id).ToArray()});
   if(requested.Recommend&&!work.Any(a=>a.Type==AssistantOperation.Recommend))work.Add(new(){Type=AssistantOperation.Recommend,RequestQuote=raw,Kind=shared.MinPlayers>=10?"fields":null});
   if(requested.Results&&!requested.Compare&&!requested.Recommend&&!knowledge.IsGuidance(raw)&&work.Count==1&&work[0].Type is AssistantOperation.Guide or AssistantOperation.Recommend){work[0].Type=AssistantOperation.Search;work[0].Target="records";work[0].Kind??=AssistantRequestConstraints.Parse(raw).Kind;work[0].RequestQuote=raw;}
-  if(requested.Results&&!work.Any(a=>a.Type==AssistantOperation.Search||a.Type==AssistantOperation.Private))work.Add(new(){Type=AssistantOperation.Search,Target="records",RequestQuote=raw,Kind=shared.MinPlayers>=10?"fields":work.Select(a=>a.Kind).FirstOrDefault(k=>k!=null)});
+  if(requested.Results&&!work.Any(a=>a.Type==AssistantOperation.Search||a.Type==AssistantOperation.Private))work.Add(new(){Type=AssistantOperation.Search,Target="records",RequestQuote=listingClause,Kind=listingKind??(shared.MinPlayers>=10?"fields":work.Select(a=>a.Kind).FirstOrDefault(k=>k!=null))});
   if(work.Count>4){work=work.Take(4).ToList();plan.Failure="action_limit_remaining_goals_need_clarification";}
   plan.Actions=work.ToArray();
   var retain=plan.Context=="continue"&&state.Intent is "search" or "recommend" or "clarify" or "guide";

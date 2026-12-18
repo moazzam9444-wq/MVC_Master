@@ -47,7 +47,7 @@ public sealed class AssistantPlanner(HttpClient http,IConfiguration config,Assis
                 using var content=new StringContent(JsonSerializer.Serialize(payload,Json),System.Text.Encoding.UTF8,"application/json");
                 using var response=await http.PostAsync("api/chat",content,timeout.Token);response.EnsureSuccessStatusCode();
                 using var body=JsonDocument.Parse(await response.Content.ReadAsStringAsync(timeout.Token));
-                using var structured=JsonDocument.Parse(body.RootElement.GetProperty("message").GetProperty("content").GetString()!);
+                using var structured=JsonDocument.Parse(AssistantModelJson.Content(body.RootElement));
                 if(!structured.RootElement.TryGetProperty("intent",out _)||!structured.RootElement.TryGetProperty("topic",out _)||!structured.RootElement.TryGetProperty("filters",out _))throw new JsonException();
                 plan=structured.RootElement.Deserialize<AssistantPlan>(Json)??throw new JsonException();
                 if(plan.Filters is null||!Intents.Contains(plan.Intent)||(plan.Topic!="none"&&knowledge.Find(plan.Topic)==null)||!Validator.TryValidateObject(plan.Filters,new(plan.Filters),[],true))throw new JsonException();

@@ -28,7 +28,7 @@ You interpret football search requests for KICKS in Jordan. Output JSON matching
             using var content=new StringContent(JsonSerializer.Serialize(payload,Json),System.Text.Encoding.UTF8,"application/json");
             using var response=await http.PostAsync("api/chat",content,deadline.Token);response.EnsureSuccessStatusCode();
             using var body=JsonDocument.Parse(await response.Content.ReadAsStringAsync(deadline.Token));
-            using var output=JsonDocument.Parse(body.RootElement.GetProperty("message").GetProperty("content").GetString()!);
+            using var output=JsonDocument.Parse(AssistantModelJson.Content(body.RootElement));
             var filters=output.RootElement.GetProperty("filters").Deserialize<AssistantFilters>(Json)??throw new JsonException();
             if(!Validator.TryValidateObject(filters,new ValidationContext(filters),new List<ValidationResult>(),true))throw new JsonException();
             var intent=output.RootElement.GetProperty("intent").GetString();

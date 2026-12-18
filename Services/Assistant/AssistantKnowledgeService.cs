@@ -90,6 +90,7 @@ public sealed class AssistantKnowledgeService
         var labels=topic switch
         {
             "overview"=>("Home — KICKS","الرئيسية — KICKS"),"roles"=>("Account roles","أدوار الحسابات"),
+            "world-football"=>("World Football","كرة القدم العالمية"),"notifications"=>("Notifications","الإشعارات"),"pitch-planner"=>("AI Tools — Pitch planner","أدوات الذكاء الاصطناعي — تخطيط الملعب"),
             "signup"=>("Create an account","إنشاء حساب"),"login"=>("Sign in","تسجيل الدخول"),"google"=>("Google sign-in","الدخول بحساب Google"),
             "booking"=>("Book a field","حجز ملعب"),"availability"=>("Available times","الأوقات المتاحة"),"cancel-booking"=>("Cancel a booking","إلغاء الحجز"),
             "payment"=>("Payments","الدفع"),"refund"=>("Refunds","استرداد المبلغ"),"game"=>("Open Games","المباريات المفتوحة"),

@@ -10,12 +10,15 @@ public sealed class AssistantHybridRetrieval(AssistantKnowledgeService kb,IHttpC
  readonly ConcurrentDictionary<string,(DateTimeOffset At,float[] Vector)> queries=new();
  public string Status {get;private set;}="cold";
  public string Model=>config["Assistant:EmbeddingModel"]??"embeddinggemma:300m";
+ static bool Valid(float[][]? rows,int count)=>rows is {Length:>0}&&rows.Length==count&&rows[0] is {Length:>=32 and <=4096}&&rows.All(v=>v!=null&&v.Length==rows[0].Length&&v.All(float.IsFinite));
  async Task<float[][]> Embed(string[] texts,CancellationToken ct)
  {
   using var timeout=CancellationTokenSource.CreateLinkedTokenSource(ct);timeout.CancelAfter(TimeSpan.FromSeconds(texts.Length==1?3:15));
   using var r=await clients.CreateClient("AssistantLocal").PostAsJsonAsync("api/embed",new{model=Model,input=texts,keep_alive="5m",options=new{num_gpu=0},truncate=false},timeout.Token);r.EnsureSuccessStatusCode();
-  var json=await r.Content.ReadFromJsonAsync<JsonElement>(timeout.Token);var rows=json.GetProperty("embeddings").Deserialize<float[][]>()!;
-  if(rows.Length!=texts.Length||rows.Any(v=>v.Length is <32 or >4096||v.Length!=rows[0].Length||v.Any(x=>!float.IsFinite(x))))throw new InvalidOperationException("Invalid embedding response");return rows;
+  var json=await r.Content.ReadFromJsonAsync<JsonElement>(timeout.Token);
+  if(json.ValueKind!=JsonValueKind.Object||!json.TryGetProperty("embeddings",out var data))throw new JsonException("Missing embeddings.");
+  var rows=data.Deserialize<float[][]>();
+  if(!Valid(rows,texts.Length))throw new JsonException("Invalid embedding response.");return rows!;
  }
  async Task Ensure(CancellationToken ct)
  {
@@ -24,7 +27,7 @@ public sealed class AssistantHybridRetrieval(AssistantKnowledgeService kb,IHttpC
    var texts=kb.Entries.Select(e=>"title: "+e.Id+" | text: "+e.Tags+" "+e.En+" "+e.Ar).ToArray();
    version=Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(Model+string.Join("\n",texts))));
    var dir=Path.Combine(env.ContentRootPath,"App_Data","assistant-embeddings");Directory.CreateDirectory(dir);var path=Path.Combine(dir,version+".json");
-   if(File.Exists(path)){var cached=JsonSerializer.Deserialize<float[][]>(await File.ReadAllTextAsync(path,ct));if(cached?.Length==texts.Length&&cached.All(v=>v.Length is >=32 and <=4096&&v.Length==cached[0].Length&&v.All(float.IsFinite)))vectors=cached;}
+   if(File.Exists(path)){var cached=JsonSerializer.Deserialize<float[][]>(await File.ReadAllTextAsync(path,ct));if(Valid(cached,texts.Length))vectors=cached;}
    if(vectors==null){vectors=await Embed(texts,ct);var temp=path+".tmp";await File.WriteAllTextAsync(temp,JsonSerializer.Serialize(vectors),ct);File.Move(temp,path,true);}
    Status="hybrid:"+Model;
   }finally{gate.Release();}

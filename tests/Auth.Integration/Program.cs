@@ -21,6 +21,7 @@ using System.Security.Cryptography;
 
 TestDatabase.RequireIsolated();
 if(args.Contains("--pitch-planner")){await PitchPlannerTests.Run();return;}
+if(args.Contains("--assistant-audit")){await AssistantAuditTests.Run();return;}
 if(args.Contains("--assistant-full-comparison")){await AssistantFullConversationTests.Run();return;}
 if(args.Contains("--world-football")){await WorldFootballTests.Run();return;}
 if(args.Contains("--notifications")){await NotificationTests.Run();return;}

@@ -3,10 +3,22 @@ namespace KicksMvc.Services.Assistant;
 // Domain vocabulary and actions, not evaluation questions or answer strings.
 public static class AssistantIntentPolicy
 {
+    // These sections expose guidance only; they are not catalogue/private-record tools.
+    public static string? FeatureTopic(string q)
+    {
+        q=KicksMvc.Services.Assistant.AssistantKnowledgeService.Normalize(q);
+        if(Regex.IsMatch(q,@"\bcliq\b|\bjopacc\b|كليك|جوباك",RegexOptions.IgnoreCase))return Regex.IsMatch(q,"refund|استرداد|استرجاع",RegexOptions.IgnoreCase)?"refund":"payment";
+        if(Regex.IsMatch(q,@"world football|football.data|كره القدم العالميه|المباريات الحقيقيه|مباريات حقيقيه|ترتيب (?:الانديه|الدوري|الدوريات)|league (?:table|standings)|real (?:fixtures|matches)",RegexOptions.IgnoreCase))return "world-football";
+        if(Regex.IsMatch(q,@"\bnotifications?\b|\bunread\b|اشعار|اشعارات|الجرس|تنبيهات",RegexOptions.IgnoreCase))return "notifications";
+        if(Regex.IsMatch(q,@"\bai tools\b|pitch plan|field plan|ادوات الذكاء|تخطيط.*ملعب|مخطط.*ملعب|توليد.*ملعب|ملعب.*(?:ذكاء|اضاءه)|ابعاد.*ملعب",RegexOptions.IgnoreCase))return "pitch-planner";
+        return null;
+    }
     public static bool GeneralFootball(string q)=>Regex.IsMatch(q,"offside|hat.trick|corner|goalkeeper.*gloves|capital|تسلل|ركله ركنيه|كرت اصفر|كره القدم العاديه|عاصمه|معلومه.*كره القدم|facts? about football");
     public static string? Topic(string q)
     {
         bool Has(string pattern)=>Regex.IsMatch(q,pattern,RegexOptions.IgnoreCase);
+        if(FeatureTopic(q) is {} feature)return feature;
+        if(Has("challenge|تحدي|تحديات")&&Has("pay|cost|fee|دفع|تكلف|رسوم"))return "challenge";
         if(Has("(?:ما عندي|بدون|مش معي).*فريق|(?:العب|العبوا).*(?:ناس|غيري|ثانيين)|no team|play with (?:other|people)|new.*(?:find|join).*players"))return "game";
         if(Has("استرداد|استرجاع.*(مصاري|فلوس)|برجع.*مصاري|refund|money back|financial review|مراجعه ماليه"))return "refund";
         if(Has("google|جوجل|غوغل|external sign|دخول.*خارجي"))return "google";

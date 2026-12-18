@@ -21,7 +21,8 @@ static class PitchPlannerTests
    protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request,CancellationToken ct){
     owner.Calls++;owner.Last=await request.Content!.ReadAsStringAsync(ct);
     if(owner.Mode=="offline")return new(HttpStatusCode.ServiceUnavailable);
-    var content=owner.Mode=="bad"?"{\"lights\":900,\"benchSide\":\"<script>\",\"entrance\":\"south\",\"tips\":[]}":owner.Mode=="incomplete"?"{}":"{\"lights\":8,\"benchSide\":\"west\",\"entrance\":\"north\",\"tips\":[\"glare\",\"access\"]}";
+    if(owner.Mode=="null-content")return new(HttpStatusCode.OK){Content=JsonContent.Create(new{message=new{content=(string?)null}})};
+    var content=owner.Mode=="bad"?"{\"lights\":900,\"benchSide\":\"<script>\",\"entrance\":\"south\",\"tips\":[]}":owner.Mode=="incomplete"?"{}":owner.Mode=="duplicate-tips"?"{\"lights\":8,\"benchSide\":\"west\",\"entrance\":\"north\",\"tips\":[\"glare\",\"glare\"]}":"{\"lights\":8,\"benchSide\":\"west\",\"entrance\":\"north\",\"tips\":[\"glare\",\"access\"]}";
     return new(HttpStatusCode.OK){Content=JsonContent.Create(new{message=new{content}})};
    }
   }
@@ -86,6 +87,17 @@ static class PitchPlannerTests
      fake.Mode=mode;using var r=await Post(owner,new PitchPlannerRequest(),ownerToken);var a=await r.Content.ReadFromJsonAsync<PitchAdvice>();
      Check(a is {Source:"fallback",Lights:6,BenchSide:"east",Entrance:"south"},mode+" retains a bounded starter suggestion");
     }
+   }
+   // Provider-shape checks need no extra HTTP requests against the production IP limiter.
+   var providerService=new PitchPlannerService(fake,new ConfigurationBuilder().Build());
+   fake.Mode="ok";
+   foreach(var note in new[]{"Entrance on the south and benches on the east.","المدخل من الجنوب والدكك بالجهة الشرقية."}){
+    var preferred=await providerService.Suggest(new(){Notes=note},default);
+    Check(preferred is {Source:"ai",BenchSide:"east",Entrance:"south"},"explicit preferences override contrary generated sides: "+note);
+   }
+   foreach(var mode in new[]{"null-content","duplicate-tips"}){
+    fake.Mode=mode;var bounded=await providerService.Suggest(new(),default);
+    Check(bounded is {Source:"fallback",Lights:6,BenchSide:"east",Entrance:"south"},mode+" returns a bounded fallback");
    }
    var disabled=new PitchPlannerService(fake,new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string,string?>{{"Assistant:DisableModel","true"}}).Build());
    var n=fake.Calls;var fallback=await disabled.Suggest(new(),default);Check(fallback.Source=="fallback"&&fake.Calls==n,"disabled model does not make requests");

@@ -22,11 +22,24 @@ public sealed class AssistantGroundedWriter(HttpClient http,IConfiguration confi
   if(!brief&&!string.IsNullOrWhiteSpace(step)&&!AssistantKnowledgeService.Normalize(body).Contains(AssistantKnowledgeService.Normalize(step)))body+="\n"+(ar?"ابدأ من هنا: ":"Next: ")+step;
   return AssistantKnowledgeService.Title(entry.Id,ar)+"\n"+Friendly(body,ar);
  }
+ static IEnumerable<string>? RequestedFacts(AssistantKnowledgeEntry entry,string question,bool ar)
+ {
+  var q=AssistantKnowledgeService.Normalize(question);
+  var pattern=entry.Id switch{
+   "challenge" when Regex.IsMatch(q,"pay|cost|fee|دفع|تكلف|رسوم")=>"host captain pays|does not split|كابتن الفريق الناشر بدفع|ما بقسمها",
+   "pitch-planner" when Regex.IsMatch(q,"safe|certif|construct|build|lux|امن|امان|معتمد|بناء|انشائي|لوكس")=>"concept layout|certified|تصور تخطيطي|معتمد",
+   "pitch-planner" when Regex.IsMatch(q,"save|draft|browser|حفظ|مسود|متصفح")=>"browser|draft|متصفح|مسود",
+   "world-football" when Regex.IsMatch(q,"chat|score|current|today|الشات|حالي|اليوم|نتيج")=>"chatbot|current scores|الشات|الحالي",
+   _=>null};
+  if(pattern==null)return null;
+  var facts=Facts(entry,ar).Where(f=>Regex.IsMatch(AssistantKnowledgeService.Normalize(f),pattern,RegexOptions.IgnoreCase)).Take(2).ToArray();
+  return facts.Length==0?null:facts;
+ }
  async Task<T> Infer<T>(string system,object data,object schema,CancellationToken ct)
  {
   using var timeout=CancellationTokenSource.CreateLinkedTokenSource(ct);timeout.CancelAfter(TimeSpan.FromSeconds(30));
   await Gate.WaitAsync(timeout.Token);try{
-   using var response=await http.PostAsJsonAsync("api/chat",new{model=config["Assistant:Model"]??"qwen2.5:7b",think=false,stream=false,keep_alive="10m",format=schema,options=new{temperature=0,num_ctx=8192,num_predict=850,seed=42},messages=new[]{new{role="system",content=system},new{role="user",content=JsonSerializer.Serialize(data)}}},timeout.Token);response.EnsureSuccessStatusCode();var body=await response.Content.ReadFromJsonAsync<JsonElement>(timeout.Token);return JsonSerializer.Deserialize<T>(body.GetProperty("message").GetProperty("content").GetString()!,Json)??throw new JsonException();
+   using var response=await http.PostAsJsonAsync("api/chat",new{model=config["Assistant:Model"]??"qwen2.5:7b",think=false,stream=false,keep_alive="10m",format=schema,options=new{temperature=0,num_ctx=8192,num_predict=850,seed=42},messages=new[]{new{role="system",content=system},new{role="user",content=JsonSerializer.Serialize(data)}}},timeout.Token);response.EnsureSuccessStatusCode();var body=await response.Content.ReadFromJsonAsync<JsonElement>(timeout.Token);return JsonSerializer.Deserialize<T>(AssistantModelJson.Content(body),Json)??throw new JsonException();
   }finally{Gate.Release();}
  }
  public async Task<AssistantGroundedText> Write(string question,string? goal,AssistantAction action,CancellationToken ct,TimeSpan? budget=null)
@@ -35,14 +48,14 @@ public sealed class AssistantGroundedWriter(HttpClient http,IConfiguration confi
   var ar=Regex.IsMatch(question,@"[\u0600-\u06ff]");var entries=action.Topics.Select(knowledge.Find).Where(e=>e!=null).Select(e=>e!).DistinctBy(e=>e.Id).ToArray();
   var evidence=entries.SelectMany(e=>Facts(e,ar).Select((f,i)=>new{Id=e.Id+":"+i,Topic=e.Id,Fact=f})).ToArray();
   var overview=AssistantKnowledgeService.IsOverview(question)&&!AssistantKnowledgeService.IsComparison(question);
-  if(overview){entries=new[]{"overview","field-catalogue","game","teams","challenge","tournament","contact","navigation"}.Select(knowledge.Find).Where(e=>e!=null).Select(e=>e!).ToArray();return new(string.Join("\n\n",entries.Select(e=>Section(e,ar,brief:true))),entries.Select(e=>e.Id).ToArray(),"kb-evidence",null);}
+  if(overview){entries=new[]{"overview","field-catalogue","game","teams","challenge","tournament","world-football","notifications","pitch-planner","contact","navigation"}.Select(knowledge.Find).Where(e=>e!=null).Select(e=>e!).ToArray();return new(string.Join("\n\n",entries.Select(e=>Section(e,ar,brief:true))),entries.Select(e=>e.Id).ToArray(),"kb-evidence",null);}
   string Extract()=>string.Join("\n\n",entries.Select(e=>Section(e,ar)));
   if(action.Type is AssistantOperation.Guide or AssistantOperation.Compare&&entries.Length>0){
    var instructions=Regex.IsMatch(question,@"(?i)\bhow\b|كيف|خطوات|طريقه|طريقة");
    var sections=entries.Select(e=>{
     var steps=(ar?e.StepsAr:e.StepsEn)??[];
     if(instructions&&steps.Length>0)return AssistantKnowledgeService.Title(e.Id,ar)+"\n"+Friendly(string.Join("\n",steps.Take(4).Select((step,i)=>(i+1)+". "+step)),ar);
-    return Section(e,ar);
+    return Section(e,ar,RequestedFacts(e,question,ar));
    });
    var text=string.Join("\n\n",sections);
    // A comparison ends with one short line per feature, so the differences are easy to scan.

@@ -214,6 +214,14 @@
   const url=URL.createObjectURL(blob);try{const image=new Image();await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=reject;image.src=url});const canvas=document.createElement('canvas');canvas.width=1200;canvas.height=Number(copy.getAttribute('height'));canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);const png=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!png)throw Error();blobDownload(png,'KICKS-pitch-plan.png')}catch{message=t('The image could not be exported. Try SVG instead.','تعذّر تصدير الصورة. جرّب ملف SVG.');update()}finally{URL.revokeObjectURL(url)}
  }
  window.addEventListener('hashchange',()=>{if(location.hash.split('?')[0]!=='#ai-tools'){request?.abort();request=null;busy=false;drag=null}});
- new MutationObserver(()=>{if(location.hash.split('?')[0]==='#ai-tools'&&document.body.dataset.dashboard==='owner')render()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ new MutationObserver(()=>{
+  if(location.hash.split('?')[0]!=='#ai-tools'||document.body.dataset.dashboard!=='owner')return;
+  // Rebuilding translated labels must preserve partially entered dimensions and notes,
+  // without replacing the generated plan or silently applying unfinished edits to it.
+  const form=document.querySelector('#pp-form');
+  const values=form?Array.from(form.elements).filter(e=>e.name).map(e=>({name:e.name,value:e.value,checked:e.checked,type:e.type})):[];
+  render();
+  for(const v of values){const e=document.querySelector('#pp-form')?.elements.namedItem(v.name);if(e){if(v.type==='checkbox')e.checked=v.checked;else e.value=v.value}}
+ }).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  window.KicksPitchPlanner={render};
 })();

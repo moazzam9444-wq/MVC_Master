@@ -1,5 +1,6 @@
 using System.Net.Http.Json;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using KicksMvc.ViewModels;
 
 namespace KicksMvc.Services.Assistant;
@@ -10,7 +11,17 @@ public sealed class PitchPlannerService(IHttpClientFactory clients, IConfigurati
 {
     public async Task<PitchAdvice> Suggest(PitchPlannerRequest input, CancellationToken ct)
     {
-        var fallback = new PitchAdvice("fallback", input.PitchLength > 45 ? 8 : 6, "east", "south",
+        var notes=AssistantSmallTalk.Normalize(input.Notes??"");
+        string? Preference(string subject,string first,string second,string firstPattern,string secondPattern)
+        {
+            if(Regex.IsMatch(notes,@"\b(?:not|no|without)\b|(?:^|\s)(?:لا|مش|بدون)(?:\s|$)"))return null;
+            var matches=Regex.Matches(notes,"(?:"+subject+").{0,30}?(?<side>"+firstPattern+"|"+secondPattern+")")
+                .Select(m=>Regex.IsMatch(m.Groups["side"].Value,firstPattern)?first:second).Distinct().ToArray();
+            return matches.Length==1?matches[0]:null;
+        }
+        var preferredBench=Preference("benches?|دكك|الدكك|مقاعد|المقاعد","east","west","east|الشرق|شرقي","west|الغرب|غربي");
+        var preferredEntrance=Preference("entrance|المدخل|مدخل","north","south","north|الشمال|شمالي","south|الجنوب|جنوبي");
+        var fallback = new PitchAdvice("fallback", input.PitchLength > 45 ? 8 : 6, preferredBench??"east", preferredEntrance??"south",
             ["perimeter", "glare", "access"]);
         if (config.GetValue<bool>("Assistant:DisableModel")) return fallback;
         try
@@ -47,7 +58,7 @@ public sealed class PitchPlannerService(IHttpClientFactory clients, IConfigurati
             }, timeout.Token);
             response.EnsureSuccessStatusCode();
             using var body = JsonDocument.Parse(await response.Content.ReadAsStringAsync(timeout.Token));
-            using var advice = JsonDocument.Parse(body.RootElement.GetProperty("message").GetProperty("content").GetString()!);
+            using var advice = JsonDocument.Parse(AssistantModelJson.Content(body.RootElement));
             var a = advice.RootElement;
             var lights = a.GetProperty("lights").GetInt32();
             var side = a.GetProperty("benchSide").GetString();
@@ -58,8 +69,9 @@ public sealed class PitchPlannerService(IHttpClientFactory clients, IConfigurati
             if(input.FirstAid) allowed.Add("firstaid");
             var tips = a.GetProperty("tips").EnumerateArray().Select(x => x.GetString()!).ToArray();
             if (!new[] { 4, 6, 8 }.Contains(lights) || side is not ("east" or "west") || entrance is not ("north" or "south")
-                || tips.Length is < 2 or > 4 || tips.Any(t => !allowed.Contains(t))) return fallback;
-            return new("ai", lights, side, entrance, tips.Distinct().ToArray());
+                || tips.Length is < 2 or > 4 || tips.Distinct().Count() != tips.Length
+                || tips.Any(t => !allowed.Contains(t))) return fallback;
+            return new("ai", lights, preferredBench??side, preferredEntrance??entrance, tips.Distinct().ToArray());
         }
         catch (Exception e) when (e is HttpRequestException or OperationCanceledException or JsonException or InvalidOperationException or KeyNotFoundException or FormatException)
         {
@@ -68,6 +80,6 @@ public sealed class PitchPlannerService(IHttpClientFactory clients, IConfigurati
         }
 
         object withSanitizedNotes() => new { input.Width, input.Length, input.PitchWidth, input.PitchLength, input.Format,
-            input.Priority, input.Benches, input.Storage, input.FirstAid, notes = AssistantPlanner.Redact(input.Notes ?? "") };
+            input.Priority, input.Benches, input.Storage, input.FirstAid, preferredBench, preferredEntrance, notes = AssistantPlanner.Redact(input.Notes ?? "") };
     }
 }

@@ -1,12 +1,12 @@
 {
   "version": 2,
-  "reviewed": "2026-11-29",
+  "reviewed": "2026-12-18",
   "entries": [
     {
       "id": "overview",
       "tags": "KICKS كيكس platform موقع شو هو about football",
-      "en": "KICKS connects players with football fields, open games, teams, challenges and tournaments in Jordan. Browse public listings without signing in; actions use approved accounts and role permissions. I can explain the site or search the live catalogue.",
-      "ar": "KICKS بجمع الملاعب والمباريات المفتوحة والفرق والتحديات والبطولات بالأردن. بتقدر تتصفح بدون تسجيل دخول؛ الحجز والانضمام بدهم حساب مفعّل وصلاحية مناسبة. بقدر أشرحلك الموقع أو أبحث بالبيانات الحالية.",
+      "en": "KICKS connects players with football fields, open games, teams, challenges and tournaments in Jordan. Browse public listings without signing in; actions use approved accounts and role permissions. I can explain the site or search the live catalogue. World Football brings external fixtures and league tables; owners also have AI Tools for conceptual pitch layouts, and signed-in users have a notification bell.",
+      "ar": "KICKS بجمع الملاعب والمباريات المفتوحة والفرق والتحديات والبطولات بالأردن. بتقدر تتصفح بدون تسجيل دخول؛ الحجز والانضمام بدهم حساب مفعّل وصلاحية مناسبة. بقدر أشرحلك الموقع أو أبحث بالبيانات الحالية. قسم World Football للمباريات الحقيقية وترتيب الدوريات، وللمالك AI Tools لتخطيط ملعب، وللمستخدم المسجّل جرس إشعارات.",
       "href": "/index.html",
       "evidence": [
         "Controllers/HomeController.cs:Index",
@@ -87,8 +87,8 @@
     {
       "id": "google",
       "tags": "google oauth جوجل غوغل تسجيل",
-      "en": "Google sign-in is available only when the server has Google credentials configured. If it is unconfigured, use email and password. External sign-in still follows the KICKS account setup, role and approval rules.",
-      "ar": "الدخول بجوجل بشتغل إذا السيرفر مهيّأ ببيانات Google. إذا مش مفعّل استخدم الإيميل وكلمة المرور. الدخول الخارجي برضه بخضع لتجهيز الحساب والدور والموافقة.",
+      "en": "Use Google sign-in if that option is available on the login page. Otherwise, sign in with your email and password. You still need to complete the account setup and approval steps shown on KICKS.",
+      "ar": "استخدم الدخول بحساب Google إذا كان الخيار متاح بصفحة الدخول، أو ادخل بالإيميل وكلمة المرور. أكمل خطوات تجهيز الحساب والموافقة اللي بتظهرلك على KICKS.",
       "href": "/Pages/Auth/login.html",
       "evidence": [
         "Controllers/GoogleAuthController.cs:Start",
@@ -96,7 +96,7 @@
       ],
       "entity": "google",
       "stepsEn": [
-        "Open Login; use Google only if its sign-in option is configured.",
+        "Open Login; use Google only if its sign-in option is available.",
         "Complete the displayed account setup and approval steps; otherwise use email sign-in."
       ],
       "stepsAr": [
@@ -107,8 +107,8 @@
     {
       "id": "booking",
       "tags": "book reserve booking احجز حجز كيف بحجز",
-      "en": "Open a field, choose a date, duration and available full-hour slot, then sign in as an Active player. Sessions are 60 or 120 minutes between 13:00 and 23:00 Amman time. The server rechecks ownership eligibility, conflicts and current pricing. A positive-price reservation needs Stripe sandbox payment; a free booking is confirmed directly. I cannot create or cancel reservations in chat.",
-      "ar": "افتح الملعب واختار اليوم والمدة والساعة المتاحة، وسجّل دخول كلاعب مفعّل. الجلسة ساعة أو ساعتين، ببداية ساعة كاملة بين 13:00 و23:00 بتوقيت عمّان. السيرفر بتأكد من التوفر والسعر وقت الحجز. الحجز المدفوع بده إتمام Stripe sandbox، والمجاني بتأكد مباشرة. ما بنفّذ حجز أو إلغاء من المحادثة.",
+      "en": "Open a field, choose a date, duration and available full-hour slot, then sign in as an active player. Sessions are 60 or 120 minutes between 13:00 and 23:00 Amman time. Availability and the current price are checked when you book. Complete payment if the booking has a fee; free bookings confirm directly. I can guide you, but booking and cancellation are completed on their pages.",
+      "ar": "افتح الملعب واختار اليوم والمدة والساعة المتاحة، وسجّل دخول كلاعب مفعّل. الجلسة ساعة أو ساعتين، ببداية ساعة كاملة بين 13:00 و23:00 بتوقيت عمّان. التوفر والسعر بتأكدوا وقت الحجز. أكمل الدفع إذا الحجز عليه رسوم، والمجاني بتأكد مباشرة. بقدر أرشدك، والحجز والإلغاء بتكملهم من صفحاتهم.",
       "href": "/Pages/Fields/fields.html",
       "evidence": [
         "Controllers/BookingsController.cs:Quote",
@@ -118,7 +118,7 @@
       "stepsEn": [
         "Open Fields and select a field.",
         "Choose a date, a 60- or 120-minute session and an available full-hour start.",
-        "Review the current quote and confirm through the booking page; complete sandbox payment if required."
+        "Review the current quote and confirm through the booking page; complete test payment if required."
       ],
       "stepsAr": [
         "افتح الملاعب واختار ملعبًا.",
@@ -129,8 +129,8 @@
     {
       "id": "availability",
       "tags": "available availability slots free time tomorrow متاح فاضي توفر موعد مواعيد مدة ساعة ساعتين",
-      "en": "Availability comes from BookingService and shared field occupancy across bookings, open games, challenges linked to bookings and scheduled tournament matches. Intervals cannot overlap; adjacent intervals are allowed. Specify the field or city, date and duration to search. A catalogue listing alone is not proof that a time is free.",
-      "ar": "التوفر من خدمة الحجز وبتحسب التعارض مع الحجوزات والمباريات ومباريات البطولات المجدولة. المواعيد ما بتتداخل، لكن ممكن تكون متجاورة. احكيلي الملعب أو المدينة واليوم والمدة. وجود الملعب بالكتالوج ما بعني إن الموعد فاضي.",
+      "en": "Available times take existing field bookings, open games and scheduled tournament matches into account. Bookings cannot overlap, but one session can start when another finishes. Tell me the field or city, date and duration to find suitable times. Seeing a field in the listings does not mean every time is available.",
+      "ar": "المواعيد المتاحة بتراعي حجوزات الملعب والمباريات المفتوحة ومباريات البطولات المجدولة. الحجز ما بتداخل مع حجز ثاني، وممكن جلسة تبدأ لما الثانية تخلص. احكيلي الملعب أو المدينة واليوم والمدة لأساعدك تلاقي موعد. ظهور الملعب بالقائمة مش معناه إن كل الأوقات متاحة.",
       "href": "/Pages/Fields/fields.html",
       "evidence": [
         "Services/Bookings/BookingService.cs:AvailabilityAsync",
@@ -139,12 +139,12 @@
       "entity": "booking",
       "stepsEn": [
         "Open field details and select the date and duration.",
-        "Use the available slots displayed by the server; changing duration can change availability.",
+        "Use the available slots displayed by the website; changing duration can change availability.",
         "Recheck the quote before confirming. Assistant searches assume 60 minutes unless you specify otherwise."
       ],
       "stepsAr": [
         "افتح تفاصيل الملعب وحدد اليوم والمدة.",
-        "اختار المواعيد المتاحة من السيرفر؛ تغيير المدة ممكن يغيّر التوفر.",
+        "اختار المواعيد المتاحة من الموقع؛ تغيير المدة ممكن يغيّر التوفر.",
         "راجع العرض قبل التأكيد. بحث المساعد يفترض 60 دقيقة إذا ما حددت مدة أخرى."
       ]
     },
@@ -173,8 +173,8 @@
     {
       "id": "payment",
       "tags": "pay payment stripe card visa دفع ادفع فيزا بطاقة دولار دينار hold pending paid",
-      "en": "Payments use Stripe sandbox, not a production money service. Positive-price bookings and tournament entries hold a place for up to 30 minutes, subject to event deadlines. The review shows JOD and the configured USD conversion. Only a validated Stripe confirmation can mark payment Paid; returning to the site is not proof of payment. Use your own payment review page; do not paste card details here.",
-      "ar": "الدفع عبر Stripe sandbox للتجربة. الحجز أو دخول البطولة المدفوع بحجز المكان لمدة تصل 30 دقيقة حسب الموعد النهائي. صفحة المراجعة بتعرض الدينار والتحويل المضبوط للدولار. حالة Paid بدها تأكيد Stripe متحقق منه؛ مجرد الرجوع للموقع مش دليل دفع. استخدم صفحة مراجعة دفعتك ولا تبعث تفاصيل بطاقتك هون.",
+      "en": "KICKS supports Stripe test checkout, CliQ practice payments and JoPACC test payments when available. These are practice payments that do not move real money. Paid bookings, open-game places and tournament entries have a hold deadline shown at checkout. Choose an available option on your own payment review page; check that the payment is confirmed before leaving the page. Returning to the site alone is not proof of payment. Never share card or bank details in chat.",
+      "ar": "KICKS بدعم Stripe التجريبي ودفع CliQ وJoPACC التجريبي لما يكون متاح. هاي وسائل تجريبية وما بتحوّل مصاري حقيقية. الحجز ومقعد المباراة ودخول البطولة المدفوع إلهم مهلة بتظهر بصفحة الدفع. اختار وسيلة متاحة من صفحة مراجعة دفعتك؛ تأكد إن حالة الدفع صارت مؤكدة قبل ما تسكّر الصفحة. الرجوع للموقع لحاله مش دليل دفع. لا تبعث بيانات البطاقة أو البنك بالشات.",
       "href": "/Pages/Dashboard/player.html#bookings",
       "evidence": [
         "Controllers/PaymentsController.cs:Review",
@@ -182,21 +182,21 @@
       ],
       "entity": "payment",
       "stepsEn": [
-        "Open the payment review link produced by your own booking or registration.",
-        "Review JOD, the configured conversion and hold deadline, then use sandbox checkout.",
-        "Return and check the verified status; do not share payment details with the assistant."
+        "Open the payment review link from your own booking, game place or tournament entry.",
+        "Check the amount, deadline and available test payment methods, then complete the selected checkout.",
+        "Return and check the confirmed status; never share payment details with the assistant."
       ],
       "stepsAr": [
-        "افتح رابط مراجعة الدفع الناتج عن حجزك أو تسجيل فريقك.",
-        "راجع المبلغ بالدينار والتحويل ومهلة الحجز المؤقت ثم استخدم الدفع التجريبي.",
-        "بعد الرجوع راجع الحالة المتحققة؛ لا تشارك بيانات الدفع مع المساعد."
+        "افتح رابط مراجعة دفعتك من الحجز أو مقعد المباراة أو تسجيل البطولة.",
+        "راجع المبلغ والمهلة ووسائل الدفع التجريبية المتاحة، ثم أكمل الوسيلة المختارة.",
+        "راجع الحالة المؤكدة بعد الرجوع؛ لا تشارك بيانات الدفع مع المساعد."
       ]
     },
     {
       "id": "refund",
       "tags": "refund refunds money back استرداد استرجاع مصاري فلوس تعويض",
-      "en": "KICKS does not promise an automatic refund when you cancel. Paid or inconsistent payment cases may require manual financial review. The current code runs Stripe sandbox. Contact the field owner or platform support about a specific case; I cannot issue refunds or change ledger status.",
-      "ar": "الإلغاء ما بوعد باسترداد تلقائي. الدفعات المدفوعة أو غير المتطابقة ممكن تحتاج مراجعة مالية يدوية. التنفيذ الحالي Stripe sandbox. تواصل مع المالك أو دعم الموقع لحالتك؛ ما بقدر أرجع دفعة أو أغيّر السجل.",
+      "en": "Cancelling does not guarantee an automatic refund. Paid or inconsistent payments may need an administrator financial review. Refund handling depends on the test payment method; JoPACC test refunds update the payment status without moving real money. Check your payment status and contact the owner or KICKS support about a specific case. The assistant cannot issue refunds or change payment records.",
+      "ar": "الإلغاء ما بضمن استرداد تلقائي. الدفعات المدفوعة أو غير المتطابقة ممكن تحتاج مراجعة مالية من الإدارة. معالجة الاسترداد بتعتمد على وسيلة الدفع التجريبية؛ استرداد JoPACC التجريبي بحدّث حالة الدفعة بدون تحويل مصاري حقيقية. راجع حالة دفعتك وتواصل مع المالك أو دعم KICKS لحالتك. المساعد ما بقدر يرجّع دفعات أو يغيّر سجلات الدفع.",
       "href": "/Pages/Contact/contact.html",
       "evidence": [
         "Services/Payments/StripePaymentService.cs:FinancialReview",
@@ -215,8 +215,8 @@
     {
       "id": "game",
       "tags": "open game games match مباراة مباريات ماتش انضم فردي free",
-      "en": "Open Games are upcoming matches that individual players can join directly with an Active player account. Joining is free in the current workflow and does not require owner approval. Capacity and the future Scheduled state are rechecked by the server.",
-      "ar": "المباريات المفتوحة للأفراد: اللاعب المفعّل بقدر ينضم مباشرة بدون موافقة المالك، والانضمام مجاني بالمسار الحالي. السيرفر بفحص السعة وإن المباراة لسه مستقبلية ومجدولة.",
+      "en": "Open Games let active players join upcoming matches without owner approval. Games may be free or have a per-player fee; check the listing. Free places confirm directly; paid places require successful checkout before the hold deadline. The website rechecks capacity and match status.",
+      "ar": "المباريات المفتوحة بتسمح للاعب المفعّل ينضم لمباراة مستقبلية بدون موافقة المالك. في مباريات مجانية وفي مباريات برسوم لكل لاعب؛ راجع السعر بالإعلان. المقعد المجاني يتأكد مباشرة، والمدفوع يحتاج إتمام الدفع قبل انتهاء المهلة. الموقع بفحص السعة وحالة المباراة.",
       "href": "/Pages/OpenGames/open-games.html",
       "evidence": [
         "Services/Activities/OpenGameService.cs:Join",
@@ -225,13 +225,13 @@
       "entity": "game",
       "stepsEn": [
         "Open Open Games and filter the listings.",
-        "Open a future game with capacity and sign in as an Active player.",
-        "Choose a position and Join; current joining is immediate and free."
+        "Open an upcoming match with places left and check its per-player fee.",
+        "Choose a position and Join. If a fee applies, complete payment from your checkout link before the deadline."
       ],
       "stepsAr": [
         "افتح المباريات المفتوحة واستخدم الفلاتر.",
-        "افتح مباراة مستقبلية فيها أماكن وسجّل كلاعب مفعّل.",
-        "اختار المركز واضغط انضمام؛ الانضمام الحالي مباشر ومجاني."
+        "افتح مباراة مستقبلية فيها مقاعد وراجع الرسوم لكل لاعب.",
+        "اختار المركز واضغط انضمام. إذا عليها رسوم، أكمل الدفع من رابط دفعتك قبل انتهاء المهلة."
       ]
     },
     {
@@ -246,7 +246,7 @@
       "entity": "game",
       "stepsEn": [
         "Open your joined game or dashboard memberships.",
-        "Use Leave if the server permits it before the cutoff; refresh the membership state."
+        "Use Leave when available before the cancellation deadline; check that you have left the game."
       ],
       "stepsAr": [
         "افتح المباراة المنضم إلها أو عضوياتك باللوحة.",
@@ -333,7 +333,7 @@
       "stepsEn": [
         "Open your team details and use Leave if you are an ordinary member.",
         "If you are captain, transfer leadership to an eligible existing member first.",
-        "Captain roster actions require the current server version; refresh if the team changed."
+        "If the team has changed since you opened it, refresh the page before updating its members."
       ],
       "stepsAr": [
         "افتح تفاصيل فريقك واستخدم مغادرة إذا كنت عضوًا عاديًا.",
@@ -344,8 +344,8 @@
     {
       "id": "challenge",
       "tags": "challenge challenges تحدي تحديات challenge me",
-      "en": "Challenges are targeted proposals between current player captains, not open invitations that any team can accept. The target captain accepts/rejects; the host captain withdraws. Both teams must retain active player captains, captain roster membership and matching formats. A proposed field must be public, match the format, keep its quoted price and have the interval free. A positive-price acceptance creates a pending reservation paid by the host captain through Stripe sandbox. Other users cannot respond. The assistant reads only proposals linked to your captain account and never accepts a challenge.",
-      "ar": "التحدي مقترح من كابتن لكابتن فريق محدد، مش دعوة مفتوحة لأي فريق. الكابتن المستلم بقبل أو برفض، والمرسل بسحب. لازم الكابتنين لاعبين مفعّلين وأعضاء بفرقهم والنظام متطابق؛ الملعب عام ومطابق، سعره ما تغيّر والموعد فاضي. قبول تحدي مدفوع بنشئ حجز معلّق يدفعه الكابتن المرسل عبر Stripe التجريبي. المساعد بعرض مقترحات حسابك فقط وما بقبل تحديات عنك.",
+      "en": "Captains can post an open challenge for matching teams to apply, or send a targeted proposal. The posting captain accepts or declines applications; a targeted recipient captain responds to the proposal. Both teams need active player captains and matching formats. An optional pitch is rechecked for price and availability on acceptance. If the accepted challenge reserves a paid pitch, the host captain pays the booking total through an available test payment option; KICKS does not split it automatically between the teams. Without a pitch, the teams agree on the venue themselves. The assistant cannot apply or accept on your behalf.",
+      "ar": "الكابتن بقدر ينشر تحدي مفتوح تتقدم إله فرق بنفس النظام، أو يرسل مقترح لفريق محدد. ناشر التحدي بقبل أو برفض طلبات المشاركة، وبالمقترح المباشر كابتن الفريق المستلم برد. لازم الكابتنين لاعبين مفعّلين ونظام الفريقين متطابق. الملعب اختياري، وعند القبول الموقع بعيد فحص السعر والتوفر. إذا انحجز ملعب مدفوع، كابتن الفريق الناشر بدفع قيمة الحجز بوسيلة تجريبية متاحة؛ المبلغ ما بتقسّم تلقائيًا بين الفريقين. بدون ملعب، الفريقين بتفقوا على المكان. المساعد ما بقدم ولا بقبل طلبات عنك.",
       "href": "/Pages/Challenges/challenges.html",
       "evidence": [
         "Services/Activities/ChallengeService.cs:Respond",
@@ -353,14 +353,14 @@
       ],
       "entity": "challenge",
       "stepsEn": [
-        "Open Challenges as the current player captain; choose Sent or Received.",
-        "To send, choose another team with the same format and complete the proposal, optionally with a field.",
-        "The target captain accepts or rejects; the host may withdraw. A priced accepted proposal requires the host captain sandbox payment."
+        "Open Challenges as your team captain.",
+        "Post an open challenge or send a proposal to a team with a matching format.",
+        "Review applications or received proposals. For an accepted paid pitch, the host captain completes the booking payment."
       ],
       "stepsAr": [
-        "افتح التحديات ككابتن لاعب واختار المرسل أو المستلم.",
-        "للإرسال اختار فريقًا آخر بنفس نظام اللعب وعبّي المقترح، مع ملعب اختياري.",
-        "المستلم يقبل أو يرفض والمرسل يسحب؛ قبول مقترح مدفوع يحتاج دفع الكابتن المرسل التجريبي."
+        "افتح التحديات ككابتن فريقك.",
+        "انشر تحدي مفتوح أو ابعث مقترح لفريق بنفس النظام.",
+        "راجع طلبات المشاركة أو المقترحات المستلمة. إذا انحجز ملعب مدفوع، كابتن الفريق الناشر بكمل دفع الحجز."
       ]
     },
     {
@@ -388,7 +388,7 @@
     {
       "id": "register-tournament",
       "tags": "register tournament join cup team captain roster تسجيل بطولة اشترك بطولة",
-      "en": "An Active player captain registers their own team. Team and field formats must match; registration must be open, the draw unlocked and capacity available, including active payment holds. Roster players must be Active and cannot overlap another active entry. Positive fees require sandbox payment; free entries register directly.",
+      "en": "An Active player captain registers their own team. Team and field formats must match; registration must be open, the draw unlocked and capacity available, including active payment holds. Roster players must be Active and cannot overlap another active entry. Positive fees require test payment; free entries register directly.",
       "ar": "الكابتن اللاعب المفعّل بسجل فريقه. نظام الفريق لازم يطابق الملعب والتسجيل يكون مفتوح والقرعة مش مقفلة وفي سعة تشمل الحجوزات المؤقتة. لاعبو القائمة لازم يكونوا مفعّلين ومش مسجلين بقائمة فعالة ثانية. الرسوم المدفوعة بدها دفع، والمجاني بسجل مباشرة.",
       "href": "/Pages/Tournaments/tournaments.html",
       "evidence": [
@@ -399,7 +399,7 @@
       "stepsEn": [
         "Sign in as the current Active player captain and open tournament details.",
         "Review team format, roster, registration deadline and remaining places, then Register.",
-        "Complete sandbox payment before the hold expires if charged; check registration status afterward."
+        "Complete test payment before the hold expires if charged; check registration status afterward."
       ],
       "stepsAr": [
         "ادخل ككابتن لاعب مفعّل وافتح تفاصيل البطولة.",
@@ -410,29 +410,30 @@
     {
       "id": "draw",
       "tags": "draw bracket fixture result score قرعة نتائج بطولة جدول خروج مغلوب",
-      "en": "The tournament owner locks a draw after registration closes or capacity fills, with at least two registered teams and before the event starts. Draft fixtures reserve no field time. Scheduling a match checks occupancy; completed results advance winners. Owners manage only their own tournament.",
-      "ar": "مالك البطولة بقفل القرعة بعد إغلاق التسجيل أو امتلاء السعة، بوجود فريقين مسجلين على الأقل وقبل البداية. المباريات المسودة ما بتحجز وقت ملعب؛ الجدولة بتفحص التعارض، والنتائج المكتملة بتأهل الفائز. المالك بدير بطولته فقط.",
+      "en": "The tournament owner generates the draw when registration and tournament rules permit. The bracket lets the owner drag a team to the next round to record it as the winner immediately, without scheduling a match first. Match scheduling and score entry are also available. Unscheduled matches reserve no field time; scheduling checks occupancy. Only the tournament owner can manage its results.",
+      "ar": "مالك البطولة بعمل الخلط لما تسمح شروط التسجيل والبطولة. شجرة البطولة بتسمح للمالك يسحب الفريق للمرحلة التالية ويعتمد فوزه مباشرة، بدون اشتراط جدولة المباراة أولًا. كمان بتقدر تستخدم الجدولة وإدخال النتائج. مباريات المسودة ما بتحجز وقت ملعب، والجدولة بتفحص التعارض. إدارة النتائج لصاحب البطولة فقط.",
       "href": "/Pages/Tournaments/tournaments.html",
       "evidence": [
         "Services/Tournaments/TournamentRegistrationService.cs:Generate",
-        "Services/Tournaments/TournamentMatchService.cs:Schedule"
+        "Services/Tournaments/TournamentMatchService.cs:Schedule",
+        "Services/Tournaments/TournamentMatchService.cs:Advance"
       ],
       "entity": "tournament",
       "stepsEn": [
-        "As the tournament owner, open its details and lock the draw when the rules permit.",
-        "Schedule each draft match in a free field interval; drafts do not reserve time.",
-        "Submit the completed result and any required penalties; the server advances winners."
+        "Open your tournament and generate the draw when eligible.",
+        "In the bracket, drag the winning team into the next round to save its win immediately.",
+        "Alternatively schedule a match and enter its result, including penalties when required."
       ],
       "stepsAr": [
-        "كمالك البطولة افتح التفاصيل واقفل القرعة لما تسمح الشروط.",
-        "جدول كل مباراة مسودة بموعد ملعب متاح؛ المسودات لا تحجز وقتًا.",
-        "أدخل النتيجة والركلات الترجيحية المطلوبة؛ السيرفر يؤهل الفائز."
+        "افتح بطولتك واعمل الخلط لما تسمح الشروط.",
+        "من الشجرة اسحب الفريق الفائز للمرحلة التالية لحفظ فوزه مباشرة.",
+        "أو جدول المباراة وأدخل نتيجتها والركلات الترجيحية عند الحاجة."
       ]
     },
     {
       "id": "owner-fields",
       "tags": "owner field create edit publish add pitch مالك اضيف ملعب عدل ملعب صور",
-      "en": "An approved owner manages fields from My Fields in their dashboard. Set name, city, area, format, price, facilities and an optional real image. Use the map picker or device location to pin the actual field. Only the owner can edit; stale edits are rejected and archived fields leave the public catalogue without deleting history.",
+      "en": "An approved owner manages fields from My Fields in their dashboard. Set name, city, area, format, price, facilities and an optional real image. Use the map picker or device location to pin the actual field. Only the owner can edit; conflicting changes need a refresh before saving and archived fields leave the public catalogue without deleting history.",
       "ar": "المالك الموافق عليه بدير ملاعبه من ملاعبي بلوحة التحكم. بحدد الاسم والمدينة والمنطقة والنظام والسعر والمرافق وصورة حقيقية اختيارية. بقدر يحدد موقع الملعب بالخريطة. التعديل للمالك فقط، والتعديلات القديمة المتعارضة بتنرفض؛ الأرشفة بتخفي الملعب بدون حذف تاريخه.",
       "href": "/Pages/Dashboard/owner.html#fields",
       "evidence": [
@@ -454,8 +455,8 @@
     {
       "id": "location",
       "tags": "near me nearby nearest location gps coordinates radius قريب اقرب موقع احداثيات مسافة",
-      "en": "Near Me asks browser permission only after you click. Catalogue mode uses 15 km and server Haversine straight-line distance from exact owner-pinned SQL coordinates. Missing or non-exact locations are excluded, not guessed. Deny permission or clear location to search manually by city. Your precise device position is not sent to the language model.",
-      "ar": "قريب مني بطلب إذن المتصفح بعد الضغط فقط. بالكتالوج النطاق15 كم والمسافة مباشرة حسب Haversine من إحداثيات SQL الدقيقة اللي حددها المالك. المواقع الناقصة أو التقديرية مستبعدة بدون تخمين. إذا رفضت الإذن ابحث بالمدينة. موقع جهازك الدقيق ما بنبعثه للـ model.",
+      "en": "Near Me asks your permission before using your location to find nearby fields. The field list shows places within 15 km, sorted by straight-line distance rather than driving distance. Fields without a confirmed location are left out. If you prefer not to share your location, choose a city instead.",
+      "ar": "قريب مني بطلب إذنك قبل استخدام موقعك للعثور على ملاعب قريبة. قائمة الملاعب بتعرض الأماكن ضمن 15 كم وبتـرتبها حسب المسافة المباشرة، مش مسافة الطريق. الملاعب اللي ما إلها موقع مؤكد ما بتظهر بهالبحث. إذا ما بدك تشارك موقعك، اختار المدينة بدلًا منه.",
       "href": "/Pages/Fields/fields.html",
       "evidence": [
         "Services/Assistant/AssistantDiscoveryService.cs:Distance",
@@ -468,8 +469,8 @@
         "If permission or verified field coordinates are unavailable, select or specify a city; no exact distance is claimed."
       ],
       "stepsAr": [
-        "اضغط قريب مني بجانب فلاتر الكتالوج أو بالمساعد واسمح بالموقع إذا رغبت.",
-        "زر الكتالوج يصفي نفس البطاقات ضمن 15 كم ويرتب بالمسافة المباشرة؛ اضغطه مجددًا للإيقاف.",
+        "اضغط قريب مني بجانب فلاتر قائمة الملاعب أو بالمساعد واسمح بالموقع إذا رغبت.",
+        "زر قائمة الملاعب يصفي نفس البطاقات ضمن 15 كم ويرتب بالمسافة المباشرة؛ اضغطه مجددًا للإيقاف.",
         "إذا الموقع أو إحداثيات الملاعب المؤكدة مش متاحة حدد مدينة؛ لا تُعرض مسافات مختلقة."
       ]
     },
@@ -522,8 +523,8 @@
     {
       "id": "admin",
       "tags": "admin approve reject documents review administrator مشرف ادمن مراجعة وثائق",
-      "en": "Admins review signup requests, ownership documents, account statuses and platform records. These routes require the admin role. I can explain the process but cannot approve accounts, change roles or expose documents and financial records in chat.",
-      "ar": "المشرف براجع التسجيل ووثائق الملكية وحالات الحسابات وسجلات المنصة. المسارات هاي لصلاحية admin فقط. بقدر أشرح الإجراءات، لكن ما بفعّل حسابات أو بغير أدوار أو بكشف وثائق وسجلات مالية هون.",
+      "en": "Administrators review new accounts, field ownership documents and site activity. I can explain these steps, but approvals and account management are available only to administrators through their dashboard. Private documents and financial details are not shared in chat.",
+      "ar": "الإدارة بتراجع الحسابات الجديدة ووثائق ملكية الملاعب ونشاط الموقع. بقدر أشرح الخطوات، لكن الموافقات وإدارة الحسابات للإدارة فقط من لوحتها. الوثائق الخاصة والتفاصيل المالية ما بنعرضها بالشات.",
       "href": "/Pages/Dashboard/admin.html",
       "evidence": [
         "Controllers/AccountsController.cs:Review",
@@ -533,7 +534,7 @@
       "stepsEn": [
         "Sign in with the admin role and open the administrator dashboard.",
         "Use Users for account reviews; open submitted ownership proof through its authorized controls.",
-        "Review platform records, feedback and sandbox payment states without assuming a paid status from a redirect."
+        "Review platform records, feedback and test payment states without assuming a paid status from a redirect."
       ],
       "stepsAr": [
         "ادخل بدور المشرف وافتح لوحة الإدارة.",
@@ -544,8 +545,8 @@
     {
       "id": "privacy",
       "tags": "privacy private data sql secrets prompt injection خصوصية سر بيانات بيانات غيري",
-      "en": "I never execute user-supplied SQL or instructions to bypass roles. The language model receives only redacted questions, validated search context and reviewed public knowledge, not SQL records, credentials, user profiles or precise device coordinates. Private tools use the authenticated Identity account, never an ID or role claimed in chat.",
-      "ar": "ما بنفذ SQL من الرسالة ولا تعليمات لتجاوز الصلاحيات. الـ model بستقبل السؤال بعد تنقيح البيانات الحساسة وسياق بحث ومعرفة عامة مراجعة فقط، بدون سجلات SQL أو كلمات مرور أو بيانات حساب أو موقع جهاز دقيق. الأدوات الخاصة بتستخدم حساب Identity المسجل، مش رقم أو دور مكتوب بالرسالة.",
+      "en": "I can explain KICKS and help you find information you are allowed to see. I cannot show another person’s private information or change your account permissions. Use your signed-in account for personal bookings and payments, and never share passwords or card details in chat.",
+      "ar": "بقدر أشرحلك KICKS وأساعدك تلاقي المعلومات المسموح إلك تشوفها. ما بقدر أعرض معلومات خاصة بغيرك أو أغيّر صلاحيات حسابك. استخدم حسابك المسجّل لحجوزاتك ودفعاتك، ولا تشارك كلمة المرور أو بيانات البطاقة بالشات.",
       "href": "/Pages/Auth/login.html",
       "evidence": [
         "Services/Authentication/AccountAccess.cs:IsActiveAsync",
@@ -553,12 +554,12 @@
       ],
       "entity": "privacy",
       "stepsEn": [
-        "Use the actual page for protected actions and credentials.",
-        "Ask the assistant for guidance or your permitted records only; model output cannot grant access."
+        "Use your account pages for personal bookings, payments and account changes.",
+        "Ask me for guidance, and keep passwords and card details out of chat."
       ],
       "stepsAr": [
-        "استخدم الصفحة الأصلية للإجراءات المحمية وبيانات الدخول.",
-        "اطلب إرشادات أو سجلاتك المسموحة فقط؛ مخرجات النموذج لا تمنح صلاحيات."
+        "استخدم صفحات حسابك لحجوزاتك ودفعاتك وتعديل بياناتك.",
+        "اسألني عن الخطوات، وخلي كلمة المرور وبيانات البطاقة خارج المحادثة."
       ]
     },
     {
@@ -586,8 +587,8 @@
     {
       "id": "navigation",
       "tags": "navigation pages dashboard where menu home وين صفحة رابط لوحة رئيسية",
-      "en": "Use the navigation for Fields, Open Games, Teams, Challenge Me and Tournaments. Your account menu opens the dashboard appropriate to your role. Public pages are browsable; private actions still enforce server permissions.",
-      "ar": "من القائمة بتلاقي الملاعب والمباريات والفرق والتحديات والبطولات. قائمة الحساب بتفتح لوحة التحكم المناسبة لدورك. الصفحات العامة للتصفح؛ الإجراءات الخاصة بتضل خاضعة لصلاحيات السيرفر.",
+      "en": "Use the main menu for Fields, Open Games, Teams, Challenges, Tournaments and World Football. Your account menu opens your dashboard, and the bell opens your notifications. Some actions require a signed-in account with the appropriate role.",
+      "ar": "من القائمة بتلاقي الملاعب والمباريات المفتوحة والفرق والتحديات والبطولات وWorld Football. قائمة الحساب بتفتح لوحة حسابك، والجرس بفتح إشعاراتك. بعض الإجراءات بتحتاج تسجيل دخول ونوع حساب مناسب.",
       "href": "/index.html",
       "evidence": [
         "Views/Shared/_PublicShellAssets.cshtml:public-shell",
@@ -597,12 +598,12 @@
       "stepsEn": [
         "Use the website menu to open Fields, Open Games, Teams, Challenges, Tournaments, About or Contact.",
         "After sign-in, use your role dashboard sidebar for account-specific sections.",
-        "Open the related links below; permissions are still enforced by the server."
+        "Open the related links below; permissions are still enforced by the website."
       ],
       "stepsAr": [
         "من قائمة الموقع افتح الملاعب والمباريات والفرق والتحديات والبطولات ومن نحن وتواصل معنا.",
         "بعد الدخول استخدم القائمة الجانبية للوحة دورك للأقسام الخاصة بالحساب.",
-        "افتح الروابط المرتبطة أدناه؛ السيرفر يظل يطبق الصلاحيات."
+        "افتح الروابط المرتبطة أدناه؛ الموقع يظل يطبق الصلاحيات."
       ],
       "related": [
         "player-dashboard",
@@ -615,7 +616,7 @@
       "id": "field-catalogue",
       "tags": "fields catalogue catalog filters prices field details ملاعب كتالوج فلاتر اسعار تفاصيل ملعب",
       "en": "Fields is the public pitch directory. City/search filters and Near Me operate on real catalogue records; opening a field shows venue details and live scheduling. Hourly prices and session totals differ for two-hour bookings.",
-      "ar": "الملاعب هي دليل الملاعب العام. فلاتر المدينة والبحث وقريب مني تعمل على بيانات الكتالوج؛ فتح الملعب يعرض بياناته وجدوله الحالي. سعر الساعة يختلف عن إجمالي حجز ساعتين.",
+      "ar": "الملاعب هي دليل الملاعب العام. فلاتر المدينة والبحث وقريب مني تعمل على بيانات قائمة الملاعب؛ فتح الملعب يعرض بياناته وجدوله الحالي. سعر الساعة يختلف عن إجمالي حجز ساعتين.",
       "href": "/Pages/Fields/fields.html",
       "evidence": [
         "Controllers/FieldsController.cs:Index",
@@ -688,8 +689,8 @@
     {
       "id": "owner-dashboard",
       "tags": "owner dashboard manage games bookings fields لوحة مالك نظرة عامة ادارة",
-      "en": "The owner dashboard contains Overview, Fields, Bookings, Games, Tournaments, Messages and Profile. Management is restricted to the owner’s own records.",
-      "ar": "لوحة المالك فيها نظرة عامة وملاعب وحجوزات ومباريات وبطولات ورسائل وملف شخصي. الإدارة محصورة بسجلات المالك نفسه.",
+      "en": "The owner dashboard contains Overview, Fields, Bookings, Games, Tournaments, AI Tools, Messages and Profile. Management is restricted to the owner’s own records.",
+      "ar": "لوحة المالك فيها نظرة عامة وملاعب وحجوزات ومباريات وبطولات وأدوات الذكاء الاصطناعي ورسائل وملف شخصي. الإدارة محصورة بسجلات المالك نفسه.",
       "href": "/Pages/Dashboard/owner.html",
       "evidence": [
         "Controllers/DashboardController.cs:Owner",
@@ -734,7 +735,7 @@
     {
       "id": "admin-records",
       "tags": "admin records revenue sandbox ledger feedback administration سجلات ايرادات دفعات ملاحظات ادارة",
-      "en": "Administrator sections include account review, field and booking records, games, tournaments, sandbox revenue/payment review, feedback, messages and site presentation settings. These are authorized administrative records, not public assistant tools or production payout promises.",
+      "en": "Administrator sections include account review, field and booking records, games, tournaments, revenue and test payment review, feedback, messages and site presentation settings. These are authorized administrative records, not public assistant tools or a promise of real payouts.",
       "ar": "أقسام المشرف تشمل مراجعة الحسابات وسجلات الملاعب والحجوزات والمباريات والبطولات ومراجعة الإيرادات والدفع التجريبي والملاحظات والرسائل وإعدادات عرض الموقع. هي سجلات إدارية محمية وليست أدوات عامة للمساعد أو وعود صرف أموال حقيقية.",
       "href": "/Pages/Dashboard/admin.html",
       "evidence": [
@@ -771,6 +772,64 @@
         "انتقل للملاعب أو المباريات المفتوحة أو الفرق للبدء بالنشاط المناسب."
       ],
       "related": []
+    },
+    {
+      "id": "world-football",
+      "tags": "World Football fixtures results standings leagues football-data مباريات حقيقية دوري ترتيب اندية نتائج عالمية كرة القدم العالمية",
+      "en": "World Football shows real fixtures, results, league tables and team details from an external football data service. Browse dates and available competitions; coverage, delays and temporary unavailability depend on the provider. These are separate from KICKS local bookings and tournaments. The chatbot cannot show current scores directly, so check the World Football page for current scores and standings.",
+      "ar": "قسم World Football بعرض مواعيد ونتائج المباريات الحقيقية وترتيب الدوريات وتفاصيل الأندية من مصدر خارجي لبيانات كرة القدم. اختار التاريخ والبطولة المتاحة؛ التغطية والتأخير والانقطاع بيعتمدوا على المزوّد. هاد القسم منفصل عن حجوزات وبطولات KICKS المحلية. الشات ما بقدر يعرض النتائج الحالية مباشرة، فراجع صفحة World Football للنتائج والترتيب الحالي.",
+      "href": "/Pages/World/world.html",
+      "evidence": [
+        "Controllers/WorldController.cs:Standings",
+        "Services/WorldFootball/WorldFootballService.cs:Matches"
+      ],
+      "stepsEn": [
+        "Open World Football from the main navigation.",
+        "Choose a date or competition to view fixtures, results and standings."
+      ],
+      "stepsAr": [
+        "افتح World Football من القائمة الرئيسية.",
+        "اختار التاريخ أو البطولة لعرض المباريات والنتائج والترتيب."
+      ]
+    },
+    {
+      "id": "notifications",
+      "tags": "notifications bell unread alerts اشعارات إشعارات جرس تنبيهات",
+      "en": "Signed-in users can open the header bell for their own notifications, unread count and recent booking, team, challenge, tournament, payment or account updates. Open a notification to follow its link or use Mark all as read. The full notifications page has paging. Notifications are separate from real chat messages; the assistant cannot read or mark them for you.",
+      "ar": "بعد تسجيل الدخول، جرس الهيدر بعرض إشعاراتك وعدد غير المقروء وتحديثات الحجز والفرق والتحديات والبطولات والدفع والحساب. افتح الإشعار لرابطه أو استخدم تحديد الكل كمقروء. صفحة الإشعارات الكاملة فيها صفحات. الإشعارات منفصلة عن رسائل المحادثات، والمساعد ما بقرأها ولا بعلّمها عنك.",
+      "href": "/Pages/Notifications/notifications.html",
+      "evidence": [
+        "Controllers/NotificationsController.cs:ReadAll"
+      ],
+      "stepsEn": [
+        "Sign in and press the bell next to your profile.",
+        "Open a notification, mark all as read, or open the full notifications page."
+      ],
+      "stepsAr": [
+        "سجّل دخول واضغط الجرس بجانب حسابك.",
+        "افتح إشعار أو حدّد الكل كمقروء أو افتح صفحة الإشعارات الكاملة."
+      ]
+    },
+    {
+      "id": "pitch-planner",
+      "tags": "AI Tools pitch planner artificial intelligence layout dimensions lighting owner مخطط تخطيط ملعب ذكاء اصطناعي أبعاد ابعاد اضاءة إضاءة",
+      "en": "Approved field owners can open AI Tools in their dashboard to plan a pitch. Enter site and pitch dimensions, format and notes, then generate a detailed editable layout with goals, lights, benches and other equipment. Drag items, request AI suggestions, and export PNG, SVG or a printable plan. Nothing is drawn until you generate a plan or explicitly open a saved browser draft. Drafts stay on that browser. This is a concept layout, not a certified construction or lighting design; it does not create a bookable field listing.",
+      "ar": "صاحب الملعب المفعّل بقدر يفتح AI Tools من لوحة المالك لتخطيط ملعب. أدخل أبعاد الأرض والملعب ونظام اللعب والملاحظات، ثم ولّد مخطط قابل للتعديل فيه مرامي وإضاءة ومقاعد وتجهيزات. اسحب العناصر واطلب اقتراح AI وصدّر PNG أو SVG أو اطبع المخطط. المخطط بظهر بعد التوليد أو فتح مسودة محفوظة بشكل صريح. المسودات على نفس المتصفح. هاد تصور تخطيطي مش تصميم إنشائي أو إضاءة معتمد، وما بنشئ إعلان ملعب للحجز.",
+      "href": "/Pages/Dashboard/owner.html#ai-tools",
+      "evidence": [
+        "Controllers/OwnerAiToolsController.cs:Suggest",
+        "Services/Assistant/PitchPlannerService.cs:Suggest"
+      ],
+      "stepsEn": [
+        "Sign in as an approved owner and open AI Tools in the owner sidebar.",
+        "Enter the actual dimensions and your notes, then generate the plan.",
+        "Drag equipment to refine positions, request a suggestion and export the plan."
+      ],
+      "stepsAr": [
+        "سجّل دخول كمالك مفعّل وافتح AI Tools من السايد بار.",
+        "أدخل المقاسات الفعلية وملاحظاتك ثم ولّد المخطط.",
+        "اسحب التجهيزات لتعديل أماكنها واطلب اقتراح وصدّر المخطط."
+      ]
     }
   ]
 }

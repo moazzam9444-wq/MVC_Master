@@ -123,9 +123,9 @@ public sealed class AssistantOrchestrator(AssistantPlanner planner,AssistantTurn
                     if(results.MissingCoordinates>0)message+=T($" {results.MissingCoordinates} venues lacked exact coordinates and were excluded.",$" تم استبعاد {results.MissingCoordinates} ملعب بدون إحداثيات دقيقة.");break;
                 case "general":
                     var answer=plan.GeneralAnswer;
-                    if(string.IsNullOrWhiteSpace(answer)||answer.Length>1200||Regex.IsMatch(answer,"kicks|كيكس",RegexOptions.IgnoreCase)||Regex.IsMatch(answer,@"https?://|www\.|<|\]\(")){message=T("General knowledge answers need the language model, which is unavailable for this request. I can still explain KICKS using verified project knowledge.","الإجابة العامة بحاجة للـ model وهو مش متاح لهالطلب. بقدر أشرح KICKS من معلومات المشروع المتحققة.");break;}
+                    if(string.IsNullOrWhiteSpace(answer)||answer.Length>1200||Regex.IsMatch(answer,"kicks|كيكس",RegexOptions.IgnoreCase)||Regex.IsMatch(answer,@"https?://|www\.|<|\]\(")){message=T("I cannot give a reliable answer to that question right now. I can still help you use KICKS.","ما بقدر أعطيك جواب موثوق لهالسؤال حاليًا. بقدر أساعدك تستخدم KICKS.");break;}
                     message=T("General knowledge (not verified KICKS information):\n","معلومة عامة، مش معلومة متحققة من KICKS:\n")+answer;break;
-                case "refuse":message=T("I cannot expose private data, execute SQL, reveal secrets or bypass permissions. I can explain the authorized website workflow.","ما بقدر أكشف بيانات خاصة أو أنفذ SQL أو أسرار أو أتجاوز الصلاحيات. بقدر أشرحلك المسار المسموح بالموقع.");f=new();break;
+                case "refuse":message=T("I cannot share private information or change account permissions. I can help you use the features available to your account.","ما بقدر أشارك معلومات خاصة أو أغيّر صلاحيات الحسابات. بقدر أساعدك تستخدم الميزات المتاحة لحسابك.");f=new();break;
                 default:message=Clarify(ar,input,f);f=new();break;
             }
         }
