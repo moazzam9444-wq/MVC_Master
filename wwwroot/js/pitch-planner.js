@@ -7,11 +7,16 @@
  const icon=n=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+I[n]+'</svg>';
  const btn=(id,label,ico='',cls='',disabled=false)=>'<button type="button" data-pp="'+id+'" class="'+cls+'" '+(disabled?'disabled':'')+'>'+ (ico?icon(ico):'')+label+'</button>';
  let settings={...G.presets['5v5'],format:'5v5',priority:'balanced',notes:'',benches:true,storage:true,firstAid:true};
- let items=G.generate(settings),selection=null,undo=[],redo=[],snap=true,grid=true,night=false,busy=false,advice=null,message='',drag=null,request=null,mounted=false;
+ let generated=false,draft=null;
+ let items=[],selection=null,undo=[],redo=[],snap=true,grid=true,night=false,busy=false,advice=null,message='',drag=null,request=null,mounted=false;
  const stage=()=>document.querySelector('#pp-stage');
  const clone=x=>JSON.parse(JSON.stringify(x));
  const key=()=>{const id=window.KicksAuth?.current()?.id;return id?'kicks.pitch-planner.v1.'+id:null};
- const read=()=>{try{let s=localStorage.getItem(key());if(!s||s.length>50000)return;const d=JSON.parse(s);if(G.safeDraft(d)){settings={...settings,...d.settings,notes:String(d.settings.notes||'').slice(0,500),priority:['balanced','training','community'].includes(d.settings.priority)?d.settings.priority:'balanced'};items=d.items.map(i=>G.clamp(i,settings,false))}}catch{}};
+ const read=()=>{draft=null;try{const raw=localStorage.getItem(key());if(!raw||raw.length>50000)return;const d=JSON.parse(raw);if(G.safeDraft(d))draft=d}catch{}};
+ function restore(){read();if(!draft){message=t('No saved draft is available.','لا توجد مسودة محفوظة.');update();return}
+  settings={...settings,...draft.settings,notes:String(draft.settings.notes||'').slice(0,500),priority:['balanced','training','community'].includes(draft.settings.priority)?draft.settings.priority:'balanced'};
+  items=draft.items.map(i=>G.clamp(i,settings,false));generated=true;advice=null;selection=null;undo=[];redo=[];render();
+ }
  let saved='';
  function persist(){try{if(key()){localStorage.setItem(key(),JSON.stringify({version:1,settings,items}));saved=t('Draft saved on this browser','المسودة محفوظة على هذا المتصفح')}}catch{saved=t('Draft stays in this session only','المسودة متاحة خلال هذه الجلسة فقط')}}
  function commit(){undo.push(clone(items));if(undo.length>60)undo.shift();redo=[];}
@@ -36,13 +41,14 @@
   '<div class="pp-workspace"><form id="pp-form" class="pp-settings"><div class="pp-section-head"><span class="pp-step">01</span><h3>'+t('Define the site','حدّد المساحة')+'</h3></div>'+
   '<label><span>'+t('Match format','حجم المباراة')+'</span><select name="format" id="pp-format">'+Object.keys(G.presets).map(k=>'<option '+(settings.format===k?'selected':'')+'>'+k+'</option>').join('')+'</select></label>'+
   '<p class="pp-hint">'+t('Starter dimensions are editable concepts, not regulation sizes.','الأبعاد المبدئية قابلة للتعديل، وليست مقاسات تنظيمية معتمدة.')+'</p>'+
-  '<h4>'+t('Total site','مساحة الأرض')+'</h4><div class="pp-two">'+field(t('Width','العرض'),'width',settings.width,28,120)+field(t('Length','الطول'),'length',settings.length,40,160)+'</div>'+
-  '<h4>'+t('Playing area','مساحة اللعب')+'</h4><div class="pp-two">'+field(t('Width','العرض'),'pitchWidth',settings.pitchWidth,18,90)+field(t('Length','الطول'),'pitchLength',settings.pitchLength,28,120)+'</div>'+
+  '<h4>'+t('Total site','مساحة الأرض')+'</h4><div class="pp-two">'+field(t('Width','العرض'),'width',generated?settings.width:'',28,120)+field(t('Length','الطول'),'length',generated?settings.length:'',40,160)+'</div>'+
+  '<h4>'+t('Playing area','مساحة اللعب')+'</h4><div class="pp-two">'+field(t('Width','العرض'),'pitchWidth',generated?settings.pitchWidth:'',18,90)+field(t('Length','الطول'),'pitchLength',generated?settings.pitchLength:'',28,120)+'</div>'+
   '<div class="pp-section-head"><span class="pp-step">02</span><h3>'+t('Choose the facilities','اختَر التجهيزات')+'</h3></div><div class="pp-checks">'+[['benches',t('Team benches','دكك الفريقين')],['storage',t('Equipment storage','مخزن معدات')],['firstAid',t('First aid point','نقطة إسعاف')]].map(([k,n])=>'<label><input name="'+k+'" type="checkbox" '+(settings[k]?'checked':'')+'><span>'+n+'</span></label>').join('')+'</div>'+
   '<label><span>'+t('Planning priority','أولوية التخطيط')+'</span><select name="priority">'+[['balanced',t('Balanced layout','توزيع متوازن')],['training',t('Training ground','ملعب تدريب')],['community',t('Community venue','ملعب مجتمعي')]].map(([k,n])=>'<option value="'+k+'" '+(settings.priority===k?'selected':'')+'>'+n+'</option>').join('')+'</select></label>'+
   '<label><span>'+t('Your preferences','تفضيلاتك')+' <small>'+t('optional','اختياري')+'</small></span><textarea name="notes" maxlength="500" rows="3" placeholder="'+t('e.g. entrance on the north, benches on the west','مثلًا، المدخل من الشمال والدكك غربًا')+'">'+esc(settings.notes)+'</textarea></label>'+
   '<p class="pp-form-error" id="pp-error" role="alert" hidden></p><button class="pp-primary" type="submit">'+icon('grid')+t('Generate layout','إنشاء المخطط')+'</button>'+btn('ai',t('Suggest with AI','اقتراح بالذكاء الاصطناعي'),'spark','pp-ai')+
   '<p class="pp-hint">'+t('Changing dimensions creates a new layout. AI suggestions also replace the current arrangement.','تغيير الأبعاد ينشئ مخططًا جديدًا. اقتراح الذكاء الاصطناعي يعيد توزيع العناصر أيضًا.')+'</p></form>'+
+  '<section class="pp-awaiting" id="pp-awaiting"><div class="pp-awaiting-icon">'+icon('grid')+'</div><h3>'+t('Your plan starts with your dimensions','مخطط ملعبك يبدأ من أبعادك')+'</h3><p>'+t('Enter your site and playing-area dimensions, choose the facilities, then generate your layout.','أدخل أبعاد الأرض ومساحة اللعب، واختَر التجهيزات، ثم اضغط إنشاء المخطط أو اقتراح بالذكاء الاصطناعي.')+'</p>'+(draft?btn('restore',t('Open saved draft','فتح المسودة المحفوظة'),'reset','pp-restore'):'')+'</section>'+
   '<div class="pp-design"><div class="pp-canvas-head"><div><span class="pp-label">'+t('Layout studio','استوديو التخطيط')+'</span><h3>'+t('Your pitch, in plan','ملعبك على المخطط')+'</h3></div><div class="pp-tools">'+btn('undo','', 'undo','',!undo.length)+btn('redo','','redo','',!redo.length)+btn('grid','', 'grid')+btn('night','','sun')+'</div></div>'+
   '<div class="pp-canvas-meta">'+btn('measure',t('Edit dimensions','تعديل الأبعاد'),'','pp-mobile-measure')+'<span id="pp-measures"></span><span class="pp-north" aria-label="'+t('North is at the top','الشمال أعلى المخطط')+'">↑ '+t('North','شمال')+'</span></div><div class="pp-stage" id="pp-stage"></div>'+
   '<div class="pp-canvas-footer"><span>'+t('Drag an item to move it. Arrow keys nudge the selected item.','اسحب العنصر لتحريكه. حرّك العنصر المحدد بأسهم لوحة المفاتيح.')+'</span><label><input type="checkbox" id="pp-snap" '+(snap?'checked':'')+'> '+t('Snap 0.5 m','محاذاة 0.5 م')+'</label></div>'+
@@ -81,6 +87,12 @@
  }
  function update(keepInspector=false){
   if(!stage())return;
+  const root=document.querySelector('#pitch-planner');root.classList.toggle('pp-not-generated',!generated);
+  document.querySelector('#pp-awaiting').hidden=generated;
+  root.querySelector('.pp-design').hidden=!generated;
+  root.querySelector('.pp-insights').hidden=!generated;
+  document.querySelectorAll('[data-pp="ai"]').forEach(ai=>{ai.disabled=busy;ai.setAttribute('aria-busy',busy);ai.innerHTML=icon('spark')+(busy?t('Planning your space…','جاري اقتراح التوزيع…'):t('Suggest with AI','اقتراح بالذكاء الاصطناعي'))});
+  if(!generated){stage().innerHTML='';document.querySelector('#pp-live').textContent=message;message='';return}
   stage().style.setProperty('--pp-aspect',(settings.width+8)+' / '+(settings.length+8));
   stage().innerHTML=drawing();
   const v=settings;
@@ -110,10 +122,10 @@
   if(!G.valid(v)){error.textContent=t('The site needs 10 m extra width and 12 m extra length beyond the playing area. Adjust the dimensions.','تحتاج الأرض عرضًا إضافيًا 10 م وطولًا إضافيًا 12 م خارج مساحة اللعب. عدّل الأبعاد.');return null}
   return v;
  }
- function fresh(v,a=null){settings=v;advice=a;items=G.generate(v,a||undefined);selection=null;undo=[];redo=[];persist();update()}
+ function fresh(v,a=null){generated=true;settings=v;advice=a;items=G.generate(v,a||undefined);selection=null;undo=[];redo=[];persist();update()}
  async function suggest(){
   if(busy)return;const v=inputs();if(!v)return;
-  busy=true;message=t('AI suggestion started. The current plan stays available.','بدأ اقتراح الذكاء الاصطناعي. المخطط الحالي يبقى متاحًا.');update();
+  busy=true;message=generated?t('AI suggestion started. The current plan stays available.','بدأ اقتراح الذكاء الاصطناعي. المخطط الحالي يبقى متاحًا.'):t('Planning your pitch from your dimensions…','جاري تخطيط ملعبك حسب الأبعاد المدخلة…');update();
   const controller=new AbortController();request=controller;
   try{
    const auth=JSON.parse(document.querySelector('#kicks-auth-state')?.textContent||'{}');
@@ -166,6 +178,7 @@
   const add=e.target.closest('[data-add]');if(add){if(items.length>=70){message=t('The plan supports up to 70 items.','الحد الأقصى 70 عنصرًا.');update();return}commit();const k=add.dataset.add,typ=G.types[k],a=G.clamp({id:Math.max(0,...items.map(a=>a.id))+1,kind:k,x:2,y:settings.length-5,w:typ.w,h:typ.h},settings);items.push(a);selection=a.id;edited();return}
   const b=e.target.closest('[data-pp]');if(!b)return;const op=b.dataset.pp,a=items.find(i=>i.id===selection);
   if(op==='measure'){document.querySelector('#pp-form')?.scrollIntoView({block:'start'});document.querySelector('#pp-format')?.focus({preventScroll:true});return}
+  if(op==='restore')return void restore();
   if(op==='ai')return void suggest();
   if(['svg','png','print'].includes(op))return void download(op);
   if(op==='undo'||op==='redo'){const from=op==='undo'?undo:redo,to=op==='undo'?redo:undo;if(from.length){to.push(clone(items));items=from.pop();selection=null;edited()}return}
@@ -186,7 +199,7 @@
  });
  function blobDownload(blob,file){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=file;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000)}
  async function download(kind){
-  if(!stage())return;const copy=document.querySelector('#pp-svg').cloneNode(true);copy.querySelectorAll('[data-item]').forEach(g=>{g.removeAttribute('tabindex');g.removeAttribute('role')});
+  if(!generated||!stage())return;const copy=document.querySelector('#pp-svg').cloneNode(true);copy.querySelectorAll('[data-item]').forEach(g=>{g.removeAttribute('tabindex');g.removeAttribute('role')});
   copy.querySelectorAll('.pp-selection-outline').forEach(n=>n.remove());
   copy.setAttribute('width','1200');copy.setAttribute('height',String(Math.round(1200*(settings.length+8)/(settings.width+8))));
   const xml=new XMLSerializer().serializeToString(copy),blob=new Blob([xml],{type:'image/svg+xml;charset=utf-8'});

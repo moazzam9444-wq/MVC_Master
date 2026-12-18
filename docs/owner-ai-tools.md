@@ -4,7 +4,7 @@ The owner workspace now includes AI Tools at /Pages/Dashboard/owner.html#ai-tool
 
 ## Owner workflow
 
-Choose a match format, then enter total site and playing-area dimensions in metres. Starter dimensions are editable visual examples. The required extra perimeter belongs to this concept tool and does not claim a regulatory clearance.
+The page opens with empty dimension fields and no generated diagram, equipment list or review panel. Choose a match format, then enter total site and playing-area dimensions in metres. The diagram and editing/export tools appear only after a successful explicit Generate layout / Suggest with AI action. Invalid input keeps the initial state visible. Starter dimensions are editable visual examples. The required extra perimeter belongs to this concept tool and does not claim a regulatory clearance.
 
 Generate layout builds a bounded 2D SVG plan locally. Suggest with AI sends dimensions, enabled facilities, priority and redacted preferences to the server. The existing local Qwen2.5 model selects a pole count, bench side, entrance edge and a small list of reviewed advice codes. The geometry engine computes placements and keeps paired poles clear of the supplied benches.
 
@@ -18,7 +18,7 @@ Day/night is a visual preview. No illuminance, pole height, foundation, wind loa
 
 ## Drafts and exports
 
-Draft dimensions and item positions are stored in this browser under the signed-in account ID. Storage can be unavailable, in which case only the current session remains. Drafts are not database records and do not synchronise across devices. AI advice text and undo history are session-only. No field record or reservation is changed.
+Draft dimensions and item positions are stored in this browser under the signed-in account ID. Reloading does not automatically render them. Open saved draft explicitly restores them, including the dimension inputs and editing tools. Storage can be unavailable, in which case only the current session remains. Drafts are not database records and do not synchronise across devices. AI advice text and undo history are session-only. No field record or reservation is changed.
 
 PNG and SVG downloads use the current plan. Print / save PDF creates a print report on the same page and opens the browser print dialog. It includes the current diagram, dimensions, item count, review-alert count and session advice.
 
@@ -40,3 +40,5 @@ Files include OwnerAiToolsController, PitchPlannerRequest, PitchPlannerService, 
 - Screenshots are local under .local/pitch-planner. Downloaded images were verified to exist. Print preview was checked, but no PDF file was saved during the check.
 
 The original Rattiva guide supplied by the owner informed the concept. This implementation uses KICKS MVC and plain JavaScript/SVG. No Angular runtime is included. No production or demo workflow test or database reset was run, and no migration was required.
+
+The generation-entry revision was checked in the browser with an existing saved draft, blank initial inputs, invalid dimensions, explicit generation (13 items), reload without auto-generation, explicit draft restoration and Arabic initial-state copy. No JavaScript errors were observed.
