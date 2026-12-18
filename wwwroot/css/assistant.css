@@ -223,3 +223,12 @@ html[dir=rtl] body:not(.p01) .ka-dock{right:auto;left:max(12px,env(safe-area-ins
 html[dir=rtl] .ka-quick button,.ka-quick[dir=rtl] button{font-family:Tahoma,Arial,sans-serif}
 @media(min-width:601px){.ka-panel:not(.ka-expanded) .ka-status-row{padding-inline-end:46px;gap:6px}.ka-panel:not(.ka-expanded) .ka-head-art::before{width:15%;height:52%}}
 @media(max-width:600px){.ka-quick{padding:8px 12px 2px}.ka-quick button{min-height:40px;padding:8px 14px}}
+/* Nearby distance belongs to the venue metadata, with a consistent light/dark pill. */
+.ka-near-button>svg{width:18px;height:18px;flex:0 0 18px}
+.ka-distance{display:inline-flex;align-items:center;gap:6px;max-inline-size:100%;padding:6px 10px;margin-block:8px;border:1px solid #d9e8cf;border-radius:999px;background:#f0f7e9;color:#28533b;font-family:inherit;font-size:12px;font-weight:700;line-height:1.5;vertical-align:middle}
+.ka-distance svg{width:15px;height:15px;flex:0 0 15px}
+.ka-distance [data-near-label]{overflow-wrap:anywhere;unicode-bidi:plaintext}
+.ka-chips .ka-distance{margin-block:0}
+html[data-theme="dark"] .ka-distance,body.dark-mode .ka-distance{background:#23372c;color:#c2ed9a;border-color:#405a43}
+.ka-near-button:focus-visible{outline:3px solid var(--kx-ink,#14273c);outline-offset:3px}
+@media(max-width:480px){.ka-distance{font-size:11px;padding:5px 8px}.ka-near-note{line-height:1.8}}

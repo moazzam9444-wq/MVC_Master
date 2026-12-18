@@ -44,7 +44,7 @@
   function distance(a,b){const r=Math.PI/180,dlat=(b.latitude-a.latitude)*r,dlng=(b.longitude-a.longitude)*r;const h=Math.sin(dlat/2)**2+Math.cos(a.latitude*r)*Math.cos(b.latitude*r)*Math.sin(dlng/2)**2;return 6371*2*Math.atan2(Math.sqrt(h),Math.sqrt(Math.max(0,1-h)));}
   function search(filters={},position=null) {
     const fields=KicksStore.list('fields');
-    const results=[];let missingCoordinates=0;const radius=Number.isFinite(filters.radiusKm)&&filters.radiusKm>0?filters.radiusKm:15;
+    const results=[];let missingCoordinates=0;const radius=Number.isFinite(filters.radiusKm)&&filters.radiusKm>0?filters.radiusKm:40;
     for(const kind of ['fields','games','tournaments']){
       if(filters.kind&&filters.kind!==kind)continue;
       const rows=kind==='fields'?fields:KicksStore.publicActivities(kind);

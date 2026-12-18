@@ -455,8 +455,8 @@
     {
       "id": "location",
       "tags": "near me nearby nearest location gps coordinates radius قريب اقرب موقع احداثيات مسافة",
-      "en": "Near Me asks your permission before using your location to find nearby fields. The field list shows places within 15 km, sorted by straight-line distance rather than driving distance. Fields without a confirmed location are left out. If you prefer not to share your location, choose a city instead.",
-      "ar": "قريب مني بطلب إذنك قبل استخدام موقعك للعثور على ملاعب قريبة. قائمة الملاعب بتعرض الأماكن ضمن 15 كم وبتـرتبها حسب المسافة المباشرة، مش مسافة الطريق. الملاعب اللي ما إلها موقع مؤكد ما بتظهر بهالبحث. إذا ما بدك تشارك موقعك، اختار المدينة بدلًا منه.",
+      "en": "Near Me asks your permission before using your location to find nearby fields. The field list shows places within 40 km, sorted by straight-line distance rather than driving distance. Fields without a confirmed location are left out. If you prefer not to share your location, choose a city instead.",
+      "ar": "قريب مني بطلب إذنك قبل استخدام موقعك للعثور على ملاعب قريبة. قائمة الملاعب بتعرض الأماكن ضمن 40 كم وبتـرتبها حسب المسافة المباشرة، مش مسافة الطريق. الملاعب اللي ما إلها موقع مؤكد ما بتظهر بهالبحث. إذا ما بدك تشارك موقعك، اختار المدينة بدلًا منه.",
       "href": "/Pages/Fields/fields.html",
       "evidence": [
         "Services/Assistant/AssistantDiscoveryService.cs:Distance",
@@ -465,12 +465,12 @@
       "entity": "location",
       "stepsEn": [
         "Press Near Me beside catalogue filters or in the assistant and allow browser location only if you choose.",
-        "Catalogue Near Me filters existing cards within 15 km and sorts by straight-line distance; toggle it off to clear.",
+        "Catalogue Near Me filters existing cards within 40 km and sorts by straight-line distance; toggle it off to clear.",
         "If permission or verified field coordinates are unavailable, select or specify a city; no exact distance is claimed."
       ],
       "stepsAr": [
         "اضغط قريب مني بجانب فلاتر قائمة الملاعب أو بالمساعد واسمح بالموقع إذا رغبت.",
-        "زر قائمة الملاعب يصفي نفس البطاقات ضمن 15 كم ويرتب بالمسافة المباشرة؛ اضغطه مجددًا للإيقاف.",
+        "زر قائمة الملاعب يصفي نفس البطاقات ضمن 40 كم ويرتب بالمسافة المباشرة؛ اضغطه مجددًا للإيقاف.",
         "إذا الموقع أو إحداثيات الملاعب المؤكدة مش متاحة حدد مدينة؛ لا تُعرض مسافات مختلقة."
       ]
     },

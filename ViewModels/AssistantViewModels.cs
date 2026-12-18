@@ -39,7 +39,7 @@ public sealed class DiscoveryLocation
 {
     [Range(-90,90)] public double Latitude {get;set;}
     [Range(-180,180)] public double Longitude {get;set;}
-    [AllowedValues(5,10,15,25,50)] public int RadiusKm {get;set;}=15;
+    [AllowedValues(5,10,15,25,40,50)] public int RadiusKm {get;set;}=40;
 }
 public sealed record AssistantItemFacts(string Status,int? Registered=null,int? Capacity=null,int? Held=null,DateTimeOffset? RegistrationClosesAt=null,string? Direction=null);
 public sealed record AssistantItem(string Kind,int Id,string Name,string City,string Area,string Format,decimal Price,string Image,string Url,DateTimeOffset? StartsAt,string Availability,double? DistanceKm,bool PriceKnown=true,AssistantItemFacts? Facts=null);
