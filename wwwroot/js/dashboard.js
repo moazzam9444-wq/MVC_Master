@@ -11,6 +11,7 @@
     currentUserId = account.id;
   // أسماء الأقسام التي تظهر في القائمة الجانبية.
   const labels = {
+    "ai-tools": "AI Tools",
     overview: "Overview",
     fields: "Fields",
     bookings: "Bookings",
@@ -36,7 +37,7 @@
       "messages",
       "profile",
     ],
-    owner: ["overview", "fields", "bookings", "games", "tournaments", "messages", "profile"],
+    owner: ["overview", "fields", "bookings", "games", "tournaments", "ai-tools", "messages", "profile"],
     admin: [
       "overview",
       "fields",
@@ -63,6 +64,7 @@
     profile: '<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',
     settings: '<path d="M4 7h16M4 17h16"/><circle cx="8" cy="7" r="3"/><circle cx="16" cy="17" r="3"/>',
   };
+  sidebarIcons["ai-tools"] = '<path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5Z"/><path d="M20 2v4m-2-2h4"/>';
   sidebarIcons.teams = sidebarIcons.users;
   sidebarIcons.challenges = sidebarIcons.games;
   if(role==='owner')labels.games='Games & players';
@@ -164,6 +166,7 @@
       renderCompetitionDesk(view);
       return;
     }
+    if(view === "ai-tools" && role === "owner"){KicksPitchPlanner.render();return;}
     if(view === "bookings" && ['player','owner'].includes(role)){KicksBookings.render();return;}
     if(view === "bookings" && role === "admin"){KicksWorkspace.ledger('bookings');return;}
     if (view === "fields" && role === "owner") { KicksServerFields.render(); return; }

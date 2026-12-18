@@ -198,6 +198,7 @@ if (args.Contains("--provision-admin"))
     return;
 }
 builder.Services.AddHttpClient<KicksMvc.Services.Assistant.AssistantAiService>(client => { client.BaseAddress=new Uri(builder.Configuration["Assistant:OllamaUrl"] ?? "http://127.0.0.1:11434/"); client.Timeout=TimeSpan.FromSeconds(30); }).ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { UseProxy=false, ConnectTimeout=TimeSpan.FromSeconds(3) }).AddHttpMessageHandler(()=>new KicksMvc.Services.Assistant.AssistantModelGate(builder.Configuration.GetValue("Assistant:MaxConcurrentModelCalls",2)));
+builder.Services.AddScoped<KicksMvc.Services.Assistant.PitchPlannerService>();
 builder.Services.AddSingleton<KicksMvc.Services.Assistant.AssistantKnowledgeService>();
 builder.Services.AddHttpClient("AssistantLocal",c=>{c.BaseAddress=new Uri(builder.Configuration["Assistant:OllamaUrl"]??"http://127.0.0.1:11434/");c.Timeout=TimeSpan.FromSeconds(55);}).ConfigurePrimaryHttpMessageHandler(()=>new SocketsHttpHandler{UseProxy=false,ConnectTimeout=TimeSpan.FromSeconds(3)}).AddHttpMessageHandler(()=>new KicksMvc.Services.Assistant.AssistantModelGate(builder.Configuration.GetValue("Assistant:MaxConcurrentModelCalls",2)));
 builder.Services.AddSingleton<KicksMvc.Services.Assistant.AssistantHybridRetrieval>();
