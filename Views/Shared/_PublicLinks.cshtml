@@ -15,14 +15,8 @@
         ("Register", "إنشاء حساب", "/Pages/Auth/register.html", "club", false)
     };
     var primary = Model == "primary";
-    var guestPrimary = primary && User.Identity?.IsAuthenticated != true;
-    if (guestPrimary)
-    {
-        links = links.Where(x => x.Item1 is "About" or "Fields" or "Open games" or "World football" or "Contact")
-            .OrderBy(x => x.Item1 == "About" ? 0 : x.Item1 == "Fields" ? 1 : x.Item1 == "Open games" ? 2 : 3)
-            .Select(x => x.Item1 == "Contact" ? (x.Item1, x.Item2, "/index.html#kicks-site-footer", x.Item4, x.Item5) : x)
-            .ToArray();
-    }
+    if (primary && User.Identity?.IsAuthenticated != true)
+        links = links.Where(x => x.Item1 is "Home" or "Fields" or "Open games" or "World football" or "About" or "Contact").ToArray();
     var current = Context.Request.Path.Value?.ToLowerInvariant() ?? "/";
 }
 @foreach (var (en, ar, href, group, inPrimary) in links.Where(x => primary ? x.Item5 : x.Item4 == Model))

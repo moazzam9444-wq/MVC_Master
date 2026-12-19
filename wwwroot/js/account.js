@@ -99,7 +99,9 @@
       slot.innerHTML =
         '<a class="account-login" href="' +
         url("Pages/Auth/login.html") +
-        '">Log in ↗</a>';
+        '" data-shell-en="Log in" data-shell-ar="تسجيل الدخول">Log in</a>' +
+        '<a class="account-register" href="' + url("Pages/Auth/register.html") +
+        '" data-shell-en="Sign up" data-shell-ar="إنشاء حساب">Sign up</a>';
       return;
     }
     const profileUrl = dashboard(account) + "#profile";
@@ -135,6 +137,7 @@
     if (event.key === "Escape") {
       const menu = document.getElementById("avatarMenu");
       if (menu && !menu.hidden) {
+        event.preventDefault();
         menu.hidden = true;
         const button = document.getElementById("avatarMenuButton");
         button.setAttribute("aria-expanded", "false");
