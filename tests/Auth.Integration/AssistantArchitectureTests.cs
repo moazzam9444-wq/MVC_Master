@@ -9,6 +9,15 @@ static class AssistantArchitectureTests
  {
   using var factory=new AuthFactory();using var scope=factory.Services.CreateScope();var kb=scope.ServiceProvider.GetRequiredService<AssistantKnowledgeService>();var policy=new AssistantDecisionPolicy(kb);var store=scope.ServiceProvider.GetRequiredService<AssistantConversationStore>();var count=0;
   void Check(bool ok,string label){if(!ok)throw new Exception("Architecture: "+label);count++;Console.WriteLine("PASS: "+label);}
+  foreach(var kind in new[]{"fields","games","tournaments"}){
+   var nearbyPlan=new AssistantActionPlan{Source="fallback",Actions=[new(){Type=AssistantOperation.Search,Kind=kind}]};
+   var located=policy.Decide(nearbyPlan,new(){Message="Find nearby "+kind,Location=new(){Latitude=32.55,Longitude=35.85}},new()).Single();
+   Check(located.Action.Type==AssistantOperation.Search&&!located.Missing.Contains("location"),"shared browser location satisfies offline nearby "+kind+" search");
+   var unlocated=policy.Decide(new(){Source="fallback",Actions=[new(){Type=AssistantOperation.Search,Kind=kind}]},new(){Message="Find nearby "+kind},new()).Single();
+   Check(unlocated.Missing.Contains("location"),"offline "+kind+" still needs a city or shared location");
+  }
+  var localTeams=policy.Decide(new(){Source="fallback",Actions=[new(){Type=AssistantOperation.Search,Kind="teams"}]},new(){Message="Find teams",Location=new(){Latitude=32.55,Longitude=35.85}},new()).Single();
+  Check(localTeams.Missing.Contains("location"),"browser pin does not invent team coordinates");
   var state=new AssistantConversationState();var p=new AssistantActionPlan{GoalQuote="meet players",Actions=[new(){Type=AssistantOperation.Clarify,Topics=["game"],Missing=["kind","location"]}]};
   var d=policy.Decide(p,new(){Message="I want to meet players in Irbid"},state).Single();Check(d.Action.Type==AssistantOperation.Recommend&&d.Filters.City=="Irbid"&&d.Missing.Length==0,"contradictory clarification normalizes into supported goal recommendation");
   p=new(){Context="continue",Actions=[new(){Type=AssistantOperation.Search,Target="records"}]};state.Filters=new(){Kind="games",City="Irbid",MaxPrice=25};state.Intent="recommend";d=policy.Decide(p,new(){Message="Could I see those options?"},state).Single();Check(d.Filters.Kind=="games"&&d.Filters.City=="Irbid"&&d.Filters.MaxPrice==25,"result follow-up retains validated preferences");

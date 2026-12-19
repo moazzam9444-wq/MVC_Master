@@ -12,7 +12,7 @@ static class OpenChallengeTests
 {
     public static async Task Run()
     {
-        if(!TestDatabase.ConnectionString.Contains("Kicks_BookingTest_20261204_c39f2026"))throw new Exception("Use the isolated community regression database.");
+        if(!TestDatabase.IsPaymentFixture)throw new Exception("Use the isolated community regression database.");
         using var factory=new AuthFactory();using var scope=factory.Services.CreateScope();var db=scope.ServiceProvider.GetRequiredService<KicksDbContext>();
         var config=new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string,string?>{["Stripe:SandboxOnly"]="true",["Stripe:SecretKey"]="sk_test_isolatedservicefixture",["Stripe:PublishableKey"]="pk_test_isolatedservicefixture",["Stripe:UsdPerJod"]="1.4"}).Build();
         var payments=new PaymentReservations(db,new SandboxSettings(config),TimeProvider.System);
@@ -74,6 +74,7 @@ static class OpenChallengeTests
         finally
         {
             db.ChangeTracker.Clear();
+            await TestDatabase.ClearNotifications(db);
             await db.GatewayPayments.Where(p=>p.Booking!=null&&p.Booking.ChallengeId!=null&&ids.Contains(p.Booking.ChallengeId.Value)).ExecuteDeleteAsync();
             await db.BookingTeams.Where(t=>t.Booking.ChallengeId!=null&&ids.Contains(t.Booking.ChallengeId.Value)).ExecuteDeleteAsync();
             await db.Bookings.Where(b=>b.ChallengeId!=null&&ids.Contains(b.ChallengeId.Value)).ExecuteDeleteAsync();

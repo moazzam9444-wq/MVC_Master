@@ -17,8 +17,9 @@
   settings={...settings,...draft.settings,notes:String(draft.settings.notes||'').slice(0,500),priority:['balanced','training','community'].includes(draft.settings.priority)?draft.settings.priority:'balanced'};
   items=draft.items.map(i=>G.clamp(i,settings,false));generated=true;advice=null;selection=null;undo=[];redo=[];render();
  }
- let saved='';
- function persist(){try{if(key()){localStorage.setItem(key(),JSON.stringify({version:1,settings,items}));saved=t('Draft saved on this browser','المسودة محفوظة على هذا المتصفح')}}catch{saved=t('Draft stays in this session only','المسودة متاحة خلال هذه الجلسة فقط')}}
+ let savedState='';
+ const savedText=()=>savedState==='stored'?t('Draft saved on this browser','المسودة محفوظة على هذا المتصفح'):savedState==='session'?t('Draft stays in this session only','المسودة متاحة خلال هذه الجلسة فقط'):t('Drafts are saved on this browser only.','المسودات تُحفظ على هذا المتصفح فقط.');
+ function persist(){try{if(key()){localStorage.setItem(key(),JSON.stringify({version:1,settings,items}));savedState='stored'}}catch{savedState='session'}}
  function commit(){undo.push(clone(items));if(undo.length>60)undo.shift();redo=[];}
  const name=a=>t(G.types[a.kind].en,G.types[a.kind].ar);
  const field=(label,id,value,min,max)=>'<label><span>'+label+' <small>'+t('(m)','(م)')+'</small></span><input id="'+id+'" name="'+id+'" type="number" inputmode="decimal" step="0.5" min="'+min+'" max="'+max+'" value="'+value+'" required></label>';
@@ -52,9 +53,9 @@
   '<div class="pp-design"><div class="pp-canvas-head"><div><span class="pp-label">'+t('Layout studio','استوديو التخطيط')+'</span><h3>'+t('Your pitch, in plan','ملعبك على المخطط')+'</h3></div><div class="pp-tools">'+btn('undo','', 'undo','',!undo.length)+btn('redo','','redo','',!redo.length)+btn('grid','', 'grid')+btn('night','','sun')+'</div></div>'+
   '<div class="pp-canvas-meta">'+btn('measure',t('Edit dimensions','تعديل الأبعاد'),'','pp-mobile-measure')+'<span id="pp-measures"></span><span class="pp-north" aria-label="'+t('North is at the top','الشمال أعلى المخطط')+'">↑ '+t('North','شمال')+'</span></div><div class="pp-stage" id="pp-stage"></div>'+
   '<div class="pp-canvas-footer"><span>'+t('Drag an item to move it. Arrow keys nudge the selected item.','اسحب العنصر لتحريكه. حرّك العنصر المحدد بأسهم لوحة المفاتيح.')+'</span><label><input type="checkbox" id="pp-snap" '+(snap?'checked':'')+'> '+t('Snap 0.5 m','محاذاة 0.5 م')+'</label></div>'+
-  '<div class="pp-palette"><div><h4>'+t('Add to your plan','أضف للمخطط')+'</h4><p>'+t('Select an item to edit its position.','اختَر عنصرًا لتعديل موقعه.')+'</p></div><div>'+Object.entries(G.types).filter(([k])=>k!=='goal').map(([k,v])=>'<button type="button" data-add="'+k+'"><i style="--item-color:'+v.color+'"></i>'+t(v.en,v.ar)+icon('plus')+'</button>').join('')+'</div></div></div>'+
+  '<div class="pp-palette"><div><h4>'+t('Add to your plan','أضف للمخطط')+'</h4><p>'+t('Select an item to edit its position.','اختَر عنصرًا لتعديل موقعه.')+'</p></div><div>'+Object.entries(G.types).filter(([k])=>k!=='goal').map(([k,v])=>'<button type="button" data-pp-add="'+k+'"><i style="--item-color:'+v.color+'"></i>'+t(v.en,v.ar)+icon('plus')+'</button>').join('')+'</div></div></div>'+
   '<aside class="pp-insights"><div class="pp-section-head"><span class="pp-step">03</span><h3>'+t('Refine your layout','حسّن التوزيع')+'</h3></div><div id="pp-selection"></div><div id="pp-stats"></div><div id="pp-warnings"></div><div id="pp-advice"></div>'+
-  '<div class="pp-exports"><h4>'+t('Take your plan with you','احتفظ بنسخة من المخطط')+'</h4>'+btn('png',t('Download PNG','تنزيل صورة PNG'),'download')+btn('svg',t('Download SVG','تنزيل ملف SVG'),'download')+btn('print',t('Print / save PDF','طباعة / حفظ PDF'),'download')+btn('reset',t('Reset starter layout','استعادة التوزيع المبدئي'),'reset','pp-text')+'<p id="pp-saved" class="pp-hint">'+esc(saved||t('Drafts are saved on this browser only.','المسودات تُحفظ على هذا المتصفح فقط.'))+'</p></div></aside></div>'+
+  '<div class="pp-exports"><h4>'+t('Take your plan with you','احتفظ بنسخة من المخطط')+'</h4>'+btn('png',t('Download PNG','تنزيل صورة PNG'),'download')+btn('svg',t('Download SVG','تنزيل ملف SVG'),'download')+btn('print',t('Print / save PDF','طباعة / حفظ PDF'),'download')+btn('reset',t('Reset starter layout','استعادة التوزيع المبدئي'),'reset','pp-text')+'<p id="pp-saved" class="pp-hint">'+esc(savedText())+'</p></div></aside></div>'+
   '<p class="pp-disclaimer">'+t('A concept for arranging space. The 1.5 m marked buffer is a visual planning aid, not a certified safety distance. Have site dimensions, clearances, accessibility, electrical design and lighting reviewed by qualified specialists before construction.','تصوّر أولي لتوزيع المساحة. النطاق المحدد 1.5 م أداة بصرية للتخطيط وليس مسافة أمان معتمدة. راجع المقاسات ومسافات الفصل والوصول والتصميم الكهربائي والإضاءة مع مختصين قبل التنفيذ.')+'</p><div id="pp-live" role="status" aria-live="polite"></div></section>';
   host.querySelectorAll('.pp-tools button').forEach(b=>{const labels={undo:t('Undo','تراجع'),redo:t('Redo','إعادة'),grid:t('Toggle grid','إظهار الشبكة'),night:t('Day / night preview','معاينة نهارية / ليلية')};b.title=labels[b.dataset.pp];b.setAttribute('aria-label',b.title)});
   update();
@@ -109,7 +110,7 @@
   document.querySelector('[data-pp="grid"]').setAttribute('aria-pressed',grid);
   document.querySelector('[data-pp="night"]').setAttribute('aria-pressed',night);
   document.querySelectorAll('[data-pp="ai"]').forEach(ai=>{ai.disabled=busy;ai.setAttribute('aria-busy',busy);ai.innerHTML=icon('spark')+(busy?t('Planning your space…','جاري اقتراح التوزيع…'):t('Suggest with AI','اقتراح بالذكاء الاصطناعي'))});
-  const savedEl=document.querySelector('#pp-saved');if(savedEl)savedEl.textContent=saved||t('Drafts are saved on this browser only.','المسودات تُحفظ على هذا المتصفح فقط.');
+  const savedEl=document.querySelector('#pp-saved');if(savedEl)savedEl.textContent=savedText();
   document.querySelector('#pp-live').textContent=message;message='';
  }
  function inputs(){
@@ -175,7 +176,7 @@
  document.addEventListener('pointerup',endDrag);document.addEventListener('pointercancel',endDrag);
  document.addEventListener('click',e=>{
   const root=e.target.closest('#pitch-planner');if(!root)return;
-  const add=e.target.closest('[data-add]');if(add){if(items.length>=70){message=t('The plan supports up to 70 items.','الحد الأقصى 70 عنصرًا.');update();return}commit();const k=add.dataset.add,typ=G.types[k],a=G.clamp({id:Math.max(0,...items.map(a=>a.id))+1,kind:k,x:2,y:settings.length-5,w:typ.w,h:typ.h},settings);items.push(a);selection=a.id;edited();return}
+  const add=e.target.closest('[data-pp-add]');if(add){if(items.length>=70){message=t('The plan supports up to 70 items.','الحد الأقصى 70 عنصرًا.');update();return}commit();const k=add.dataset.ppAdd,typ=G.types[k],a=G.clamp({id:Math.max(0,...items.map(a=>a.id))+1,kind:k,x:2,y:settings.length-5,w:typ.w,h:typ.h},settings);items.push(a);selection=a.id;edited();return}
   const b=e.target.closest('[data-pp]');if(!b)return;const op=b.dataset.pp,a=items.find(i=>i.id===selection);
   if(op==='measure'){document.querySelector('#pp-form')?.scrollIntoView({block:'start'});document.querySelector('#pp-format')?.focus({preventScroll:true});return}
   if(op==='restore')return void restore();

@@ -163,19 +163,20 @@ public sealed class AssistantDecisionPolicy(AssistantKnowledgeService knowledge)
     if(f.Kind!="challenges")f.Direction=null;
    }
    else f=new();
+   var hasSearchLocation=f.City!=null || input.Location!=null && f.Kind is ("fields" or "games" or "tournaments");
    var missing=new List<string>();
    if(f.BudgetBasis=="person"&&f.MinPlayers==null)missing.Add("group");
    var records=action.Type==AssistantOperation.Search||action.Type==AssistantOperation.Recommend&&action.Target=="records";
    // "under/over/more than" are a price only when an amount follows ("membership over signing up" is not).
    var priceRequested=Regex.IsMatch(Q(clause),@"ميزاني|\bbudget\b|(?:\bunder\b|\bbelow\b|\bover\b|\babove\b|less than|more than|اقل من|اكثر من)(?=\s+(?:\S+\s+){0,2}?(?:\d|jod\b|jd\b|dinars?\b|دينار|دنانير))");
    if(records&&priceRequested&&!Removal("maxPrice",q)&&!Removal("minPrice",q)&&(f.MinPrice==null&&f.MaxPrice==null||Regex.IsMatch(Q(clause),@"\b(?:hundred|thousand|million)\b|الف|مئه|مائه|مليون")))missing.Add("budget");
-   if(records&&plan.Source=="fallback"&&f.Kind is "fields" or "games" or "teams" or "tournaments"&&f.City==null&&!Removal("city",q)&&!Regex.IsMatch(q,"ببلاش|بلاش|مجان|\\bfree\\b|ويكند|ويك اند|الويك|نهايه الاسبوع|اخر الاسبوع|weekend"))missing.Add("location");
+   if(records&&plan.Source=="fallback"&&f.Kind is "fields" or "games" or "teams" or "tournaments"&&!hasSearchLocation&&!Removal("city",q)&&!Regex.IsMatch(q,"ببلاش|بلاش|مجان|\\bfree\\b|ويكند|ويك اند|الويك|نهايه الاسبوع|اخر الاسبوع|weekend"))missing.Add("location");
    if((action.Type==AssistantOperation.Search||action.Type==AssistantOperation.Recommend&&action.Target=="records")&&rejected.Any(r=>r.Contains(":invalid")||r.Contains(":evidence_mismatch")&&!accepted.Contains(r.Split(':')[0])))missing.Add("constraints");
    if(action.Type==AssistantOperation.Search&&f.Kind=="teams"&&(f.MinPrice!=null||f.MaxPrice!=null||f.After!=null||f.Date!=null||f.MinPlayers!=null))missing.Add("unsupportedTeamConstraints");
-   if(action.Type==AssistantOperation.Search&&f.Kind==null){missing.Add("kind");if(f.City==null)missing.Add("location");}
-   if(action.Type==AssistantOperation.Clarify){if(f.Kind==null)missing.Add("kind");if(f.City==null)missing.Add("location");}
+   if(action.Type==AssistantOperation.Search&&f.Kind==null){missing.Add("kind");if(!hasSearchLocation)missing.Add("location");}
+   if(action.Type==AssistantOperation.Clarify){if(f.Kind==null)missing.Add("kind");if(!hasSearchLocation)missing.Add("location");}
    // Essential fields come from tool preconditions, never an untrusted model missing array.
-   if(action.Type==AssistantOperation.Clarify&&f.City==null)missing.Add("location");
+   if(action.Type==AssistantOperation.Clarify&&!hasSearchLocation)missing.Add("location");
    if((action.Type==AssistantOperation.Search||action.Type==AssistantOperation.Recommend&&action.Target=="records")&&f.After!=null&&f.Date==null)missing.Add("date");
    if(f.MinPrice>f.MaxPrice||f.MinPrice==f.MaxPrice&&f.MinPrice!=null&&(f.MinPriceExclusive||f.MaxPriceExclusive))missing.Add("price");
    if(f.Date<DateOnly.FromDateTime(DateTimeOffset.UtcNow.ToOffset(TimeSpan.FromHours(3)).DateTime)&&f.Status is not("all" or "completed"))missing.Add("futureDate");
@@ -237,4 +238,3 @@ public sealed class AssistantDecisionPolicy(AssistantKnowledgeService knowledge)
         catch(Exception e)when(e is JsonException or ArgumentException or System.Reflection.TargetException){return false;}
     }
 }
-
