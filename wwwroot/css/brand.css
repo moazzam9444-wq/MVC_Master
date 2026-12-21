@@ -10,7 +10,10 @@ html body .bar .brand::before,html body .brand:has(.kicks-signature)::before{con
 html body .opening-brand .kicks-signature[role=img]{width:min(62vw,260px);color:white}
 html body #kicks-site-footer .close-small-brand{padding:0;background:none}
 html body #kicks-site-footer .close-small-brand .kicks-signature{color:var(--footer-copy)}
-html body #kicks-site-footer .close-wordmark .kicks-signature{width:min(88%,480px);color:var(--footer-print)}
+html body #kicks-site-footer .close-wordmark{
+  width:min(75%,408px);margin-inline:auto;top:clamp(-18px,-1.3vw,-6px);
+}
+html body #kicks-site-footer .close-wordmark .kicks-signature{width:100%;color:var(--footer-print)}
 html body.kx-dashboard[data-dashboard] #workspaceSidebar .dash-brand:has(.kicks-signature){display:flex;align-items:center}
 html body #workspaceSidebar .kicks-signature[role=img]{width:124px}
 @media(min-width:961px){

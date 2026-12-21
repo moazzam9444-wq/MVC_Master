@@ -16,7 +16,12 @@ body #site-header.kicks-nav .avatar-menu{inset:calc(100% + 14px) 0 auto auto;z-i
 html[dir=rtl] #site-header.kicks-nav .avatar-menu{inset-inline:auto 0;}
 body #site-header.kicks-nav [data-theme-control]{display:flex;align-items:center;border:0;padding:0;}
 html body #site-header.kicks-nav .theme-toggle.ku-theme{display:grid!important;place-items:center!important;width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;padding:0!important;border:0!important;border-radius:50%!important;background:none!important;color:var(--nav-ink)!important;box-shadow:none!important;}
-html body #site-header.kicks-nav .ku-theme-track{display:block!important;position:relative!important;width:22px!important;height:22px!important;border:0!important;background:none!important;box-shadow:none!important;}
+html body #site-header.kicks-nav .ku-theme-track{padding:0!important;display:block!important;position:relative!important;width:22px!important;height:22px!important;border:0!important;background:none!important;box-shadow:none!important;}
+/* The compact control stacks both states in one slot, unlike the two-icon switch. */
+html body #site-header.kicks-nav .ku-theme-track > svg.ku-icon{
+  position:absolute!important;inset:0!important;margin:auto!important;
+  width:100%!important;height:100%!important;
+}
 html body #site-header.kicks-nav .ku-theme-thumb{display:none!important;}
 body #site-header.kicks-nav :is(#theme,.ku-theme-track) svg{position:absolute;inset:0;width:22px;height:22px;margin:auto;fill:none;stroke:currentColor;stroke-width:1.6;transition:opacity .24s,transform .36s;}
 body #site-header.kicks-nav :is(.moon,.ku-theme-moon){opacity:0;transform:rotate(-70deg) scale(.6);}
@@ -30,7 +35,8 @@ body #site-header.kicks-nav .avatar-menu{color:var(--color-text);background:var(
 html[data-theme=light] body #site-header.kicks-nav :is(.sun,.ku-theme-sun){opacity:1!important;transform:none!important;}
 html[data-theme=light] body #site-header.kicks-nav :is(.moon,.ku-theme-moon){opacity:0!important;}
 html[data-theme=dark] body #site-header.kicks-nav :is(.sun,.ku-theme-sun){opacity:0!important;}
-html[data-theme=dark] body #site-header.kicks-nav :is(.moon,.ku-theme-moon){opacity:1!important;transform:none!important;}html body.kicks-public-shell:not([data-dashboard]) .squad-intro{padding-block-start:104px}
+html[data-theme=dark] body #site-header.kicks-nav :is(.moon,.ku-theme-moon){opacity:1!important;transform:none!important;}
+html body.kicks-public-shell:not([data-dashboard]) .squad-intro{padding-block-start:104px}
 
 /* Single floating glass surface. Keep the blur on a sibling of fixed popovers. */
 html[data-theme] body:is(.p01,.kicks-public-shell):not([data-dashboard]) #site-header.kicks-nav{
