@@ -11,6 +11,8 @@
 @if(Model.Status=="Paid"){
 <main id="mainContent" class="receipt-stage">
 @await Html.PartialAsync("_PaymentTicket",Model)
+@await Html.PartialAsync("_CaptainGoal", (Model, Model.PaidAt))
+
 </main>
 }else if(active && Context.Request.Query["return"]=="stripe"){
 <main id="mainContent" class="receipt-stage" data-payment-id="@Model.Id">

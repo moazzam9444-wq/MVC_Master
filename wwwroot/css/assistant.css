@@ -137,8 +137,6 @@ html[dir=rtl] body:not(.p01) .ka-dock{right:auto;left:max(12px,env(safe-area-ins
 .ka-mark[data-mood=thinking]>svg{transform:rotate(8deg)}
 .ka-mark[data-mood=happy]>svg{animation:kp-cheer .45s ease-in-out 2}
 .ka-mark[data-mood=wave]>svg{animation:kp-nod .6s ease-in-out 2}
-.ka-mark .kp-eyes,.ka-character .kp-eyes{transform-origin:64px 63px;animation:kp-blink 4.3s infinite}
-@keyframes kp-blink{0%,44%,48%,100%{transform:scaleY(1)}46%{transform:scaleY(.08)}}
 @keyframes kp-cheer{50%{transform:translateY(-5px) scale(1.04)}}
 @keyframes kp-nod{50%{transform:rotate(-9deg)}}
 @media(max-width:600px){.ka-dock button.ka-launch{width:68px;height:85px}}
@@ -255,3 +253,109 @@ body button.ka-reading{max-width:min(440px,calc(100vw - 32px));white-space:norma
   .ka-panel .ka-head{min-height:52px;padding-block:5px}
   .ka-panel .ka-suggestions button{min-height:48px;padding-block:5px}
 }
+
+/* Captain 07 — shared portrait and articulated welcome. */
+.ka-launch .ka-captain,.ka-dock .ka-launch .ka-character{
+  position:absolute;inset:0;width:100%;height:100%;overflow:visible;
+  transition:opacity .18s,transform .27s var(--chat-ease);
+  filter:drop-shadow(0 0 1px white) drop-shadow(0 4px 5px #06162c45);
+}
+.ka-launch:not(.ka-greeting) .ka-captain,.ka-dock .ka-launch.ka-greeting .ka-character{opacity:0;transform:translateY(4px) scale(.88)}
+.ka-wave{transform-origin:145px 221px}
+.ka-greeting .ka-wave{animation:ka-wave 3.8s ease-in-out both}
+@keyframes ka-wave{0%,55%,100%{transform:rotate(0)}12%,32%{transform:rotate(-16deg)}22%,42%{transform:rotate(11deg)}}
+.ka-chat-badge{position:absolute;bottom:2%;right:0;width:30px;height:30px;display:grid;place-items:center;background:white;color:#081730;border-radius:50%;box-shadow:0 3px 10px #10203933;transition:background .2s}
+.ka-chat-badge svg{width:19px;height:19px}
+.ka-launch:hover .ka-chat-badge{background:#c1ff31}
+.ka-launch:not(.ka-greeting) .ka-chat-badge{transform:translate(14%,-125%);transition:transform .28s var(--chat-ease)}
+.ka-panel .ka-avatar{overflow:hidden;background:#bfff26}
+.ka-panel .ka-avatar svg{overflow:hidden}
+.ka-panel .ka-head{
+  background:linear-gradient(151deg,transparent 66%,#a2d82c 66% 77%,transparent 77%),linear-gradient(105deg,#cffd44,#b7fb18);
+  color:#0a1831;min-height:100px;padding:0 12px 0 20px;border:none;border-radius:0 0 18px 18px;align-items:flex-start
+}
+.ka-panel .ka-head::before{content:'';position:absolute;inset:0;z-index:-1;background:#0a1831;clip-path:polygon(0 81%,13% 73%,0 94%,0 100%,100% 100%,100% 62%,84% 100%,0 100%)}
+.ka-panel .ka-identity{align-self:center}
+.ka-panel .ka-head .ka-mark{position:absolute;bottom:0;inset-inline-end:32px;width:135px;height:auto;pointer-events:none}
+.ka-panel .ka-mark svg{width:100%;overflow:hidden;transform-origin:bottom center}
+.ka-panel .ka-head h2{color:#0b1930}
+.ka-panel .ka-head .ka-word{font:italic 1000 45px/.95 'Arial Black',Arial,sans-serif;letter-spacing:-.065em;-webkit-text-stroke:1.5px}
+.ka-panel .ka-title-rest,.ka-panel .ka-status-row{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.ka-panel .ka-head-actions{position:absolute;inset:5px 5px auto auto;flex-direction:column-reverse;gap:0}
+.ka-panel .ka-head button{width:30px;height:30px;padding:4px;color:#08172e}
+.ka-panel .ka-head button:hover{background:#ffffff70}
+.ka-panel[dir=rtl] .ka-head-actions{right:auto;left:5px}
+.ka-panel[dir=rtl] .ka-head{padding-inline-start:20px}
+.ka-panel[dir=rtl] .ka-head::before{transform:scaleX(-1)}
+.ka-panel .ka-history,.ka-panel .ka-form{background:var(--chat-paper)}
+.ka-panel .ka-greet-hi{width:fit-content;max-width:100%;font:italic 1000 30px/1.25 'Arial Black',Arial,sans-serif;letter-spacing:-.055em;position:relative;isolation:isolate}
+.ka-panel .ka-greet-hi::after{content:'';position:absolute;bottom:-4px;inset-inline-end:0;width:54%;height:9px;border-top:4px solid #b2ee15;border-radius:50%;transform:rotate(-4deg);z-index:-1}
+.ka-panel[dir=rtl] .ka-greet-hi{font:850 26px/1.5 Alexandria,Tahoma,sans-serif;letter-spacing:0}
+.ka-panel .ka-greet-ask{color:var(--chat-ink);font-weight:600;font-size:17px;margin-top:5px}
+.ka-panel .ka-suggestions{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.ka-panel .ka-suggestions button{min-height:48px;border-radius:14px;gap:8px;padding:8px 10px;background:var(--chat-soft);border:1px solid transparent;font-size:13px;line-height:1.4}
+.ka-panel .ka-suggestions button:hover{border-color:#9edb1a;transform:translateY(-2px)}
+.ka-panel .ka-suggestions button::after{display:none}
+.ka-suggestions button svg{width:21px;height:21px;flex:none}
+.ka-panel .ka-guide{border-top:1px solid var(--chat-line);padding:6px 0;gap:0;justify-content:space-around;margin:0}
+.ka-panel .ka-guide button{flex:1;position:relative;color:var(--chat-ink);padding:4px}
+.ka-panel .ka-guide button:not([hidden]) + button::before{content:'';position:absolute;inset-inline-start:0;height:16px;width:1px;background:var(--chat-line)}
+.ka-panel .ka-guide button:not(.ka-guide-lang,.ka-guide-stop) span{display:none}
+.ka-panel .ka-guide button.ka-guide-mic[aria-pressed=false]{background:transparent}
+.ka-panel .ka-guide button.ka-guide-lang{color:var(--chat-ink)}
+.ka-panel .ka-composer::after{background:var(--chat-soft);box-shadow:none}
+.ka-panel .ka-form button[type=submit]{background:#0c1c35;color:#c0ff30;border:1px solid #ffffff33}
+.ka-panel .ka-form button[type=submit]:hover{background:#1d365a}
+.ka-panel:not(.ka-expanded){height:min(530px,calc(var(--ka-viewport,100dvh) - 142px))}
+@media(min-width:601px) and (min-height:601px){body .ka-panel:not(.ka-expanded),.p01 .ka-panel:not(.ka-expanded){height:min(530px,calc(var(--ka-viewport,100dvh) - 142px))}}
+@media(max-width:600px){
+  .ka-panel:not(.ka-expanded){height:min(555px,calc(var(--ka-viewport,100dvh) - 4px))}
+  .ka-chat-badge{width:24px;height:24px}
+  .ka-chat-badge svg{width:16px;height:16px}
+}
+@media(max-width:365px){
+  .ka-panel .ka-head .ka-word{font-size:36px}
+  .ka-panel .ka-head .ka-mark{width:123px}
+  .ka-panel .ka-suggestions button{font-size:12px;gap:6px;padding:8px 6px}
+  .ka-suggestions button svg{width:17px;height:17px}
+}
+@media(max-height:600px){
+  .ka-panel:not(.ka-expanded){height:calc(var(--ka-viewport,100dvh) - 12px)}
+  .ka-panel .ka-head{min-height:56px}
+  .ka-panel .ka-head .ka-word{font-size:30px}
+  .ka-panel .ka-head-actions{flex-direction:row;top:12px}
+  .ka-panel .ka-head .ka-mark{width:76px;inset-inline-end:34%}
+}
+
+/* Fresh paid receipt — leap, turn, land and settle. */
+.ka-goal:not([hidden]){
+  position:fixed;z-index:1100;inset-inline-end:10px;bottom:16px;width:166px;height:244px;
+  pointer-events:none;animation:ka-finish 3.1s both;filter:drop-shadow(0 4px 5px #08172e30)
+}
+body:has(.ka-goal:not([hidden])) .ka-dock{visibility:hidden}
+.ka-goal-pose{position:absolute;bottom:0;inset-inline:0;width:126px;height:189px;margin:auto;background:url('/assets/images/kicks-captain.png') no-repeat 0 100% / 200% 200%;transform-origin:50% 95%}
+.ka-goal .ka-takeoff{clip-path:inset(0 10% 0 0);animation:ka-leap 1s both}
+.ka-goal .ka-landing{background-position:99% 100%;animation:ka-land 1.48s both}
+.ka-goal-shadow{position:absolute;bottom:2px;left:15%;width:70%;height:10px;border-radius:50%;background:#05122742;animation:ka-ground 1.15s both}
+.ka-goal strong{position:absolute;top:7px;left:10%;width:80%;text-align:center;background:#c4ff25;color:#071a33;border:3px solid #071a33;border-radius:14px;font:italic 1000 28px/1.28 Arial,sans-serif;animation:ka-shout .44s .97s both}
+.ka-goal i{position:absolute;left:49%;bottom:12px;width:5px;height:10px;background:#bafb16;opacity:0}
+.ka-goal i:nth-child(3n){background:#358aff}
+.ka-goal i:nth-child(3n+1){background:#ffc52a}
+@keyframes ka-leap{
+  0%{opacity:0;transform:translateY(15px) scale(.82)}
+  19%{opacity:1;transform:scale(1.04,.86);animation-timing-function:cubic-bezier(.2,.65,.42,1)}
+  61%{opacity:1;transform:translateY(-67px) rotate(-9deg)}
+  70%{opacity:1;transform:translateY(-62px) rotate(3deg) rotateY(50deg)}
+  78%,100%{opacity:0;transform:translateY(-54px) rotateY(85deg)}
+}
+@keyframes ka-land{
+  0%,47%{opacity:0;transform:translateY(-70px) rotateY(-85deg)}
+  54%{opacity:1;transform:translateY(-53px) rotateY(-30deg);animation-timing-function:ease-in}
+  66%{transform:scale(1.06,.88)}
+  78%{transform:scale(.98,1.04)}
+  100%{transform:none}
+}
+@keyframes ka-ground{0%,62%{transform:scale(.4);opacity:.25}86%{transform:scale(1.2);opacity:1}}
+@keyframes ka-shout{from{opacity:0;transform:scale(.3) rotate(-16deg)}65%{transform:scale(1.1) rotate(-4deg)}to{transform:rotate(-7deg)}}
+@keyframes ka-finish{0%,86%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+@media(prefers-reduced-motion:reduce){.ka-goal{display:none!important}}

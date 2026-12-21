@@ -1,38 +1,28 @@
 (() => {
   if(window.KicksAssistantMounted)return;
   window.KicksAssistantMounted=true;
-  const css=document.createElement('link');css.rel='stylesheet';css.href='/css/assistant.css?v=compact-3';document.head.append(css);
+  const css=document.createElement('link');css.rel='stylesheet';css.href='/css/assistant.css?v=captain-2';document.head.append(css);
   const el=(tag,value,cls)=>{const x=document.createElement(tag);if(value)x.textContent=value;if(cls)x.className=cls;return x;};
   // Presentation only. The existing request, storage and result rendering contracts stay intact.
   // The launcher and the chat portraits share the same drawing.
-  const portrait = `
-    <g stroke="#101b30" stroke-width="2.5" stroke-linejoin="round">
-      <path fill="#ed9659" d="M38 59C24 49 24 72 39 72M90 59C104 49 104 72 89 72"/>
-      <path fill="#f9b579" d="M36 48Q36 27 64 28Q94 27 92 55L90 68Q88 83 64 84Q40 83 38 68Z"/>
-      <path fill="#d9794b" stroke="none" d="M38 54Q60 60 86 43L89 57L90 44L45 39Z"/>
-      <path fill="#141e34" d="M36 63Q24 55 30 44Q22 34 36 31Q36 22 49 24Q58 13 68 21Q82 14 87 26Q99 25 97 38Q105 49 92 62L86 43Q77 51 65 49L71 43Q57 54 41 49Z"/>
-      <path fill="#354768" stroke="none" d="M33 41Q31 32 43 34Q45 25 55 29Q62 20 70 27Q80 22 84 30Q67 27 55 38L57 33Q49 40 33 41"/>
-      <path stroke="#b6ff48" stroke-width="4" d="M33 49Q38 46 41 46M87 43L96 46"/>
-      <path d="M45 56Q50 52 55 55M73 55Q78 52 83 56" stroke-linecap="round" fill="none"/>
-      <g fill="#f68a6c" stroke="none"><ellipse cx="45" cy="69" rx="5" ry="3"/><ellipse cx="83" cy="69" rx="5" ry="3"/></g>
-      <g class="kp-gaze"><g class="kp-eyes" fill="#131b2b" stroke="none">
-        <ellipse cx="51" cy="63" rx="4.4" ry="6"/><ellipse cx="77" cy="63" rx="4.4" ry="6"/>
-        <g fill="white"><circle cx="52" cy="61" r="1.7"/><circle cx="78" cy="61" r="1.7"/></g>
-      </g></g>
-      <path fill="#572339" d="M57 72Q64 74 71 72Q66 83 57 72Z" stroke-width="1.8"/>
-      <path d="M61 76Q64 74 67 76" stroke="#ff9480" stroke-width="2"/>
-    </g>`;
-  const face = '<svg viewBox="24 14 80 80" aria-hidden="true"><circle cx="64" cy="54" r="40" fill="#b6ff48"/>'+portrait+'</svg>';
+  const sheet='<image href="/assets/images/kicks-captain.png" width="1024" height="1536"/>';
+  const face='<svg viewBox="630 55 280 280" aria-hidden="true">'+sheet+'</svg>';
+  const portrait='<svg overflow="hidden" x="36" y="27" width="56" height="62" viewBox="230 35 152 165">'+sheet+'</svg>';
+  // Split at the elbow so the planted foot and the ball stay still during the wave.
+  const captain=`<svg class="ka-captain" viewBox="0 0 512 736" aria-hidden="true">
+    <defs>
+      <clipPath id="ka-wrist"><path d="M70 30H218V170L170 201L176 234H94Z"/></clipPath>
+      <clipPath id="ka-kit"><path d="M0 0H70V229H176L170 201L218 170V0H510V730H0Z"/></clipPath>
+    </defs>
+    <g clip-path="url(#ka-kit)">${sheet}</g>
+    <g class="ka-wave"><g clip-path="url(#ka-wrist)">${sheet}</g></g>
+  </svg>`;
   const player = `<svg class="ka-character" viewBox="0 0 128 160" aria-hidden="true" fill="none">
     <defs>
-      <linearGradient id="kp-kit" x2=".7" y2="1"><stop stop-color="#efffae"/><stop offset=".55" stop-color="#b6ff48"/><stop offset="1" stop-color="#72c82d"/></linearGradient>
+      <linearGradient id="kp-kit" x2=".7" y2="1"><stop stop-color="white"/><stop offset=".55" stop-color="#f9fcff"/><stop offset="1" stop-color="#becada"/></linearGradient>
       <radialGradient id="kp-leather" cx=".35" cy=".24" r=".8"><stop stop-color="white"/><stop offset=".67" stop-color="#f3f8ff"/><stop offset="1" stop-color="#a2b2c9"/></radialGradient>
     </defs>
     <ellipse cx="64" cy="153" rx="40" ry="4" fill="#0b182c" opacity=".24"/>
-    <g class="kp-chat" fill="#142438" stroke="#b6ff48" stroke-width="2">
-      <path d="M10 16H31Q38 16 38 23V29Q38 36 31 36H29L30 43L21 36H10Q3 36 3 29V23Q3 16 10 16Z"/>
-      <path d="M13 26h.1M20 26h.1M27 26h.1" stroke-linecap="round" stroke-width="4"/>
-    </g>
     <g stroke-linecap="round" stroke-linejoin="round" stroke="#111d32">
       ${[-1,1].map(side=>`<g transform="translate(64 0) scale(${side} 1)">
         <g class="kp-leg">
@@ -41,8 +31,8 @@
           <path d="M13 134L14 145" stroke="white" stroke-width="10"/>
           <path d="M8 134L18 133" stroke="#95e536" stroke-width="3"/>
           <g class="kp-boot">
-            <path d="M8 143Q14 139 21 143L29 146Q33 148 29 152H8Z" fill="#152741" stroke-width="2"/>
-            <path d="M10 151H28M17 147L23 145" stroke="#c3ff56" stroke-width="3"/>
+            <path d="M8 143Q14 139 21 143L29 146Q33 148 29 152H8Z" fill="#c2fa2a" stroke-width="2"/>
+            <path d="M10 151H28M17 147L23 145" stroke="#172438" stroke-width="3"/>
           </g>
         </g>
       </g>`).join('')}
@@ -59,8 +49,8 @@
         <path d="M48 113L46 121M80 113L82 121" stroke="#b6ff48" stroke-width="3"/>
         <path d="M52 82L43 85L35 95L46 102L49 97L47 113Q64 118 81 113L79 97L82 102L93 95L85 85L74 82Z" fill="url(#kp-kit)" stroke-width="3"/>
         <path d="M53 83Q64 98 75 83M40 94L46 98M82 98L88 94" stroke-width="3"/>
-        <path fill="#448216" opacity=".42" stroke="none" d="M50 96L54 109Q67 114 79 106L80 112Q64 116 49 112Z"/>
-        <path fill="#101d32" stroke="none" d="M58 94H71V98L65 110H59L66 98H58Z"/>
+        <path fill="#101d32" stroke="none" d="M50 111L79 85L82 94L60 114Z"/><path d="M83 92L90 97" stroke="#b6ff48" stroke-width="6"/>
+        <path fill="#101d32" stroke="white" stroke-width="1" d="M58 94H71V98L65 110H59L66 98H58Z"/>
         <g class="kp-head">${portrait}</g>
       </g>
       <g class="kp-ball" transform="translate(96 129)">
@@ -73,9 +63,9 @@
   function animatePlayer(button) {
     const root=button.querySelector('.ka-character');
     const part=name=>root.querySelector('.kp-'+name);
-    const ball=part('ball'),body=part('body'),head=part('head'),gaze=part('gaze');
+    const ball=part('ball'),body=part('body'),head=part('head');
     const boots=[...root.querySelectorAll('.kp-boot')];
-    const finger=root.querySelectorAll('.kp-finger')[1],chat=part('chat');
+    const finger=root.querySelectorAll('.kp-finger')[1];
     const legs=[...root.querySelectorAll('.kp-leg')],arms=[...root.querySelectorAll('.kp-arm')];
     const motion=matchMedia('(prefers-reduced-motion: reduce)');
     // Each beat describes a contact point, then the time and rise to the next touch.
@@ -97,7 +87,6 @@
       const bx=x+(nx-x)*u+(high?30*Math.sin(Math.PI*u)*(x+nx>128?1:-1):0);
       const by=y+(ny-y)*u-rise*arc;
       const balance=Math.max(0,1-(by-13)/36);
-      chat.setAttribute('opacity',Math.min(1,Math.max(0,(by-48)/20)));
       const spinning=y===71&&ny===71;
       const hand=y===71||ny===71;
       const steady=spinning?1:hand?Math.max(0,1-(y===71?t:seconds-t)/.2):0;
@@ -106,7 +95,7 @@
       transform(ball,'translate('+bx+' '+by+') rotate('+spin+')');
       const sway=(bx-64)/18*(1-steady);
       const lift=balance*6+(1-steady)*(1.5*Math.cos(u*Math.PI*2)+.55*Math.sin(time*3));
-      transform(gaze,'translate('+((bx-64)*.04)+' '+Math.tanh((by-65)/36)*1.4+')');
+
       transform(body,'translate('+(-sway)+' '+lift+') rotate('+(-sway*1.8)+' 64 112)');
       transform(head,'rotate('+sway*2.6+' 64 76)');
       for(let j=0;j<2;j++){
@@ -121,13 +110,16 @@
     function tick(now){
       if(lastFrame)elapsed+=Math.min(64,now-lastFrame);
       lastFrame=now;
-      pose(elapsed/1000);
+      const phase=elapsed/1000%(duration+4);
+      const greeting=phase<4;
+      if(button.classList.contains('ka-greeting')!==greeting)button.classList.toggle('ka-greeting',greeting);
+      if(!greeting)pose(phase-4);
       frame=requestAnimationFrame(tick);
     }
     function sync(){
       cancelAnimationFrame(frame);
       lastFrame=0;
-      if(motion.matches){pose(2.9);return;}
+      if(motion.matches){button.classList.add('ka-greeting');return;}
       if(!document.hidden && button.getAttribute('aria-expanded')!=='true')frame=requestAnimationFrame(tick);
     }
     document.addEventListener('visibilitychange',sync);
@@ -146,11 +138,11 @@
   const cross='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
   const dock=el('div',null,'ka-dock');
   const teaser=el('div',null,'ka-teaser');teaser.innerHTML='<div><span class="ka-dot"></span><strong>KICKS Assistant</strong><button type="button" class="ka-dismiss" aria-label="Dismiss greeting">'+cross+'</button></div><button type="button" class="ka-teaser-copy">Ready for your next game?</button>';
-  const launch=el('button',null,'ka-launch');launch.type='button';launch.innerHTML=player;animatePlayer(launch);launch.setAttribute('aria-label','Open KICKS Assistant');launch.setAttribute('aria-expanded','false');launch.setAttribute('aria-haspopup','dialog');dock.append(teaser,launch);document.body.append(dock);
+  const launch=el('button',null,'ka-launch');launch.type='button';launch.classList.add('ka-greeting');launch.innerHTML=captain+player+'<span class="ka-chat-badge">'+icon('<path d="M21 11a9 8 0 0 1-9 8 10 10 0 0 1-4-1l-5 2 1.6-4.5A9 8 0 1 1 21 11Z"/><path stroke-width="2.5" d="M8 11h.1m4 0h.1m4 0h.1"/>')+'</span>';animatePlayer(launch);launch.setAttribute('aria-label','Open KICKS Assistant');launch.setAttribute('aria-expanded','false');launch.setAttribute('aria-haspopup','dialog');dock.append(teaser,launch);document.body.append(dock);
   const backdrop=el('div',null,'ka-backdrop');backdrop.hidden=true;document.body.append(backdrop);
   const panel=el('section',null,'ka-panel');panel.id='kicksAssistant';panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.setAttribute('aria-labelledby','ka-title');launch.setAttribute('aria-controls',panel.id);
   const welcomeHTML=()=>'<div class="ka-greet"><p class="ka-greet-bubble"><strong class="ka-greet-hi"></strong><span class="ka-greet-ask"></span></p></div>';
-  panel.innerHTML='<header class="ka-head"><span class="ka-head-art" aria-hidden="true"></span><div class="ka-identity"><span class="ka-mark">'+face+'</span><div class="ka-id-text"><div class="ka-title-row"><h2 id="ka-title"><span class="ka-word">KICKS</span><span class="ka-title-rest">Assistant</span></h2><span class="ka-ai" aria-hidden="true">AI</span></div><p class="ka-status-row"><span class="ka-ready">Ready</span><span class="ka-status">Your football assistant</span></p></div></div><div class="ka-head-actions"><button type="button" class="ka-expand" aria-pressed="false" aria-label="Expand" title="Expand">'+expandIcon+'</button><button type="button" class="ka-reset" aria-label="Start a new chat" title="New chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 7v5h-5M19 12a7 7 0 1 0-2 5"/></svg></button><button type="button" class="ka-close" aria-label="Close assistant">'+cross+'</button></div></header><div class="ka-history" role="log" aria-label="Conversation" aria-live="polite"><div class="ka-welcome">'+welcomeHTML()+'</div><div class="ka-suggestions"></div></div><button type="button" class="ka-latest" hidden>Latest messages ↓</button><p class="ka-location" role="status"></p><div class="ka-quick" role="group"></div><form class="ka-form"><label class="ka-sr" for="ka-input">Your message</label><div class="ka-composer"><div class="ka-tools"><button type="button" data-near>'+ic.pin+'<span>Near me</span></button><button type="button" data-clear hidden>Clear location</button></div><textarea id="ka-input" rows="1" maxlength="500" required placeholder="Ask KICKS…" dir="auto" enterkeyhint="send"></textarea><button type="submit" class="ka-send" aria-label="Send message">'+ic.send+'</button></div><p class="ka-hint">Enter to send · Shift + Enter for a new line</p></form>';
+  panel.innerHTML='<header class="ka-head"><span class="ka-head-art" aria-hidden="true"></span><div class="ka-identity"><span class="ka-mark"><svg viewBox="545 58 465 355" aria-hidden="true">'+sheet+'</svg></span><div class="ka-id-text"><div class="ka-title-row"><h2 id="ka-title"><span class="ka-word">KICKS</span><span class="ka-title-rest">Assistant</span></h2><span class="ka-ai" aria-hidden="true">AI</span></div><p class="ka-status-row"><span class="ka-ready">Ready</span><span class="ka-status">Your football assistant</span></p></div></div><div class="ka-head-actions"><button type="button" class="ka-expand" aria-pressed="false" aria-label="Expand" title="Expand">'+expandIcon+'</button><button type="button" class="ka-reset" aria-label="Start a new chat" title="New chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 7v5h-5M19 12a7 7 0 1 0-2 5"/></svg></button><button type="button" class="ka-close" aria-label="Close assistant">'+cross+'</button></div></header><div class="ka-history" role="log" aria-label="Conversation" aria-live="polite"><div class="ka-welcome">'+welcomeHTML()+'</div><div class="ka-suggestions"></div></div><button type="button" class="ka-latest" hidden>Latest messages ↓</button><p class="ka-location" role="status"></p><div class="ka-quick" role="group"></div><form class="ka-form"><label class="ka-sr" for="ka-input">Your message</label><div class="ka-composer"><div class="ka-tools"><button type="button" data-near>'+ic.pin+'<span>Near me</span></button><button type="button" data-clear hidden>Clear location</button></div><textarea id="ka-input" rows="1" maxlength="500" required placeholder="Ask KICKS…" dir="auto" enterkeyhint="send"></textarea><button type="submit" class="ka-send" aria-label="Send message">'+ic.send+'</button></div><p class="ka-hint">Enter to send · Shift + Enter for a new line</p></form>';
   document.body.append(panel);
   let closeTimer,previousOverflow;
   // the greeting waits until the visitor scrolls, shows once, and stays closed once dismissed
@@ -163,10 +155,28 @@
   const composer=panel.querySelector('.ka-composer'),expand=panel.querySelector('.ka-expand');const syncSend=()=>composer.classList.toggle('ka-has-text',!!input.value.trim());
   let filters={},busy=false,position=null,arabic=false,topic=null,resultsToken=null,conversationToken=null,activeRequest=null,cancelled=false;const questions=[];
   const tr=(en,ar)=>arabic?ar:en;
-  function language(ar){arabic=ar;panel.querySelector('.ka-close').setAttribute('aria-label',tr('Close assistant','إغلاق المساعد'));send.setAttribute('aria-label',tr('Send message','إرسال الرسالة'));panel.querySelector('.ka-sr').textContent=tr('Your message','رسالتك');launch.setAttribute('aria-label',tr('Open KICKS Assistant','افتح مساعد KICKS'));const welcome=panel.querySelector('.ka-welcome');if(welcome){{const hi=welcome.querySelector('.ka-greet-hi');if(firstName){hi.replaceChildren(tr('Hi ','أهلاً '),el('bdi',firstName),'!');}else hi.textContent=tr('Hi there!','أهلاً فيك!');}welcome.querySelector('.ka-greet-ask').textContent=tr('How can I help you today?','كيف أقدر أساعدك اليوم؟');}panel.dir=ar?'rtl':'ltr';panel.querySelector('.ka-title-rest').textContent=tr('Assistant','المساعد');panel.querySelector('.ka-status').textContent=tr('Pitches, games, bookings, tournaments','ملاعب، مباريات، حجوزات وبطولات');input.placeholder=tr('Ask KICKS…','اسأل KICKS…');input.setAttribute('aria-label',tr('Your message','رسالتك'));panel.querySelector('[data-near] span').textContent=tr('Near me','قريب مني');panel.querySelector('[data-near]').title=tr('Search near me','ابحث قريب مني');panel.querySelector('[data-clear]').textContent=tr('Clear location','مسح الموقع');panel.querySelector('.ka-hint').textContent=tr('Enter to send · Shift + Enter for a new line','Enter للإرسال · Shift + Enter لسطر جديد');panel.querySelector('.ka-reset').setAttribute('aria-label',tr('Start a new chat','ابدأ محادثة جديدة'));panel.querySelector('.ka-reset').title=tr('New chat','محادثة جديدة');panel.querySelector('.ka-ready').textContent=busy?tr('Thinking…','لحظة…'):tr('Ready','جاهز');latest.textContent=tr('Latest messages ↓','آخر الرسائل ↓');teaser.querySelector('.ka-teaser-copy').textContent=tr('Ready for your next game?','جاهز للعبتك الجاية؟');teaser.querySelector('strong').textContent=tr('KICKS Assistant','مساعد KICKS');teaser.querySelector('.ka-dismiss').setAttribute('aria-label',tr('Dismiss greeting','إخفاء الترحيب'));for(const label of panel.querySelectorAll('.ka-message-label'))label.textContent=label.dataset.user==='true'?tr('You','أنت'):'KICKS';labelExpand();const cancel=panel.querySelector('.ka-cancel');if(cancel){cancel.textContent=tr('Cancel','إلغاء');cancel.setAttribute('aria-label',tr('Cancel request','إلغاء الطلب'));}const sr=panel.querySelector('.ka-thinking-row .ka-sr');if(sr)sr.textContent=tr('Thinking…','لحظة…');}
+  function language(ar){arabic=ar;panel.querySelector('.ka-close').setAttribute('aria-label',tr('Close assistant','إغلاق المساعد'));send.setAttribute('aria-label',tr('Send message','إرسال الرسالة'));panel.querySelector('.ka-sr').textContent=tr('Your message','رسالتك');launch.setAttribute('aria-label',tr('Open KICKS Assistant','افتح مساعد KICKS'));const welcome=panel.querySelector('.ka-welcome');if(welcome){{const hi=welcome.querySelector('.ka-greet-hi');if(firstName){hi.replaceChildren(tr('Hey, ','أهلًا '),el('bdi',firstName),'!');}else hi.textContent=tr('Hey, captain!','أهلًا كابتن!');}welcome.querySelector('.ka-greet-ask').textContent=tr('How can I help?','كيف أقدر أساعدك؟');}panel.dir=ar?'rtl':'ltr';panel.querySelector('.ka-title-rest').textContent=tr('Assistant','المساعد');panel.querySelector('.ka-status').textContent=tr('Pitches, games, bookings, tournaments','ملاعب، مباريات، حجوزات وبطولات');input.placeholder=tr('Ask KICKS…','اسأل KICKS…');input.setAttribute('aria-label',tr('Your message','رسالتك'));panel.querySelector('[data-near] span').textContent=tr('Near me','قريب مني');panel.querySelector('[data-near]').title=tr('Search near me','ابحث قريب مني');panel.querySelector('[data-clear]').textContent=tr('Clear location','مسح الموقع');panel.querySelector('.ka-hint').textContent=tr('Enter to send · Shift + Enter for a new line','Enter للإرسال · Shift + Enter لسطر جديد');panel.querySelector('.ka-reset').setAttribute('aria-label',tr('Start a new chat','ابدأ محادثة جديدة'));panel.querySelector('.ka-reset').title=tr('New chat','محادثة جديدة');panel.querySelector('.ka-ready').textContent=busy?tr('Thinking…','لحظة…'):tr('Ready','جاهز');latest.textContent=tr('Latest messages ↓','آخر الرسائل ↓');teaser.querySelector('.ka-teaser-copy').textContent=tr('Ready for your next game?','جاهز للعبتك الجاية؟');teaser.querySelector('strong').textContent=tr('KICKS Assistant','مساعد KICKS');teaser.querySelector('.ka-dismiss').setAttribute('aria-label',tr('Dismiss greeting','إخفاء الترحيب'));for(const label of panel.querySelectorAll('.ka-message-label'))label.textContent=label.dataset.user==='true'?tr('You','أنت'):'KICKS';labelExpand();const cancel=panel.querySelector('.ka-cancel');if(cancel){cancel.textContent=tr('Cancel','إلغاء');cancel.setAttribute('aria-label',tr('Cancel request','إلغاء الطلب'));}const sr=panel.querySelector('.ka-thinking-row .ka-sr');if(sr)sr.textContent=tr('Thinking…','لحظة…');}
   function labelExpand(){const on=panel.classList.contains('ka-expanded'),text=on?tr('Restore size','تصغير'):tr('Expand','تكبير');expand.setAttribute('aria-pressed',String(on));expand.setAttribute('aria-label',text);expand.title=text;expand.innerHTML=on?restoreIcon:expandIcon;}
-  // Four starting points. Each sends a question the assistant already answers; the subtitle says what it will look for.
-  function suggest(){suggestions.replaceChildren();const actions=[[ic.pitch,tr('Find a venue','ابحث عن ملعب'),tr('Pitches in Amman','ملاعب في عمّان'),tr('Find a pitch in Amman','بدي ملعب بعمان')],[ic.ball,tr('Find a match','مباراة مفتوحة'),tr('Open games in Irbid','مباريات في إربد'),tr('Any open games in Irbid?','في مباريات مفتوحة بإربد؟')],[ic.help,tr('How to book','طريقة الحجز'),tr('Step by step','خطوة بخطوة'),tr('How do I book a field?','كيف أحجز ملعب؟')],[ic.trophy,tr('Tournaments','البطولات'),tr('Explore & register','استكشف وسجّل'),tr('Which tournaments are open?','شو البطولات المفتوحة؟')]];for(const [svg,title,sub,question] of actions){const b=el('button');b.type='button';const mark=el('span',null,'ka-act-icon');mark.innerHTML=svg;const text=el('span',null,'ka-act-text');text.append(el('strong',title),el('small',sub));b.append(mark,text);b.onclick=()=>ask(question);suggestions.append(b);}const quick=panel.querySelector('.ka-quick');quick.replaceChildren();quick.setAttribute('aria-label',tr('Quick questions','أسئلة جاهزة'));quick.dir=arabic?'rtl':'ltr';for(const [label,question] of [[tr('My bookings','حجوزاتي'),tr('Show my bookings','اعرض حجوزاتي')],[tr('How to book','كيف أحجز؟'),tr('How do I book a pitch?','كيف بحجز ملعب؟')],[tr('Cancel a booking','إلغاء حجز'),tr('How do I cancel my booking?','كيف بلغي حجزي؟')],[tr('Open games','مباريات مفتوحة'),tr('Any open games this week?','في مباريات مفتوحة هالأسبوع؟')],[tr('What is offside?','شو التسلل؟'),tr('What is offside?','شو هو التسلل؟')],[tr('Match length','مدة المباراة'),tr('How long is a football match?','كم مدة المباراة؟')],[tr('Jordan national team','النشامى'),tr('Who are Al-Nashama?','مين هم النشامى؟')]]){const b=el('button',label);b.type='button';b.onclick=()=>ask(question);quick.append(b);}}
+  function suggest(){
+    suggestions.replaceChildren();
+    const actions=[
+      [ic.pitch,tr('Find a pitch','ابحث عن ملعب'),tr('Find a pitch in Amman','بدي ملعب بعمان')],
+      [ic.ball,tr('Open games','مباريات مفتوحة'),tr('Any open games this week?','في مباريات مفتوحة هالأسبوع؟')],
+      [ic.calendar,tr('My bookings','حجوزاتي'),tr('Show my bookings','اعرض حجوزاتي')],
+      [ic.trophy,tr('Tournaments','البطولات'),tr('Which tournaments are open?','شو البطولات المفتوحة؟')]
+    ];
+    for(const [svg,title,question] of actions){
+      const b=el('button');
+      b.type='button';
+      b.innerHTML=svg;
+      b.append(el('strong',title));
+      b.onclick=()=>ask(question);
+      suggestions.append(b);
+    }
+    quick.replaceChildren();
+    quick.setAttribute('aria-label',tr('Quick questions','أسئلة جاهزة'));
+    quick.dir=arabic?'rtl':'ltr';
+    for(const [label,question] of [[tr('My bookings','حجوزاتي'),tr('Show my bookings','اعرض حجوزاتي')],[tr('How to book','كيف أحجز؟'),tr('How do I book a pitch?','كيف بحجز ملعب؟')],[tr('Cancel a booking','إلغاء حجز'),tr('How do I cancel my booking?','كيف بلغي حجزي؟')],[tr('Open games','مباريات مفتوحة'),tr('Any open games this week?','في مباريات مفتوحة هالأسبوع؟')],[tr('What is offside?','شو التسلل؟'),tr('What is offside?','شو هو التسلل؟')],[tr('Match length','مدة المباراة'),tr('How long is a football match?','كم مدة المباراة؟')],[tr('Jordan national team','النشامى'),tr('Who are Al-Nashama?','مين هم النشامى؟')]]){const b=el('button',label);b.type='button';b.onclick=()=>ask(question);quick.append(b);}}
   // Do not redisplay cached answers containing retired rules or implementation details.
   const storageKey='kicks-assistant-v3';
   const identity=()=>{try{return String(JSON.parse(document.querySelector('#kicks-auth-state')?.textContent||'{}').profile?.id||'guest');}catch{return 'guest';}};

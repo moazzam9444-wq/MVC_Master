@@ -125,6 +125,8 @@
         }
     </section>
 </main>
+@if (status == "Paid" && payment.Status == "Paid") { @await Html.PartialAsync("_CaptainGoal", (payment, payment.PaidAt)) }
+
 <script src="/js/jopacc-payment.js" asp-append-version="true" defer></script>
 @await Html.PartialAsync("_PublicFooter")
 </body>

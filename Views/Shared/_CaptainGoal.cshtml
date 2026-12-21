@@ -1,0 +1,20 @@
+@model (KicksMvc.Models.Entities.GatewayPayment Payment, DateTimeOffset? ConfirmedAt)
+@inject TimeProvider Clock
+@{
+    var payment = Model.Payment;
+    var now = Clock.GetUtcNow();
+    var eligible = Model.ConfirmedAt is DateTimeOffset at && at <= now && at >= now.AddMinutes(-5)
+        && payment.AmountJod > 0 && !payment.FinancialReview && payment.RefundedAt == null
+        && payment.Booking?.Status != "Cancelled" && payment.Registration?.Status != "Withdrawn"
+        && payment.GameParticipant?.Status != "Left";
+}
+@if (eligible)
+{
+    <div hidden aria-hidden="true" class="ka-goal" data-captain-goal="@payment.Id">
+        <div class="ka-goal-shadow"></div>
+        <div class="ka-goal-pose ka-takeoff"></div>
+        <div class="ka-goal-pose ka-landing"></div>
+        <strong dir="ltr">SIUUU!</strong>
+    </div>
+    <script src="/js/captain-goal.js" asp-append-version="true" defer></script>
+}

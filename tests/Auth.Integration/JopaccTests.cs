@@ -234,11 +234,26 @@ static class JopaccTests
             {
                 var html = await page.Content.ReadAsStringAsync();
                 Check(page.IsSuccessStatusCode && html.Contains("/payments/jopacc/" + pay4 + "/confirm") && html.Contains("25.00"), "payment page offers approval for the hold's amount");
+                Check(!html.Contains("data-captain-goal"), "pending payment has no celebration");
             }
             using (var page = await http.GetAsync("/payments/" + pay4)) Check(page.StatusCode == HttpStatusCode.Redirect && page.Headers.Location!.ToString() == "/payments/jopacc/" + pay4, "the general payment link leads to the JoPACC page");
             using (var confirm = await http.PostAsync("/payments/jopacc/" + pay4 + "/confirm", new FormUrlEncodedContent(new Dictionary<string, string> { { "__RequestVerificationToken", await Token() } })))
                 Check(confirm.StatusCode == HttpStatusCode.Redirect, "approving over HTTP returns to the payment page");
             Check(await BookingStatus(bid4) == "Confirmed", "HTTP approval confirms the booking");
+            async Task<bool> Celebrates(string path) => (await http.GetStringAsync("/payments/" + path)).Contains("data-captain-goal=");
+            Check(await Celebrates("jopacc/" + pay4), "confirmed JoPACC receipt celebrates");
+            Check(!await Celebrates("jopacc/" + pay3), "manual review cannot celebrate");
+            var (_, demoId) = await NewBooking();
+            await cliq.Start(payer, demoId);
+            await cliq.Outcome(payer, demoId, "success", 0);
+            Check(await Celebrates("cliq/" + demoId), "successful CliQ simulation celebrates");
+            var (_, cardId) = await NewBooking();
+            Check(!await Celebrates(cardId + "?return=stripe"), "return URL alone cannot celebrate");
+            var card = db.GatewayPayments.Where(p => p.Id == cardId);
+            await card.ExecuteUpdateAsync(s => s.SetProperty(p => p.Status, "Paid").SetProperty(p => p.PaidAt, DateTimeOffset.UtcNow));
+            Check(await Celebrates(cardId.ToString()), "fresh paid card receipt celebrates");
+            await card.ExecuteUpdateAsync(s => s.SetProperty(p => p.PaidAt, DateTimeOffset.UtcNow.AddHours(-1)));
+            Check(!await Celebrates(cardId.ToString()), "old card receipt does not celebrate");
 
             Console.WriteLine($"{checks} JoPACC checks passed on isolated SQL against a fake JoPACC; no real charges.");
         }
