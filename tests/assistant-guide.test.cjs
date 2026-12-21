@@ -1,0 +1,65 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const vm=require('node:vm');
+const source=require('node:fs').readFileSync('wwwroot/js/assistant-guide.js','utf8');
+
+function setup(role,language='en'){
+  const buttons={},requests=[],routes=[],spoken=[],events={};
+  let recognition;
+  function element(){
+    return {lastElementChild:{},setAttribute(){},append(b){buttons[b.className]=b},prepend(){},
+      after(node){buttons.status=node},focus(){},classList:{add(){},remove(){}}};
+  }
+  const document={body:element(),createElement:element,documentElement:{...element(),lang:language},querySelector:()=>null};
+  const window={addEventListener:(k,v)=>events[k]=v,removeEventListener:k=>delete events[k],
+    SpeechRecognition:class{start(){recognition=this}stop(){}abort(){}},
+    SpeechSynthesisUtterance:class{constructor(text){this.text=text}},
+    speechSynthesis:{getVoices:()=>[],cancel(){},speak:u=>spoken.push(u)}};
+  const location={pathname:'/Pages/Fields/fields.html',hash:'',assign:url=>routes.push(url)};
+  vm.runInNewContext(source,{window,location,document,addEventListener:window.addEventListener});
+  const guide=window.KicksGuide({panel:{querySelector:s=>s==='form'?element():null},dock:{},profile:{role},
+    tr:(en,ar)=>language==='ar'?ar:en,open(){},bubble(){},busy:()=>false,ask:(...args)=>requests.push(args),icon:()=>''});
+  guide.language();
+  return {buttons,guide,requests,routes,spoken,events,recognition:()=>recognition};
+}
+
+test('navigation is explicit, local and role-aware',()=>{
+  const {guide,routes}=setup('player');
+  for(const q of ['وديني على صفحة البطولات','انقلني لحجوزاتي','take me to my bookings','open world football'])guide.command(q,false);
+  assert.deepEqual(routes,['/Pages/Tournaments/tournaments.html','/Pages/Dashboard/player.html#bookings','/Pages/Dashboard/player.html#bookings','/Pages/World/world.html']);
+  for(const q of ['open https://example.org','open //example.org','open AI Tools','open settings','cancel my booking','where are my bookings?'])guide.command(q,false);
+  assert.equal(routes.length,4);
+  guide.command('وديني عالصفحة الرئيسية',true);
+  assert.equal(routes.at(-1),'/index.html');
+  const guest=setup(null);
+  guest.guide.command('افتح حجوزاتي',true);
+  assert.equal(guest.routes.length,0);
+  assert.match(guest.spoken[0].text,/دخولك/);
+});
+test('Arabic and English page requests read the actual route',()=>{
+  const {guide,spoken}=setup(null);
+  guide.command('اشرحلي الصفحة اللي أنا فيها',true);
+  guide.command('Explain the page I am on',false);
+  assert.match(spoken[0].text,/الملاعب/);
+  assert.match(spoken[1].text,/Fields/);
+  assert.deepEqual(spoken.map(u=>u.lang),['ar-JO','en-US']);
+});
+test('only final speech is submitted, interrupted or denied capture sends nothing',()=>{
+  const {buttons,recognition,requests,guide}=setup(null,'ar');
+  const mic=buttons['ka-guide-mic'];
+  mic.onclick();
+  const r=recognition();
+  assert.equal(r.lang,'ar-JO');
+  const result=isFinal=>({resultIndex:0,results:[{0:{transcript:'ابحث عن ملعب'},isFinal}]});
+  r.onresult(result(false));
+  assert.equal(requests.length,0);
+  r.onresult(result(true));
+  r.onresult(result(true));
+  mic.onclick();
+  recognition().onerror({error:'not-allowed'});
+  assert.match(buttons.status.textContent,/المايك/);
+  mic.onclick();
+  guide.silence();
+  recognition().onresult(result(true));
+  assert.deepEqual(requests,[['ابحث عن ملعب',true]]);
+});

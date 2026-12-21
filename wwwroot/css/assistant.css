@@ -208,3 +208,28 @@ html[dir=rtl] .ka-quick button,.ka-quick[dir=rtl] button{font-family:Tahoma,Aria
 html[data-theme="dark"] .ka-distance,body.dark-mode .ka-distance{background:#23372c;color:#c2ed9a;border-color:#405a43}
 .ka-near-button:focus-visible{outline:3px solid var(--kx-ink,#14273c);outline-offset:3px}
 @media(max-width:480px){.ka-distance{font-size:11px;padding:5px 8px}.ka-near-note{line-height:1.8}}
+
+/* Assistant voice controls and on-page selection. */
+.ka-guide{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.ka-panel .ka-guide button,.ka-pick-cancel{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  min-height:38px;cursor:pointer;border:1px solid var(--chat-line);border-radius:20px;
+  padding:6px 11px;background:var(--chat-paper);color:var(--chat-ink);
+  font:700 12px/1.35 Manrope,Tahoma,sans-serif;white-space:nowrap;
+}
+.ka-guide svg{flex:none;width:18px;height:18px}
+.ka-guide button:is(:hover,:focus-visible){border-color:var(--chat-green);color:var(--chat-green)}
+.ka-guide .ka-guide-lang{margin-inline-start:auto}
+.ka-guide button.ka-guide-mic,.ka-guide button.ka-guide-stop{background:#b6ff48;color:#101d30;border-color:transparent}
+.ka-guide button[aria-pressed=true]{background:#ffdad5;color:#8a211b}
+.ka-guide-status{color:var(--chat-muted);font-size:12px;line-height:1.5;max-height:4.5em;overflow:auto;overflow-wrap:anywhere}
+.ka-guide-status:not(:empty){margin-bottom:6px}
+html.ka-picking .ka-dock,html.ka-picking .ka-panel{display:none!important}
+html.ka-picking .ka-outlined{outline:3px solid #78d200!important;outline-offset:3px!important;box-shadow:0 0 0 7px #101d3099!important}
+body button.ka-pick-cancel{position:fixed;inset:auto auto 18px 50%;transform:translateX(-50%);z-index:2147483647;background:#12233a;color:#b6ff48;padding:12px 20px;border:1px solid #b6ff48;box-shadow:0 4px 24px #08132444}
+body button.ka-pick-cancel[hidden],.ka-guide button[hidden]{display:none!important}
+@media(max-width:520px){
+  .ka-panel .ka-guide button{padding:6px 9px;min-width:38px}
+  .ka-guide .ka-guide-lang svg,.ka-guide .ka-guide-wand span,.ka-guide .ka-guide-mic span,.ka-guide .ka-guide-stop span{display:none}
+}
+@media(max-height:600px){.ka-panel .ka-quick,.ka-panel .ka-hint{display:none}}
