@@ -159,9 +159,6 @@ html body :is(#site-header,.dash-top,.workspace-account) .ku-menu-item--danger,h
 html body :is(#site-header,.dash-top,.workspace-account) .ku-menu-item--danger:hover{background:var(--ku-danger-soft)!important}
 html body :is(#site-header,.dash-top,.workspace-account) .ku-menu-item>span{display:block!important;padding:0!important;font:inherit!important;color:inherit!important}
 html body :is(#site-header,.dash-top,.workspace-account) .ku-menu-item .ku-icon{display:block;width:18px;height:18px;min-width:18px;fill:none;stroke:currentColor;flex:none}
-html body #site-header .nav-link{transition:background-color 180ms,color 180ms!important;border-radius:7px!important;min-height:44px}
-html body #site-header .nav-link:hover{background:#192b3e!important;color:#f5f7fa!important}
-html body #site-header .nav-link[aria-current=page]{box-shadow:inset 0 -2px #b6ff48}
 /* Shared native account disclosures preserve each role's existing logout/profile handlers. */
 html body.kx-dashboard .workspace-account{display:block!important;padding-block:20px 4px!important;overflow:visible!important;--ku-surface:var(--color-card);--ku-soft:var(--color-nested);--ku-text:var(--color-text);--ku-muted:var(--color-muted);--ku-line:var(--color-border);--ku-focus:var(--color-focus);--ku-danger:var(--color-danger);--ku-danger-soft:var(--color-danger-bg);--ku-link:var(--color-link)}
 html body.kx-dashboard #workspaceSidebar{--ku-surface:var(--color-card);--ku-soft:var(--color-nested);--ku-text:var(--color-text);--ku-muted:var(--color-muted);--ku-line:var(--color-border);--ku-focus:var(--color-focus)}

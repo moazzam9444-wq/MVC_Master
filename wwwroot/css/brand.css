@@ -1,0 +1,31 @@
+/* One transparent brush signature. Match the ink to each surface. */
+html body .kicks-signature[role=img] {
+  display:inline-block; flex:none; width:100px; max-width:100%; aspect-ratio:2.18;
+  vertical-align:middle; background-color:currentColor;
+  mask:url('/assets/logo/kicks-brush.png?v=transparent') center / contain no-repeat;
+}
+html body .kx-contact-letter strong .kicks-signature[role=img]{width:67px}
+html body .letter-stamp strong .kicks-signature[role=img]{width:48px}
+html body .bar .brand::before,html body .brand:has(.kicks-signature)::before{content:none}
+html body .opening-brand .kicks-signature[role=img]{width:min(62vw,260px);color:white}
+html body #kicks-site-footer .close-small-brand{padding:0;background:none}
+html body #kicks-site-footer .close-small-brand .kicks-signature{color:var(--footer-copy)}
+html body #kicks-site-footer .close-wordmark .kicks-signature{width:min(88%,480px);color:var(--footer-print)}
+html body.kx-dashboard[data-dashboard] #workspaceSidebar .dash-brand:has(.kicks-signature){display:flex;align-items:center}
+html body #workspaceSidebar .kicks-signature[role=img]{width:124px}
+@media(min-width:961px){
+  html body.rail-compact:not(.rail-preview) #workspaceSidebar .kicks-signature[role=img]{
+    width:42px;aspect-ratio:1;mask:url('/assets/logo/kicks-k.svg?v=transparent') center/contain no-repeat;margin:auto;
+  }
+}
+html body.kx-dashboard[data-dashboard] #dashboardMain header.dash-top{
+  padding:9px 16px;background:var(--color-navigation);border:1px solid var(--desk-rule);
+  border-radius:32px;box-shadow:0 5px 20px #0715250a;
+}
+@media(max-width:760px){
+  html body.kx-dashboard[data-dashboard] #dashboardMain header.dash-top{padding:6px;gap:4px;border-radius:22px}
+}
+html body .stage .side header.bar{margin-block:14px;padding:6px 12px 6px 6px;border:1px solid var(--line);border-radius:28px;background:var(--color-navigation)}
+html[dir=rtl] body .stage .side header.bar{padding-inline:6px 12px}
+html body .stage .bar .kicks-signature[role=img]{width:92px;color:var(--color-text)}
+@media(max-width:760px){html body .stage .side header.bar{margin:12px 14px}}

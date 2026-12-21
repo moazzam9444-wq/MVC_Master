@@ -73,7 +73,7 @@
         <div class="letter-paper">
           <header class="letter-paper-header">
             <svg class="letter-pitch" viewBox="0 0 48 60" aria-hidden="true"><rect x="3" y="3" width="42" height="54" rx="2"/><path d="M3 30h42M15 3v9h18V3M15 57v-9h18v9"/><circle cx="24" cy="30" r="7"/></svg>
-            <div><strong>KICKS</strong><span>Your pitch. Your people.</span></div>
+            <div><strong>@await Html.PartialAsync("_KicksLogo")</strong><span>Your pitch. Your people.</span></div>
           </header>
           <div class="letter-meta"><span>A note to KICKS</span><time data-note-date></time></div>
           <dl class="letter-details">
@@ -84,7 +84,7 @@
           <div class="letter-note" data-note-row="feedbackMessage"><p data-note-for="feedbackMessage" data-placeholder="Your message takes shape here…" dir="auto">Your message takes shape here…</p></div>
           <div class="letter-signoff">
             <div class="letter-signature"><span>From the touchline,</span><svg viewBox="0 0 230 65" aria-hidden="true"><path pathLength="1" d="M8 46 C38 10 52 3 42 29 S19 65 46 43 S90 6 75 29 S49 64 82 42 S113 20 99 42 S121 43 133 31 S116 55 146 39 S165 25 158 39 S177 43 186 31 M37 55 Q108 44 216 49"/></svg><strong data-note-signature dir="auto">Your name</strong></div>
-            <div class="letter-stamp" aria-hidden="true"><strong>KICKS</strong><span>Football</span><small>Contact desk</small></div>
+            <div class="letter-stamp" aria-hidden="true"><strong>@await Html.PartialAsync("_KicksLogo")</strong><span>Football</span><small>Contact desk</small></div>
           </div>
           <footer class="letter-paper-footer"><span>Book. Play. Connect.</span><span>01 / 01</span></footer>
         </div>

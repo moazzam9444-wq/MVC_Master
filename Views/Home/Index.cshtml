@@ -44,7 +44,7 @@
 <body class="p01">
   <a class="skip" href="#about" data-copy="skip">Skip to about KICKS</a>
   <div class="opening" aria-hidden="true">
-    <div class="opening-brand"><img src="/assets/logo/kicks-logo-140.png" alt="" width="70" height="70"><span>KICKS</span></div>
+    <div class="opening-brand">@await Html.PartialAsync("_KicksLogo")</div>
     <span class="opening-line"></span>
   </div>
   @await Html.PartialAsync("Campaign/_Header")

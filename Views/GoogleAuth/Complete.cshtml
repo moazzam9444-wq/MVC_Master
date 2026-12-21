@@ -15,7 +15,7 @@
 @await Html.PartialAsync("_PublicHeader")
 
 <main class="google-completion-card">
-    <a class="google-home" href="/index.html">KICKS</a>
+    <a class="google-home" href="/index.html">@await Html.PartialAsync("_KicksLogo")</a>
     <h1>@(Model.LinkExisting ? "Link your Google account" : "Complete your registration")</h1>
     <p class="google-identity">Google account <strong>@Model.Email</strong></p>
     <div asp-validation-summary="All" class="google-errors" role="alert"></div>

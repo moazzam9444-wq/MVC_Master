@@ -252,8 +252,8 @@
     const curtain = document.querySelector('.opening');
     if (reduced.matches || !window.gsap || scrollY > 80) { curtain.remove();return; }
     gsap.timeline({onComplete:() => curtain.remove()})
-      .from('.opening-brand img',{clipPath:'inset(0 100% 0 0)',x:-12,duration:.65,ease:'power3.out'},0)
-      .from('.opening-brand>span',{clipPath:'inset(100% 0 0 0)',y:22,letterSpacing:'.07em',duration:.8,ease:'power3.out'},.14)
+
+      .from('.opening-brand .kicks-signature',{clipPath:'inset(100% 0 0 0)',y:22,letterSpacing:'.07em',duration:.8,ease:'power3.out'},.14)
       .to('.opening-line',{scaleX:1,duration:.6,ease:'power2.inOut'},.25)
       .to('.opening-brand',{clipPath:'inset(0 0 100% 0)',y:-14,duration:.4,ease:'power3.in'},1.02)
       .to('.opening-line',{scaleX:0,transformOrigin:'right',duration:.4,ease:'power2.in'},1.03)

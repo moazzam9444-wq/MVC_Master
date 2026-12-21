@@ -13,11 +13,15 @@
  const bar=header.querySelector('.premium-bar'),row=header.querySelector('.premium-nav-inner'),tools=header.querySelector('.premium-tools');
  function layout(){if(narrow.matches)menu.append(account);else bar.insertBefore(account,button);if(small.matches)menu.insertBefore(tools,account);else row.append(tools);}
  const resize=()=>{layout();setMenu(false);};narrow.addEventListener('change',resize);small.addEventListener('change',resize);layout();
- // Reference hysteresis: gather after 80px, restore below 24px. No hide-on-scroll.
- function scrollState(){frame=0;const next=scrollY>(scrolled?24:80);if(next!==scrolled){scrolled=next;header.classList.toggle('is-scrolled',scrolled);}}
- const onScroll=()=>{if(!frame)frame=requestAnimationFrame(scrollState);};addEventListener('scroll',onScroll,{passive:true});scrollState();
+ // Keep light navigation legible over the dark campaign film, even when scrolling back.
+ const film=document.querySelector('.p01 .story');
+ function syncFilm(){
+   if(film)header.classList.toggle('over-film',film.getBoundingClientRect().bottom>50);
+ }
+ function scrollState(){frame=0;syncFilm();const next=scrollY>(scrolled?24:80);if(next!==scrolled){scrolled=next;header.classList.toggle('is-scrolled',scrolled);}}
+ const onScroll=()=>{if(!frame)frame=requestAnimationFrame(scrollState);};addEventListener('resize',onScroll);addEventListener('scroll',onScroll,{passive:true});scrollState();
  const locale=new MutationObserver(language);locale.observe(root,{attributes:true,attributeFilter:['lang']});const identity=new MutationObserver(language);identity.observe(account,{childList:true});
  header.querySelector('#publicLanguage')?.addEventListener('click',()=>{const next=arabic()?'en':'ar';root.lang=next;root.dir=next==='ar'?'rtl':'ltr';try{localStorage.setItem('kicks-lang',next)}catch{}language();});
  function ready(){window.KicksAuth?.refreshNavigation();language();setMenu(false);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});else ready();
- addEventListener('pagehide',e=>{if(e.persisted)return;removeEventListener('scroll',onScroll);cancelAnimationFrame(frame);narrow.removeEventListener('change',resize);small.removeEventListener('change',resize);locale.disconnect();identity.disconnect();});
+ addEventListener('pagehide',e=>{if(e.persisted)return;removeEventListener('resize',onScroll);removeEventListener('scroll',onScroll);cancelAnimationFrame(frame);narrow.removeEventListener('change',resize);small.removeEventListener('change',resize);locale.disconnect();identity.disconnect();});
 })();

@@ -19,7 +19,7 @@
 </head>
 <body class="kicks-shell kicks-public-shell kx-page kx-secondary">
 @await Html.PartialAsync("_PublicHeader")
-<header><a class="brand" href="../../index.html">KICKS</a><span class="tag">ديمو مستقل · بيانات تجريبية</span><a href="../../index.html">الموقع الرئيسي ↗</a></header><main>
+<header><a class="brand" href="../../index.html">@await Html.PartialAsync("_KicksLogo")</a><span class="tag">ديمو مستقل · بيانات تجريبية</span><a href="../../index.html">الموقع الرئيسي ↗</a></header><main>
 <section class="intro"><p class="eyebrow">THE MATCHDAY EXPERIENCE</p><h1>من التيم… <span>لصافرة النهائي.</span></h1><p>٤ تيمات · ٢٤ لاعب · تشالنج · بطولة</p><p>محاكاة تفاعلية للعرض؛ لا تنشئ حسابات أو حجوزات في الموقع.</p></section>
 <section class="toolbar"><label for="persona">عم بتشوف بعين مين؟<select id="persona"><option value="a">كوتش أحمد · صقور عمّان</option><option value="b">كوتش عمر · نجوم الزرقاء</option><option value="admin">منظّم البطولة</option><option value="player">اللاعب يزن · صقور عمّان</option></select></label><button id="reset" class="secondary">إعادة التجربة من البداية</button></section>
 <nav aria-label="أقسام الديمو"><button data-tab="teams" aria-pressed="true">01 · التيمات واللاعبين</button><button data-tab="challenge" aria-pressed="false">02 · التشالنج</button><button data-tab="cup" aria-pressed="false">03 · البطولة</button><button data-tab="log" aria-pressed="false">04 · سجل الرحلة</button></nav>

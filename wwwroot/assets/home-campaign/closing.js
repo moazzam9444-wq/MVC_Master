@@ -27,9 +27,7 @@
    animate(close.querySelector('.close-seam i'),[{clipPath:'polygon(0 0,100% 0,100% 100%,0 100%)'},{clipPath:'polygon(0 0,100% 0,100% 12%,0 100%)'}],{duration:850,easing});
    close.querySelectorAll('.close-title-line').forEach((line,index)=>animate(line,[{transform:'translateY(110%)'},{transform:'translateY(0)'}],{duration:900,delay:90+index*110,easing}));
   }else{
-   // Individual brand letters settle into one word, contained inside the signature area.
-   footer.querySelectorAll('.close-brand-word>span').forEach((letter,index)=>animate(letter,[{transform:'translateY(110%)'},{transform:'translateY(0)'}],{duration:950,delay:index*55,easing}));
-   animate(footer.querySelector('.close-brand-slash'),[{clipPath:'polygon(66% 100%,100% 100%,34% 100%,0 100%)'},{clipPath:'polygon(66% 0,100% 0,34% 100%,0 100%)'}],{duration:820,delay:60,easing});
+   animate(footer.querySelector('.close-wordmark .kicks-signature'),[{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],{duration:850,easing});
   }
  }
  if(window.IntersectionObserver){observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(!entry.isIntersecting)return;observer.unobserve(entry.target);enter(entry.target===close?'statement':'signature');});},{threshold:.12});observer.observe(close);observer.observe(footer.querySelector('.close-wordmark'));}
