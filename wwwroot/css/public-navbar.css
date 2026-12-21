@@ -60,8 +60,8 @@ body #site-header.kicks-nav .premium-nav-inner::before{
 body #site-header.kicks-nav.is-scrolled .premium-nav-inner::before{
   --nav-glass:92%;box-shadow:0 8px 26px #04111f1c,inset 0 1px 0 #ffffff12;
 }
-body #site-header.kicks-nav .premium-brand{display:flex;align-items:center;flex:none;border:0;padding:0;background:none}
-body #site-header.kicks-nav .premium-brand .kicks-signature{width:104px;color:var(--nav-ink)}
+body #site-header.kicks-nav .premium-brand{display:flex;align-items:center;flex:none;min-height:42px;border:0;padding:0;background:none}
+body #site-header.kicks-nav .premium-brand .kicks-signature{width:90px;color:var(--nav-ink)}
 body #site-header.kicks-nav .premium-bar{display:flex;align-items:center;flex:1;min-width:0;gap:8px;background:none}
 body #site-header.kicks-nav .premium-links{
   display:flex;align-items:center;justify-content:center;gap:clamp(6px,1vw,18px);
@@ -126,7 +126,7 @@ body #site-header.kicks-nav .premium-brand:focus-visible{border-radius:22px}
 @media(max-width:759px){
   html[data-theme] body:is(.p01,.kicks-public-shell):not([data-dashboard]) #site-header.kicks-nav{width:calc(100% - 24px);top:10px}
   body #site-header.kicks-nav .premium-nav-inner{padding:7px 9px;padding-inline-start:17px;min-height:56px;gap:8px}
-  body #site-header.kicks-nav .premium-brand .kicks-signature{width:90px}
+  body #site-header.kicks-nav .premium-brand .kicks-signature{width:78px}
   body #site-header.kicks-nav #mobile-menu .premium-tools{margin-block-start:12px;justify-content:flex-start}
 }
 @media(prefers-reduced-motion:reduce){
