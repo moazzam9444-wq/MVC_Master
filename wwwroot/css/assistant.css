@@ -16,7 +16,7 @@ html[data-theme=dark] :is(.ka-panel,.ka-dock){--chat-paper:#12233a;--chat-bg:#0b
 .ka-panel *,.ka-panel,.ka-dock *{box-sizing:border-box}.ka-panel button,.ka-dock button{font-family:inherit;cursor:pointer}.ka-panel [hidden],.ka-dock [hidden],.ka-backdrop[hidden],.ka-panel[hidden]{display:none!important}.ka-sr,.ka-message-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* Launcher and greeting (size and position are set further down and on the home page). */
-.ka-dock{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:1053;display:flex;align-items:flex-end;gap:12px;pointer-events:none}.ka-dock>*{pointer-events:auto}.ka-launch{position:relative;display:flex;align-items:center;justify-content:flex-end;flex-direction:column;width:82px;height:98px;padding:0;border:0;background:transparent;color:var(--chat-navy);transition:transform .2s var(--chat-ease),box-shadow .2s}.ka-launch:hover{transform:translateY(-3px) scale(1.04)}.ka-launch:active{transform:scale(.95)}.ka-character{display:block;width:82px;height:91px;overflow:visible;filter:drop-shadow(0 5px 8px #07111f30)}.ka-nameplate{position:absolute;bottom:0;background:var(--chat-navy);color:#f5f7fa;border:1px solid #40516a;border-radius:20px;padding:2px 12px;font-size:10px;font-weight:750;letter-spacing:.08em}.ka-float{animation:ka-float 4.2s ease-in-out infinite;transform-origin:44px 50px}.ka-shadow{animation:ka-shadow 4.2s ease-in-out infinite;transform-origin:44px 91px}.ka-eyes{animation:ka-blink 5.6s infinite;transform-origin:44px 41px;transform-box:view-box}.ka-wave{animation:ka-wave 4.5s ease-in-out infinite;transform-origin:27px 64px}
+.ka-dock{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:1053;display:flex;align-items:flex-end;gap:12px;pointer-events:none}.ka-dock>*{pointer-events:auto}.ka-launch{position:relative;display:flex;align-items:center;justify-content:flex-end;flex-direction:column;width:82px;height:98px;padding:0;border:0;background:transparent;color:var(--chat-navy);transition:transform .2s var(--chat-ease),box-shadow .2s}.ka-launch:hover{transform:translateY(-3px) scale(1.04)}.ka-launch:active{transform:scale(.95)}.ka-character{display:block;width:82px;height:91px;overflow:visible;filter:drop-shadow(0 5px 8px #07111f30)}
 .ka-teaser{width:228px;max-width:calc(100vw - 112px);margin-bottom:12px;padding:12px 14px;background:#0b1a2c;color:#f5f7fa;border:1px solid #3b4c65;border-radius:16px 16px 4px 16px;box-shadow:0 8px 25px #07111f24;transition:opacity .2s,transform .2s;animation:ka-pop .45s var(--chat-reveal) .6s both}.ka-teaser>div{display:flex;align-items:center;gap:7px}.ka-dot{width:6px;height:6px;border-radius:50%;background:var(--chat-lime)}.ka-teaser strong{font-size:11px;font-weight:650}.ka-dismiss{margin-inline-start:auto;width:26px;height:26px;display:grid;place-items:center;padding:5px;background:none;border:0;color:#adbbce;border-radius:6px}.ka-dismiss svg{width:14px;height:14px}.ka-teaser-copy{padding:4px 0 0;display:block;background:none;border:0;color:#f5f7fa;text-align:start;font-size:13px;line-height:1.5}.ka-dock.ka-active .ka-teaser{opacity:0;pointer-events:none;transform:translateY(5px)}
 
 /* Panel. */
@@ -118,14 +118,9 @@ html[dir=rtl] .ka-head-art{transform:scaleX(-1)}
 
 /* Reserve interaction space on application pages; approved campaign unchanged. */
 body:not(.p01) .ka-dock{right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));}
-body:not(.p01) .ka-launch{width:64px;height:64px;justify-content:center;border-radius:50%;background:radial-gradient(circle at 50% 30%,#1d3a5c,#07111f 72%);box-shadow:0 0 0 3px #b6ff48,0 0 22px #b6ff4859,0 10px 24px #07111f47;}
-body:not(.p01) .ka-launch::after{content:"";position:absolute;top:1px;right:1px;width:13px;height:13px;border-radius:50%;background:#b6ff48;border:2px solid #07111f;}
-body:not(.p01) .ka-launch :is(.ka-nameplate,.ka-shadow){display:none;}
-body:not(.p01) .ka-launch img{max-width:58px;max-height:58px;object-fit:contain;}
 body.kicks-public-shell:not(.p01) main{padding-block-end:88px;}
 
 body:not(.p01) .ka-teaser{display:none;}
-body:not(.p01) .ka-launch .ka-character{width:52px;height:58px;margin-top:8px;filter:none;}
 /* Arabic pages mirror their content to the right, so the assistant mirrors to the left and stops
    covering right-aligned calls to action (approved homepage campaign unchanged). */
 html[dir=rtl] body:not(.p01) .ka-dock{right:auto;left:max(12px,env(safe-area-inset-left));}
@@ -134,40 +129,21 @@ html[dir=rtl] body:not(.p01) .ka-dock{right:auto;left:max(12px,env(safe-area-ins
 /* The home page launcher is taller, so the panel opens just above it on wide screens. */
 @media(min-width:601px) and (min-height:601px){.p01 .ka-panel:not(.ka-expanded){bottom:122px;height:min(760px,calc(var(--ka-viewport,100dvh) - 142px))}}
 
-/* Mascot moods: idle, wave (on open), listening (while typing), thinking (while waiting), happy (reply arrived). */
-.ka-character :is(.ka-bob,.ka-head,.ka-arm,.ka-eye-open,.ka-eye-happy,.ka-mouth,.ka-cheeks,.ka-core,.ka-antenna){transition:transform .35s cubic-bezier(.34,1.56,.64,1),opacity .2s ease}
-.ka-character .ka-bob{transform-origin:44px 88px}.ka-character .ka-head{transform-origin:44px 60px}.ka-character .ka-arm{transform-origin:61px 64px}.ka-character .ka-core,.ka-character .ka-antenna{transform-box:fill-box;transform-origin:center}
-.ka-character .ka-pupils{transform:translate(var(--gx,0px),var(--gy,0px));transition:transform .16s ease-out}
-.ka-character :is(.ka-eye-happy,.ka-mouth-o,.ka-mouth-grin,.ka-cheeks){opacity:0}
-.ka-character[data-mood=wave] .ka-wave{animation:ka-hello .5s ease-in-out 3}
-.ka-character[data-mood=wave] .ka-head{transform:rotate(-5deg)}
-.ka-character[data-mood=listening] .ka-head{transform:rotate(-7deg) translateY(1px)}
-.ka-character[data-mood=listening] .ka-core{animation:ka-core 1.1s ease-in-out infinite}
-.ka-character[data-mood=listening] .ka-wave{animation:none;transform:rotate(-18deg)}
-.ka-character[data-mood=thinking] .ka-head{transform:rotate(6deg)}
-.ka-character[data-mood=thinking] .ka-antenna{animation:ka-antenna .9s ease-in-out infinite}
-.ka-character[data-mood=thinking] .ka-core{animation:ka-core .9s ease-in-out infinite}
-.ka-character[data-mood=thinking] .ka-arm{transform:rotate(-62deg)}
-.ka-character[data-mood=thinking] .ka-wave{animation:none}
-.ka-character[data-mood=thinking] .ka-mouth-smile{opacity:0}.ka-character[data-mood=thinking] .ka-mouth-o{opacity:1}
-.ka-character[data-mood=thinking] .ka-float{animation-duration:1.6s}
-.ka-character[data-mood=happy] :is(.ka-eye-open,.ka-mouth-smile){opacity:0}
-.ka-character[data-mood=happy] :is(.ka-eye-happy,.ka-mouth-grin){opacity:1}.ka-character[data-mood=happy] .ka-cheeks{opacity:.75}
-.ka-character[data-mood=happy] .ka-bob{animation:ka-hop .55s cubic-bezier(.34,1.56,.64,1) 2}
-.ka-character[data-mood=happy] .ka-arm{transform:rotate(-72deg)}
-.ka-character[data-mood=happy] .ka-wave{animation:none;transform:rotate(-25deg)}
-.ka-character[data-mood=happy] .ka-eyes{animation:none}
-/* The launcher reacts to the pointer: it perks up on hover and squashes on press. */
-.ka-launch:hover .ka-character[data-mood=idle] .ka-head{transform:rotate(-6deg)}
-.ka-launch:hover .ka-character[data-mood=idle] .ka-eye-open{transform:scale(1.12);transform-box:fill-box;transform-origin:center}
-.ka-launch:hover .ka-character[data-mood=idle] .ka-mouth-smile{opacity:0}.ka-launch:hover .ka-character[data-mood=idle] .ka-mouth-grin{opacity:1}
-.ka-launch:active .ka-character .ka-bob{transform:scale(1.06,.92)}
-.ka-dock.ka-thinking .ka-launch{box-shadow:0 0 0 3px #b6ff48,0 0 0 8px #b6ff4833,0 10px 24px #07111f47}
-@keyframes ka-hello{0%,100%{transform:rotate(0)}50%{transform:rotate(22deg)}}
-@keyframes ka-hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-6px) scale(1.02,.98)}}
-@keyframes ka-antenna{50%{transform:scale(1.35);fill:#ffffff}}
-@keyframes ka-core{50%{transform:scale(1.3);opacity:.55}}
-@media(prefers-reduced-motion:reduce){.ka-character *{animation:none!important;transition:none!important}}
+/* Freestyle player. Keep the whole figure inside the launcher's hit area. */
+.ka-dock button.ka-launch{width:88px;height:110px;align-items:center;justify-content:center;border-radius:24px}
+.ka-dock .ka-launch .ka-character{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 4px 4px #07111f36)}
+.ka-mark>svg{width:94%;height:auto;transition:transform .3s}
+.ka-mark[data-mood=listening]>svg{transform:rotate(-9deg)}
+.ka-mark[data-mood=thinking]>svg{transform:rotate(8deg)}
+.ka-mark[data-mood=happy]>svg{animation:kp-cheer .45s ease-in-out 2}
+.ka-mark[data-mood=wave]>svg{animation:kp-nod .6s ease-in-out 2}
+.ka-mark .kp-eyes,.ka-character .kp-eyes{transform-origin:64px 63px;animation:kp-blink 4.3s infinite}
+@keyframes kp-blink{0%,44%,48%,100%{transform:scaleY(1)}46%{transform:scaleY(.08)}}
+@keyframes kp-cheer{50%{transform:translateY(-5px) scale(1.04)}}
+@keyframes kp-nod{50%{transform:rotate(-9deg)}}
+@media(max-width:600px){.ka-dock button.ka-launch{width:68px;height:85px}}
+@media(prefers-reduced-motion:reduce){.ka-dock .ka-character *,.ka-panel .ka-mark *{animation:none!important;transition:none!important}}
+
 
 /* Rules diagrams inside an assistant reply */
 .ka-diagram{margin:12px 0 2px;padding:0;border-radius:16px;overflow:hidden;width:min(100%,360px);box-shadow:0 10px 26px rgba(7,17,31,.2),0 0 0 1px rgba(182,255,72,.14);background:#0e1c2f}

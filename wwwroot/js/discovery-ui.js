@@ -1,51 +1,152 @@
 (() => {
   if(window.KicksAssistantMounted)return;
   window.KicksAssistantMounted=true;
-  const css=document.createElement('link');css.rel='stylesheet';css.href='/css/assistant.css?v=chat-quick-3';document.head.append(css);
+  const css=document.createElement('link');css.rel='stylesheet';css.href='/css/assistant.css?v=freestyle-1';document.head.append(css);
   const el=(tag,value,cls)=>{const x=document.createElement(tag);if(value)x.textContent=value;if(cls)x.className=cls;return x;};
   // Presentation only. The existing request, storage and result rendering contracts stay intact.
-  // The mascot: a football-headed robot whose eyes, mouth, head and arms react to the conversation (see setMood).
-  const mascotSVG=id=>'<svg class="ka-character" viewBox="0 0 88 98" fill="none" aria-hidden="true" data-mood="idle"><defs><radialGradient id="kaHead'+id+'" cx="36%" cy="28%" r="78%"><stop offset="0" stop-color="#fff"/><stop offset=".62" stop-color="#eef2f7"/><stop offset="1" stop-color="#c4cfdc"/></radialGradient><linearGradient id="kaVisor'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16304e"/><stop offset="1" stop-color="#040a13"/></linearGradient><linearGradient id="kaBody'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3a5e"/><stop offset="1" stop-color="#0b1a2e"/></linearGradient><filter id="kaGlow'+id+'" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="1.3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'
-    +'<ellipse class="ka-shadow" cx="44" cy="92.5" rx="21" ry="3.4" fill="currentColor" opacity=".18"/><g class="ka-float"><g class="ka-bob">'
-    +'<rect x="33.5" y="74" width="8.5" height="13" rx="3.6" fill="#0a1628" stroke="#b6ff48" stroke-width="1.4"/><rect x="46" y="74" width="8.5" height="13" rx="3.6" fill="#0a1628" stroke="#b6ff48" stroke-width="1.4"/><rect x="31" y="85" width="12.5" height="4.6" rx="2.3" fill="#b6ff48" stroke="#07111f" stroke-width="1.2"/><rect x="44.5" y="85" width="12.5" height="4.6" rx="2.3" fill="#b6ff48" stroke="#07111f" stroke-width="1.2"/>'
-    +'<g class="ka-wave"><path d="M27 64 16 53" stroke="#0b1a2e" stroke-width="5.6" stroke-linecap="round"/><path d="M27 64 16 53" stroke="#b6ff48" stroke-width="1.2" stroke-linecap="round" opacity=".5"/><circle cx="14.2" cy="51.2" r="4.7" fill="#b6ff48" stroke="#07111f" stroke-width="1.5"/></g>'
-    +'<g class="ka-arm"><path d="m61 64 10 8.5" stroke="#0b1a2e" stroke-width="5.6" stroke-linecap="round"/><path d="m61 64 10 8.5" stroke="#b6ff48" stroke-width="1.2" stroke-linecap="round" opacity=".5"/><circle cx="72.6" cy="73.8" r="4.7" fill="#b6ff48" stroke="#07111f" stroke-width="1.5"/></g>'
-    +'<path d="M28 62h32a4.5 4.5 0 0 1 4.3 5.7l-2.3 8.2A5 5 0 0 1 57.2 79.5H30.8A5 5 0 0 1 26 75.9l-2.3-8.2A4.5 4.5 0 0 1 28 62z" fill="url(#kaBody'+id+')" stroke="#b6ff48" stroke-width="1.5"/><rect x="37.4" y="64.2" width="13.2" height="12.8" rx="4" fill="#06101d" stroke="#b6ff48" stroke-opacity=".55" stroke-width="1"/><g class="ka-core" stroke="#b6ff48" stroke-width="1.9" stroke-linecap="round" filter="url(#kaGlow'+id+')"><path d="M41.6 67.2v7.2M41.9 70.9l4.6-3.8M43.3 69.8l3.6 4.6"/></g>'
-    +'<rect x="38.5" y="57.5" width="11" height="6" rx="2" fill="#0a1628"/>'
-    +'<g class="ka-head"><path d="M44 10.5V5" stroke="#5a7391" stroke-width="2" stroke-linecap="round"/><circle class="ka-antenna" cx="44" cy="4" r="3.1" fill="#b6ff48" stroke="#07111f" stroke-width="1.2" filter="url(#kaGlow'+id+')"/>'
-    +'<rect x="10.5" y="30.5" width="9" height="18" rx="4.5" fill="#0b1a2e" stroke="#b6ff48" stroke-width="1.4"/><rect x="68.5" y="30.5" width="9" height="18" rx="4.5" fill="#0b1a2e" stroke="#b6ff48" stroke-width="1.4"/><rect x="13.6" y="36" width="2.8" height="7" rx="1.4" fill="#b6ff48" opacity=".85"/><rect x="71.6" y="36" width="2.8" height="7" rx="1.4" fill="#b6ff48" opacity=".85"/><circle cx="44" cy="39" r="29" fill="url(#kaHead'+id+')" stroke="#07111f" stroke-width="2.2"/><path d="M20.5 52.5A27 27 0 0 0 67.5 52.5" stroke="#b6ff48" stroke-opacity=".55" stroke-width="1.3" stroke-linecap="round"/><path d="m44 12.5 10.5 8.4-3.8 11.4H37.3l-3.8-11.4zM16.6 35.5l11.6-4.6 7.4 9.6-4 7.6-14 .4m54.8-13-11.6-4.6-7.4 9.6 4 7.6 14 .4" fill="#142438"/><path d="m27.5 20.5 4.2-3.2" stroke="#fff" stroke-width="3" stroke-linecap="round"/>'
-    +'<rect x="22.5" y="30" width="43" height="25.5" rx="12.75" fill="url(#kaVisor'+id+')" stroke="#b6ff48" stroke-width="1.5"/><path d="M29.5 34.2h12" stroke="#fff" stroke-opacity=".2" stroke-width="2" stroke-linecap="round"/>'
-    +'<g class="ka-eyes"><g class="ka-pupils"><g class="ka-eye-open" fill="#c3ff70" filter="url(#kaGlow'+id+')"><rect x="32" y="36.5" width="6.4" height="9.4" rx="3.2"/><rect x="49.6" y="36.5" width="6.4" height="9.4" rx="3.2"/><circle cx="36.6" cy="38.8" r="1.1" fill="#fff"/><circle cx="54.2" cy="38.8" r="1.1" fill="#fff"/></g><g class="ka-eye-happy" stroke="#c3ff70" stroke-width="2.3" stroke-linecap="round" filter="url(#kaGlow'+id+')"><path d="M32 43.2q3.2-4.6 6.4 0"/><path d="M49.6 43.2q3.2-4.6 6.4 0"/></g></g></g>'
-    +'<g class="ka-cheeks" fill="#ff9bb0"><ellipse cx="28.6" cy="48.6" rx="2.5" ry="1.4"/><ellipse cx="59.4" cy="48.6" rx="2.5" ry="1.4"/></g>'
-    +'<path class="ka-mouth ka-mouth-smile" d="M40 49.2q4 3.6 8 0" stroke="#b6ff48" stroke-width="1.8" stroke-linecap="round"/><ellipse class="ka-mouth ka-mouth-o" cx="44" cy="50" rx="1.9" ry="1.9" fill="#b6ff48"/><path class="ka-mouth ka-mouth-grin" d="M38.8 48h10.4q-.8 5.4-5.2 5.4T38.8 48z" fill="#b6ff48"/>'
-    +'</g></g></g></svg>';
-  const mascot=mascotSVG('l');
+  // The launcher and the chat portraits share the same drawing.
+  const portrait = `
+    <g stroke="#101b30" stroke-width="2.5" stroke-linejoin="round">
+      <path fill="#ed9659" d="M38 59C24 49 24 72 39 72M90 59C104 49 104 72 89 72"/>
+      <path fill="#f9b579" d="M36 48Q36 27 64 28Q94 27 92 55L90 68Q88 83 64 84Q40 83 38 68Z"/>
+      <path fill="#d9794b" stroke="none" d="M38 54Q60 60 86 43L89 57L90 44L45 39Z"/>
+      <path fill="#141e34" d="M36 63Q24 55 30 44Q22 34 36 31Q36 22 49 24Q58 13 68 21Q82 14 87 26Q99 25 97 38Q105 49 92 62L86 43Q77 51 65 49L71 43Q57 54 41 49Z"/>
+      <path fill="#354768" stroke="none" d="M33 41Q31 32 43 34Q45 25 55 29Q62 20 70 27Q80 22 84 30Q67 27 55 38L57 33Q49 40 33 41"/>
+      <path stroke="#b6ff48" stroke-width="4" d="M33 49Q38 46 41 46M87 43L96 46"/>
+      <path d="M45 56Q50 52 55 55M73 55Q78 52 83 56" stroke-linecap="round" fill="none"/>
+      <g fill="#f68a6c" stroke="none"><ellipse cx="45" cy="69" rx="5" ry="3"/><ellipse cx="83" cy="69" rx="5" ry="3"/></g>
+      <g class="kp-eyes" fill="#131b2b" stroke="none">
+        <ellipse cx="51" cy="63" rx="4.4" ry="6"/><ellipse cx="77" cy="63" rx="4.4" ry="6"/>
+        <g fill="white"><circle cx="52" cy="61" r="1.7"/><circle cx="78" cy="61" r="1.7"/></g>
+      </g>
+      <path fill="#572339" d="M57 72Q64 74 71 72Q66 83 57 72Z" stroke-width="1.8"/>
+      <path d="M61 76Q64 74 67 76" stroke="#ff9480" stroke-width="2"/>
+    </g>`;
+  const face = '<svg viewBox="24 14 80 80" aria-hidden="true"><circle cx="64" cy="54" r="40" fill="#b6ff48"/>'+portrait+'</svg>';
+  const player = `<svg class="ka-character" viewBox="0 0 128 160" aria-hidden="true" fill="none">
+    <defs>
+      <linearGradient id="kp-kit" x2=".7" y2="1"><stop stop-color="#efffae"/><stop offset=".55" stop-color="#b6ff48"/><stop offset="1" stop-color="#72c82d"/></linearGradient>
+      <radialGradient id="kp-leather" cx=".35" cy=".24" r=".8"><stop stop-color="white"/><stop offset=".67" stop-color="#f3f8ff"/><stop offset="1" stop-color="#a2b2c9"/></radialGradient>
+    </defs>
+    <ellipse cx="64" cy="153" rx="40" ry="4" fill="#0b182c" opacity=".24"/>
+    <g class="kp-chat" fill="#142438" stroke="#b6ff48" stroke-width="2">
+      <path d="M10 16H31Q38 16 38 23V29Q38 36 31 36H29L30 43L21 36H10Q3 36 3 29V23Q3 16 10 16Z"/>
+      <path d="M13 26h.1M20 26h.1M27 26h.1" stroke-linecap="round" stroke-width="4"/>
+    </g>
+    <g stroke-linecap="round" stroke-linejoin="round" stroke="#111d32">
+      ${[-1,1].map(side=>`<g transform="translate(64 0) scale(${side} 1)">
+        <g class="kp-leg">
+          <path d="M10 115L13 130L14 145" stroke-width="15"/>
+          <path d="M10 115L13 130L14 145" stroke="#efa069" stroke-width="10"/>
+          <path d="M13 134L14 145" stroke="white" stroke-width="10"/>
+          <path d="M8 134L18 133" stroke="#95e536" stroke-width="3"/>
+          <g class="kp-boot">
+            <path d="M8 143Q14 139 21 143L29 146Q33 148 29 152H8Z" fill="#152741" stroke-width="2"/>
+            <path d="M10 151H28M17 147L23 145" stroke="#c3ff56" stroke-width="3"/>
+          </g>
+        </g>
+      </g>`).join('')}
+      <g class="kp-body">
+        ${[-1,1].map(side=>`<g transform="translate(64 0) scale(${side} 1)">
+          <g class="kp-arm">
+            <path d="M16 93L30 102L40 96" stroke-width="13"/>
+            <path d="M16 93L30 102L40 96" stroke="#f4a968" stroke-width="8"/>
+            <path class="kp-finger" d="M40 96V85" stroke="#ffbf83" stroke-width="5" opacity="0"/>
+            <circle cx="40" cy="96" r="5.8" stroke-width="2" fill="#ffbf83"/>
+          </g>
+        </g>`).join('')}
+        <path d="M47 107H81L85 124L67 127L64 121L61 127L43 124Z" fill="#213653" stroke-width="3"/>
+        <path d="M48 113L46 121M80 113L82 121" stroke="#b6ff48" stroke-width="3"/>
+        <path d="M52 82L43 85L35 95L46 102L49 97L47 113Q64 118 81 113L79 97L82 102L93 95L85 85L74 82Z" fill="url(#kp-kit)" stroke-width="3"/>
+        <path d="M53 83Q64 98 75 83M40 94L46 98M82 98L88 94" stroke-width="3"/>
+        <path fill="#101d32" stroke="none" d="M58 94H71V98L65 110H59L66 98H58Z"/>
+        <g class="kp-head">${portrait}</g>
+      </g>
+      <g class="kp-ball" transform="translate(96 129)">
+        <circle r="12" fill="url(#kp-leather)" stroke-width="2"/>
+        <path d="M0 -5L5 -1L3 5H-3L-5 -1ZM-4 -11L0 -8L4 -11M11 -4L8 0L11 3M-11 -4L-8 0L-11 3M-8 9L-5 7L-3 11M8 9L5 7L3 11" fill="#142238"/>
+        <path d="M0 -9V-5M-9 0L-5 -1M9 0L5 -1M-5 8L-3 5M5 8L3 5"/>
+      </g>
+    </g>
+  </svg>`;
+  function animatePlayer(button) {
+    const root=button.querySelector('.ka-character');
+    const part=name=>root.querySelector('.kp-'+name);
+    const ball=part('ball'),body=part('body'),head=part('head');
+    const boots=[...root.querySelectorAll('.kp-boot')];
+    const finger=root.querySelectorAll('.kp-finger')[1],chat=part('chat');
+    const legs=[...root.querySelectorAll('.kp-leg')],arms=[...root.querySelectorAll('.kp-arm')];
+    const motion=matchMedia('(prefers-reduced-motion: reduce)');
+    // Each beat describes a contact point, then the time and rise to the next touch.
+    const beats=[
+      [96,128,.65,43],[96,128,.68,33],[32,128,.65,43],[32,128,.72,33],
+      [96,128,.55,0],[96,128,.84,38],[32,128,.64,33],
+      [96,128,.62,23],[104,71,1.1,0],[104,71,.6,23],
+      [96,128,1.05,30],[64,13,.62,0],[64,13,1.05,30],
+      [32,128,.68,34],[96,128,.6,38],[32,128,.73,34]
+    ];
+    const duration=beats.reduce((sum,b)=>sum+b[2],0);
+    let frame=0,start=0;
+    const transform=(node,value)=>node.setAttribute('transform',value);
+    function pose(time){
+      let i=0,t=time%duration;
+      while(i<beats.length-1 && t>=beats[i][2])t-=beats[i++][2];
+      const [x,y,seconds,rise]=beats[i], [nx,ny]=beats[(i+1)%beats.length];
+      const u=t/seconds, arc=4*u*(1-u), high=y!==ny&&(y===13||ny===13);
+      const bx=x+(nx-x)*u+(high?30*Math.sin(Math.PI*u)*(x+nx>128?1:-1):0);
+      const by=y+(ny-y)*u-rise*arc;
+      const balance=Math.max(0,1-(by-13)/36);
+      chat.setAttribute('opacity',Math.min(1,Math.max(0,(by-48)/20)));
+      const spinning=y===71&&ny===71;
+      const hand=y===71||ny===71;
+      const steady=spinning?1:hand?Math.max(0,1-(y===71?t:seconds-t)/.2):0;
+      finger.setAttribute('opacity',steady);
+      const spin=spinning?u*1440:rise?u*360:0;
+      transform(ball,'translate('+bx+' '+by+') rotate('+spin+')');
+      const sway=(bx-64)/18*(1-steady);
+      const lift=balance*6+1.25*Math.sin(u*Math.PI*2)*(1-steady);
+      transform(body,'translate('+(-sway)+' '+lift+') rotate('+(-sway*1.8)+' 64 112)');
+      transform(head,'rotate('+sway*2.6+' 64 76)');
+      for(let j=0;j<2;j++){
+        const side=j?1:-1;
+        const hit=(at,dt)=>at!==64+side*32?0:Math.max(0,1-dt/.24)**2;
+        const kick=rise?hit(x,t)+hit(nx,seconds-t):hit(x,0);
+        transform(legs[j],'rotate('+(-23*kick)+' 10 115)');
+        transform(boots[j],'rotate('+(17*kick)+' 14 145)');
+        transform(arms[j],'rotate('+(-18*balance-12*kick+side*sway*4)+' 16 93)');
+      }
+    }
+    function tick(now){
+      if(!start)start=now;
+      pose((now-start)/1000);
+      frame=requestAnimationFrame(tick);
+    }
+    function sync(){
+      cancelAnimationFrame(frame);
+      if(motion.matches){pose(2.9);return;}
+      if(!document.hidden && button.getAttribute('aria-expanded')!=='true')frame=requestAnimationFrame(tick);
+    }
+    document.addEventListener('visibilitychange',sync);
+    motion.addEventListener('change',sync);
+    new MutationObserver(sync).observe(button,{attributes:true,attributeFilter:['aria-expanded']});
+    sync();
+  }
   const icon=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
   const ic={pitch:icon('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14M3 10h3v4H3m18-4h-3v4h3"/><circle cx="12" cy="12" r="2.2"/>'),ball:icon('<circle cx="12" cy="12" r="9"/><path d="m12 7.5 3.6 2.6-1.4 4.3H9.8L8.4 10.1zM12 3v4.5m8.6 2.6-5 0m-1.4 4.3 2.6 4.3M9.8 14.4l-2.6 4.3M8.4 10.1l-5 0"/>'),calendar:icon('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-11 4 2 2 4-4"/>'),trophy:icon('<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4m8-4h3a3 3 0 0 1-3 4M12 13v4m-4 3h8m-6-3h4"/>'),help:icon('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/>'),pin:icon('<path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/>'),clock:icon('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),route:icon('<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/>'),arrow:icon('<path d="M5 12h14m-5-5 5 5-5 5"/>'),chev:icon('<path d="m9 6 6 6-6 6"/>'),chevBack:icon('<path d="m15 6-6 6 6 6"/>'),send:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.4 20.2 21 12 3.4 3.8l.1 6.4 11 1.8-11 1.8z"/></svg>'};
-  // Small mascot face used as the assistant's avatar beside its messages.
-  const face='<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#0f2238"/><circle cx="20" cy="21.5" r="13.5" fill="#f5f7fa"/><path d="m20 8.5 4.6 3.6-1.7 4.6h-5.8l-1.7-4.6z" fill="#142438"/><rect x="10.5" y="17.5" width="19" height="11.5" rx="5.75" fill="#07111f" stroke="#b6ff48" stroke-width=".8"/><ellipse cx="16.2" cy="22.8" rx="1.6" ry="2.1" fill="#c3ff70"/><ellipse cx="23.8" cy="22.8" rx="1.6" ry="2.1" fill="#c3ff70"/><path d="M18 26.3q2 1.6 4 0" stroke="#b6ff48" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg>';
   const profile=(()=>{try{return JSON.parse(document.querySelector('#kicks-auth-state')?.textContent||'{}').profile||null;}catch{return null;}})();
-  // The mascot's mood follows the conversation; its eyes follow the pointer or the message box.
-  const calm=matchMedia('(prefers-reduced-motion: reduce)');let moodTimer=0,lastMove=0,gazeFrame=0,pointer=null;
-  const characters=()=>document.querySelectorAll('.ka-character');
+  let moodTimer=0;
   function baseMood(){return busy?'thinking':(input&&document.activeElement===input&&input.value.trim()?'listening':'idle');}
-  function setMood(next,ms){clearTimeout(moodTimer);characters().forEach(c=>c.dataset.mood=next);if(ms)moodTimer=setTimeout(()=>setMood(baseMood()),ms);gaze();}
-  function look(c,x,y){const r=c.getBoundingClientRect();if(!r.width)return;const cx=r.left+r.width*.5,cy=r.top+r.height*.42,dx=x-cx,dy=y-cy,d=Math.hypot(dx,dy)||1,k=Math.min(d/140,1);const p=c.querySelector('.ka-pupils');p.style.setProperty('--gx',(dx/d*k*2.8).toFixed(2)+'px');p.style.setProperty('--gy',(dy/d*k*2.2).toFixed(2)+'px');}
-  function gaze(){cancelAnimationFrame(gazeFrame);gazeFrame=requestAnimationFrame(()=>characters().forEach(c=>{const m=c.dataset.mood,p=c.querySelector('.ka-pupils');if(calm.matches||m==='happy'){p.style.setProperty('--gx','0px');p.style.setProperty('--gy','0px');return;}if(m==='thinking'){p.style.setProperty('--gx','2.2px');p.style.setProperty('--gy','-2px');return;}const box=m==='listening'&&input?input.getBoundingClientRect():null;if(box&&box.width)look(c,box.left+box.width/2,box.top+box.height/2);else if(pointer)look(c,pointer.x,pointer.y);else{p.style.setProperty('--gx','0px');p.style.setProperty('--gy','0px');}}));}
-  addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;pointer={x:e.clientX,y:e.clientY};lastMove=Date.now();gaze();},{passive:true});
-  document.addEventListener('pointerleave',()=>{pointer=null;gaze();});
-  // When the pointer is still for a while, the mascot glances around on its own.
-  setInterval(()=>{if(document.hidden||calm.matches||Date.now()-lastMove<4000)return;characters().forEach(c=>{if(c.dataset.mood!=='idle')return;const r=c.getBoundingClientRect();if(!r.width)return;const a=Math.random()*Math.PI*2;look(c,r.left+r.width/2+Math.cos(a)*200,r.top+r.height*.42+Math.sin(a)*120);setTimeout(()=>{if(Date.now()-lastMove>=4000&&c.dataset.mood==='idle'){const p=c.querySelector('.ka-pupils');p.style.setProperty('--gx','0px');p.style.setProperty('--gy','0px');}},1300);});},5200);
+  function setMood(next,ms){clearTimeout(moodTimer);panel.querySelector('.ka-mark').dataset.mood=next;if(ms)moodTimer=setTimeout(()=>setMood(baseMood()),ms);}
   const firstName=String(profile?.name||'').trim().split(/\s+/)[0]||'';
   const expandIcon=icon('<path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/>'),restoreIcon=icon('<path d="M4 14h6v6m10-10h-6V4m0 6 7-7M10 14l-7 7"/>');
   const cross='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
   const dock=el('div',null,'ka-dock');
   const teaser=el('div',null,'ka-teaser');teaser.innerHTML='<div><span class="ka-dot"></span><strong>KICKS Assistant</strong><button type="button" class="ka-dismiss" aria-label="Dismiss greeting">'+cross+'</button></div><button type="button" class="ka-teaser-copy">Ready for your next game?</button>';
-  const launch=el('button',null,'ka-launch');launch.type='button';launch.innerHTML=mascot+'<span class="ka-nameplate">KICKS</span>';launch.setAttribute('aria-label','Open KICKS Assistant');launch.setAttribute('aria-expanded','false');launch.setAttribute('aria-haspopup','dialog');dock.append(teaser,launch);document.body.append(dock);
+  const launch=el('button',null,'ka-launch');launch.type='button';launch.innerHTML=player;animatePlayer(launch);launch.setAttribute('aria-label','Open KICKS Assistant');launch.setAttribute('aria-expanded','false');launch.setAttribute('aria-haspopup','dialog');dock.append(teaser,launch);document.body.append(dock);
   const backdrop=el('div',null,'ka-backdrop');backdrop.hidden=true;document.body.append(backdrop);
   const panel=el('section',null,'ka-panel');panel.id='kicksAssistant';panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.setAttribute('aria-labelledby','ka-title');launch.setAttribute('aria-controls',panel.id);
   const welcomeHTML=()=>'<div class="ka-greet"><span class="ka-avatar" aria-hidden="true">'+face+'</span><p class="ka-greet-bubble"><strong class="ka-greet-hi"></strong><span class="ka-greet-ask"></span></p></div>';
-  panel.innerHTML='<header class="ka-head"><span class="ka-head-art" aria-hidden="true"></span><div class="ka-identity"><span class="ka-mark">'+mascotSVG('h')+'</span><div class="ka-id-text"><div class="ka-title-row"><h2 id="ka-title"><span class="ka-word">KICKS</span><span class="ka-title-rest">Assistant</span></h2><span class="ka-ai" aria-hidden="true">AI</span></div><p class="ka-status-row"><span class="ka-ready">Ready</span><span class="ka-status">Your football assistant</span></p></div></div><div class="ka-head-actions"><button type="button" class="ka-expand" aria-pressed="false" aria-label="Expand" title="Expand">'+expandIcon+'</button><button type="button" class="ka-reset" aria-label="Start a new chat" title="New chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 7v5h-5M19 12a7 7 0 1 0-2 5"/></svg></button><button type="button" class="ka-close" aria-label="Close assistant">'+cross+'</button></div></header><div class="ka-history" role="log" aria-label="Conversation" aria-live="polite"><div class="ka-welcome">'+welcomeHTML()+'</div><div class="ka-suggestions"></div></div><button type="button" class="ka-latest" hidden>Latest messages ↓</button><p class="ka-location" role="status"></p><div class="ka-quick" role="group"></div><form class="ka-form"><label class="ka-sr" for="ka-input">Your message</label><div class="ka-composer"><div class="ka-tools"><button type="button" data-near>'+ic.pin+'<span>Near me</span></button><button type="button" data-clear hidden>Clear location</button></div><textarea id="ka-input" rows="1" maxlength="500" required placeholder="Ask KICKS…" dir="auto" enterkeyhint="send"></textarea><button type="submit" class="ka-send" aria-label="Send message">'+ic.send+'</button></div><p class="ka-hint">Enter to send · Shift + Enter for a new line</p></form>';
+  panel.innerHTML='<header class="ka-head"><span class="ka-head-art" aria-hidden="true"></span><div class="ka-identity"><span class="ka-mark">'+face+'</span><div class="ka-id-text"><div class="ka-title-row"><h2 id="ka-title"><span class="ka-word">KICKS</span><span class="ka-title-rest">Assistant</span></h2><span class="ka-ai" aria-hidden="true">AI</span></div><p class="ka-status-row"><span class="ka-ready">Ready</span><span class="ka-status">Your football assistant</span></p></div></div><div class="ka-head-actions"><button type="button" class="ka-expand" aria-pressed="false" aria-label="Expand" title="Expand">'+expandIcon+'</button><button type="button" class="ka-reset" aria-label="Start a new chat" title="New chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 7v5h-5M19 12a7 7 0 1 0-2 5"/></svg></button><button type="button" class="ka-close" aria-label="Close assistant">'+cross+'</button></div></header><div class="ka-history" role="log" aria-label="Conversation" aria-live="polite"><div class="ka-welcome">'+welcomeHTML()+'</div><div class="ka-suggestions"></div></div><button type="button" class="ka-latest" hidden>Latest messages ↓</button><p class="ka-location" role="status"></p><div class="ka-quick" role="group"></div><form class="ka-form"><label class="ka-sr" for="ka-input">Your message</label><div class="ka-composer"><div class="ka-tools"><button type="button" data-near>'+ic.pin+'<span>Near me</span></button><button type="button" data-clear hidden>Clear location</button></div><textarea id="ka-input" rows="1" maxlength="500" required placeholder="Ask KICKS…" dir="auto" enterkeyhint="send"></textarea><button type="submit" class="ka-send" aria-label="Send message">'+ic.send+'</button></div><p class="ka-hint">Enter to send · Shift + Enter for a new line</p></form>';
   document.body.append(panel);
   let closeTimer,previousOverflow;
   // the greeting waits until the visitor scrolls, shows once, and stays closed once dismissed

@@ -28,7 +28,7 @@ html body.kx-dashboard[data-dashboard] #dashboardMain header.dash-top{
 @media(max-width:760px){
   html body.kx-dashboard[data-dashboard] #dashboardMain header.dash-top{padding:6px;gap:4px;border-radius:22px}
 }
-html body .stage .side header.bar{margin-block:14px;padding:6px 12px 6px 6px;border:1px solid var(--line);border-radius:28px;background:var(--color-navigation)}
-html[dir=rtl] body .stage .side header.bar{padding-inline:6px 12px}
+html body .stage .side header.bar:not(.login-tools){margin-block:14px;padding:6px 12px 6px 6px;border:1px solid var(--line);border-radius:28px;background:var(--color-navigation)}
+html[dir=rtl] body .stage .side header.bar:not(.login-tools){padding-inline:6px 12px}
 html body .stage .bar .kicks-signature[role=img]{width:92px;color:var(--color-text)}
-@media(max-width:760px){html body .stage .side header.bar{margin:12px 14px}}
+@media(max-width:760px){html body .stage .side header.bar:not(.login-tools){margin:12px 14px}}
