@@ -4,10 +4,10 @@ const vm=require('node:vm');
 const source=require('node:fs').readFileSync('wwwroot/js/assistant-guide.js','utf8');
 
 function setup(role,language='en'){
-  const buttons={},requests=[],routes=[],spoken=[],events={};
+  const buttons={},requests=[],routes=[],spoken=[],events={},opens=[];
   let recognition;
   function element(){
-    return {lastElementChild:{},setAttribute(){},append(b){buttons[b.className]=b},prepend(){},
+    return {lastElementChild:{},setAttribute(){},contains(){return false},append(b){buttons[b.className]=b},prepend(){},
       after(node){buttons.status=node},focus(){},classList:{add(){},remove(){}}};
   }
   const document={body:element(),createElement:element,documentElement:{...element(),lang:language},querySelector:()=>null};
@@ -18,10 +18,27 @@ function setup(role,language='en'){
   const location={pathname:'/Pages/Fields/fields.html',hash:'',assign:url=>routes.push(url)};
   vm.runInNewContext(source,{window,location,document,addEventListener:window.addEventListener});
   const guide=window.KicksGuide({panel:{querySelector:s=>s==='form'?element():null},dock:{},profile:{role},
-    tr:(en,ar)=>language==='ar'?ar:en,open(){},bubble(){},busy:()=>false,ask:(...args)=>requests.push(args),icon:()=>''});
+    tr:(en,ar)=>language==='ar'?ar:en,open(value){opens.push(value)},bubble(){},busy:()=>false,ask:(...args)=>requests.push(args),icon:()=>''});
   guide.language();
-  return {buttons,guide,requests,routes,spoken,events,recognition:()=>recognition};
+  return {buttons,guide,requests,routes,spoken,events,opens,recognition:()=>recognition};
 }
+
+test('picking reads in place without activation or reopening the chat',()=>{
+  const {buttons,events,spoken,opens}=setup(null,'ar');
+  buttons['ka-guide-wand'].onclick();
+  let prevented=false;
+  const target={closest:selector=>selector.startsWith('a,button')?target:null,
+    getAttribute:()=>null,innerText:'Near me'};
+  events.click({type:'click',target,preventDefault(){prevented=true},stopImmediatePropagation(){}});
+  assert.ok(prevented);
+  assert.deepEqual(opens,[false]);
+  assert.match(spoken[0].text,/أربعين/);
+  assert.equal(events.click,undefined);
+  const stop=buttons['ka-pick-cancel ka-reading'];
+  assert.equal(stop.hidden,false);
+  stop.onclick();
+  assert.equal(stop.hidden,true);
+});
 
 test('navigation is explicit, local and role-aware',()=>{
   const {guide,routes}=setup('player');
@@ -38,7 +55,7 @@ test('navigation is explicit, local and role-aware',()=>{
 });
 test('Arabic and English page requests read the actual route',()=>{
   const {guide,spoken}=setup(null);
-  guide.command('اشرحلي الصفحة اللي أنا فيها',true);
+  guide.command('اشرحلي عن الصفحة الي انا فيها الان',true);
   guide.command('Explain the page I am on',false);
   assert.match(spoken[0].text,/الملاعب/);
   assert.match(spoken[1].text,/Fields/);

@@ -233,3 +233,4 @@ body button.ka-pick-cancel[hidden],.ka-guide button[hidden]{display:none!importa
   .ka-guide .ka-guide-lang svg,.ka-guide .ka-guide-wand span,.ka-guide .ka-guide-mic span,.ka-guide .ka-guide-stop span{display:none}
 }
 @media(max-height:600px){.ka-panel .ka-quick,.ka-panel .ka-hint{display:none}}
+body button.ka-reading{max-width:min(440px,calc(100vw - 32px));white-space:normal;line-height:1.6;text-align:center;bottom:calc(20px + env(safe-area-inset-bottom))}

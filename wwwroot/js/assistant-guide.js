@@ -22,6 +22,12 @@ window.KicksGuide = function ({panel, dock, profile, ask, open, bubble, busy, tr
   const mic=button('mic','M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 10a7 7 0 0 0 14 0M12 17v5m-4 0h8');
   const stop=button('stop','M6 6h12v12H6z');
   const speech=window.speechSynthesis;
+  const reading=document.createElement('button');
+  reading.type='button';
+  reading.className='ka-pick-cancel ka-reading';
+  reading.hidden=true;
+  reading.onclick=silence;
+  document.body.append(reading);
   const Recognizer=window.SpeechRecognition||window.webkitSpeechRecognition;
   let ar=false,rec=null,utterance=null,selecting=false,marked=null;
   function label(b,text,title=text){
@@ -40,30 +46,46 @@ window.KicksGuide = function ({panel, dock, profile, ask, open, bubble, busy, tr
     mic.hidden=!!utterance;
   }
   function silence(){
+    reading.hidden=true;
     if(utterance){utterance=null;speech.cancel();}
     if(rec){const r=rec;rec=null;r.abort();}
     status.textContent='';
     labels();
   }
-  function speak(text,arabic){
+  function speak(text,arabic,onPage=false){
     silence();
-    const missing=()=>{status.textContent=tr('Voice unavailable. You can read the answer above.','الصوت مش متاح. بتقدر تقرأ الجواب فوق.');};
+    const missing=()=>{
+      if(onPage){
+        reading.textContent=text+'  ×';
+        reading.hidden=false;
+      }else status.textContent=tr('Voice unavailable. You can read the answer above.','الصوت مش متاح. بتقدر تقرأ الجواب فوق.');
+    };
     if(!speech||!window.SpeechSynthesisUtterance)return missing();
-    const u=new window.SpeechSynthesisUtterance(text);
+    const spoken=text.replace(/\bKICKS\b/gi,arabic?'كيكس':'Kicks')
+      .replace(/\bJOD\b/gi,arabic?'دينار أردني':'Jordanian dinars')
+      .replace(/(\d+)\s*[vV]\s*(\d+)/g,arabic?'$1 ضد $2':'$1 versus $2')
+      .replace(/\s*[·|•]\s*/g,'. ').replace(/\s+/g,' ').trim();
+    const u=new window.SpeechSynthesisUtterance(spoken);
     u.lang=arabic?'ar-JO':'en-US';
     const voices=speech.getVoices().filter(v=>v.lang.toLowerCase().startsWith(arabic?'ar':'en'));
-    const voice=voices.find(v=>v.lang===u.lang)||voices.find(v=>v.localService)||voices[0];
+    const voice=voices.find(v=>v.lang===u.lang&&v.localService)||voices.find(v=>v.lang===u.lang)
+      ||voices.find(v=>v.localService&&v.default)||voices.find(v=>v.localService)||voices[0];
     if(voice){u.voice=voice;u.lang=voice.lang;}
-    u.rate=.97;
+    u.rate=arabic ? 0.87 : 0.91;
     u.onend=u.onerror=e=>{
       if(utterance!==u)return;
       utterance=null;
+      reading.hidden=true;
       labels();
       if(e.type==='error')missing();
     };
     utterance=u;
     labels();
-    speech.speak(u);
+    if(onPage){
+      reading.textContent=arabic?'■  إيقاف الصوت':'■  Stop reading';
+      reading.hidden=false;
+    }
+    try{speech.speak(u);}catch{silence();missing();}
   }
   speech?.getVoices();
   stop.onclick=silence;
@@ -108,9 +130,9 @@ window.KicksGuide = function ({panel, dock, profile, ask, open, bubble, busy, tr
   const dashboard=role?'/Pages/Dashboard/'+role+'.html':'';
   // Only these destinations can be opened. Spoken input never becomes a URL.
   const routes=[
-    ['/index.html','home|home page|main|الرئيسية|الرئيسيه|الصفحة الرئيسية|هوم','Home','الرئيسية','Explore featured pitches and open games. Choose Find your pitch to start a booking.','بتلاقي ملاعب ومباريات مميزة. اختار لاقي ملعبك عشان تبدأ الحجز.'],
-    ['/Pages/Fields/fields.html','fields?|pitches|pitch|venues|ملاعب|الملاعب|الفيلدز|حجز ملعب','Fields','الملاعب','Search by city or use Near me. Open a pitch to check the price and choose an available time.','ابحث باسم المدينة أو اختار قريب مني. افتح الملعب لتشوف السعر وتختار موعد متاح.'],
-    ['/Pages/OpenGames/open-games.html','open games?|games|المباريات المفتوحة|مباريات مفتوحة|المباريات|اوبن جيمز','Open games','المباريات المفتوحة','Join a match without a team. Check the time, remaining spots and fee before joining.','بتقدر تنضم لمباراة بدون فريق. شوف الموعد والمقاعد المتبقية والرسوم قبل الانضمام.'],
+    ['/index.html','home|home page|main|الرئيسية|الرئيسيه|الصفحة الرئيسية|هوم','Home','الرئيسية','Find a pitch to book or join an open game.','هنا يمكنك حجز ملعب أو الانضمام لمباراة مفتوحة.'],
+    ['/Pages/Fields/fields.html','fields?|pitches|pitch|venues|ملاعب|الملاعب|الفيلدز|حجز ملعب','Fields','الملاعب','Find a nearby pitch, compare prices and choose a time to play.','هنا يمكنك البحث عن ملعب قريب، ومقارنة الأسعار، واختيار موعد الحجز.'],
+    ['/Pages/OpenGames/open-games.html','open games?|games|المباريات المفتوحة|مباريات مفتوحة|المباريات|اوبن جيمز','Open games','المباريات المفتوحة','Choose a match and join as an individual player.','اختر مباراة فيها أماكن متاحة، وانضم إليها حتى لو لم يكن لديك فريق.'],
     ['/Pages/Teams/teams.html','teams?|الفرق|فرق|التيمز','Teams','الفرق','Browse squads, request to join one or create your own team.','تصفح الفرق واطلب الانضمام لفريق أو أنشئ فريقك.'],
     ['/Pages/Challenges/challenges.html','challenges?|التحديات|تحديات','Challenges','التحديات','Find opponents and review match proposals. Captains manage requests.','دور على فريق منافس وشوف عروض المباريات. الكابتن بيدير طلبات التحدي.'],
     ['/Pages/Tournaments/tournaments.html','tournaments?|cups|البطولات|بطولات','Tournaments','البطولات','Check registration, participating teams, fixtures and knockout results.','شوف مواعيد التسجيل والفرق المشاركة وجدول المباريات ونتائج الأدوار.'],
@@ -192,7 +214,7 @@ window.KicksGuide = function ({panel, dock, profile, ask, open, bubble, busy, tr
     const text=clean(localized||node.getAttribute('aria-label')||node.alt||node.title||node.innerText||node.textContent);
     const match=normalize(text);
     const meanings=[
-      [/near me|قريب مني|بالقرب مني/,'Allow location access to see results within 40 kilometres, closest first.','اسمح بتحديد موقعك لتشوف النتائج ضمن أربعين كيلومتر، من الأقرب للأبعد.'],
+      [/near me|قريب مني|بالقرب مني/,'Find places within forty kilometres of you, starting with the nearest.','يعرض هذا الزر النتائج ضمن أربعين كيلومترًا من موقعك، بدءًا من الأقرب.'],
       [/dark mode|light mode|theme|الوضع الداكن|الوضع الفاتح|المظهر/,'Switch between light and dark colours.','بتبدّل بين المظهر الفاتح والغامق.'],
       [/language|العربيه|english|^en$/,'Switch the website between Arabic and English.','بتغيّر لغة الموقع بين العربي والإنجليزي.'],
       [/account options|خيارات الحساب/,'Open your profile, dashboard or sign out.','من هون بتفتح ملفك ولوحة التحكم أو بتسجّل خروج.'],
@@ -257,8 +279,8 @@ window.KicksGuide = function ({panel, dock, profile, ask, open, bubble, busy, tr
     dock.hidden=false;
     document.documentElement.classList.remove('ka-picking');
     for(const [event,fn] of capture)window.removeEventListener(event,fn,true);
-    open(true,false);
-    if(node)answer(explain(node,ar),ar);
+    if(node)speak(explain(node,ar),ar,true);
+    else open(true,false);
   }
   function intercept(e){
     if(!selecting)return;
@@ -287,9 +309,9 @@ window.KicksGuide = function ({panel, dock, profile, ask, open, bubble, busy, tr
   };
   page.onclick=()=>{if(!busy())answer(pageSummary(ar),ar);};
   function command(message,a){
-    const q=normalize(message).replace(/^(please |لو سمحت |ممكن )/,'');
-    if(/^(explain|describe|walk me through|tell me about|where am i|what is this page|اشرح|اشرحلي|فهمني|عرفني|احكيلي|وين انا|شو هاي|شو وظيفه)/.test(q)&&
-       /this page|current page|page i.m on|page i am on|where am i|الصفحه|هالصفحه|وين انا/.test(q)){
+    const q=normalize(message).replace(/^(?:(?:please|can you|could you|لو سمحت|ممكن|بدي منك|بدي|باختصار|briefly) )+/,'');
+    if(/^(explain|describe|summari[sz]e|walk me through|tell me about|where am i|what is this page|اشرح|تشرح|لخص|فهمني|عرفني|احكيلي|احكي لي|وين انا|شو هاي|شو وظيفه)/.test(q)&&
+       /this page|current page|page i['’]?m on|page i am on|where am i|الصفحه|هالصفحه|وين انا/.test(q)){
       answer(pageSummary(a),a);
       return true;
     }
