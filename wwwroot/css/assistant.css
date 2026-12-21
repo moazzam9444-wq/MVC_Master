@@ -108,7 +108,7 @@ html[dir=rtl] .ka-head-art{transform:scaleX(-1)}
 @keyframes ka-pop{from{opacity:0;transform:translateY(10px) scale(.96)}}
 @keyframes ka-pulse{50%{opacity:.35;transform:scale(.7)}}
 @keyframes ka-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}@keyframes ka-shadow{50%{transform:scaleX(.88);opacity:.12}}@keyframes ka-blink{0%,42%,46%,100%{transform:scaleY(1)}44%{transform:scaleY(.12)}}@keyframes ka-wave{0%,12%,100%{transform:rotate(0)}4%,9%{transform:rotate(12deg)}6%{transform:rotate(-8deg)}}@keyframes ka-backdrop{from{opacity:0}to{opacity:1}}
-@media(max-width:600px){.ka-dock{right:10px;bottom:max(10px,env(safe-area-inset-bottom));gap:9px}.ka-launch{width:70px;height:84px}.ka-launch .ka-character{width:70px;height:79px}.ka-teaser{width:210px;padding:10px 12px}.ka-dock.ka-active{opacity:0;pointer-events:none}.ka-dock.ka-active>*{pointer-events:none}.ka-panel,html[dir=rtl] body:not(.p01) .ka-panel:not(.ka-expanded){inset:auto 0 var(--ka-keyboard,0px) auto;width:100%;height:min(90dvh,calc(var(--ka-viewport,100dvh) - 4px));border-radius:24px 24px 0 0;transform:translateY(20px)}.ka-panel.ka-open{transform:none}.ka-head .ka-expand{display:none}.ka-head-art::before{width:30%;height:46%;opacity:.45}.ka-head-art::after{bottom:-82px;right:58%;border-top-width:4px}.ka-head{min-height:104px;padding:12px 14px 16px}.ka-mark{flex-basis:62px;width:62px;height:68px}.ka-mark .ka-character{width:62px;height:68px}.ka-identity{gap:10px;padding-inline-end:92px}.ka-word{font-size:22px}.ka-panel .ka-head h2{font-size:17px}.ka-status{font-size:12px}.ka-head :is(.ka-reset,.ka-close){width:36px;height:36px}.ka-history{padding:16px 12px 6px}.ka-form{padding:8px 10px max(10px,env(safe-area-inset-bottom))}.ka-panel .ka-form textarea{font-size:16px}.ka-hint{display:none}.ka-orb{width:48px;height:48px}.ka-suggestions button{min-height:100px;padding:12px 8px 10px}.ka-message-wrap{max-width:88%}.ka-thinking-row{margin-inline:0 auto}}
+@media(max-width:600px){.ka-dock{right:10px;bottom:max(10px,env(safe-area-inset-bottom));gap:9px}.ka-launch{width:70px;height:84px}.ka-launch .ka-character{width:70px;height:79px}.ka-teaser{width:210px;padding:10px 12px}.ka-dock.ka-active{opacity:0;pointer-events:none}.ka-dock.ka-active>*{pointer-events:none}.ka-panel,html[dir=rtl] body:not(.p01) .ka-panel:not(.ka-expanded){inset:auto 0 var(--ka-keyboard,0px) auto;width:100%;height:min(590px,90dvh,calc(var(--ka-viewport,100dvh) - 4px));border-radius:24px 24px 0 0;transform:translateY(20px)}.ka-panel.ka-open{transform:none}.ka-head .ka-expand{display:none}.ka-head-art::before{width:30%;height:46%;opacity:.45}.ka-head-art::after{bottom:-82px;right:58%;border-top-width:4px}.ka-head{min-height:104px;padding:12px 14px 16px}.ka-mark{flex-basis:62px;width:62px;height:68px}.ka-mark .ka-character{width:62px;height:68px}.ka-identity{gap:10px;padding-inline-end:92px}.ka-word{font-size:22px}.ka-panel .ka-head h2{font-size:17px}.ka-status{font-size:12px}.ka-head :is(.ka-reset,.ka-close){width:36px;height:36px}.ka-history{padding:16px 12px 6px}.ka-form{padding:8px 10px max(10px,env(safe-area-inset-bottom))}.ka-panel .ka-form textarea{font-size:16px}.ka-hint{display:none}.ka-orb{width:48px;height:48px}.ka-suggestions button{min-height:100px;padding:12px 8px 10px}.ka-message-wrap{max-width:88%}.ka-thinking-row{margin-inline:0 auto}}
 @media(max-height:600px){.ka-panel{inset:auto 8px 8px auto;width:min(600px,calc(100vw - 16px));height:calc(var(--ka-viewport,100dvh) - 16px);border-radius:18px}.ka-hint{display:none}.ka-head{min-height:88px;padding:10px 14px}.ka-mark{flex-basis:52px;width:52px;height:56px}.ka-mark .ka-character{width:52px;height:56px}.ka-history{padding:12px}.ka-form{padding:8px 11px}}
 @media(prefers-reduced-motion:reduce){.ka-panel,.ka-panel *,.ka-panel *::before,.ka-panel *::after,.ka-dock *,.ka-message,.ka-backdrop{animation:none!important;transition:none!important}.ka-history,.ka-results{scroll-behavior:auto}}
 
@@ -150,46 +150,51 @@ html[dir=rtl] body:not(.p01) .ka-dock{right:auto;left:max(12px,env(safe-area-ins
 .ka-diagram svg{display:block;width:100%;height:auto;font-family:inherit;direction:ltr}
 .ka-diagram text{letter-spacing:0}
 @media (max-width:600px){.ka-diagram{width:calc(100% + 16px);margin-inline:-8px;border-radius:12px}}
-/* Portrait window on wider screens: taller than wide, so the conversation reads like a chat column. */
+/* Compact assistant, with space reserved for the conversation. */
 @media(min-width:601px){
-.ka-panel:not(.ka-expanded){width:min(440px,calc(100vw - 32px));height:min(820px,calc(var(--ka-viewport,100dvh) - 124px))}
-.ka-panel:not(.ka-expanded) .ka-suggestions{grid-template-columns:repeat(2,minmax(0,1fr))}
-.ka-panel:not(.ka-expanded) .ka-suggestions button{min-height:98px}
+  .ka-panel:not(.ka-expanded){width:396px;border-radius:22px}
 }
-@media(min-width:601px) and (min-height:601px){.p01 .ka-panel:not(.ka-expanded){height:min(820px,calc(var(--ka-viewport,100dvh) - 142px))}}
-/* Header sized for the narrow portrait window: title and badge on one line, subtitle clear of the stadium art. */
-@media(min-width:601px){
-.ka-panel:not(.ka-expanded) .ka-head{min-height:112px;padding:14px 16px 18px}
-.ka-panel:not(.ka-expanded) .ka-mark{flex-basis:72px;width:72px;height:80px}
-.ka-panel:not(.ka-expanded) .ka-mark .ka-character{width:72px;height:80px}
-.ka-panel:not(.ka-expanded) .ka-title-row{flex-wrap:nowrap}
-.ka-panel:not(.ka-expanded) .ka-head h2{font-size:18px;white-space:nowrap}
-.ka-panel:not(.ka-expanded) .ka-ai{height:22px;min-width:26px;padding:0 6px;font-size:11px}
-.ka-panel:not(.ka-expanded) .ka-head :is(.ka-expand,.ka-reset,.ka-close){width:34px;height:34px;padding:8px}
-.ka-panel:not(.ka-expanded) .ka-head-actions{top:12px;inset-inline-end:12px;gap:5px}
-.ka-panel:not(.ka-expanded) .ka-status{font-size:12px}
-.ka-panel:not(.ka-expanded) .ka-head-art::before{width:28%;height:40%;opacity:.4}
-.ka-panel:not(.ka-expanded) .ka-head-art::after{bottom:-80px;right:56%;border-top-width:4px}
+@media(min-width:601px) and (min-height:601px){
+  body .ka-panel:not(.ka-expanded),.p01 .ka-panel:not(.ka-expanded){height:min(566px,calc(var(--ka-viewport,100dvh) - 142px))}
 }
-/* Compact header in the portrait window: one title line beside the buttons, one status line under it. */
-@media(min-width:601px){
-.ka-panel:not(.ka-expanded) .ka-head{min-height:82px;padding:10px 14px 14px}
-.ka-panel:not(.ka-expanded) .ka-mark{flex-basis:54px;width:54px;height:60px}
-.ka-panel:not(.ka-expanded) .ka-mark .ka-character{width:54px;height:60px}
-.ka-panel:not(.ka-expanded) .ka-identity{gap:10px;padding-inline-end:0}
-.ka-panel:not(.ka-expanded) .ka-id-text{flex:1}
-.ka-panel:not(.ka-expanded) .ka-title-row{min-height:34px;padding-inline-end:116px}
-.ka-panel:not(.ka-expanded) .ka-head h2{font-size:17px}
-.ka-panel:not(.ka-expanded) .ka-status-row{flex-wrap:nowrap;margin-top:4px;min-width:0}
-.ka-panel:not(.ka-expanded) .ka-ready{flex:none}
-.ka-panel:not(.ka-expanded) .ka-status{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.ka-panel:not(.ka-expanded) .ka-head-actions{top:12px}
-.ka-panel:not(.ka-expanded) .ka-head-art::before{width:24%;height:56%;opacity:.35}
-.ka-panel:not(.ka-expanded) .ka-head-art::after{bottom:-86px}
+.ka-panel :is(.ka-head-art,.ka-ai,.ka-status,.ka-hint),.ka-panel .ka-composer::before,.ka-panel::after{display:none}
+.ka-panel .ka-head{min-height:66px;padding:10px 14px;background:var(--chat-paper)}
+.ka-panel .ka-identity{gap:10px;padding:0}
+.ka-panel .ka-mark{width:42px;height:42px;flex:0 0 42px}
+.ka-panel .ka-head h2{font-size:15px;gap:5px;white-space:nowrap}
+.ka-panel .ka-word{font-size:21px}
+.ka-panel .ka-title-row{min-height:0;padding:0}
+.ka-panel .ka-status-row{margin:3px 0 0;padding:0}
+.ka-panel .ka-ready{border:none;padding:0 3px;background:none;color:var(--chat-muted)}
+.ka-panel .ka-head-actions{position:static;gap:2px}
+.ka-panel .ka-head button{width:34px;height:34px;padding:8px;box-shadow:none;background:transparent;border:0;border-radius:11px}
+.ka-panel .ka-head button:hover{background:var(--chat-soft)}
+.ka-panel:not(.ka-expanded) .ka-history{padding:16px 15px 6px}
+.ka-panel .ka-greet-bubble{background:none;box-shadow:none;border:0;padding:0 2px;margin:8px 0;overflow-wrap:anywhere}
+.ka-panel .ka-greet-hi{font-size:20px;line-height:1.4;letter-spacing:-.02em}
+.ka-panel .ka-greet-ask{font-size:13px;color:var(--chat-muted)}
+.ka-panel .ka-suggestions{grid-template-columns:1fr;gap:7px}
+@container(min-width:610px){.ka-panel .ka-suggestions{grid-template-columns:1fr 1fr}}
+.ka-panel .ka-suggestions button{
+  display:flex;align-items:center;gap:11px;padding:8px 12px;min-height:56px;text-align:start;
+  border-radius:15px;box-shadow:none;animation-duration:.28s;animation-fill-mode:backwards
 }
-/* Ready-made questions: one scrollable row above the message box. */
-.ka-quick{display:flex;gap:8px;overflow-x:auto;padding:8px 16px 2px;background:var(--chat-bg);flex-shrink:0;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 22px),transparent)}
-.ka-quick::-webkit-scrollbar{display:none}
+.ka-suggestions button::after{content:'';width:7px;height:7px;border-block-start:1.6px solid;border-inline-end:1.6px solid;transform:rotate(45deg);margin-inline:auto 5px;color:var(--chat-muted)}
+[dir=rtl] .ka-suggestions button::after{transform:rotate(-45deg)}
+.ka-panel .ka-act-icon{width:35px;height:35px;border-radius:11px}
+.ka-panel .ka-act-icon svg{width:19px;height:19px}
+.ka-panel .ka-message{gap:8px;margin-bottom:12px}
+.ka-message .ka-avatar{width:29px;height:29px}
+.ka-panel .ka-bubble{padding:9px 13px;box-shadow:none}
+.ka-panel .ka-composer{border-radius:18px;padding:5px}
+.ka-panel .ka-composer:focus-within::after{border-color:var(--chat-green);box-shadow:0 0 0 2px #92d83924}
+.ka-panel .ka-tools button,.ka-panel .ka-form button[type=submit]{min-width:38px;height:38px;min-height:38px;border-radius:13px;padding:9px;box-shadow:none}
+.ka-panel .ka-form button[type=submit]{width:38px;flex-basis:38px}
+.ka-panel .ka-form textarea{min-height:38px;padding:8px 4px}
+.ka-panel .ka-tools:has([data-clear]:not([hidden])) [data-near]{display:none}
+.ka-panel .ka-quick[hidden]{display:none}
+.ka-panel .ka-quick:not([hidden]){display:flex;flex-wrap:wrap;gap:6px;overflow:auto;max-height:min(36%,190px);padding:10px 14px;border-top:1px solid var(--chat-line)}
+
 .ka-quick button{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:6px 12px;border:1px solid var(--chat-line);border-radius:999px;background:var(--chat-paper);color:var(--chat-ink);font:600 12.5px/1.2 var(--premium-body,Manrope,Arial,sans-serif);white-space:nowrap;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
 .ka-quick button::before{content:'';width:6px;height:6px;border-radius:50%;background:#9be22d;flex:none}
 .ka-quick button:hover{border-color:#9be22d;background:#b6ff4814}
@@ -197,8 +202,8 @@ html[dir=rtl] body:not(.p01) .ka-dock{right:auto;left:max(12px,env(safe-area-ins
 .ka-quick button:focus-visible{outline:3px solid #9be22d;outline-offset:2px}
 .ka-panel[aria-busy] .ka-quick button{opacity:.5;pointer-events:none}
 html[dir=rtl] .ka-quick button,.ka-quick[dir=rtl] button{font-family:Tahoma,Arial,sans-serif}
-@media(min-width:601px){.ka-panel:not(.ka-expanded) .ka-status-row{padding-inline-end:46px;gap:6px}.ka-panel:not(.ka-expanded) .ka-head-art::before{width:15%;height:52%}}
-@media(max-width:600px){.ka-quick{padding:8px 12px 2px}.ka-quick button{min-height:40px;padding:8px 14px}}
+
+
 /* Nearby distance belongs to the venue metadata, with a consistent light/dark pill. */
 .ka-near-button>svg{width:18px;height:18px;flex:0 0 18px}
 .ka-distance{display:inline-flex;align-items:center;gap:6px;max-inline-size:100%;padding:6px 10px;margin-block:8px;border:1px solid #d9e8cf;border-radius:999px;background:#f0f7e9;color:#28533b;font-family:inherit;font-size:12px;font-weight:700;line-height:1.5;vertical-align:middle}
@@ -232,5 +237,21 @@ body button.ka-pick-cancel[hidden],.ka-guide button[hidden]{display:none!importa
   .ka-panel .ka-guide button{padding:6px 9px;min-width:38px}
   .ka-guide .ka-guide-lang svg,.ka-guide .ka-guide-wand span,.ka-guide .ka-guide-mic span,.ka-guide .ka-guide-stop span{display:none}
 }
-@media(max-height:600px){.ka-panel .ka-quick,.ka-panel .ka-hint{display:none}}
+
 body button.ka-reading{max-width:min(440px,calc(100vw - 32px));white-space:normal;line-height:1.6;text-align:center;bottom:calc(20px + env(safe-area-inset-bottom))}
+
+.ka-panel .ka-guide{gap:4px;margin-bottom:6px}
+.ka-panel .ka-guide button{min-width:36px;min-height:36px;padding:6px 8px;border-radius:11px}
+.ka-panel .ka-guide button:not(.ka-guide-mic,.ka-guide-stop){border-color:transparent;background:transparent}
+.ka-panel .ka-guide button:is(:hover,[aria-expanded=true]){background:var(--chat-soft);color:var(--chat-green)}
+.ka-panel .ka-guide :is(.ka-guide-wand,.ka-guide-mic,.ka-guide-stop) span,.ka-guide-lang svg{display:none}
+.ka-panel .ka-guide .ka-guide-lang{color:var(--chat-muted)}
+@media(max-width:365px){
+  .ka-guide .ka-prompts span{display:none}
+  .ka-panel .ka-head{padding-inline:9px}
+  .ka-panel .ka-identity{gap:5px}
+}
+@media(max-height:600px){
+  .ka-panel .ka-head{min-height:52px;padding-block:5px}
+  .ka-panel .ka-suggestions button{min-height:48px;padding-block:5px}
+}

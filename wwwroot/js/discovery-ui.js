@@ -1,7 +1,7 @@
 (() => {
   if(window.KicksAssistantMounted)return;
   window.KicksAssistantMounted=true;
-  const css=document.createElement('link');css.rel='stylesheet';css.href='/css/assistant.css?v=guide-1';document.head.append(css);
+  const css=document.createElement('link');css.rel='stylesheet';css.href='/css/assistant.css?v=compact-3';document.head.append(css);
   const el=(tag,value,cls)=>{const x=document.createElement(tag);if(value)x.textContent=value;if(cls)x.className=cls;return x;};
   // Presentation only. The existing request, storage and result rendering contracts stay intact.
   // The launcher and the chat portraits share the same drawing.
@@ -15,10 +15,10 @@
       <path stroke="#b6ff48" stroke-width="4" d="M33 49Q38 46 41 46M87 43L96 46"/>
       <path d="M45 56Q50 52 55 55M73 55Q78 52 83 56" stroke-linecap="round" fill="none"/>
       <g fill="#f68a6c" stroke="none"><ellipse cx="45" cy="69" rx="5" ry="3"/><ellipse cx="83" cy="69" rx="5" ry="3"/></g>
-      <g class="kp-eyes" fill="#131b2b" stroke="none">
+      <g class="kp-gaze"><g class="kp-eyes" fill="#131b2b" stroke="none">
         <ellipse cx="51" cy="63" rx="4.4" ry="6"/><ellipse cx="77" cy="63" rx="4.4" ry="6"/>
         <g fill="white"><circle cx="52" cy="61" r="1.7"/><circle cx="78" cy="61" r="1.7"/></g>
-      </g>
+      </g></g>
       <path fill="#572339" d="M57 72Q64 74 71 72Q66 83 57 72Z" stroke-width="1.8"/>
       <path d="M61 76Q64 74 67 76" stroke="#ff9480" stroke-width="2"/>
     </g>`;
@@ -59,6 +59,7 @@
         <path d="M48 113L46 121M80 113L82 121" stroke="#b6ff48" stroke-width="3"/>
         <path d="M52 82L43 85L35 95L46 102L49 97L47 113Q64 118 81 113L79 97L82 102L93 95L85 85L74 82Z" fill="url(#kp-kit)" stroke-width="3"/>
         <path d="M53 83Q64 98 75 83M40 94L46 98M82 98L88 94" stroke-width="3"/>
+        <path fill="#448216" opacity=".42" stroke="none" d="M50 96L54 109Q67 114 79 106L80 112Q64 116 49 112Z"/>
         <path fill="#101d32" stroke="none" d="M58 94H71V98L65 110H59L66 98H58Z"/>
         <g class="kp-head">${portrait}</g>
       </g>
@@ -72,7 +73,7 @@
   function animatePlayer(button) {
     const root=button.querySelector('.ka-character');
     const part=name=>root.querySelector('.kp-'+name);
-    const ball=part('ball'),body=part('body'),head=part('head');
+    const ball=part('ball'),body=part('body'),head=part('head'),gaze=part('gaze');
     const boots=[...root.querySelectorAll('.kp-boot')];
     const finger=root.querySelectorAll('.kp-finger')[1],chat=part('chat');
     const legs=[...root.querySelectorAll('.kp-leg')],arms=[...root.querySelectorAll('.kp-arm')];
@@ -86,7 +87,7 @@
       [32,128,.68,34],[96,128,.6,38],[32,128,.73,34]
     ];
     const duration=beats.reduce((sum,b)=>sum+b[2],0);
-    let frame=0,start=0;
+    let frame=0,lastFrame=0,elapsed=0;
     const transform=(node,value)=>node.setAttribute('transform',value);
     function pose(time){
       let i=0,t=time%duration;
@@ -104,12 +105,13 @@
       const spin=spinning?u*1440:rise?u*360:0;
       transform(ball,'translate('+bx+' '+by+') rotate('+spin+')');
       const sway=(bx-64)/18*(1-steady);
-      const lift=balance*6+1.25*Math.sin(u*Math.PI*2)*(1-steady);
+      const lift=balance*6+(1-steady)*(1.5*Math.cos(u*Math.PI*2)+.55*Math.sin(time*3));
+      transform(gaze,'translate('+((bx-64)*.04)+' '+Math.tanh((by-65)/36)*1.4+')');
       transform(body,'translate('+(-sway)+' '+lift+') rotate('+(-sway*1.8)+' 64 112)');
       transform(head,'rotate('+sway*2.6+' 64 76)');
       for(let j=0;j<2;j++){
         const side=j?1:-1;
-        const hit=(at,dt)=>at!==64+side*32?0:Math.max(0,1-dt/.24)**2;
+        const hit=(at,dt)=>at!==64+side*32?0:dt>=.28?0:.5+.5*Math.cos(Math.PI*dt/.28);
         const kick=rise?hit(x,t)+hit(nx,seconds-t):hit(x,0);
         transform(legs[j],'rotate('+(-23*kick)+' 10 115)');
         transform(boots[j],'rotate('+(17*kick)+' 14 145)');
@@ -117,12 +119,14 @@
       }
     }
     function tick(now){
-      if(!start)start=now;
-      pose((now-start)/1000);
+      if(lastFrame)elapsed+=Math.min(64,now-lastFrame);
+      lastFrame=now;
+      pose(elapsed/1000);
       frame=requestAnimationFrame(tick);
     }
     function sync(){
       cancelAnimationFrame(frame);
+      lastFrame=0;
       if(motion.matches){pose(2.9);return;}
       if(!document.hidden && button.getAttribute('aria-expanded')!=='true')frame=requestAnimationFrame(tick);
     }
@@ -145,7 +149,7 @@
   const launch=el('button',null,'ka-launch');launch.type='button';launch.innerHTML=player;animatePlayer(launch);launch.setAttribute('aria-label','Open KICKS Assistant');launch.setAttribute('aria-expanded','false');launch.setAttribute('aria-haspopup','dialog');dock.append(teaser,launch);document.body.append(dock);
   const backdrop=el('div',null,'ka-backdrop');backdrop.hidden=true;document.body.append(backdrop);
   const panel=el('section',null,'ka-panel');panel.id='kicksAssistant';panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.setAttribute('aria-labelledby','ka-title');launch.setAttribute('aria-controls',panel.id);
-  const welcomeHTML=()=>'<div class="ka-greet"><span class="ka-avatar" aria-hidden="true">'+face+'</span><p class="ka-greet-bubble"><strong class="ka-greet-hi"></strong><span class="ka-greet-ask"></span></p></div>';
+  const welcomeHTML=()=>'<div class="ka-greet"><p class="ka-greet-bubble"><strong class="ka-greet-hi"></strong><span class="ka-greet-ask"></span></p></div>';
   panel.innerHTML='<header class="ka-head"><span class="ka-head-art" aria-hidden="true"></span><div class="ka-identity"><span class="ka-mark">'+face+'</span><div class="ka-id-text"><div class="ka-title-row"><h2 id="ka-title"><span class="ka-word">KICKS</span><span class="ka-title-rest">Assistant</span></h2><span class="ka-ai" aria-hidden="true">AI</span></div><p class="ka-status-row"><span class="ka-ready">Ready</span><span class="ka-status">Your football assistant</span></p></div></div><div class="ka-head-actions"><button type="button" class="ka-expand" aria-pressed="false" aria-label="Expand" title="Expand">'+expandIcon+'</button><button type="button" class="ka-reset" aria-label="Start a new chat" title="New chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 7v5h-5M19 12a7 7 0 1 0-2 5"/></svg></button><button type="button" class="ka-close" aria-label="Close assistant">'+cross+'</button></div></header><div class="ka-history" role="log" aria-label="Conversation" aria-live="polite"><div class="ka-welcome">'+welcomeHTML()+'</div><div class="ka-suggestions"></div></div><button type="button" class="ka-latest" hidden>Latest messages ↓</button><p class="ka-location" role="status"></p><div class="ka-quick" role="group"></div><form class="ka-form"><label class="ka-sr" for="ka-input">Your message</label><div class="ka-composer"><div class="ka-tools"><button type="button" data-near>'+ic.pin+'<span>Near me</span></button><button type="button" data-clear hidden>Clear location</button></div><textarea id="ka-input" rows="1" maxlength="500" required placeholder="Ask KICKS…" dir="auto" enterkeyhint="send"></textarea><button type="submit" class="ka-send" aria-label="Send message">'+ic.send+'</button></div><p class="ka-hint">Enter to send · Shift + Enter for a new line</p></form>';
   document.body.append(panel);
   let closeTimer,previousOverflow;
@@ -170,7 +174,31 @@
   function save(){try{sessionStorage.setItem(storageKey,JSON.stringify({owner,filters,topic,resultsToken,conversationToken,questions:questions.slice(-6),turns:turns.slice(-30),open:panel.classList.contains('ka-open')}));}catch{}}
   function clear(){turns=[];questions.length=0;filters={};topic=null;resultsToken=null;conversationToken=null;history.querySelectorAll('.ka-message').forEach(x=>x.remove());try{sessionStorage.removeItem(storageKey);}catch{}}
   const guide=window.KicksGuide?.({panel,dock,profile,ask,open,bubble,busy:()=>busy,tr,icon});
-  function syncLanguage(){language(document.documentElement.lang.startsWith('ar'));suggest();guide?.language();}
+  const quick=panel.querySelector('.ka-quick');
+  const toggle=el('button',null,'ka-prompts');
+  toggle.type='button';
+  toggle.innerHTML=icon('<path d="M4 4h16v13H9l-5 4zM8 9h8M8 13h5"/>')+'<span></span>';
+  quick.id='ka-questions';
+  toggle.setAttribute('aria-controls',quick.id);
+  (panel.querySelector('.ka-guide')||panel.querySelector('.ka-tools')).prepend(toggle);
+  function showQuestions(show){
+    quick.hidden=!show;
+    toggle.setAttribute('aria-expanded',String(show));
+    if(show)quick.querySelector('button')?.focus();
+  }
+  showQuestions(false);
+  toggle.onclick=()=>showQuestions(quick.hidden);
+  panel.addEventListener('click',e=>{
+    if(!quick.hidden&&!toggle.contains(e.target)&&!quick.contains(e.target))showQuestions(false);
+  });
+  function syncLanguage(){
+    language(document.documentElement.lang.startsWith('ar'));
+    toggle.lastElementChild.textContent=tr('Ideas','أسئلة');
+    toggle.title=tr('Quick questions','أسئلة جاهزة');
+    toggle.setAttribute('aria-label',toggle.title);
+    suggest();
+    guide?.language();
+  }
   syncLanguage();new MutationObserver(syncLanguage).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   addEventListener('pagehide',save);
   document.addEventListener('submit',e=>{if(/logout/i.test(e.target.action||''))clear();},true);
@@ -185,8 +213,8 @@
     const stage=row.querySelector('.ka-stage'),slow=row.querySelector('.ka-slow'),steps=()=>tr(['Reading your question','Searching fields and games','Picking the best matches','Writing the answer'],['أقرأ سؤالك','أبحث في الملاعب والمباريات','أختار الأنسب لك','أكتب الرد']);let step=0;const started=Date.now();const show=()=>{stage.textContent=steps()[step];stage.classList.remove('ka-swap');void stage.offsetWidth;stage.classList.add('ka-swap');};show();row.querySelector('.ka-sr').textContent=tr('Thinking…','لحظة…');const cancel=row.querySelector('.ka-cancel');cancel.textContent=tr('Cancel','إلغاء');cancel.setAttribute('aria-label',tr('Cancel request','إلغاء الطلب'));cancel.onclick=()=>{cancelled=true;activeRequest?.abort();};
     const timer=setInterval(()=>{const seconds=Math.floor((Date.now()-started)/1000);if(step<steps().length-1){step++;show();}if(seconds>=8){slow.hidden=false;slow.textContent=tr('Still working · '+seconds+'s','ما زلت أعمل · '+seconds+' ث');}},1400);const orb=sphere(row.querySelector('canvas'));
     return {stop(){clearInterval(timer);orb.stop();row.remove();}};}
-  function open(value,focus=true){if(!value)guide?.silence();clearTimeout(closeTimer);dock.classList.toggle('ka-active',value);backdrop.hidden=!value;if(value){previousOverflow??=document.body.style.overflow;document.body.style.overflow='hidden';}else{document.body.style.overflow=previousOverflow??'';previousOverflow=undefined;}if(value){panel.hidden=false;setMood('wave',1700);requestAnimationFrame(()=>panel.classList.add('ka-open'));if(focus)input.focus();else panel.querySelector('.ka-close').focus();}else{panel.classList.remove('ka-open');closeTimer=setTimeout(()=>{if(!panel.classList.contains('ka-open'))panel.hidden=true;},220);launch.focus();}launch.setAttribute('aria-expanded',String(value));save();}
-  launch.onclick=()=>open(!panel.classList.contains('ka-open'));panel.querySelector('.ka-close').onclick=()=>open(false);backdrop.onclick=()=>open(false);expand.onclick=()=>{panel.classList.toggle('ka-expanded');labelExpand();input.focus();};panel.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();if(panel.classList.contains('ka-expanded')){panel.classList.remove('ka-expanded');labelExpand();}else open(false);}if(e.key==='Tab'){const controls=[...panel.querySelectorAll('button:not(:disabled),textarea,a[href]')].filter(x=>x.getClientRects().length);const first=controls[0],last=controls.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}};
+  function open(value,focus=true){if(!value){showQuestions(false);guide?.silence();}clearTimeout(closeTimer);dock.classList.toggle('ka-active',value);backdrop.hidden=!value;if(value){previousOverflow??=document.body.style.overflow;document.body.style.overflow='hidden';}else{document.body.style.overflow=previousOverflow??'';previousOverflow=undefined;}if(value){panel.hidden=false;setMood('wave',1700);requestAnimationFrame(()=>panel.classList.add('ka-open'));if(focus)input.focus();else panel.querySelector('.ka-close').focus();}else{panel.classList.remove('ka-open');closeTimer=setTimeout(()=>{if(!panel.classList.contains('ka-open'))panel.hidden=true;},220);launch.focus();}launch.setAttribute('aria-expanded',String(value));save();}
+  launch.onclick=()=>open(!panel.classList.contains('ka-open'));panel.querySelector('.ka-close').onclick=()=>open(false);backdrop.onclick=()=>open(false);expand.onclick=()=>{panel.classList.toggle('ka-expanded');labelExpand();input.focus();};panel.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();if(!quick.hidden){showQuestions(false);toggle.focus();return;}if(panel.classList.contains('ka-expanded')){panel.classList.remove('ka-expanded');labelExpand();}else open(false);}if(e.key==='Tab'){const controls=[...panel.querySelectorAll('button:not(:disabled),textarea,a[href]')].filter(x=>x.getClientRects().length);const first=controls[0],last=controls.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}};
   panel.querySelector('.ka-reset').onclick=()=>{if(busy)return;guide?.silence();clear();history.replaceChildren();const w=el('div',null,'ka-welcome');w.innerHTML=welcomeHTML();history.append(w,suggestions);syncLanguage();input.focus();save();};
   history.addEventListener('scroll',()=>{latest.hidden=history.scrollHeight-history.scrollTop-history.clientHeight<120;},{passive:true});
   if(window.visualViewport){const resize=()=>{panel.style.setProperty('--ka-viewport',visualViewport.height+'px');panel.style.setProperty('--ka-keyboard',Math.max(0,innerHeight-visualViewport.height-visualViewport.offsetTop)+'px');};visualViewport.addEventListener('resize',resize);resize();}
@@ -290,7 +318,9 @@
       const sync=()=>{const max=box.scrollWidth-box.clientWidth,pos=Math.abs(box.scrollLeft);prev.hidden=pos<4;next.hidden=max-pos<4;const index=Math.min(data.items.length-1,Math.round(pos/step()));[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===index));dots.hidden=max<4;};
       prev.onclick=()=>box.scrollBy({left:(rtl()?1:-1)*step()});next.onclick=()=>box.scrollBy({left:(rtl()?-1:1)*step()});box.addEventListener('scroll',sync,{passive:true});if(window.ResizeObserver)new ResizeObserver(sync).observe(box);requestAnimationFrame(sync);setTimeout(sync,450);}
     if((!usedFilters.limit&&data.page*6<data.total)&&data.items.every(x=>["fields","games","tournaments"].includes(x.kind))){const more=el('button',t('More results','المزيد من النتائج'),'ka-more');more.type='button';more.onclick=async()=>{more.disabled=true;try{const next=await post('search',{filters:usedFilters,location:usedPosition,page:data.page+1});more.remove();cards(next,host,usedFilters,usedPosition,ar);}catch(e){more.disabled=false;bubble(userError(e));}};place.append(more);}}
-  async function ask(message,voice=false){if(busy||!message.trim())return;const ar=/[\u0600-\u06ff]/.test(message);
+  async function ask(message,voice=false){if(busy||!message.trim())return;
+    if(!quick.hidden){showQuestions(false);input.focus();}
+    const ar=/[\u0600-\u06ff]/.test(message);
     guide?.silence();
     if(guide?.command(message,ar)){
       input.value='';input.style.height='auto';syncSend();return;
