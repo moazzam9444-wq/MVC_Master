@@ -42,17 +42,75 @@ window.KicksGuide = function ({panel, dock, profile, ask, open, bubble, busy, tr
     label(mic,rec?tr('Finish','إنهاء'):tr('Speak','احكي'),rec?tr('Finish speaking','إنهاء الكلام'):tr('Speak to KICKS','احكي مع كيكس'));
     label(stop,tr('Stop','إيقاف'),tr('Stop reading','أوقف القراءة'));
     mic.setAttribute('aria-pressed',String(!!rec));
-    stop.hidden=!utterance;
-    mic.hidden=!!utterance;
+    stop.hidden=!utterance&&!cancelVoiceWait;
+    mic.hidden=!!utterance||!!cancelVoiceWait;
+  }
+  let activeButton=null, cancelVoiceWait=null;
+  function setReader(button){
+    activeButton?.setAttribute('aria-pressed','false');
+    activeButton=button;
+    activeButton?.setAttribute('aria-pressed','true');
   }
   function silence(){
+    cancelVoiceWait?.();
+    setReader(null);
     reading.hidden=true;
     if(utterance){utterance=null;speech.cancel();}
     if(rec){const r=rec;rec=null;r.abort();}
     status.textContent='';
     labels();
   }
-  function speak(text,arabic,onPage=false){
+  // Web Speech has no standard gender field. Match complete voice names, never the device default.
+  function maleVoice(v){
+    const name=(v.name+' '+(v.voiceURI||'')).replace(/[_-]/g,' ').replace(/Neural\b/gi,'');
+    if(/\bfemale\b/i.test(name))return false;
+    if(/\bmale\b/i.test(name))return true;
+    return /^ar/i.test(v.lang)
+      ? /\b(Taim|Taym|Naayf|Nayef|Hamed|Shakir|Rami|Laith|Hamdan|Salman|Omar|Fahed|Jamal|Bassel|Moaz|Ali|Abdullah|Kareem|Tarik|Maged|Majed|Majid)\b|(?:^|\s)(?:تيم|نايف|طارق|ماجد)(?=$|\s)/i.test(name)
+      : /\b(Andrew|Brian|Guy|Christopher|Eric|Roger|Steffan|Ryan|Thomas|William|James|Liam|David|Mark|George|Richard|Ravi|Alex|Daniel|Fred|Aaron|Oliver|Arthur|Evan|Tom|Nathan|Lee|Gordon|Reed|Rocko|Grandpa|Eddy)\b/i.test(name);
+  }
+  function voiceOptions(arabic){
+    const locales=arabic?['ar-jo','ar-ps','ar-lb','ar-sy','ar-sa','ar-eg']:['en-us','en-gb','en-au','en-ca'];
+    const lang=v=>v.lang.toLowerCase().replace('_','-');
+    function score(v){
+      const index=locales.indexOf(lang(v));
+      const quality=/natural|neural|premium|enhanced/i.test(v.name)?100:/google/i.test(v.name)?40:0;
+      return quality+(index<0?0:30-index*4)+(v.default?1:0);
+    }
+    return speech.getVoices().filter(v=>lang(v).split('-')[0]===(arabic?'ar':'en')&&maleVoice(v))
+      .sort((a,b)=>score(b)-score(a));
+  }
+  function narration(text,arabic){
+    const clean=text.replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/https?:\/\/\S+/gi,'')
+      .replace(/[*_#`]/g,' ').replace(/\p{Extended_Pictographic}|\uFE0F/gu,'')
+      .replace(/[٠-٩]/g,d=>String(d.charCodeAt(0)-1632))
+      .replace(/\bKICKS\b/gi,arabic?'كِيكس':'Kicks')
+      .replace(/\bJOD\b/gi,arabic?'دينار أردني':'Jordanian dinars')
+      .replace(/(\d+)\s*[vV×]\s*(\d+)/g,arabic?'$1 ضد $2':'$1 versus $2')
+      .replace(/\s*[·|•\n]+\s*/g,'. ').replace(/\s+/g,' ').trim();
+    if(!arabic)return clean;
+    return clean.replace(/\b([01]?\d|2[0-3]):([0-5]\d)\b(?!\s*[ap]m)/gi,(_,h,m)=>
+      (+h%12||12)+(+m?' و'+Number(m)+' دقيقة':'')+(+h<12?' صباحاً':' مساءً'))
+      .replace(/\bAmman\b/gi,'عَمّان').replace(/\bIrbid\b/gi,'إربد')
+      .replace(/\bOpen games\b/gi,'المباريات المفتوحة').replace(/\bNear me\b/gi,'قريب منّي')
+      .replace(/\bFields\b/gi,'الملاعب').replace(/\bTeams\b/gi,'الفِرَق')
+      .replace(/\bTournaments\b/gi,'البُطولات').replace(/\bAI\b/gi,'الذكاء الاصطناعي');
+  }
+  // Keep long answers short enough for mobile engines, breaking at punctuation first.
+  function phrases(text){
+    const chunks=[];
+    while(text.length>160){
+      const head=text.slice(0,160);
+      const boundary=Math.max(head.lastIndexOf('. '),head.lastIndexOf('، '),head.lastIndexOf('؟ '),head.lastIndexOf('! '));
+      const end=boundary>50?boundary+1:head.lastIndexOf(' ')>0?head.lastIndexOf(' '):160;
+      chunks.push(text.slice(0,end));
+      text=text.slice(end).trimStart();
+    }
+    if(text)chunks.push(text);
+    return chunks;
+  }
+  function speak(text,arabic,onPage=false,button=null){
+    if(button&&button===activeButton){silence();return;}
     silence();
     const missing=()=>{
       if(onPage){
@@ -61,31 +119,65 @@ window.KicksGuide = function ({panel, dock, profile, ask, open, bubble, busy, tr
       }else status.textContent=tr('Voice unavailable. You can read the answer above.','الصوت مش متاح. بتقدر تقرأ الجواب فوق.');
     };
     if(!speech||!window.SpeechSynthesisUtterance)return missing();
-    const spoken=text.replace(/\bKICKS\b/gi,arabic?'كيكس':'Kicks')
-      .replace(/\bJOD\b/gi,arabic?'دينار أردني':'Jordanian dinars')
-      .replace(/(\d+)\s*[vV]\s*(\d+)/g,arabic?'$1 ضد $2':'$1 versus $2')
-      .replace(/\s*[·|•]\s*/g,'. ').replace(/\s+/g,' ').trim();
-    const u=new window.SpeechSynthesisUtterance(spoken);
-    u.lang=arabic?'ar-JO':'en-US';
-    const voices=speech.getVoices().filter(v=>v.lang.toLowerCase().startsWith(arabic?'ar':'en'));
-    const voice=voices.find(v=>v.lang===u.lang&&v.localService)||voices.find(v=>v.lang===u.lang)
-      ||voices.find(v=>v.localService&&v.default)||voices.find(v=>v.localService)||voices[0];
-    if(voice){u.voice=voice;u.lang=voice.lang;}
-    u.rate=arabic ? 0.87 : 0.91;
-    u.onend=u.onerror=e=>{
-      if(utterance!==u)return;
-      utterance=null;
-      reading.hidden=true;
-      labels();
-      if(e.type==='error')missing();
-    };
-    utterance=u;
-    labels();
+    const parts=phrases(narration(text,arabic));
+    if(!parts.length)return missing();
+    let voice=voiceOptions(arabic)[0];
+    setReader(button);
     if(onPage){
       reading.textContent=arabic?'■  إيقاف الصوت':'■  Stop reading';
       reading.hidden=false;
     }
-    try{speech.speak(u);}catch{silence();missing();}
+    function read(index,retry=true){
+      const u=new window.SpeechSynthesisUtterance(parts[index]);
+      u.lang=voice.lang;
+      u.voice=voice;
+      u.rate=arabic?0.93:0.96;
+      u.onend=()=>{
+        if(utterance!==u)return;
+        if(index+1<parts.length)return read(index+1);
+        utterance=null;
+        setReader(null);
+        reading.hidden=true;
+        labels();
+      };
+      u.onerror=event=>{
+        if(utterance!==u)return;
+        if(retry&&!['canceled','interrupted','not-allowed'].includes(event.error)){
+          const available=voiceOptions(arabic).filter(v=>v.voiceURI!==voice?.voiceURI||v.name!==voice?.name);
+          voice=available.find(v=>v.localService)||available[0];
+          if(voice)return read(index,false);
+        }
+        utterance=null;
+        setReader(null);
+        labels();
+        missing();
+      };
+      utterance=u;
+      labels();
+      try{speech.speak(u);}catch{u.onerror({});}
+    }
+    if(voice)return read(0);
+
+    // Some browsers publish installed and online voices in separate batches.
+    function loaded(){
+      voice=voiceOptions(arabic)[0];
+      if(!voice)return;
+      cancelVoiceWait();
+      read(0);
+    }
+    const timeout=window.setTimeout(()=>{
+      cancelVoiceWait();
+      setReader(null);
+      labels();
+      missing();
+    },2200);
+    cancelVoiceWait=()=>{
+      window.clearTimeout(timeout);
+      speech.removeEventListener('voiceschanged',loaded);
+      cancelVoiceWait=null;
+    };
+    speech.addEventListener('voiceschanged',loaded);
+    labels();
   }
   speech?.getVoices();
   stop.onclick=silence;
@@ -137,7 +229,7 @@ window.KicksGuide = function ({panel, dock, profile, ask, open, bubble, busy, tr
     ['/Pages/Challenges/challenges.html','challenges?|التحديات|تحديات','Challenges','التحديات','Find opponents and review match proposals. Captains manage requests.','دور على فريق منافس وشوف عروض المباريات. الكابتن بيدير طلبات التحدي.'],
     ['/Pages/Tournaments/tournaments.html','tournaments?|cups|البطولات|بطولات','Tournaments','البطولات','Check registration, participating teams, fixtures and knockout results.','شوف مواعيد التسجيل والفرق المشاركة وجدول المباريات ونتائج الأدوار.'],
     ['/Pages/World/world.html','world football|world|standings|كرة العالم|كره العالم|الكرة العالمية|ترتيب الانديه|ترتيب الأندية','World Football','كرة العالم','Select a competition to follow fixtures, results and club standings.','اختار الدوري لتتابع مواعيد المباريات والنتائج وترتيب الأندية.'],
-    ['/Pages/About/about.html','about|about kicks|من نحن|عن كيكس','About','عن كيكس','Learn how KICKS connects players, teams and pitch owners.','تعرّف كيف كيكس بجمع اللاعبين والفرق وأصحاب الملاعب.'],
+    ['/Pages/About/about.html','about|about kicks|من نحن|عن كيكس','About','عن كيكس','See how players, captains and pitch owners use KICKS. Play the move to watch two passes and a goal.','هون بتعرف كيف كيكس بتجمع اللاعبين والكباتن وأصحاب الملاعب. اضغط على شغّل الهجمة، وشوف كيف تمريرتين بصنعوا هدف.'],
     ['/Pages/Contact/contact.html','contact|contact us|تواصل معنا|التواصل','Contact','تواصل معنا','Send feedback or a question to the KICKS team.','ابعث سؤالك أو ملاحظتك لفريق كيكس.'],
     ['/Pages/Auth/login.html','log in|login|sign in|تسجيل الدخول|الدخول','Log in','تسجيل الدخول','Sign in to access your account.','سجّل دخولك للوصول لحسابك.'],
     ['/Pages/Auth/register.html','sign up|register|التسجيل|إنشاء حساب','Sign up','إنشاء حساب','Create a player or pitch owner account.','أنشئ حساب لاعب أو صاحب ملعب.'],
@@ -214,6 +306,7 @@ window.KicksGuide = function ({panel, dock, profile, ask, open, bubble, busy, tr
     const text=clean(localized||node.getAttribute('aria-label')||node.alt||node.title||node.innerText||node.textContent);
     const match=normalize(text);
     const meanings=[
+      [/play move|^replay$|شغل الهجمه|اعاده الهجمه/,'Watch two passes and a shot into the goal.','اضغط هون لتشوف الهجمة على لوحة الملعب، من أول تمريرة لحدّ الهدف.'],
       [/near me|قريب مني|بالقرب مني/,'Find places within forty kilometres of you, starting with the nearest.','يعرض هذا الزر النتائج ضمن أربعين كيلومترًا من موقعك، بدءًا من الأقرب.'],
       [/dark mode|light mode|theme|الوضع الداكن|الوضع الفاتح|المظهر/,'Switch between light and dark colours.','بتبدّل بين المظهر الفاتح والغامق.'],
       [/language|العربيه|english|^en$/,'Switch the website between Arabic and English.','بتغيّر لغة الموقع بين العربي والإنجليزي.'],
@@ -253,8 +346,8 @@ window.KicksGuide = function ({panel, dock, profile, ask, open, bubble, busy, tr
   function answer(text,a){
     panel.querySelector('.ka-welcome')?.remove();
     panel.querySelector('.ka-suggestions')?.remove();
-    bubble(text,false,a);
-    speak(text,a);
+    const reply=bubble(text,false,a);
+    speak(text,a,false,reply?.querySelector('.ka-listen'));
   }
   const cancel=document.createElement('button');
   cancel.className='ka-pick-cancel';
