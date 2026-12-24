@@ -12,7 +12,7 @@ await require('./helpers/browser-fixtures.cjs').prepare(context); const page=awa
  const snap=async name=>{const dir=process.env.KICKS_QA_OUTPUT;if(dir){fs.mkdirSync(dir,{recursive:true});await page.screenshot({path:path.join(dir,name+'.png'),fullPage:false});}};
  await go('Pages/Auth/register.html');await page.waitForFunction(()=>!document.querySelector('#authForm').inert&&!document.querySelector('.auth-panel').dataset.turning);
  await page.locator('#fullName').fill('Audit Player');await page.locator('#email').fill('auditplayer@test.local');await page.locator('#password').fill('Auditpass123!');await page.locator('#confirmPassword').fill('Auditpass123!');await settleWrite(page,()=>page.locator('#submitAuth').click());
- await page.waitForFunction(()=>document.querySelector('#formStatus').textContent.includes('Request submitted'));
+ await page.waitForFunction(()=>document.querySelector('#reviewDialog[open] #reviewTitle')?.textContent.includes('Request submitted'));
  assert.equal(await page.evaluate(()=>KicksAuth.current()),null);
  await go('Pages/Auth/login.html');await page.locator('#email').fill('auditplayer@test.local');await page.locator('#password').fill('Auditpass123!');await settleWrite(page,()=>page.locator('#submitAuth').click());await page.waitForFunction(()=>document.querySelector('#formStatus').textContent.includes('awaiting'));
  await require('./helpers/browser-fixtures.cjs').admin(page);

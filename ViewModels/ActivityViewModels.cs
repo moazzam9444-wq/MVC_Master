@@ -11,7 +11,7 @@ public sealed class GameInput:ActivitySlotInput
     [Range(1,int.MaxValue)] public int FieldId {get;set;}
     [StringLength(120)] public string? Title {get;set;}
     [Range(2,30)] public int Capacity {get;set;}=10;
-    [Range(typeof(decimal),"0","99999")] public decimal PlayerFee {get;set;}
+    [Range(typeof(decimal),"0.50","99999")] public decimal PlayerFee {get;set;} = 3;
     [StringLength(40)] public string? Level {get;set;}="All levels";
 }
 public sealed class GameEditInput

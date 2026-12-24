@@ -23,7 +23,7 @@
     return "Open game";
   }
   const id = new URLSearchParams(location.search).get("id");
-  const detailRoute = location.pathname.endsWith("/game-details.html");
+  const detailRoute = location.pathname.endsWith("/open-games/details");
   if (detailRoute) {
     element("gamesListing").hidden = true;
     element("gameDetail").hidden = false;
@@ -52,7 +52,7 @@
       )
       .join("");
     element("gameFieldLink").href =
-      `../Fields/field-details.html?id=${field.id}`;
+      `/fields/details?id=${field.id}`;
     element("gamePrice").textContent = game.price;
     element("joinStatus").textContent = status(game);
     element("joinPlayers").textContent =
@@ -142,7 +142,7 @@
       document.title=`${game.title} | KICKS`;
       element('gamePrice').textContent=game.price;
       element('gameSubtitle').textContent=`${venue.name} · ${venue.area}, ${venue.city}`;
-      element('gameFieldLink').href=`../Fields/field-details.html?id=${venue.id}`;
+      element('gameFieldLink').href=`/fields/details?id=${venue.id}`;
       element('gameImage').src=KicksAuth.fieldImage(venue);
       element('gameImage').alt=`Football pitch at ${venue.name}`;
       element('joinPlayers').textContent=`${game.joined} / ${game.capacity} players · ${spots(game)} ${spots(game)===1?'spot':'spots'} left`;
@@ -171,7 +171,7 @@
     if (featured && spotlight) {
       const field = getField(featured);
       spotlight.hidden = false;
-      spotlight.innerHTML = `<div class="spotlight-photo"><img src="${KicksAuth.fieldImage(field)}" alt="Football pitch at ${KicksStore.escape(field.name)}"><span class="spotlight-label">UP NEXT</span><span class="spotlight-type">${KicksStore.escape(field.type)}</span></div><div class="spotlight-body"><div class="spotlight-date"><i class="bi bi-calendar3" aria-hidden="true"></i> ${dateText(featured.date)} <span>·</span> ${KicksStore.escape(featured.time)}</div><h2>${KicksStore.escape(featured.title)}</h2><p class="spotlight-location"><i class="bi bi-geo-alt" aria-hidden="true"></i> ${KicksStore.escape(field.name)}, ${KicksStore.escape(field.city)}</p><div class="spotlight-team"><div class="team-markers" aria-hidden="true"><span>01</span><span>02</span><span>03</span><span>+${Math.max(0, featured.joined - 3)}</span></div><p><strong>${featured.joined} players in.</strong><br><span>${spots(featured)} spots waiting for you.</span></p></div><div class="spotlight-bottom"><p><strong>${featured.price} JD</strong><span> / player</span></p><a href="game-details.html?id=${featured.id}">View this game <span aria-hidden="true">↗</span></a></div></div>`;
+      spotlight.innerHTML = `<div class="spotlight-photo"><img src="${KicksAuth.fieldImage(field)}" alt="Football pitch at ${KicksStore.escape(field.name)}"><span class="spotlight-label">UP NEXT</span><span class="spotlight-type">${KicksStore.escape(field.type)}</span></div><div class="spotlight-body"><div class="spotlight-date"><i class="bi bi-calendar3" aria-hidden="true"></i> ${dateText(featured.date)} <span>·</span> ${KicksStore.escape(featured.time)}</div><h2>${KicksStore.escape(featured.title)}</h2><p class="spotlight-location"><i class="bi bi-geo-alt" aria-hidden="true"></i> ${KicksStore.escape(field.name)}, ${KicksStore.escape(field.city)}</p><div class="spotlight-team"><div class="team-markers" aria-hidden="true"><span>01</span><span>02</span><span>03</span><span>+${Math.max(0, featured.joined - 3)}</span></div><p><strong>${featured.joined} players in.</strong><br><span>${spots(featured)} spots waiting for you.</span></p></div><div class="spotlight-bottom"><p><strong>${featured.price} JD</strong><span> / player</span></p><a href="/open-games/details?id=${featured.id}">View this game <span aria-hidden="true">↗</span></a></div></div>`;
     }
   }
   const form = element("gameFilters");
@@ -237,7 +237,7 @@
             <progress max="${game.capacity}" value="${game.joined}" aria-label="Players joined"></progress>
             <div class="match-bottom">
               <p><strong>${game.price} <small>JD</small></strong><span> / player</span></p>
-              <a href="game-details.html?id=${game.id}">View game ↗<span class="visually-hidden">: ${KicksStore.escape(game.title)}</span></a>
+              <a href="/open-games/details?id=${game.id}">View game ↗<span class="visually-hidden">: ${KicksStore.escape(game.title)}</span></a>
             </div>
           </div>
         </article>`;

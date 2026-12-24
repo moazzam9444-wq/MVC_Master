@@ -109,9 +109,9 @@ static class WorldFootballTests
         Check((await Read(list)).GetProperty("state").GetString()=="stale" && fake.Calls==17,"limit returns stale copy");
         using var disconnected = baseFactory.WithWebHostBuilder(b=>b.ConfigureTestServices(s=>s.AddSingleton(new FootballDataSettings { Enabled=true })));
         using var visitor = disconnected.CreateClient();
-        foreach(var page in new[]{"world.html","match.html?id=1","team.html?id=2"})
+        foreach(var page in new[]{"/world-football","/world-football/match?id=1","/world-football/team?id=2"})
         {
-            var html=await visitor.GetStringAsync("/Pages/World/"+page);
+            var html=await visitor.GetStringAsync("/world-football/"+page);
             Check(html.Contains("world-football.js") && !html.Contains(Token), "guest page "+page);
         }
         Check((await visitor.GetStringAsync("/api/world/"+list)).Contains("offline"),"missing key");

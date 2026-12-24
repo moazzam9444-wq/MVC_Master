@@ -3,6 +3,7 @@ namespace KicksMvc.Models.Entities;
 public class GameParticipant
 {
     public int Id { get; set; }
+    public bool WaitingForRoster { get; set; }
     public int GameId { get; set; }
     public int UserId { get; set; }
     public string Position { get; set; } = "Midfielder";

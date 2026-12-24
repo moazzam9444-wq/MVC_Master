@@ -99,14 +99,14 @@ else await AuthTests.RunAsync();
 static class AuthTests
 {
     const string Password = "AuthTest2026!";
-    const string Login = "/Pages/Auth/login.html", Register = "/Pages/Auth/register.html";
+    const string Login = "/auth/login", Register = "/auth/register";
     static int passed;
     static void Check(bool value, string name)
     { if (!value) throw new Exception("FAIL: " + name); Console.WriteLine("PASS: " + name); passed++; }
     static string Token(string html) => WebUtility.HtmlDecode(Regex.Match(html, "name=\"__RequestVerificationToken\"[^>]*value=\"([^\"]+)\"").Groups[1].Value);
     static async Task<HttpResponseMessage> Post(HttpClient client, string url, Dictionary<string,string> values, bool proof = false, byte[]? proofBytes = null)
     {
-        var html = await client.GetStringAsync(url.Contains("accounts/") ? "/Pages/Auth/accounts" : url);
+        var html = await client.GetStringAsync(url.Contains("accounts/") ? "/accounts" : url);
         values["__RequestVerificationToken"] = Token(html);
         var content = new MultipartFormDataContent();
         foreach (var pair in values) content.Add(new StringContent(pair.Value), pair.Key);
@@ -143,11 +143,11 @@ static class AuthTests
                 Check(adminPrincipal.IsInRole("admin") && adminPrincipal.FindAll(ClaimTypes.Role).Count() == 1, "existing administrator principal derives exactly one admin role from Identity");
             }
             // Public routes render; each of the three protected dashboards challenges anonymous visitors.
-            foreach (var route in new[]{"/index.html","/Pages/About/about.html","/Pages/Contact/contact.html","/Pages/Fields/fields.html","/Pages/Fields/field-details.html","/Pages/OpenGames/open-games.html","/Pages/OpenGames/game-details.html","/Pages/Teams/teams.html","/Pages/Challenges/challenges.html","/Pages/Tournaments/tournaments.html","/Pages/Tournaments/tournament-details.html","/Pages/Meetings/meeting.html",Login,Register,"/Pages/Demo/catalogue.html","/Pages/Demo/demo.html","/docs/database/database.html"})
+            foreach (var route in new[]{"/","/about","/contact","/fields","/fields/details","/open-games","/open-games/details","/teams","/challenges","/tournaments","/tournaments/details","/meetings/details",Login,Register,"/demo/catalogue","/demo","/docs/database"})
             { using var response = await visitor.GetAsync(route);
               Check(response.StatusCode == HttpStatusCode.OK, "MVC renders " + route); }
             foreach(var role in new[]{"player","owner","admin"})
-            { using var response=await visitor.GetAsync($"/Pages/Dashboard/{role}.html"); Check(Access.Denied(response),"anonymous dashboard challenge: "+role); }
+            { using var response=await visitor.GetAsync($"/dashboard/{role}"); Check(Access.Denied(response),"anonymous dashboard challenge: "+role); }
             using(var missingToken = await visitor.PostAsync(Register,new FormUrlEncodedContent(Registration(marker+"-csrf@example.test"))))
                 Check(missingToken.StatusCode==HttpStatusCode.BadRequest,"registration requires anti-forgery token");
             using(var missingToken = await visitor.PostAsync(Login,new FormUrlEncodedContent(new Dictionary<string,string>{{"Email","unknown@example.test"},{"Password",Password}})))
@@ -184,59 +184,59 @@ static class AuthTests
             // Existing administrator ID is read-only; only uniquely marked target accounts may be mutated.
             factory.ReviewerId=existingAdministratorId != 0 ? existingAdministratorId : player.Id;
             using var reviewer=factory.NewClient();reviewer.DefaultRequestHeaders.Add("X-Auth-Test-Reviewer",factory.ReviewerToken);
-            using(var response=await reviewer.GetAsync("/Pages/Dashboard/admin.html"))Check(response.StatusCode==HttpStatusCode.OK,"admin dashboard renders under test-only reviewer principal");
-            using(var response=await reviewer.PostAsync("/Pages/Auth/accounts/review",new StringContent("")))Check(response.StatusCode==HttpStatusCode.BadRequest,"account review requires anti-forgery token");
-            using(var response=await reviewer.GetAsync("/Pages/Auth/accounts/documents/"+proofRow.Id))Check(response.StatusCode==HttpStatusCode.OK && response.Content.Headers.ContentDisposition?.DispositionType=="attachment","authorized reviewer downloads proof as attachment");
-            using(var response=await Post(reviewer,"/Pages/Auth/accounts/review",new(){["Id"]=player.Id.ToString(),["ConcurrencyStamp"]=player.ConcurrencyStamp!,["Decision"]="approve",["AssignedRole"]="owner"}))Check(response.StatusCode==HttpStatusCode.Redirect,"owner approval without proof refused");
+            using(var response=await reviewer.GetAsync("/dashboard/admin"))Check(response.StatusCode==HttpStatusCode.OK,"admin dashboard renders under test-only reviewer principal");
+            using(var response=await reviewer.PostAsync("/accounts/review",new StringContent("")))Check(response.StatusCode==HttpStatusCode.BadRequest,"account review requires anti-forgery token");
+            using(var response=await reviewer.GetAsync("/accounts/documents/"+proofRow.Id))Check(response.StatusCode==HttpStatusCode.OK && response.Content.Headers.ContentDisposition?.DispositionType=="attachment","authorized reviewer downloads proof as attachment");
+            using(var response=await Post(reviewer,"/accounts/review",new(){["Id"]=player.Id.ToString(),["ConcurrencyStamp"]=player.ConcurrencyStamp!,["Decision"]="approve",["AssignedRole"]="owner"}))Check(response.StatusCode==HttpStatusCode.Redirect,"owner approval without proof refused");
             await db.Entry(player).ReloadAsync();Check(player.Status=="Pending","failed approval leaves status unchanged");
-            using(var response=await Post(reviewer,"/Pages/Auth/accounts/review",new(){["Id"]=player.Id.ToString(),["ConcurrencyStamp"]=player.ConcurrencyStamp!,["Decision"]="approve",["AssignedRole"]="admin"}))Check(Access.Denied(response),"review cannot assign administrator role");
+            using(var response=await Post(reviewer,"/accounts/review",new(){["Id"]=player.Id.ToString(),["ConcurrencyStamp"]=player.ConcurrencyStamp!,["Decision"]="approve",["AssignedRole"]="admin"}))Check(Access.Denied(response),"review cannot assign administrator role");
             foreach(var (user,role) in new[]{(player,"player"),(owner,"owner")})
             {
-                using var response=await Post(reviewer,"/Pages/Auth/accounts/review",new(){["Id"]=user.Id.ToString(),["ConcurrencyStamp"]=user.ConcurrencyStamp!,["Decision"]="approve",["AssignedRole"]=role});
+                using var response=await Post(reviewer,"/accounts/review",new(){["Id"]=user.Id.ToString(),["ConcurrencyStamp"]=user.ConcurrencyStamp!,["Decision"]="approve",["AssignedRole"]=role});
                 await db.Entry(user).ReloadAsync();
                 Check(response.StatusCode==HttpStatusCode.Redirect && user.Status=="Active" && user.ReviewedBy==factory.ReviewerId && user.ReviewedAt!=null && (await users.GetRolesAsync(user)).SequenceEqual(new[]{role}),"atomic approval and one Identity role: "+role);
             }
             await NotificationTests.Expect(db, "account.approved", player.Id, owner.Id);
             using var playerClient=factory.NewClient();using var ownerClient=factory.NewClient();
             Check((await users.AddClaimAsync(player,new Claim(ClaimTypes.Role,"admin"))).Succeeded,"isolated role-shaped user claim fixture inserted");
-            using(var response=await SignIn(playerClient,playerEmail,returnTo:"https://evil.example/"))Check(response.StatusCode==HttpStatusCode.Redirect && response.Headers.Location!.ToString()=="/index.html","valid player login rejects external return URL");
-            using(var response=await playerClient.GetAsync("/Pages/Dashboard/admin.html"))Check(Access.Denied(response),"custom role claims cannot override Identity role membership");
-            using(var response=await SignIn(ownerClient,ownerEmail))Check(response.StatusCode==HttpStatusCode.Redirect && response.Headers.Location!.ToString()=="/Pages/Dashboard/owner.html","owner login redirects by Identity role");
+            using(var response=await SignIn(playerClient,playerEmail,returnTo:"https://evil.example/"))Check(response.StatusCode==HttpStatusCode.Redirect && response.Headers.Location!.ToString()=="/","valid player login rejects external return URL");
+            using(var response=await playerClient.GetAsync("/dashboard/admin"))Check(Access.Denied(response),"custom role claims cannot override Identity role membership");
+            using(var response=await SignIn(ownerClient,ownerEmail))Check(response.StatusCode==HttpStatusCode.Redirect && response.Headers.Location!.ToString()=="/dashboard/owner","owner login redirects by Identity role");
             foreach(var (client,own,other) in new[]{(playerClient,"player","owner"),(ownerClient,"owner","player")})
             {
-                using(var response=await client.GetAsync($"/Pages/Dashboard/{own}.html"))Check(response.StatusCode==HttpStatusCode.OK,"own dashboard allowed: "+own);
-                using(var response=await client.GetAsync($"/Pages/Dashboard/{other}.html"))Check(Access.Denied(response),"other role dashboard denied: "+own);
-                using(var response=await client.GetAsync("/Pages/Auth/accounts"))Check(Access.Denied(response),"SQL accounts restricted to administrator: "+own);
+                using(var response=await client.GetAsync($"/dashboard/{own}"))Check(response.StatusCode==HttpStatusCode.OK,"own dashboard allowed: "+own);
+                using(var response=await client.GetAsync($"/dashboard/{other}"))Check(Access.Denied(response),"other role dashboard denied: "+own);
+                using(var response=await client.GetAsync("/accounts"))Check(Access.Denied(response),"SQL accounts restricted to administrator: "+own);
             }
-            using(var response=await playerClient.PostAsync("/Pages/Auth/logout",new StringContent("")))Check(response.StatusCode==HttpStatusCode.BadRequest,"logout requires anti-forgery token");
-            var home=await playerClient.GetStringAsync("/index.html");
+            using(var response=await playerClient.PostAsync("/auth/logout",new StringContent("")))Check(response.StatusCode==HttpStatusCode.BadRequest,"logout requires anti-forgery token");
+            var home=await playerClient.GetStringAsync("/");
             var stateJson=Regex.Match(home,"<script id=\"kicks-auth-state\" type=\"application/json\">(.*?)</script>",RegexOptions.Singleline).Groups[1].Value;
             Check(!home.Contains(player.PasswordHash!) && !home.Contains("security_stamp") && JsonDocument.Parse(stateJson).RootElement.GetProperty("profile").GetProperty("email").GetString()==playerEmail,"frontend receives profile but no credential/stamp fields");
             var token=JsonDocument.Parse(stateJson).RootElement.GetProperty("token").GetString()!;
-            using(var response=await playerClient.PostAsync("/Pages/Auth/logout",new FormUrlEncodedContent(new Dictionary<string,string>{{"__RequestVerificationToken",token}})))Check(response.StatusCode==HttpStatusCode.Redirect,"logout clears cookie");
-            using(var response=await playerClient.GetAsync("/Pages/Dashboard/player.html"))Check(Access.Denied(response),"logged-out session denied");
-            using(var response=await SignIn(playerClient,playerEmail,returnTo:"/Pages/Dashboard/player.html"))Check(response.Headers.Location!.ToString()=="/Pages/Dashboard/player.html","safe local return URL preserved");
+            using(var response=await playerClient.PostAsync("/auth/logout",new FormUrlEncodedContent(new Dictionary<string,string>{{"__RequestVerificationToken",token}})))Check(response.StatusCode==HttpStatusCode.Redirect,"logout clears cookie");
+            using(var response=await playerClient.GetAsync("/dashboard/player"))Check(Access.Denied(response),"logged-out session denied");
+            using(var response=await SignIn(playerClient,playerEmail,returnTo:"/dashboard/player"))Check(response.Headers.Location!.ToString()=="/dashboard/player","safe local return URL preserved");
 
             var staleStamp=owner.ConcurrencyStamp!;
-            using(var response=await Post(reviewer,"/Pages/Auth/accounts/status",new(){["Id"]=owner.Id.ToString(),["ConcurrencyStamp"]=staleStamp,["Status"]="Inactive"}))Check(response.StatusCode==HttpStatusCode.Redirect,"administrator deactivates owner");
+            using(var response=await Post(reviewer,"/accounts/status",new(){["Id"]=owner.Id.ToString(),["ConcurrencyStamp"]=staleStamp,["Status"]="Inactive"}))Check(response.StatusCode==HttpStatusCode.Redirect,"administrator deactivates owner");
             await db.Entry(owner).ReloadAsync();Check(owner.Status=="Inactive","inactive persisted in SQL");
-            using(var response=await ownerClient.GetAsync("/Pages/Dashboard/owner.html"))Check(Access.Denied(response),"existing cookie revoked immediately on deactivation");
+            using(var response=await ownerClient.GetAsync("/dashboard/owner"))Check(Access.Denied(response),"existing cookie revoked immediately on deactivation");
             using(var response=await SignIn(ownerClient,ownerEmail))Check(response.StatusCode==HttpStatusCode.OK,"inactive owner cannot sign in");
-            using(var response=await Post(reviewer,"/Pages/Auth/accounts/status",new(){["Id"]=owner.Id.ToString(),["ConcurrencyStamp"]=staleStamp,["Status"]="Active"}))Check(response.StatusCode==HttpStatusCode.Redirect,"stale account command refused");
+            using(var response=await Post(reviewer,"/accounts/status",new(){["Id"]=owner.Id.ToString(),["ConcurrencyStamp"]=staleStamp,["Status"]="Active"}))Check(response.StatusCode==HttpStatusCode.Redirect,"stale account command refused");
             await db.Entry(owner).ReloadAsync();Check(owner.Status=="Inactive","stale status command changed no data");
-            using(var response=await Post(reviewer,"/Pages/Auth/accounts/status",new(){["Id"]=owner.Id.ToString(),["ConcurrencyStamp"]=owner.ConcurrencyStamp!,["Status"]="Active"}))Check(response.StatusCode==HttpStatusCode.Redirect,"administrator reactivates owner");
+            using(var response=await Post(reviewer,"/accounts/status",new(){["Id"]=owner.Id.ToString(),["ConcurrencyStamp"]=owner.ConcurrencyStamp!,["Status"]="Active"}))Check(response.StatusCode==HttpStatusCode.Redirect,"administrator reactivates owner");
             using(var response=await SignIn(ownerClient,ownerEmail))Check(response.StatusCode==HttpStatusCode.Redirect,"reactivated owner can sign in");
 
             var rejectedEmail=marker+"-rejected@example.test";
             using(var response=await Post(visitor,Register,Registration(rejectedEmail)))Check(response.StatusCode==HttpStatusCode.Redirect,"isolated rejection request registered");
             var rejected=await db.Users.SingleAsync(u=>u.Email==rejectedEmail);createdIds.Add(rejected.Id);
-            using(var response=await Post(reviewer,"/Pages/Auth/accounts/review",new(){["Id"]=rejected.Id.ToString(),["ConcurrencyStamp"]=rejected.ConcurrencyStamp!,["Decision"]="reject",["AssignedRole"]="player"}))Check(response.StatusCode==HttpStatusCode.Redirect,"review rejects request");
+            using(var response=await Post(reviewer,"/accounts/review",new(){["Id"]=rejected.Id.ToString(),["ConcurrencyStamp"]=rejected.ConcurrencyStamp!,["Decision"]="reject",["AssignedRole"]="player"}))Check(response.StatusCode==HttpStatusCode.Redirect,"review rejects request");
             using(var response=await SignIn(visitor,rejectedEmail))Check(response.StatusCode==HttpStatusCode.OK,"rejected account cannot sign in");
             await db.Entry(rejected).ReloadAsync();Check(rejected.Status=="Rejected" && (await users.GetRolesAsync(rejected)).Count==0,"rejection saves audit and assigns no role");
             for(var i=0;i<10;){using var attempt=await SignIn(visitor,playerEmail,"WrongPassword2026!");if(attempt.StatusCode==HttpStatusCode.TooManyRequests){await Task.Delay(TimeSpan.FromSeconds(61));continue;}i++;} // the per-address sign-in limit can pause the attempts
             await db.Entry(player).ReloadAsync();Check(await users.IsLockedOutAsync(player),"ten invalid attempts lock account in SQL");
             using(var response=await SignIn(visitor,playerEmail))Check(response.StatusCode==HttpStatusCode.OK,"correct password cannot bypass lockout");
-            using(var response=await playerClient.GetAsync("/Pages/Dashboard/player.html"))Check(Access.Denied(response),"locked account existing cookie denied");
+            using(var response=await playerClient.GetAsync("/dashboard/player"))Check(Access.Denied(response),"locked account existing cookie denied");
             Check(await db.UserRoles.CountAsync(ur=>db.Roles.Any(r=>r.Id==ur.RoleId && r.Name=="admin")) == administratorsBefore,"existing administrator membership preserved; no additional administrator created");
             var throttled=false;
             for(var i=0;i<31;i++)
@@ -318,7 +318,7 @@ sealed class TemporaryAccountGuard(KicksDbContext db, AuthFactory factory) : IAs
     public async Task OnResourceExecutionAsync(ResourceExecutingContext context, ResourceExecutionDelegate next)
     {
         var request = context.HttpContext.Request;
-        if (request.Method == "POST" && request.Path.StartsWithSegments("/Pages/Auth/accounts"))
+        if (request.Method == "POST" && request.Path.StartsWithSegments("/accounts"))
         {
             var form = await request.ReadFormAsync();
             if (!int.TryParse(form["Id"], out var id) ||

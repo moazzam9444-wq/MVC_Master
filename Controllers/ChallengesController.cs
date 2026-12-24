@@ -4,11 +4,11 @@ namespace KicksMvc.Controllers;
 
 public class ChallengesController : Controller
 {
-    [HttpGet("/Pages/Challenges/challenges.html")]
+    [HttpGet("/challenges")]
     public IActionResult Index() => View();
 
 
-    [HttpGet("/Pages/Challenges/challenge-details.html")]
+    [HttpGet("/challenges/details")]
     public IActionResult Details()
     {
         ViewData["ChallengePage"] = true;

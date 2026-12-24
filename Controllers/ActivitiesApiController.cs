@@ -49,7 +49,7 @@ public sealed class ActivitiesApiController(OpenGameService games, ChallengeServ
         return StatusCode(result.Replay ? 200 : 201, new
         {
             result.PaymentUrl,
-            message = result.PaymentUrl is null ? "Joined successfully." : "Your seat is held. Complete a test payment to confirm it."
+            message = result.PaymentUrl is null ? "Joined successfully." : "Your seat is held. Complete payment to confirm it."
         });
     });
 

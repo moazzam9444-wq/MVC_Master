@@ -29,7 +29,7 @@ static class CommunityVisibilityTests
    {
     var id=role=="player"?players[0].CaptainId:await db.UserRoles.Where(ur=>db.Roles.Any(r=>r.Id==ur.RoleId&&r.Name==role)&&db.Users.Any(u=>u.Id==ur.UserId&&u.Status=="Active")).Select(ur=>ur.UserId).FirstAsync();
     using var client=factory.CreateClient(new WebApplicationFactoryClientOptions{AllowAutoRedirect=false});client.DefaultRequestHeaders.Add("X-Community-Test-Role",role);client.DefaultRequestHeaders.Add("X-Community-Test-Id",id.ToString());
-    foreach(var path in new[]{"/Pages/Teams/teams.html","/Pages/Challenges/challenges.html"}){var r=await client.GetAsync(path);Check(r.StatusCode==HttpStatusCode.OK,role+" opens "+path);var html=await r.Content.ReadAsStringAsync();File.WriteAllText(".local/community-visibility/responses/"+role+(path.Contains("Teams")?"-teams.html":"-challenges.html"),html);Check(html.Contains(role=="player"?"data-kind=\"challenges\"":"data-kind=\"challenges\"")||path.Contains("Teams")&&html.Contains("team-results"),role+" gets full page content");}
+    foreach(var path in new[]{"/teams","/challenges"}){var r=await client.GetAsync(path);Check(r.StatusCode==HttpStatusCode.OK,role+" opens "+path);var html=await r.Content.ReadAsStringAsync();File.WriteAllText(".local/community-visibility/responses/"+role+(path.Contains("Teams")?"-teams.html":"-challenges.html"),html);Check(html.Contains(role=="player"?"data-kind=\"challenges\"":"data-kind=\"challenges\"")||path.Contains("Teams")&&html.Contains("team-results"),role+" gets full page content");}
     var listText=await client.GetStringAsync("/api/teams");File.WriteAllText(".local/community-visibility/responses/"+role+"-teams.json",listText);var list=JsonDocument.Parse(listText).RootElement;Check(list.GetProperty("items").GetArrayLength()>0,role+" sees teams");
     var teamText=await client.GetStringAsync("/api/teams/"+players[0].Id);File.WriteAllText(".local/community-visibility/responses/"+role+"-team.json",teamText);var team=JsonDocument.Parse(teamText).RootElement;Check(team.GetProperty("members").GetArrayLength()>0,role+" sees members");
     var challengeText=await client.GetStringAsync("/api/challenges?Mode=browse");File.WriteAllText(".local/community-visibility/responses/"+role+"-challenges.json",challengeText);var challenges=JsonDocument.Parse(challengeText).RootElement;var listed=challenges.GetProperty("items").EnumerateArray().Any(x=>x.GetProperty("id").GetInt32()==fixture.Id);
@@ -40,13 +40,13 @@ static class CommunityVisibilityTests
     Check(!team.GetProperty("isCaptain").GetBoolean()&&!team.GetProperty("isMember").GetBoolean()&&team.GetProperty("requests").GetArrayLength()==0,role+" has no captain controls/private requests");
     Check(detail.GetProperty("readOnly").GetBoolean()&&!detail.GetProperty("canRespond").GetBoolean()&&!detail.GetProperty("canWithdraw").GetBoolean(),role+" challenge is read-only");
     Check(!detail.TryGetProperty("note",out _)&&!detail.TryGetProperty("paymentUrl",out _)&&!detail.TryGetProperty("payment",out _)&&!detail.TryGetProperty("version",out _),role+" receives no private messages/payment URLs/action tokens");
-    var htmlToken=await client.GetStringAsync("/index.html");var match=System.Text.RegularExpressions.Regex.Match(htmlToken,"<script id=\"kicks-auth-state\"[^>]*>(.*?)</script>",System.Text.RegularExpressions.RegexOptions.Singleline);var token=JsonDocument.Parse(match.Groups[1].Value).RootElement.GetProperty("token").GetString()!;
+    var htmlToken=await client.GetStringAsync("/");var match=System.Text.RegularExpressions.Regex.Match(htmlToken,"<script id=\"kicks-auth-state\"[^>]*>(.*?)</script>",System.Text.RegularExpressions.RegexOptions.Singleline);var token=JsonDocument.Parse(match.Groups[1].Value).RootElement.GetProperty("token").GetString()!;
     foreach(var path in new[]{"/teams","/teams/"+players[0].Id+"/join","/teams/"+players[0].Id+"/edit","/teams/"+players[0].Id+"/leave","/teams/"+players[0].Id+"/transfer/"+id,"/challenges","/challenges/"+fixture.Id+"/accept","/challenges/"+fixture.Id+"/withdraw"})
     {using var response=await client.PostAsync(path,new FormUrlEncodedContent(new Dictionary<string,string>{{"__RequestVerificationToken",token}}));Check(response.StatusCode==HttpStatusCode.Forbidden||Access.Denied(response),role+" blocked on POST "+path);}
    }
    using(var guest=factory.CreateClient(new WebApplicationFactoryClientOptions{AllowAutoRedirect=false}))
    {
-    foreach(var path in new[]{"/Pages/Teams/teams.html","/Pages/Challenges/challenges.html","/api/teams","/api/challenges"})
+    foreach(var path in new[]{"/teams","/challenges","/api/teams","/api/challenges"})
     {using var response=await guest.GetAsync(path);Check(response.StatusCode==HttpStatusCode.OK,"guest can browse "+path);}
     var team=JsonDocument.Parse(await guest.GetStringAsync("/api/teams/"+players[0].Id)).RootElement;
     Check(!team.TryGetProperty("version",out _)&&!team.TryGetProperty("captainId",out _),"guest receives no team action token or captain ID");
@@ -56,7 +56,7 @@ static class CommunityVisibilityTests
     using(var hidden=await guest.GetAsync("/api/challenges/"+fixtureId))Check(hidden.StatusCode==HttpStatusCode.NotFound,"guest cannot open a challenge aimed at another team");
     var catalogue=JsonDocument.Parse(await guest.GetStringAsync("/api/teams?Tab=requests")).RootElement;
     Check(catalogue.GetProperty("myTeam").ValueKind==JsonValueKind.Null&&catalogue.GetProperty("pendingRequests").GetInt32()==0,"guest cannot request personal team data");
-    var html=await guest.GetStringAsync("/index.html");var match=System.Text.RegularExpressions.Regex.Match(html,"<script id=\"kicks-auth-state\"[^>]*>(.*?)</script>",System.Text.RegularExpressions.RegexOptions.Singleline);var token=JsonDocument.Parse(match.Groups[1].Value).RootElement.GetProperty("token").GetString()!;
+    var html=await guest.GetStringAsync("/");var match=System.Text.RegularExpressions.Regex.Match(html,"<script id=\"kicks-auth-state\"[^>]*>(.*?)</script>",System.Text.RegularExpressions.RegexOptions.Singleline);var token=JsonDocument.Parse(match.Groups[1].Value).RootElement.GetProperty("token").GetString()!;
     foreach(var path in new[]{"/teams","/teams/"+players[0].Id+"/join","/teams/"+players[0].Id+"/edit","/teams/"+players[0].Id+"/leave","/teams/"+players[0].Id+"/logo","/challenges","/challenges/"+fixtureId+"/accept","/challenges/"+fixtureId+"/withdraw"})
     {using var response=await guest.PostAsync(path,new FormUrlEncodedContent(new Dictionary<string,string>{{"__RequestVerificationToken",token}}));Check(response.StatusCode==HttpStatusCode.Unauthorized||response.StatusCode==HttpStatusCode.Forbidden||Access.Denied(response),"guest blocked on POST "+path);}
    }

@@ -85,7 +85,7 @@ if (!string.IsNullOrWhiteSpace(googleClientId) && !string.IsNullOrWhiteSpace(goo
         options.Events.OnRemoteFailure = context =>
         {
             context.HandleResponse();
-            context.Response.Redirect("/Pages/Auth/login.html?googleError=1");
+            context.Response.Redirect("/auth/login?googleError=1");
             return Task.CompletedTask;
         };
     });
@@ -134,8 +134,8 @@ if(args.Contains("--initialize-field-amenities"))
 builder.Services.Configure<SecurityStampValidatorOptions>(options => options.ValidationInterval = TimeSpan.Zero);
 builder.Services.ConfigureApplicationCookie(options =>
 {
-    options.LoginPath = "/Pages/Auth/login.html";
-    options.AccessDeniedPath = "/Pages/Auth/access-denied.html";
+    options.LoginPath = "/auth/login";
+    options.AccessDeniedPath = "/auth/access-denied";
     options.ReturnUrlParameter = "returnTo";
     options.Cookie.Name = "Kicks.Identity";
     options.Cookie.HttpOnly = true;
@@ -221,7 +221,7 @@ app.Use(async(context,next)=>
     context.Response.Headers["Referrer-Policy"]="strict-origin-when-cross-origin";
     // Narrow rules that the site's own pages already meet: no plugins, no foreign <base>, no framing,
     // and browser features only where a page uses them (location for "near me", camera and mic for Jitsi meetings).
-    var worldImages = context.Request.Path.StartsWithSegments("/Pages/World") ? "; img-src 'self' data: https://crests.football-data.org" : "";
+    var worldImages = context.Request.Path.StartsWithSegments("/world-football") ? "; img-src 'self' data: https://crests.football-data.org" : "";
     context.Response.Headers.ContentSecurityPolicy="object-src 'none'; base-uri 'self'; frame-ancestors 'none'"+worldImages+(context.RequestServices.GetRequiredService<IWebHostEnvironment>().IsDevelopment()?"":"; upgrade-insecure-requests");
     context.Response.Headers["Permissions-Policy"]="geolocation=(self), camera=(self \"https://meet.jit.si\"), microphone=(self \"https://meet.jit.si\"), display-capture=(self \"https://meet.jit.si\"), fullscreen=(self \"https://meet.jit.si\"), payment=(), usb=(), serial=(), bluetooth=()";
     await next();
@@ -257,6 +257,20 @@ app.Use(async (context, next) =>
     if (context.Request.Path.StartsWithSegments("/database") && !app.Environment.IsDevelopment() &&
         (await context.AuthenticateAsync(IdentityConstants.ApplicationScheme)).Principal?.IsInRole("admin") != true)
     { context.Response.StatusCode = StatusCodes.Status404NotFound; return; }
+    await next();
+});
+app.Use(async (context, next) =>
+{
+    var target = KicksMvc.Services.CleanPageRoutes.Canonical(context.Request.Path.Value);
+    if (target is not null)
+    {
+        if (HttpMethods.IsGet(context.Request.Method) || HttpMethods.IsHead(context.Request.Method))
+        {
+            context.Response.Redirect(context.Request.PathBase + target + context.Request.QueryString, permanent: true);
+            return;
+        }
+        context.Request.Path = target;
+    }
     await next();
 });
 app.UseStaticFiles(new StaticFileOptions { ContentTypeProvider = types });

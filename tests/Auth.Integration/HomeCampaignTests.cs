@@ -17,7 +17,7 @@ static class HomeCampaignTests
   using(var cleanup=factoryScope()){var users=cleanup.ServiceProvider.GetRequiredService<UserManager<User>>();foreach(var user in await users.Users.Where(u=>u.FullName.StartsWith("Campaign Test ")&&u.Email!.StartsWith("campaign-")&&u.Email.EndsWith("@example.test")).ToListAsync()){await users.RemoveFromRolesAsync(user,await users.GetRolesAsync(user));await users.DeleteAsync(user);}}
   int passed=0;void Check(bool ok,string label){if(!ok)throw new Exception("FAIL: "+label);Console.WriteLine("PASS: "+label);passed++;}
   using var guest=factory.NewClient();
-  string html=await guest.GetStringAsync("/index.html");
+  string html=await guest.GetStringAsync("/");
   Check((await guest.GetAsync("/")).StatusCode==HttpStatusCode.OK,"both original homepage routes render directly");
   Check(html.Contains("class=\"football-world\"")&&html.Contains("class=\"campaign-close\"")&&html.Contains("class=\"campaign-footer\""),"approved world and closing are rendered by the actual homepage");
   Check(!html.Contains("<iframe")&&!html.Contains("design-preview")&&!html.Contains("Phase 01")&&!html.Contains("noindex"),"homepage has no preview embedding, redirection, markers or preview paths");
@@ -35,12 +35,12 @@ static class HomeCampaignTests
    foreach(var role in new[]{"player","owner","admin"}){
     using var scope=factory.Services.CreateScope();var users=scope.ServiceProvider.GetRequiredService<UserManager<User>>();var email="campaign-"+Guid.NewGuid().ToString("N")+"@example.test";
     var user=new User{UserName=email,Email=email,FullName="Campaign Test "+role,Status="Active",EmailConfirmed=true};var made=await users.CreateAsync(user,password);Check(made.Succeeded,"isolated "+role+" account created");created.Add(user.Id);Check((await users.AddToRoleAsync(user,role)).Succeeded,"isolated "+role+" receives existing role");
-    using var client=factory.NewClient();var login=await client.GetStringAsync("/Pages/Auth/login.html");var token=WebUtility.HtmlDecode(Regex.Match(login,"name=\"__RequestVerificationToken\"[^>]*value=\"([^\"]+)\"").Groups[1].Value);
-    using var signed=await client.PostAsync("/Pages/Auth/login.html",new FormUrlEncodedContent(new Dictionary<string,string>{{"Email",email},{"Password",password},{"__RequestVerificationToken",token}}));Check(signed.StatusCode==HttpStatusCode.Redirect,role+" authenticates through unchanged login");
-    var page=await client.GetStringAsync("/index.html");var state=JsonDocument.Parse(Regex.Match(page,"<script id=\"kicks-auth-state\" type=\"application/json\">(.*?)</script>",RegexOptions.Singleline).Groups[1].Value);
+    using var client=factory.NewClient();var login=await client.GetStringAsync("/auth/login");var token=WebUtility.HtmlDecode(Regex.Match(login,"name=\"__RequestVerificationToken\"[^>]*value=\"([^\"]+)\"").Groups[1].Value);
+    using var signed=await client.PostAsync("/auth/login",new FormUrlEncodedContent(new Dictionary<string,string>{{"Email",email},{"Password",password},{"__RequestVerificationToken",token}}));Check(signed.StatusCode==HttpStatusCode.Redirect,role+" authenticates through unchanged login");
+    var page=await client.GetStringAsync("/");var state=JsonDocument.Parse(Regex.Match(page,"<script id=\"kicks-auth-state\" type=\"application/json\">(.*?)</script>",RegexOptions.Singleline).Groups[1].Value);
     Check(state.RootElement.GetProperty("profile").GetProperty("role").GetString()==role,role+" homepage receives server identity");
     Check(new[]{"Teams","Challenges","Tournaments"}.All(x=>Header(page).Contains(">"+x+"</a>")),role+" retains full authenticated navigation");
-    using var dashboard=await client.GetAsync("/Pages/Dashboard/"+role+".html");Check(dashboard.StatusCode==HttpStatusCode.OK,role+" dashboard remains accessible");
+    using var dashboard=await client.GetAsync("/dashboard/"+role);Check(dashboard.StatusCode==HttpStatusCode.OK,role+" dashboard remains accessible");
    }
   }finally{using var scope=factory.Services.CreateScope();var users=scope.ServiceProvider.GetRequiredService<UserManager<User>>();foreach(var id in created){var user=await users.FindByIdAsync(id.ToString());if(user!=null){await users.RemoveFromRolesAsync(user,await users.GetRolesAsync(user));await users.DeleteAsync(user);}}}
   Console.WriteLine("Homepage integration: "+passed+" checks passed.");

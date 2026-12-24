@@ -1,18 +1,18 @@
 @model string
 @{
     var links = new[] {
-        ("Home", "الرئيسية", "/index.html", "", true),
-        ("Fields", "الملاعب", "/Pages/Fields/fields.html", "play", true),
-        ("Open games", "المباريات المفتوحة", "/Pages/OpenGames/open-games.html", "play", true),
-        ("Teams", "الفرق", "/Pages/Teams/teams.html", "play", true),
-        ("Challenges", "التحديات", "/Pages/Challenges/challenges.html", "club", true),
-        ("Tournaments", "البطولات", "/Pages/Tournaments/tournaments.html", "play", true),
-        ("World football", "كرة العالم", "/Pages/World/world.html", "play", true),
-        ("About", "عن KICKS", "/Pages/About/about.html", "club", true),
-        ("Contact", "تواصل معنا", "/Pages/Contact/contact.html", "club", true),
-        ("FAQ", "الأسئلة الشائعة", "/index.html#faq", "club", false),
-        ("Log in", "تسجيل الدخول", "/Pages/Auth/login.html", "club", false),
-        ("Register", "إنشاء حساب", "/Pages/Auth/register.html", "club", false)
+        ("Home", "الرئيسية", "/", "", true),
+        ("Fields", "الملاعب", "/fields", "play", true),
+        ("Open games", "المباريات المفتوحة", "/open-games", "play", true),
+        ("Teams", "الفرق", "/teams", "play", true),
+        ("Challenges", "التحديات", "/challenges", "club", true),
+        ("Tournaments", "البطولات", "/tournaments", "play", true),
+        ("World football", "كرة العالم", "/world-football", "play", true),
+        ("About", "عن KICKS", "/about", "club", true),
+        ("Contact", "تواصل معنا", "/contact", "club", true),
+        ("FAQ", "الأسئلة الشائعة", "/#faq", "club", false),
+        ("Log in", "تسجيل الدخول", "/auth/login", "club", false),
+        ("Register", "إنشاء حساب", "/auth/register", "club", false)
     };
     var primary = Model == "primary";
     if (primary && User.Identity?.IsAuthenticated != true)
@@ -21,7 +21,7 @@
 }
 @foreach (var (en, ar, href, group, inPrimary) in links.Where(x => primary ? x.Item5 : x.Item4 == Model))
 {
-    var active = href == "/index.html" ? current == "/" || current == "/index.html" : current.StartsWith(string.Join('/', href.Split('/').Take(3)).ToLowerInvariant() + "/");
+    var active = href == "/" ? current == "/" : current == href || current.StartsWith(href + "/", StringComparison.OrdinalIgnoreCase);
     if (primary)
     {
         <li><a class="nav-link@(active ? " active" : "")" href="@href" aria-current="@(active ? "page" : null)" data-shell-en="@en" data-shell-ar="@ar">@en</a></li>

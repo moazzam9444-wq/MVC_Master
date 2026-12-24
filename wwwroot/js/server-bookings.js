@@ -16,12 +16,43 @@
   Object.assign(filter,changes);const target=document.getElementById('dashboardView'),restore=window.KicksPanelFocus?.capture(target);target.innerHTML='<section class="dash-panel"><p>Loading reservations…</p></section>';
   try{const html=await request('/bookings?'+new URLSearchParams(filter));if(location.hash==='#bookings'){target.innerHTML=html;window.KicksPanelFocus?.complete(restore);}}catch(error){if(location.hash==='#bookings'){target.textContent=error.message;window.KicksPanelFocus?.complete(restore);}}
  }
- function dialog(html){document.getElementById('sqlBookingDialog')?.remove();const node=document.createElement('dialog');node.id='sqlBookingDialog';node.innerHTML=html;document.body.append(node);node.querySelector('[data-booking-close]').onclick=()=>node.close();node.showModal();return node;}
+ function dialog(html){document.getElementById('sqlBookingDialog')?.remove();const node=document.createElement('dialog');node.id='sqlBookingDialog';node.innerHTML=html;document.body.append(node);node.querySelectorAll('[data-booking-close]').forEach(close=>close.onclick=()=>node.close());node.setAttribute('aria-labelledby','bookingPrompt');node.querySelector('h2').id='bookingPrompt';node.showModal();return node;}
  document.addEventListener('submit',event=>{if(event.target.id!=='sqlBookingFilters')return;event.preventDefault();render({...Object.fromEntries(new FormData(event.target)),Page:1});});
  document.addEventListener('click',async event=>{const b=event.target.closest('button');if(!b)return;
   if(b.dataset.bookingPage)render({Page:b.dataset.bookingPage});
   if(b.dataset.bookingView){try{const value=await request('/bookings/'+b.dataset.bookingView);dialog(`<header class="dialog-header"><h2>Reservation #${value.id}</h2><button data-booking-close aria-label="Close">×</button></header><h3>${esc(value.fieldName)}</h3><p>${esc(value.area)}, ${esc(value.city)}</p><p>${esc(local(value.startsAt))}–${esc(localTime(value.endsAt))} · ${esc(value.durationMinutes)} minutes · Amman</p><p>${Number(value.price).toFixed(2)} JOD · ${esc(value.status)}</p><p>${esc(value.paymentStatus)}${value.financialReview?" · Manual financial review required":""}</p>${value.cancelledAt?'<p>Cancelled '+esc(local(value.cancelledAt))+'</p>':''}`);}catch(error){KicksAuth.notify(error.message);}}
-  if(b.dataset.bookingAction){const action=b.dataset.bookingAction;const ar=document.documentElement.lang.startsWith('ar');const t=action==='cancel'?(ar?['تلغي الحجز؟','الوقت برجع متاح، وسجل الحجز بضل محفوظ. إذا كان مدفوع، الأدمن برجّعلك المبلغ.','تأكيد الإلغاء']:['Cancel reservation?','This releases the time slot and keeps the booking history. If it was paid, the admin refunds you.','Confirm cancel']):(ar?['تأكيد انتهاء الحجز؟','أكّد إن الجلسة خلصت. السيرفر بيفحص وقت نهايتها.','تأكيد الإنهاء']:['Complete reservation?','Confirm that this session has ended. The server checks its end time.','Confirm complete']);const node=dialog(`<header class="dialog-header"><h2>${t[0]}</h2><button data-booking-close aria-label="${ar?'إغلاق':'Close'}">×</button></header><p>${t[1]}</p><p role="alert" class="editor-error"></p><button class="dash-btn" id="sqlBookingConfirm">${t[2]}</button>`);node.querySelector('#sqlBookingConfirm').onclick=async()=>{const confirm=node.querySelector('#sqlBookingConfirm');confirm.disabled=true;const body=new FormData();body.set('__RequestVerificationToken',token());body.set('Version',b.dataset.version);try{await request(`/bookings/${b.dataset.id}/${action}`,{method:'POST',body});node.close();refreshSummary();render();}catch(error){node.querySelector('[role=alert]').textContent=error.message;}finally{confirm.disabled=false;}};}
+  if(b.dataset.bookingAction){
+    const {bookingAction:action,version,id,amount,venue,status,noRefund}=b.dataset;
+    const tr=(en,ar)=>document.documentElement.lang.startsWith('ar')?ar:en;
+    const cancel=action==='cancel',retain=cancel&&noRefund==='yes';
+    const parts=(venue||'').split(' | ');
+    const fieldName=parts.length===2?tr(parts[1],parts[0]):venue;
+    const title=cancel?tr('Cancel reservation?','إلغاء الحجز؟'):tr('Complete reservation?','تأكيد انتهاء الحجز؟');
+    const message=retain
+      ?tr('Your payment of '+amount+' JOD will not be refunded. Another player can book this time slot.','لن تسترد المبلغ المدفوع وقدره '+amount+' دينار. سيصبح الموعد متاحًا للاعب آخر.')
+      :!cancel?tr('Confirm that the session has ended.','تأكد أن وقت الحجز انتهى.')
+      :status==='Confirmed'?tr('The slot will reopen and paid reservations go to the admin for review.','سيُتاح الموعد من جديد ويُحال الحجز المدفوع للإدارة للمراجعة.')
+      :tr('The time slot will become available again.','سيصبح الموعد متاحًا من جديد.');
+    const accept=retain?tr('Cancel without refund','إلغاء بدون استرداد'):cancel?tr('Confirm cancellation','تأكيد الإلغاء'):tr('Confirm','تأكيد');
+    const keep=cancel?tr('Keep reservation','الاحتفاظ بالحجز'):tr('Go back','رجوع');
+    const node=dialog(`<header class="dialog-header"><h2>${title}</h2><button data-booking-close aria-label="${tr('Close','إغلاق')}">×</button></header>
+      <strong dir="auto">${esc(fieldName||'')} · #${esc(id)}</strong>
+      <p class="booking-warning" id="bookingWarning">${esc(message)}</p>
+      <p role="alert" class="editor-error"></p>
+      <div class="modal-actions"><button class="dash-btn secondary" autofocus data-booking-close>${keep}</button>
+      <button class="dash-btn" id="sqlBookingConfirm" aria-describedby="bookingWarning">${accept}</button></div>`);
+    node.dataset.destructive=String(cancel);
+    const confirm=node.querySelector('#sqlBookingConfirm');
+    confirm.onclick=async()=>{
+      confirm.disabled=true;
+      const body=new FormData();
+      body.set('__RequestVerificationToken',token());body.set('Version',version);
+      if(retain)body.set('AcceptNoRefund','true');
+      try{await request('/bookings/'+id+'/'+action,{method:'POST',body});node.close();refreshSummary();render();}
+      catch(error){node.querySelector('[role=alert]').textContent=error.message;}
+      finally{confirm.disabled=false;}
+    };
+  }
  });
  function mount(field){
   const get=id=>document.getElementById(id),form=get('bookingForm'),date=get('bookingDate'),duration=get('bookingDuration'),slots=get('timeSlots'),notice=get('slotStatus'),paymentHost=get('bookingPaymentSelection');let selected=null,quote=null,generation=0,availablePrice=null,paymentView=null;

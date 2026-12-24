@@ -51,7 +51,7 @@
  }
  window.KicksNearbyCatalogue={load:catalogueData,badge:id=>position&&ranks.has(id)?distanceBadge(ranks.get(id)):''};
  function catalogue(){
-  const path=location.pathname;mountedKind=/\/Fields\/fields\.html$/i.test(path)?'fields':/\/OpenGames\/open-games\.html$/i.test(path)?'games':/\/Tournaments\/tournaments\.html$/i.test(path)?'tournaments':null;if(!mountedKind)return;
+  const path=location.pathname;mountedKind=/\/fields$/i.test(path)?'fields':/\/open-games$/i.test(path)?'games':/\/tournaments$/i.test(path)?'tournaments':null;if(!mountedKind)return;
   const toolbar=document.querySelector('#actFilters,#tuFilters,.results-toolbar');if(!toolbar)return;
   const button=document.createElement('button');button.type='button';button.className='ka-near-button';button.innerHTML=pin+'<span></span>';toolbar.append(button);
   const note=document.createElement('p');note.className='ka-near-note';note.setAttribute('role','status');note.setAttribute('aria-live','polite');toolbar.append(note);

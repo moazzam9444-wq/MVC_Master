@@ -1,11 +1,11 @@
-@{ var campaign = Context.Request.Path == "/" || Context.Request.Path == "/index.html"; }
+@{ var campaign = Context.Request.Path == "/" || Context.Request.Path == "/"; }
 <header class="@(campaign ? "navigation campaign-navigation " : "")premium-nav public-nav kicks-nav" id="site-header" data-public-header>
  <div class="premium-nav-inner">
  @await Html.PartialAsync("_PublicBrand")
  <div class="premium-bar">
  <div class="premium-menu" id="mobile-menu"><nav class="premium-panel" id="mainNavbar" aria-label="Main navigation"><ul class="premium-links campaign-links">@await Html.PartialAsync("_PublicLinks", "primary")</ul></nav></div>
  @await Html.PartialAsync("_NotificationBell")
-    <div id="navbarAccount" class="navbar-account"><a class="account-login" href="/Pages/Auth/login.html" data-shell-en="Log in" data-shell-ar="تسجيل الدخول">Log in</a><a class="account-register" href="/Pages/Auth/register.html" data-shell-en="Sign up" data-shell-ar="إنشاء حساب">Sign up</a></div>
+    <div id="navbarAccount" class="navbar-account"><a class="account-login" href="/auth/login" data-shell-en="Log in" data-shell-ar="تسجيل الدخول">Log in</a><a class="account-register" href="/auth/register" data-shell-en="Sign up" data-shell-ar="إنشاء حساب">Sign up</a></div>
  <button type="button" class="navbar-toggler premium-menu-toggle utility campaign-menu-toggle" id="menu-toggle" data-menu-toggle aria-controls="mobile-menu" aria-expanded="false" aria-label="Open navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="chrome-sr" data-shell-en="Menu" data-shell-ar="القائمة">Menu</span></button>
  </div>
  <div class="premium-tools controls"><button type="button" class="utility chrome-language" id="@(campaign ? "language" : "publicLanguage")" aria-label="Switch language">عربي</button>

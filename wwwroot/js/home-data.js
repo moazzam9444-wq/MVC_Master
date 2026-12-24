@@ -23,7 +23,7 @@
       <div class="field-image-wrapper"><img class="field-image" src="${image}" alt="${escapeHtml(field.name)}" loading="lazy" decoding="async"><span class="field-price">${field.price} JD / hour</span></div>
       <div class="field-card-body"><h3>${escapeHtml(field.name)}</h3><p class="field-location">${escapeHtml(field.city)}</p>
       <div class="field-details"><span>${escapeHtml(field.type)}</span><span>${availability}</span></div>
-      <a class="field-btn" href="Pages/Fields/field-details.html?id=${field.id}">View field ↗</a></div>
+      <a class="field-btn" href="/fields/details?id=${field.id}">View field ↗</a></div>
     </article></div>`;
   }
   function gameCard(game) {
@@ -41,7 +41,7 @@
       <div class="game-info"><div class="game-info-item"><div><span>Time</span><strong>${escapeHtml(game.time)}</strong></div></div><div class="game-info-item"><div><span>Format</span><strong>${escapeHtml(field.type)}</strong></div></div></div>
       <div class="players-info"><div><span class="players-label">Players</span><div class="players-count"><strong>${game.joined}</strong><span>/ ${game.capacity} joined</span></div></div><span class="spots-left">${spots} spots left</span></div>
       <div class="players-progress"><div class="players-progress-bar" style="width:${(game.joined / game.capacity) * 100}%"></div></div>
-      <a class="join-game-btn" href="Pages/OpenGames/game-details.html?id=${game.id}">View game ↗</a>
+      <a class="join-game-btn" href="/open-games/details?id=${game.id}">View game ↗</a>
     </article></div>`;
   }
   function tournamentCard(cup) {
@@ -59,7 +59,7 @@
       <div class="tournament-info-item"><div><span>Format</span><strong>${escapeHtml(field.type)}</strong></div></div>
       <div class="tournament-info-item"><div><span>Teams</span><strong>${escapeHtml(cup.teams + " / " + cup.capacity)}</strong></div></div>
       <div class="tournament-info-item"><div><span>Entry fee</span><strong>${escapeHtml(cup.fee + " JD")}</strong></div></div></div>
-      <a class="tournament-btn" href="Pages/Tournaments/tournament-details.html?id=${cup.id}">View tournament ↗</a>
+      <a class="tournament-btn" href="/tournaments/details?id=${cup.id}">View tournament ↗</a>
     </article></div>`;
   }
   // نختار الأحداث القادمة، ثم نعرض أول ثلاثة منها فقط.

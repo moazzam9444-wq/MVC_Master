@@ -102,6 +102,7 @@ public sealed class StripePaymentService(KicksDbContext db, SandboxSettings sett
     {
         await using var tx=await db.Database.BeginTransactionAsync();
         var p=await db.GatewayPayments.FromSqlInterpolated($"SELECT * FROM dbo.gateway_payments WITH(UPDLOCK,HOLDLOCK) WHERE Id={id}").SingleOrDefaultAsync()??throw new ActivityException("Payment not found.",404);
+        if(p.GameParticipantId != null)throw new ActivityException("Open game fees are non-refundable.");
         if(p.Status=="Refunded")throw new ActivityException("This payment was already refunded.");
         if(p.Status!="Paid"||!p.FinancialReview)throw new ActivityException("Only paid payments that need review can be refunded here.");
         string refundId;

@@ -16,7 +16,7 @@
       cards += `<article class="meeting-card"><div class="meeting-card-top"><span class="meeting-symbol" aria-hidden="true">◉</span><span class="meeting-status">${esc(status)}</span></div>
         <p class="meeting-cup">${esc(cup.name)}</p><h3>${esc(row.title)}</h3>
         <p>${esc(meetings.dateLabel(row))} · Amman</p><p>${row.duration} minutes · Organiser & team captains</p>
-        <div class="meeting-actions"><a class="meeting-primary" href="${KicksAuth.url("Pages/Meetings/meeting.html?id=" + row.id)}">${status === "Ready to join" ? "Join meeting" : "View meeting"}</a>
+        <div class="meeting-actions"><a class="meeting-primary" href="${KicksAuth.url("/meetings/details?id=" + row.id)}">${status === "Ready to join" ? "Join meeting" : "View meeting"}</a>
         ${meetings.canManage(row.tournamentId) && open ? `<button type="button" class="meeting-secondary" data-meeting-edit="${row.id}">Edit</button><button type="button" class="meeting-text" data-meeting-close="${row.id}" data-status="Cancelled">Cancel</button><button type="button" class="meeting-text" data-meeting-close="${row.id}" data-status="Completed">Mark completed</button>` : ""}</div></article>`;
     }
     document.getElementById("dashboardView").innerHTML = `<div id="meetingBoard"><div class="view-heading"><div><h2>${organiser ? "Bring the captains together" : "Your team, in the loop"}</h2><p>Discuss the draw, match rules and tournament arrangements.</p></div>${organiser ? '<button type="button" class="meeting-primary" data-meeting-new>Schedule meeting</button>' : ""}</div>

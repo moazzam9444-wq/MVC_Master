@@ -6,5 +6,5 @@ public static class PaymentRules
     // so a paid price is either free (0) or at least this much; nothing gets created that nobody can pay for.
     public const decimal MinimumPaidJod = 0.50m;
     public static bool TooSmall(decimal amount) => amount > 0 && amount < MinimumPaidJod;
-    public const string Message = "A paid price must be at least 0.50 JOD. Enter 0 to make it free.";
+    public const string Message = "The participation fee must be at least 0.50 JOD.";
 }

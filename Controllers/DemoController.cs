@@ -6,10 +6,10 @@ namespace KicksMvc.Controllers;
 [Authorize(Policy = "InternalPages")]
 public class DemoController : Controller
 {
-    [HttpGet("/Pages/Demo/catalogue.html")]
+    [HttpGet("/demo/catalogue")]
     public IActionResult Catalogue() => View();
 
-    [HttpGet("/Pages/Demo/demo.html")]
+    [HttpGet("/demo")]
     public IActionResult Simulation() => View();
 
 }

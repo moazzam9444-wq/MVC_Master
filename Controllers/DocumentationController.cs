@@ -6,7 +6,7 @@ namespace KicksMvc.Controllers;
 [Authorize(Policy = "InternalPages")]
 public class DocumentationController : Controller
 {
-    [HttpGet("/docs/database/database.html")]
+    [HttpGet("/docs/database")]
     public IActionResult Database() => View();
 
 }

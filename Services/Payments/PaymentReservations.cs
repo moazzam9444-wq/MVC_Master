@@ -34,12 +34,33 @@ public sealed class PaymentReservations(KicksDbContext db, SandboxSettings setti
             UsdPerJod=converted.Rate,AmountUsdCents=converted.Cents,HoldExpiresAt=entry.PaymentDeadline!.Value,CreatedAt=clock.GetUtcNow()});
         await db.SaveChangesAsync();
     }
-    public async Task<Guid> Add(GameParticipant participant,decimal fee,DateTimeOffset cutoff)
+    // All unpaid seats enter one payment round under the same field lock.
+    public async Task OpenRound(OpenGame game)
     {
-        var converted=settings.Convert(fee);
-        var payment=new GatewayPayment{PayerId=participant.UserId,GameParticipantId=participant.Id,AmountJod=fee,
-            UsdPerJod=converted.Rate,AmountUsdCents=converted.Cents,HoldExpiresAt=Deadline(cutoff,fee),CreatedAt=clock.GetUtcNow()};
-        db.GatewayPayments.Add(payment);await db.SaveChangesAsync();return payment.Id;
+        if (game.PlayerFee <= 0) return;
+        var seats = await db.GameParticipants.Where(p => p.GameId == game.Id &&
+            (p.Status == "Joined" || p.Status == "Pending")).ToListAsync();
+        if (seats.Count != game.Capacity || !seats.Any(s => s.WaitingForRoster)) return;
+
+        var now = clock.GetUtcNow();
+        var deadline = now.AddMinutes(30);
+        if (game.StartsAt < deadline) throw new ActivityException("At least 30 minutes must remain to open payments.");
+        var converted = settings.Convert(game.PlayerFee);
+        var notices = new NotificationService(db);
+        foreach (var seat in seats.Where(s => s.WaitingForRoster && s.Status == "Joined"))
+        {
+            seat.WaitingForRoster = false;
+            seat.Status = "Pending";
+            var payment = new GatewayPayment
+            {
+                Id = Guid.NewGuid(), PayerId = seat.UserId, GameParticipantId = seat.Id,
+                AmountJod = game.PlayerFee, UsdPerJod = converted.Rate, AmountUsdCents = converted.Cents,
+                CreatedAt = now, HoldExpiresAt = deadline
+            };
+            db.GatewayPayments.Add(payment);
+            notices.Notify([seat.UserId], "game.payment", new { name = game.Title, amount = game.PlayerFee, start = deadline }, "/payments/" + payment.Id);
+        }
+        await db.SaveChangesAsync();
     }
     // The caller holds the field lock, shared with join and payment confirmation.
     public async Task ExpireGameHolds(int gameId)
@@ -48,12 +69,12 @@ public sealed class PaymentReservations(KicksDbContext db, SandboxSettings setti
         foreach(var p in rows){p.Status="Expired";if(p.GameParticipant!.Status=="Pending")p.GameParticipant.Status="Left";}
         await db.SaveChangesAsync();
     }
-    public async Task Cancel(int? bookingId=null,int? registrationId=null,int? tournamentId=null,int? gameParticipantId=null,int? gameId=null)
+    public async Task Cancel(int? bookingId=null,int? registrationId=null,int? tournamentId=null,int? gameParticipantId=null,int? gameId=null,bool retainBookingPayment=false)
     {
         var rows=await db.GatewayPayments.Where(p=>(bookingId!=null&&p.BookingId==bookingId)||(registrationId!=null&&p.RegistrationId==registrationId)||(tournamentId!=null&&p.Registration!=null&&p.Registration.TournamentId==tournamentId)||(gameParticipantId!=null&&p.GameParticipantId==gameParticipantId)||(gameId!=null&&p.GameParticipant!=null&&p.GameParticipant.GameId==gameId)).ToListAsync();
         foreach(var p in rows)
         {
-            if(p.Status=="Paid" && !p.FinancialReview)
+            if(!(retainBookingPayment && bookingId.HasValue && p.BookingId == bookingId) && p.GameParticipantId == null && p.Status=="Paid" && !p.FinancialReview)
             {
                 await new NotificationService(db).Review(p);
                 p.FinancialReview=true;

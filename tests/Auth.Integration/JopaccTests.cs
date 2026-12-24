@@ -216,10 +216,10 @@ static class JopaccTests
             using var visitor = factory.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
             async Task<string> Token()
             {
-                var html = await http.GetStringAsync("/index.html");
+                var html = await http.GetStringAsync("/");
                 return JsonDocument.Parse(Regex.Match(html, "<script id=\"kicks-auth-state\" type=\"application/json\">(.*?)</script>", RegexOptions.Singleline).Groups[1].Value).RootElement.GetProperty("token").GetString()!;
             }
-            using (var login = await http.PostAsync("/Pages/Auth/login.html", new FormUrlEncodedContent(new Dictionary<string, string> { { "Email", payerEmail! }, { "Password", "KicksDemo2026!" }, { "__RequestVerificationToken", await Token() } })))
+            using (var login = await http.PostAsync("/auth/login", new FormUrlEncodedContent(new Dictionary<string, string> { { "Email", payerEmail! }, { "Password", "KicksDemo2026!" }, { "__RequestVerificationToken", await Token() } })))
                 Check(login.StatusCode is HttpStatusCode.Redirect or HttpStatusCode.Found or HttpStatusCode.OK, "payer signs in");
             var (bid4, pay4) = await NewBooking();
             using (var denied = await visitor.GetAsync("/payments/jopacc/" + pay3)) Check(Access.Denied(denied), "visitors cannot open a JoPACC payment page");

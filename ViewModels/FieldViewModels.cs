@@ -8,7 +8,7 @@ public sealed class FieldInputViewModel
     [Required, StringLength(120)] public string Area { get; set; } = "";
     [Required, StringLength(5000, MinimumLength = 10)] public string Description { get; set; } = "";
     [Required, RegularExpression("^(5v5|6v6|7v7)$")] public string Format { get; set; } = "5v5";
-    [Range(typeof(decimal), "0", "9999999999.99")] public decimal HourlyPrice { get; set; }
+    [Range(typeof(decimal), "0.50", "9999999999.99")] public decimal HourlyPrice { get; set; }
     public List<int> AmenityIds { get; set; } = [];
     [Range(typeof(decimal), "-90", "90")] public decimal? Latitude {get;set;}
     [Range(typeof(decimal), "-180", "180")] public decimal? Longitude {get;set;}

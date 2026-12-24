@@ -67,18 +67,34 @@
     const [unit,size] = seconds < 3600 ? ['minute',60] : seconds < 86400 ? ['hour',3600] : ['day',86400];
     return new Intl.RelativeTimeFormat(tr('en','ar-JO'),{style:ar()?'long':'short'}).format(-Math.floor(seconds/size),unit);
   }
-  function close() {
-    if (box.hidden) return;
-    box.hidden = true;
+  function close(restore = true) {
+    if (!box.open) return;
+    box.close();
     bell.setAttribute('aria-expanded','false');
-    bell.focus({preventScroll:true});
+    if (restore) bell.focus({preventScroll:true});
   }
   function position() {
-    if (box.hidden) return;
-    const rect = bell.getBoundingClientRect();
-    box.style.top = Math.max(8,rect.bottom+12)+'px';
-    box.style.left = Math.max(12,Math.min(innerWidth-box.offsetWidth-12,ar()?rect.left:rect.right-box.offsetWidth))+'px';
+    if (!box.open) return;
+    const r = bell.getBoundingClientRect();
+    if (!r.width || r.bottom <= 0 || r.top >= innerHeight) return close(false);
+    const headerBottom = bell.closest('header')?.getBoundingClientRect().bottom;
+    const edge = headerBottom && headerBottom - r.bottom < 32 ? Math.max(headerBottom,r.bottom) : r.bottom;
+    const top = Math.max(10, Math.round(edge + 10));
+    const left = ar() ? r.left : r.right - box.offsetWidth;
+    box.style.top = top+'px';
+    box.style.left = Math.max(10, Math.min(left, document.documentElement.clientWidth - box.offsetWidth - 10))+'px';
+    box.style.setProperty('--kn-top',top+'px');
   }
+  document.addEventListener('keydown',e=>{
+    if (e.key === 'Escape' && box.open) close();
+  });
+  function dismissOutside(e) {
+    if (box.open && !box.contains(e.target) && !bell.contains(e.target)) close(false);
+  }
+  document.addEventListener('pointerdown',dismissOutside);
+  document.addEventListener('focusin',dismissOutside);
+  window.addEventListener('resize',position);
+  window.addEventListener('scroll',position,{passive:true});
   function error(host) {
     const msg = element('p',tr('Could not load notifications. Try again.','تعذّر تحميل الإشعارات. حاول مرة ثانية.'));
     msg.setAttribute('role','alert');
@@ -121,6 +137,12 @@
     if (full) document.title = heading.textContent+' | KICKS';
     const top = element('div',null,'kn-top');
     top.append(heading);
+    if(!full){
+      const dismiss=button('×',close);
+      dismiss.className='kn-close';
+      dismiss.setAttribute('aria-label',tr('Close notifications','إغلاق الإشعارات'));
+      top.append(dismiss);
+    }
     host.replaceChildren(top);
     host.dir = tr('ltr','rtl');
     host.setAttribute('aria-busy','true');
@@ -138,7 +160,7 @@
         } catch { error(host); }
       });
       all.disabled = !data.unreadCount;
-      top.append(all);
+      if(full)top.append(all);else top.insertBefore(all,top.lastChild);
       const list = element('div',null,'kn-list');
       if (!data.items.length) list.append(element('p',tr("You're all caught up","ما في إشعارات جديدة")));
       for (const item of data.items) list.append(row(item,host));
@@ -152,7 +174,7 @@
         foot.append(prev,element('span',String(page)),next);
       } else {
         const more = element('a',tr('View all notifications','عرض كل الإشعارات'));
-        more.href = '/Pages/Notifications/notifications.html';
+        more.href = '/notifications/history';
         foot.append(more);
       }
       host.append(list,foot);
@@ -162,20 +184,16 @@
   function refresh() {
     badge(count);
     if (history) load(history);
-    if (!box.hidden) load(box);
+    if (box.open) { load(box); position(); }
   }
   bell.onclick = () => {
-    if (!box.hidden) return close();
+    if (box.open) return close();
     bell.setAttribute('aria-expanded','true');
-    box.hidden = false;
     load(box);
+    box.show();
     position();
-    box.focus({preventScroll:true});
+    box.querySelector('.kn-close').focus({preventScroll:true});
   };
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
-  document.addEventListener('pointerdown',e=>{if(!box.contains(e.target)&&!bell.contains(e.target))close();});
-  window.addEventListener('resize',position);
-  window.addEventListener('scroll',position,{passive:true});
   window.addEventListener('pageshow', e => { if (e.persisted) { close(); refresh(); visibility(); } });
   document.addEventListener('visibilitychange',visibility);
   new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir']});

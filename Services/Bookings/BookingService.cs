@@ -201,12 +201,13 @@ public sealed class BookingService(KicksDbContext db, FieldService fields, IData
     private BookingDisplay Display(Booking b, bool owner) => new(
         b.Id, b.FieldId, b.Field.Name, b.Field.City, b.Field.Area, b.Player.FullName,
         b.StartsAt, b.EndsAt, b.DurationMinutes, b.Price, b.Status, b.EndsAt <= Now,
-        // Can cancel: the owner any future active booking; the player an unpaid hold, or a confirmed one 3+ hours ahead.
+        // Ordinary reservations remain cancellable until kick-off. Challenges retain their cutoff.
         Simple(b) && (owner
             ? (b.Status is "Pending" or "Confirmed") && b.StartsAt > Now
-            : (b.Status == "Pending" && b.StartsAt > Now || b.Status == "Confirmed" && b.StartsAt - Now >= TimeSpan.FromHours(3))),
+            : (b.Status == "Pending" && b.StartsAt > Now || b.Status == "Confirmed" && b.StartsAt > Now && (b.ChallengeId == null || b.StartsAt - Now >= TimeSpan.FromHours(3)))),
         Version(b), b.CancellationReason, b.CancelledAt)
     {
+        RequiresNoRefundConfirmation = !owner && b.ChallengeId == null && b.Status == "Confirmed" && b.Price > 0,
         CommissionRate = b.CommissionRate,
         Commission = b.Commission,
         OwnerNet = b.OwnerNet
@@ -318,7 +319,7 @@ public sealed class BookingService(KicksDbContext db, FieldService fields, IData
             .ExecuteUpdateAsync(s => s.SetProperty(b => b.Status, "Completed"));
     }
 
-    public async Task<bool> CancelAsync(int id, int actorId, bool owner, string version)
+    public async Task<bool> CancelAsync(int id, int actorId, bool owner, string version, bool acceptNoRefund = false)
     {
         var fieldId = await Scoped(actorId, owner).Where(b => b.Id == id).Select(b => (int?)b.FieldId).SingleOrDefaultAsync();
         if (fieldId is null) return false;
@@ -343,8 +344,10 @@ public sealed class BookingService(KicksDbContext db, FieldService fields, IData
             throw new BookingRuleException("Team and split-payment reservations must use their dedicated workflow.", true);
         if (booking.Status is not ("Pending" or "Confirmed") || booking.StartsAt <= Now)
             throw new BookingRuleException("Only future active reservations can be cancelled.", true);
-        // A player may drop an unpaid hold at any time before kick-off; a confirmed one needs 3 hours.
-        if (!owner && booking.Status == "Confirmed" && booking.StartsAt - Now < TimeSpan.FromHours(3))
+        var playerCancellation = !owner && booking.ChallengeId == null;
+        if (playerCancellation && booking.Status == "Confirmed" && booking.Price > 0 && !acceptNoRefund)
+            throw new BookingRuleException("Confirm cancellation without a refund before continuing.", true);
+        if (!owner && booking.ChallengeId != null && booking.Status == "Confirmed" && booking.StartsAt - Now < TimeSpan.FromHours(3))
             throw new BookingRuleException("Players can cancel their own confirmed reservation only when at least 3 hours remain before its Amman start time. Please contact the field owner.", true);
 
         booking.Status = "Cancelled";
@@ -358,7 +361,7 @@ public sealed class BookingService(KicksDbContext db, FieldService fields, IData
             var challenge = await db.Challenges.SingleAsync(c => c.Id == cid);
             if (challenge.Status is "Booked" or "Awaiting payment") challenge.Status = "Cancelled";
         }
-        await payments.Cancel(bookingId:id);
+        await payments.Cancel(bookingId:id, retainBookingPayment:playerCancellation);
         var alerts = new NotificationService(db, actorId);
         var fieldName = await db.Fields.Where(f => f.Id == booking.FieldId).Select(f => f.Name).SingleAsync();
         var data = new { id = booking.Id, name = fieldName };

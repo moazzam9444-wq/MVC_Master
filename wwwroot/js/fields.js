@@ -64,7 +64,7 @@ async function render() {
     const availability = field.now ? "Available now" : field.today ? "Available today" : "";
     const amenities = field.amenities.split(', ').filter(Boolean);
     const hasRating = field.rating != null && Number.isFinite(Number(field.rating));
-    const fieldHref = 'field-details.html?id=' + encodeURIComponent(field.id);
+    const fieldHref = '/fields/details?id=' + encodeURIComponent(field.id);
     fieldCards += `
       <article class="kx-venue catalog-card field-catalog-card">
         <a class="kx-venue-image catalog-image" href="${fieldHref}" aria-label="Explore ${KicksStore.escape(field.name)}">

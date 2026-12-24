@@ -63,9 +63,9 @@ static class NearbyTests
   var owner=await Owner(users);var count=0;
   void Check(bool ok,string label){if(!ok)throw new Exception("FAIL "+label);count++;Console.WriteLine("PASS "+label);}
   try{
-   using var client=factory.NewClient();var html=await client.GetStringAsync("/Pages/Auth/login.html");var csrf=WebUtility.HtmlDecode(Regex.Match(html,"name=\"__RequestVerificationToken\"[^>]*value=\"([^\"]+)\"").Groups[1].Value);
-   using(var login=await client.PostAsync("/Pages/Auth/login.html",new FormUrlEncodedContent(new Dictionary<string,string>{{"Email",owner.Email!},{"Password",Password},{"__RequestVerificationToken",csrf}})))Check(login.StatusCode==HttpStatusCode.Redirect,"owner signs in");
-   html=await client.GetStringAsync("/Pages/Dashboard/owner.html");var state=Regex.Match(html,"<script id=\"kicks-auth-state\"[^>]*>(.*?)</script>",RegexOptions.Singleline).Groups[1].Value;csrf=JsonDocument.Parse(state).RootElement.GetProperty("token").GetString()!;
+   using var client=factory.NewClient();var html=await client.GetStringAsync("/auth/login");var csrf=WebUtility.HtmlDecode(Regex.Match(html,"name=\"__RequestVerificationToken\"[^>]*value=\"([^\"]+)\"").Groups[1].Value);
+   using(var login=await client.PostAsync("/auth/login",new FormUrlEncodedContent(new Dictionary<string,string>{{"Email",owner.Email!},{"Password",Password},{"__RequestVerificationToken",csrf}})))Check(login.StatusCode==HttpStatusCode.Redirect,"owner signs in");
+   html=await client.GetStringAsync("/dashboard/owner");var state=Regex.Match(html,"<script id=\"kicks-auth-state\"[^>]*>(.*?)</script>",RegexOptions.Singleline).Groups[1].Value;csrf=JsonDocument.Parse(state).RootElement.GetProperty("token").GetString()!;
    var marker="Nearby "+owner.Id+" ";var created=new Dictionary<string,JsonElement>();
    async Task<JsonElement> Save(string label,string? lat,decimal price,int? id=null,string? version=null){
     var values=new Dictionary<string,string>{{"Name",marker+label},{"City","Amman"},{"Area",marker},{"Description","An isolated nearby search verification field."},{"Format","5v5"},{"HourlyPrice",price.ToString(System.Globalization.CultureInfo.InvariantCulture)},{"LocationSelected",(lat!=null).ToString()},{"__RequestVerificationToken",csrf}};
@@ -110,7 +110,7 @@ static class NearbyTests
    var outside=created["outside"];await Save("outside","32.22",5,outside.GetProperty("id").GetInt32(),outside.GetProperty("version").GetString());
    data=await Search();Check(data.GetProperty("items").GetArrayLength()==4,"moving a saved pin into range changes real search results");
    using(var denied=await client.PostAsJsonAsync("/api/assistant/search",new{filters=new{kind="fields"},location})){Check(denied.StatusCode==HttpStatusCode.BadRequest,"search still requires CSRF");}
-   foreach(var route in new[]{"/Pages/Fields/fields.html","/Pages/OpenGames/open-games.html","/Pages/Tournaments/tournaments.html"}){html=await client.GetStringAsync(route);Check(html.Contains("assistant-location.js"),"shared nearby adapter on "+route);}
+   foreach(var route in new[]{"/fields","/open-games","/tournaments"}){html=await client.GetStringAsync(route);Check(html.Contains("assistant-location.js"),"shared nearby adapter on "+route);}
   }finally{await Remove(db,users,owner);}
   Console.WriteLine($"Nearby: {count} checks passed; fixture owner and fields removed.");
  }

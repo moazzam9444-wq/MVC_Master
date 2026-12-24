@@ -543,12 +543,12 @@
     // Payment words for the reservation sheet; the views show the same words through PaymentLabel.cs.
     const PAY = {Paid: ['Paid', 'مدفوع'], Pending: ['Awaiting payment', 'بانتظار الدفع'], Expired: ['Payment expired', 'انتهت مهلة الدفع'],
         Cancelled: ['Payment cancelled', 'أُلغي الدفع'], Failed: ['Payment failed', 'فشل الدفع'], Free: ['Free', 'مجاني'],
-        'Legacy / deferred': ['No online payment', 'بدون دفع إلكتروني'], 'Simulated success': ['Paid', 'مدفوع'], SimulatedPaid: ['Paid', 'مدفوع']};
+        'Legacy / deferred': ['No online payment', 'بدون دفع إلكتروني'], 'Simulated success': ['Paid', 'مدفوع'], 'Payment confirmed': ['Paid', 'مدفوع'], SimulatedPaid: ['Paid', 'مدفوع']};
     const payText = (raw, review) => {
         raw = String(raw ?? '').trim();
         const cliq = raw.startsWith('CliQ demo · '), key = cliq ? raw.slice(12) : raw, pair = PAY[key] || [key, key];
         let text = L(pair[0], pair[1]);
-        if (cliq) text += L(' · CliQ demo', ' · تجربة CliQ');
+        if (cliq) text += L(' · CliQ', ' · CliQ');
         return review ? text + L(' · In financial review', ' · قيد المراجعة المالية') : text;
     };
     const statusText = s => ar() ? (STATUS_AR[String(s ?? '').trim()] || s) : s;
@@ -626,7 +626,7 @@
                     fact(I.star, L('Rating', 'التقييم'), f.rating ? esc(Number(f.rating).toFixed(1)) + ' / 5' : '') + fact(I.pin, L('City', 'المدينة'), esc(f.city)),
                 extra: (f.description ? `<section class="kx-sheet-section"><h3>${L('About this pitch', 'عن الملعب')}</h3><p dir="auto">${esc(f.description)}</p></section>` : '') +
                     (amenities ? `<section class="kx-sheet-section"><h3>${L('Amenities', 'المرافق')}</h3><ul class="kx-sheet-tags">${amenities}</ul></section>` : ''),
-                actions: [...rowActions(row).map(a => ({...a, primary: false})), {label: role === 'player' ? L('Book this field', 'احجز هذا الملعب') : L('View public listing', 'عرض صفحة الملعب'), href: '/Pages/Fields/field-details.html?id=' + id, primary: role === 'player'}]}));
+                actions: [...rowActions(row).map(a => ({...a, primary: false})), {label: role === 'player' ? L('Book this field', 'احجز هذا الملعب') : L('View public listing', 'عرض صفحة الملعب'), href: '/fields/details?id=' + id, primary: role === 'player'}]}));
         } catch { if (v === version) failed(kind); }
     }
     async function showGame(id) {
@@ -636,9 +636,10 @@
             if (v !== version) return;
             const roster = Array.isArray(g.participants) && g.participants.length ? `<section class="kx-sheet-section"><h3>${L('Players', 'اللاعبون')}</h3><ul class="kx-sheet-people">${g.participants.map(p => `<li><span aria-hidden="true">${esc(String(p.name || '').trim().split(/\s+/).slice(0, 2).map(w => Array.from(w)[0]).join(''))}</span><div><strong dir="auto">${esc(p.name)}</strong><small>${esc(p.position || '')}</small></div></li>`).join('')}</ul></section>` : '';
             const actions = [];
-            if (g.canManage) actions.push({label: L('Manage game', 'إدارة المباراة'), href: '/Pages/OpenGames/game-details.html?id=' + id, primary: true});
-            else if (g.canJoin && role === 'player') actions.push({label: L('Join this game', 'انضم للمباراة'), href: '/Pages/OpenGames/game-details.html?id=' + id, primary: true});
-            else actions.push({label: L('Open game page', 'صفحة المباراة'), href: '/Pages/OpenGames/game-details.html?id=' + id});
+            if (g.canManage) actions.push({label: L('Manage game', 'إدارة المباراة'), href: '/open-games/details?id=' + id, primary: true});
+            else if (g.paymentPending && g.paymentUrl) actions.push({label:L('Complete payment','أكمل الدفع'),href:g.paymentUrl,primary:true});
+            else if (g.canJoin && role === 'player') actions.push({label: L('Join this game', 'انضم للمباراة'), href: '/open-games/details?id=' + id, primary: true});
+            else actions.push({label: L('Open game page', 'صفحة المباراة'), href: '/open-games/details?id=' + id});
             done(frame({kind, image: g.image, title: g.title, status: g.status, subtitle: esc(half(g.field)) + (g.city ? ' · ' + esc(g.city) : ''),
                 facts: fact(I.date, L('Date', 'التاريخ'), esc(day(g.startsAt))) + fact(I.clock, L('Kick-off', 'وقت البداية'), span(time(g.startsAt) + '–' + time(g.endsAt)) + ` <small>${g.durationMinutes} ${L('min', 'دقيقة')}</small>`) +
                     fact(I.ball, L('Format', 'النوع'), esc(g.format)) + fact(I.level, L('Level', 'المستوى'), esc(g.level)) + fact(I.money, L('Player fee', 'رسوم اللاعب'), esc(money(g.playerFee))),
@@ -652,9 +653,9 @@
             if (v !== version) return;
             const entries = (t.entries || []).map(e => `<li><span aria-hidden="true">${esc(String(e.teamName || e.name || '').trim().slice(0, 2))}</span><div><strong dir="auto">${esc(e.teamName || e.name || '')}</strong><small>${esc(e.status || '')}</small></div></li>`).join('');
             const actions = [];
-            if (t.canManage) actions.push({label: L('Manage tournament', 'إدارة البطولة'), href: '/Pages/Tournaments/tournament-details.html?id=' + id, primary: true});
-            else if (t.canRegister) actions.push({label: L('Register a team', 'سجّل فريقاً'), href: '/Pages/Tournaments/tournament-details.html?id=' + id, primary: true});
-            else actions.push({label: L('Open tournament page', 'صفحة البطولة'), href: '/Pages/Tournaments/tournament-details.html?id=' + id});
+            if (t.canManage) actions.push({label: L('Manage tournament', 'إدارة البطولة'), href: '/tournaments/details?id=' + id, primary: true});
+            else if (t.canRegister) actions.push({label: L('Register a team', 'سجّل فريقاً'), href: '/tournaments/details?id=' + id, primary: true});
+            else actions.push({label: L('Open tournament page', 'صفحة البطولة'), href: '/tournaments/details?id=' + id});
             done(frame({kind, image: t.image, title: t.name, status: t.status, subtitle: esc(half(t.field)) + (t.city ? ' · ' + esc(t.city) : ''),
                 facts: fact(I.date, L('Starts', 'تبدأ'), esc(day(t.startsAt) + ' · ' + time(t.startsAt))) +
                     fact(I.clock, L('Registration closes', 'إغلاق التسجيل'), esc(day(t.registrationClosesAt))) +
@@ -738,7 +739,7 @@
                 fact(I.date, L('Session · Amman', 'الجلسة · عمّان'), esc(whenText(date))) + fact(I.clock, L('Duration', 'المدة'), esc(minutes)) +
                 (field ? fact(I.money, L('Field price per hour', 'سعر الملعب للساعة'), esc(money(field.price))) + fact(I.ball, L('Format', 'النوع'), esc(field.type)) : ''),
             extra: `<p class="kx-sheet-note">${L('Read-only review. Players and owners manage their own reservations.', 'عرض للمراجعة فقط. يدير اللاعبون وأصحاب الملاعب حجوزاتهم بأنفسهم.')}</p>`,
-            actions: fieldId ? [{label: L('View public listing', 'عرض صفحة الملعب'), href: '/Pages/Fields/field-details.html?id=' + fieldId}] : []}));
+            actions: fieldId ? [{label: L('View public listing', 'عرض صفحة الملعب'), href: '/fields/details?id=' + fieldId}] : []}));
     }
     async function showAdminRecent(row) {
         const cell = label => row.querySelector(`td[data-label="${label}"]`);
@@ -754,7 +755,7 @@
                 fact(I.date, L('Session · Amman', 'الجلسة · عمّان'), esc(whenText(cell('Session')))) + fact(I.clock, L('Duration', 'المدة'), esc(minutes)) +
                 fact(I.money, L('Price', 'السعر'), esc(price)) + (field ? fact(I.ball, L('Format', 'النوع'), esc(field.type)) : ''),
             extra: `<p class="kx-sheet-note">${L('Read-only review. Players and owners manage their own reservations.', 'عرض للمراجعة فقط. يدير اللاعبون وأصحاب الملاعب حجوزاتهم بأنفسهم.')}</p>`,
-            actions: [{label: L('All bookings', 'كل الحجوزات'), href: '#bookings'}].concat(fieldId ? [{label: L('View public listing', 'عرض صفحة الملعب'), href: '/Pages/Fields/field-details.html?id=' + fieldId}] : [])}));
+            actions: [{label: L('All bookings', 'كل الحجوزات'), href: '#bookings'}].concat(fieldId ? [{label: L('View public listing', 'عرض صفحة الملعب'), href: '/fields/details?id=' + fieldId}] : [])}));
     }
     // Admin payment review: one row per payment operation, shown in full in the sheet.
     function showPayment(row) {
@@ -763,7 +764,7 @@
         const title = op.querySelector('.kx-cell-button')?.textContent.trim() || op.childNodes[0]?.textContent.trim();
         const amount = cell('Amount') || cell('JOD price'), alloc = cell('Booking allocation');
         const jod = amount?.querySelector('.kx-amount')?.textContent.trim() || amount?.childNodes[0]?.textContent.trim() || '';
-        const usd = cell('USD test amount'), usdText = amount?.querySelector('.kx-usd')?.textContent.replace(/\s*(test|تجريبي)$/, '').trim() || usd?.childNodes[0]?.textContent.trim() || '';
+        const usd = cell('USD test amount'), usdText = amount?.querySelector('.kx-usd')?.textContent.replace(/\s*(test|إلكتروني)$/, '').trim() || usd?.childNodes[0]?.textContent.trim() || '';
         // The split in plain words, from the allocation cell's data (no rate tables or accounting jargon).
         const split = alloc?.dataset.booking === 'yes' ? `<section class="kx-sheet-section"><h3>${L('How it splits', 'توزيع المبلغ')}</h3><ul class="kx-sheet-lines">`
             + `<li>${L('Platform', 'الموقع')} (${esc(alloc.dataset.rate || '0')}%): <b>${esc(alloc.dataset.site || '0.00')} JOD</b></li>`
@@ -778,7 +779,7 @@
             facts: fact(I.user, L('Paid by', 'دفع بواسطة'), esc(cell('Paid by')?.textContent.trim())) + fact(I.date, L('Created · Amman', 'التاريخ · عمّان'), esc((smalls[1] || '').replace(/\s*·\s*(Amman|عمّان|عمان)\s*$/, '').replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/, m => ar() ? AR_MONTHS[m] : m))) +
                 (cell('Review')?.textContent.trim().length > 1 ? fact(I.card, L('Review', 'المراجعة'), L('Manual financial review required', 'تحتاج مراجعة مالية يدوية')) : '') +
                 fact(I.money, L('Amount', 'المبلغ'), esc(jod)) +
-                fact(I.card, L('Charged (test)', 'المبلغ المدفوع (تجريبي)'), esc(usdText.replace(/^≈\s*/, ''))),
+                fact(I.card, L('Charged (test)', 'المبلغ المدفوع (إلكتروني)'), esc(usdText.replace(/^≈\s*/, ''))),
             extra: split,
             actions});
         (window.KicksDialogs?.open || (d => d.showModal()))(sheet); done(sheet);
@@ -831,17 +832,17 @@
             if (v !== version) return;
             const members = (t.members || []).map(m => `<li><span aria-hidden="true">${esc(String(m.name || '').trim().split(/\s+/).slice(0, 2).map(w => Array.from(w)[0]).join(''))}</span><div><strong dir="auto">${esc(m.name)}</strong><small>${esc([m.position, m.role === 'Captain' ? L('Captain', 'القائد') : ''].filter(Boolean).join(' · '))}</small></div></li>`).join('');
             const count = (t.members || []).length;
-            done(frame({kind, image: t.logo, title: t.name, status: t.open ? L('Open', 'مفتوح') : null, subtitle: esc([t.area, t.city].filter(Boolean).join(' · ')),
+            done(frame({kind, image: t.logo, title: t.name, status: t.pendingApproval ? L('Awaiting approval','بانتظار الموافقة') : t.open ? L('Open', 'مفتوح') : null, subtitle: esc([t.area, t.city].filter(Boolean).join(' · ')),
                 facts: fact(I.ball, L('Format', 'النوع'), esc(t.format)) + fact(I.level, L('Level', 'المستوى'), esc(t.level)) +
                     fact(I.user, L('Captain', 'القائد'), esc(t.captain)) + fact(I.date, L('Usually plays', 'موعد اللعب المعتاد'), esc(t.schedule)),
                 extra: meter(count, t.capacity, L('Squad', 'التشكيلة')) +
                     (t.bio ? `<section class="kx-sheet-section"><h3>${L('About', 'نبذة')}</h3><p dir="auto">${esc(t.bio)}</p></section>` : '') +
                     (members ? `<section class="kx-sheet-section"><h3>${L('Players', 'اللاعبون')}</h3><ul class="kx-sheet-people">${members}</ul></section>` : ''),
-                actions: [{label: t.isCaptain ? L('Manage team', 'إدارة الفريق') : L('Open team page', 'صفحة الفريق'), href: '/Pages/Teams/teams.html?team=' + id, primary: !!t.isCaptain}]}));
+                actions: [{label: t.isCaptain && !t.pendingApproval ? L('Manage team', 'إدارة الفريق') : L('Open team page', 'صفحة الفريق'), href: '/teams?team=' + id, primary: !!t.isCaptain}]}));
             sheet.querySelector('.kx-sheet-top')?.classList.add('is-logo');
         } catch { if (v === version) failed(kind); }
     }
-    const routes = [[/field-details\.html\?id=(\d+)/, showField], [/game-details\.html\?id=(\d+)/, showGame], [/tournament-details\.html\?id=(\d+)/, showTournament], [/teams\.html\?team=(\d+)/, showTeam]];
+    const routes = [[/fields\/details\?id=(\d+)/, showField], [/open-games\/details\?id=(\d+)/, showGame], [/tournaments\/details\?id=(\d+)/, showTournament], [/teams\?team=(\d+)/, showTeam]];
     document.addEventListener('click', event => {
         if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         const view = document.querySelector('#dashboardView');
@@ -871,7 +872,7 @@
         // A click anywhere on a row that has a details link opens that link's sheet.
         const row = target.closest('tbody tr');
         if (row && !target.closest('button, input, select, textarea, label')) {
-            const inner = row.querySelector('[data-booking-view]') || row.querySelector('[data-kx-booking]') || row.querySelector('a[href*="-details.html?id="], a[href*="teams.html?team="]');
+            const inner = row.querySelector('[data-booking-view]') || row.querySelector('[data-kx-booking]') || row.querySelector('a[href*="/details?id="], a[href*="/teams?team="]');
             if (inner) { event.preventDefault(); inner.click(); }
         }
     }, true);
@@ -925,7 +926,7 @@
         'Your football starts here': 'كرة القدم تبدأ من هنا', 'Find a local pitch or join an Open Game. Your reservations and upcoming activity will appear here.': 'اعثر على ملعب قريب أو انضم إلى مباراة مفتوحة. ستظهر هنا حجوزاتك ونشاطك القادم.',
         'Explore Open Games': 'استكشف المباريات المفتوحة', 'Football is better together': 'كرة القدم أجمل مع فريق', 'Create a team or find your place in a squad.': 'أنشئ فريقاً أو ابحث عن مكانك في تشكيلة.', 'Explore teams': 'استكشف الفرق',
         'The five latest reservations.': 'آخر خمسة حجوزات.', 'View all': 'عرض الكل',
-        'Five most recently created reservations': 'آخر خمسة حجوزات أُنشئت', 'Stripe TEST MODE ONLY · No automatic refunds, commissions or payouts.': 'وضع اختبار Stripe فقط · لا استرداد تلقائي ولا عمولات ولا تحويلات.',
+        'Five most recently created reservations': 'آخر خمسة حجوزات أُنشئت', 'Follow booking payments and refund requests.': 'تابع دفعات الحجوزات وطلبات الاسترداد.',
         Bookings: 'الحجوزات', 'Review reservations, session times and booking status.': 'راجع الحجوزات ومواعيد الجلسات وحالاتها.', Overview: 'نظرة عامة',
         'Reservation history': 'سجل الحجوزات', Search: 'بحث', 'Field, player or status': 'الملعب أو اللاعب أو الحالة', 'Field review': 'مراجعة الملاعب',
         'Field, city or owner': 'الملعب أو المدينة أو المالك', 'Review pitches, locations and availability.': 'راجع الملاعب ومواقعها وتوفرها.',
@@ -937,11 +938,11 @@
         'Find an account': 'ابحث عن حساب', Status: 'الحالة', 'All statuses': 'جميع الحالات', Approve: 'قبول', Reject: 'رفض', Reactivate: 'إعادة تفعيل', Deactivate: 'إيقاف',
         'Name or email': 'الاسم أو البريد الإلكتروني', Player: 'لاعب', 'Field owner': 'صاحب ملعب', Users: 'المستخدمون',
         'Review access requests and manage account status.': 'راجع طلبات الانضمام وأدر حالة الحسابات.', Feedback: 'الآراء',
-        'CliQ local simulation history · separate from Stripe': 'سجل محاكاة CliQ المحلية · منفصل عن Stripe', 'Stripe sandbox payments': 'مدفوعات Stripe التجريبية', 'Loading payments…': 'جارٍ تحميل المدفوعات…',
+        'CliQ payment history': 'سجل دفعات كليك', 'Payments': 'مدفوعات Stripe الإلكترونية', 'Loading payments…': 'جارٍ تحميل المدفوعات…',
         'Needs financial review': 'تحتاج مراجعة مالية', 'All payments': 'كل المدفوعات',
         'No bookings to show': 'لا توجد حجوزات لعرضها', 'Find your next pitch to reserve a session.': 'ابحث عن ملعبك القادم واحجز جلسة.', 'Reservations for your fields will appear here.': 'ستظهر هنا حجوزات ملاعبك.',
-        'Booking allocation from verified successful Stripe TEST payments only. Pending payments, cancellations, financial reviews and CliQ simulations are excluded. No cash payout or separate transfer; gateway fees are not calculated here.': 'يُحتسب توزيع الحجز من مدفوعات Stripe التجريبية الناجحة والمؤكدة فقط. تُستثنى المدفوعات المعلّقة والإلغاءات والمراجعات المالية ومحاكاة CliQ. لا يوجد صرف نقدي ولا تحويل منفصل، ولا تُحتسب رسوم بوابة الدفع هنا.',
-        'Review sandbox transactions and payments requiring attention.': 'راجع المعاملات التجريبية والمدفوعات التي تحتاج إلى متابعة.',
+        'Booking allocation from verified successful Stripe payments only. Pending payments, cancellations, financial reviews and CliQ simulations are excluded. No cash payout or separate transfer; gateway fees are not calculated here.': 'يُحتسب توزيع الحجز من مدفوعات Stripe الإلكترونية الناجحة والمؤكدة فقط. تُستثنى المدفوعات المعلّقة والإلغاءات والمراجعات المالية ومحاكاة CliQ. لا يوجد صرف نقدي ولا تحويل منفصل، ولا تُحتسب رسوم بوابة الدفع هنا.',
+        'Review sandbox transactions and payments requiring attention.': 'راجع المعاملات الإلكترونية والمدفوعات التي تحتاج إلى متابعة.',
         'Community feedback': 'آراء المجتمع', 'Name or message': 'الاسم أو الرسالة', 'Read community feedback and ratings.': 'اطّلع على آراء المجتمع وتقييماته.',
         'Direct messages': 'الرسائل المباشرة', 'Keep your football plans in one conversation.': 'اجمع خطط مبارياتك في محادثة واحدة.', Refresh: 'تحديث',
         Contacts: 'جهات الاتصال', 'Find a contact': 'ابحث عن جهة اتصال', 'Your next conversation starts here.': 'محادثتك القادمة تبدأ من هنا.',
@@ -954,10 +955,10 @@
         'Introduction title (required)': 'عنوان التعريف (مطلوب)', 'Introduction description (required)': 'وصف التعريف (مطلوب)', 'City (required)': 'المدينة (مطلوبة)',
         'Public contact text': 'نص التواصل العام', 'Save presentation': 'حفظ التغييرات',
         'The platform share is deducted from the booking total. The customer total does not increase. New bookings only.': 'تُخصم حصة المنصة من إجمالي الحجز، ولا يزيد المبلغ على العميل. تنطبق على الحجوزات الجديدة فقط.',
-        'All-time totals, whatever the filters or page.': 'إجماليات كل الفترات، مهما كانت الفلاتر أو الصفحة.', 'Stripe TEST allocation': 'توزيع مدفوعات Stripe التجريبية',
+        'All-time totals, whatever the filters or page.': 'إجماليات كل الفترات، مهما كانت الفلاتر أو الصفحة.', 'Stripe allocation': 'توزيع مدفوعات Stripe الإلكترونية',
         'Booking commission': 'عمولة الموقع', 'Platform commission (%)': 'نسبة الموقع (%)', 'Save commission': 'حفظ النسبة',
         'Only verified successful Stripe booking payments count toward the platform share. Pending, failed, cancelled and CliQ simulations do not count. Existing bookings keep their original percentage.': 'تُحتسب حصة المنصة من مدفوعات Stripe الناجحة والمؤكدة فقط، ولا تُحتسب المدفوعات المعلّقة أو الفاشلة أو الملغاة أو محاكاة CliQ. تحتفظ الحجوزات الحالية بنسبتها الأصلية.',
-        'Test allocation only: no bank transfers, payouts or automatic refunds. Payments flagged for financial review are excluded.': 'توزيع تجريبي فقط: لا تحويلات بنكية ولا صرف ولا استرداد تلقائي. تُستثنى المدفوعات المحالة إلى المراجعة المالية.',
+        'Test allocation only: no bank transfers, payouts or automatic refunds. Payments flagged for financial review are excluded.': 'توزيع إلكتروني فقط: لا تحويلات بنكية ولا صرف ولا استرداد تلقائي. تُستثنى المدفوعات المحالة إلى المراجعة المالية.',
         'Site settings': 'إعدادات الموقع', "Manage the site's public information and contact details.": 'أدر معلومات الموقع العامة وبيانات التواصل.',
         'Venue operations': 'إدارة الملاعب', 'Manage your venues, reservations and competitions in one place.': 'أدر ملاعبك وحجوزاتك ومنافساتك من مكان واحد.',
         'Manage fields': 'إدارة الملاعب', 'Your fields': 'ملاعبك', 'All reservation statuses': 'جميع حالات الحجوزات', 'Your active games': 'مبارياتك النشطة',
@@ -965,7 +966,7 @@
         'My fields': 'ملاعبي', 'Add field': 'إضافة ملعب', Restore: 'استعادة', Edit: 'تعديل', Archive: 'أرشفة',
         'Your field bookings': 'حجوزات ملاعبك', 'Sessions of 1 or 2 hours, between 13:00 and 23:00.': 'جلسات مدتها ساعة أو ساعتين، بين الساعة 13:00 و23:00.',
         'Total paid booking revenue': 'إجمالي إيرادات الحجوزات المدفوعة', 'Platform commission deducted': 'عمولة المنصة المخصومة', 'Net owner earnings': 'صافي أرباح المالك',
-        'All-time totals, independent of list filters and pages. CliQ simulations, unpaid/cancelled bookings and financial reviews are excluded. Test allocation before gateway fees; no cash payout.': 'إجماليات كل الفترات، بغض النظر عن الفلاتر والصفحات. تُستثنى محاكاة CliQ والحجوزات غير المدفوعة أو الملغاة والمراجعات المالية. توزيع تجريبي قبل رسوم بوابة الدفع، ولا يوجد صرف نقدي.',
+        'All-time totals, independent of list filters and pages. CliQ simulations, unpaid/cancelled bookings and financial reviews are excluded. Test allocation before gateway fees; no cash payout.': 'إجماليات كل الفترات، بغض النظر عن الفلاتر والصفحات. تُستثنى محاكاة CliQ والحجوزات غير المدفوعة أو الملغاة والمراجعات المالية. توزيع إلكتروني قبل رسوم بوابة الدفع، ولا يوجد صرف نقدي.',
         'Search bookings': 'ابحث في الحجوزات', 'All bookings': 'كل الحجوزات', 'Upcoming / in progress': 'القادمة والجارية', History: 'السجل', Apply: 'تطبيق',
         'All times are Amman time.': 'كل الأوقات بتوقيت عمّان.', 'Reservations, session times, payment status and available actions': 'الحجوزات ومواعيد الجلسات وحالة الدفع والإجراءات المتاحة',
         View: 'عرض', Complete: 'إتمام', 'Field, city or status': 'الملعب أو المدينة أو الحالة', 'Create Open Game': 'إنشاء مباراة مفتوحة', 'Organised by me': 'من تنظيمي',
@@ -974,7 +975,7 @@
         'Find a pitch': 'ابحث عن ملعب', 'Your active joined games': 'المباريات النشطة التي انضممت إليها', 'Your active team entries': 'مشاركات فريقك النشطة',
         'Completed bookings': 'الحجوزات المكتملة', 'Finished reservations': 'الحجوزات المنتهية', 'My team': 'فريقي', 'Team challenges': 'تحديات الفريق',
         'Your reservations': 'حجوزاتك', 'Book a field': 'احجز ملعبًا',
-        'Cancel an unpaid hold any time before kick-off, and a confirmed reservation up to 3 hours before. After that, contact the field owner.': 'بتقدر تلغي الحجز المعلّق قبل موعده بأي وقت، والحجز المؤكد لحد 3 ساعات قبل المباراة. بعدها تواصل مع صاحب الملعب.',
+        'Cancel a pitch reservation before kick-off. If you cancel, your payment will not be refunded.': 'يمكنك إلغاء حجز الملعب قبل البداية. إذا ألغيت، لن تسترد المبلغ المدفوع.',
         'My games': 'مبارياتي', 'My entries': 'مشاركاتي', 'Your joined games and match history.': 'المباريات التي انضممت إليها وسجل مبارياتك.',
         'My tournaments': 'بطولاتي', "Follow your team's tournament entries and schedule.": 'تابع مشاركات فريقك في البطولات ومواعيدها.',
         'Team directory': 'دليل الفرق', 'Manage teams': 'إدارة الفرق', 'My requests': 'طلباتي', 'All teams': 'كل الفرق', 'Search teams': 'ابحث في الفرق',
@@ -990,7 +991,7 @@
         'Assigned role': 'الدور المعيّن', Download: 'تنزيل', Review: 'مراجعة', 'Not a field booking': 'ليس حجز ملعب',
         'Not included in confirmed allocation': 'غير مشمول في التوزيع المؤكد', 'Counted in earnings': 'محسوب في الأرباح',
         'Not counted in earnings': 'غير محسوب في الأرباح',
-        Captain: 'القائد', Member: 'عضو', 'CliQ demo · Simulated success': 'محاكاة CliQ · ناجحة', 'Legacy / deferred': 'قديم / مؤجل', 'Session ended': 'انتهت الجلسة'
+        Captain: 'القائد', Member: 'عضو', 'CliQ demo · Payment confirmed': 'محاكاة CliQ · ناجحة', 'Legacy / deferred': 'قديم / مؤجل', 'Session ended': 'انتهت الجلسة'
     };
     const MONTH_AR = {Jan: 'يناير', Feb: 'فبراير', Mar: 'مارس', Apr: 'أبريل', May: 'مايو', Jun: 'يونيو', Jul: 'يوليو', Aug: 'أغسطس', Sep: 'سبتمبر', Oct: 'أكتوبر', Nov: 'نوفمبر', Dec: 'ديسمبر'};
     const MON = '(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)';
@@ -1020,8 +1021,8 @@
         [/^(.+) · Open challenge$/, (m, team) => `${team} · تحدٍّ مفتوح`],
         [/^(\d+) pending team requests?\. Manage your roster and captaincy\.$/, (m, n) => `طلبات الانضمام المعلّقة: ${n}. أدر تشكيلة فريقك وقيادته.`],
         [/^(\d+) paid bookings? counted · (.+)$/, (m, n, rest) => `${arCount(n, NOUN.booking)} مدفوعة محسوبة · ${UI_AR[rest] || rest}`],
-        [/^Verified test captures: ([\d.,]+) USD · (\d+) payment\(s\) need manual financial review\.$/, (m, amt, n) => `المبالغ التجريبية المؤكدة: ${amt} USD · ${arCount(n, NOUN.payment)} بحاجة إلى مراجعة مالية يدوية.`],
-        [/^([\d.,]+) USD test$/, (m, amt) => `${amt} USD تجريبي`],
+        [/^Verified test captures: ([\d.,]+) USD · (\d+) payment\(s\) need manual financial review\.$/, (m, amt, n) => `المبالغ الإلكترونية المؤكدة: ${amt} USD · ${arCount(n, NOUN.payment)} بحاجة إلى مراجعة مالية يدوية.`],
+        [/^([\d.,]+) USD test$/, (m, amt) => `${amt} USD إلكتروني`],
         [/^([\d.,]+) JOD · site$/, (m, amt) => `${amt} JOD · للمنصة`],
         [/^Site (\d+(?:\.\d+)?)% · ([\d.,]+) JOD$/, (m, pct, amt) => `المنصة ${pct}% · ${amt} JOD`],
         [/^Net ([\d.,]+) JOD$/, (m, amt) => `الصافي ${amt} JOD`],
@@ -1207,7 +1208,7 @@
         translateDashboard(view);
         foldFilters(view);
         view.querySelectorAll('table').forEach(mountSort);
-        view.querySelectorAll('tbody tr').forEach(row => { if (row.querySelector('a[href*="-details.html?id="], a[href*="teams.html?team="], [data-booking-view], .kx-cell-button')) row.classList.add('kx-row-link'); });
+        view.querySelectorAll('tbody tr').forEach(row => { if (row.querySelector('a[href*="/details?id="], a[href*="/teams?team="], [data-booking-view], .kx-cell-button')) row.classList.add('kx-row-link'); });
         // A field photo whose file is missing falls back to the default pitch picture (once, so a missing fallback can't loop).
         view.querySelectorAll('img.kx-field-thumb:not([data-kx-fallback])').forEach(img => {
             img.dataset.kxFallback = '';
@@ -1239,7 +1240,7 @@
         // Links that open a sheet read as names; the few that still lead to a full page read as quiet buttons.
         view.querySelectorAll('a[href]').forEach(a => {
             const href = a.getAttribute('href');
-            if (/(field|game|tournament)-details\.html\?id=\d+|teams\.html\?team=\d+/.test(href)) a.classList.add('kx-sheet-link');
+            if (/(?:fields|open-games|tournaments)\/details\?id=\d+|teams\?team=\d+/.test(href)) a.classList.add('kx-sheet-link');
             else if (!href.startsWith('#') && !href.startsWith('mailto:') && !a.classList.contains('dash-btn') && !a.classList.contains('kx-link-quiet') && !a.classList.contains('account-document') && !a.closest('.kx-applied, nav, .kx-seg') && a.closest('.competition-rows, td, .kx-ledger, .data-panel')) a.classList.add('kx-link-btn');
         });
         // Other dashboard scripts still render ↗ and ledger arrow icons; links here open sheets or read as buttons, so drop them.

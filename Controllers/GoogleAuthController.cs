@@ -143,7 +143,7 @@ public sealed class GoogleAuthController(UserManager<User> users, SignInManager<
             if (storageKey is not null) documents.Delete(storageKey);
             throw;
         }
-        return await Notice("Request submitted. An administrator will review your information and assign your account role. You can log in once approved.");
+        return await Notice("registration-pending");
     }
 
     private async Task<ExternalLoginInfo?> VerifiedLogin()
@@ -180,6 +180,6 @@ public sealed class GoogleAuthController(UserManager<User> users, SignInManager<
     {
         await HttpContext.SignOutAsync(IdentityConstants.ExternalScheme);
         TempData["AuthNotice"] = message;
-        return LocalRedirect("/Pages/Auth/login.html");
+        return LocalRedirect("/auth/login");
     }
 }

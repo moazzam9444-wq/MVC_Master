@@ -25,7 +25,7 @@
     const signature = JSON.stringify([game.id, game.title, game.startsAt, game.count, game.capacity, !!preview]);
     if (signature === previous) return;
     previous = signature;
-    content.innerHTML = window.KicksHomeCards.game(game, preview ? '/Pages/OpenGames/open-games.html' : undefined);
+    content.innerHTML = window.KicksHomeCards.game(game, preview ? '/open-games' : undefined);
     panel.hidden = false;
   }
 

@@ -59,10 +59,10 @@
         ? `${filters.time} · Check schedule`
         : "Check selected date"
       : "Check schedule";
-    return `<a class="fl-field-card" href="Pages/Fields/field-details.html?id=${encodeURIComponent(field.id)}" aria-label="View ${esc(field.name)}, ${esc(field.city)}, ${esc(field.price)} JD per hour"><div class="field-media"><img src="${esc(image)}" alt="Football pitch at ${esc(field.name)}" width="800" height="520" loading="lazy" decoding="async"><span class="field-format">${esc(field.type)}</span></div><div class="field-card-info"><p class="field-place">${esc([field.area, field.city].filter(Boolean).join(", "))}</p><h3>${esc(field.name)}</h3><span class="field-availability">${availability}</span><div class="field-card-bottom"><span class="field-price">${esc(field.price)} JD <small>/ hour</small></span><span class="field-arrow" aria-hidden="true">↗</span></div></div></a>`;
+    return `<a class="fl-field-card" href="/fields/details?id=${encodeURIComponent(field.id)}" aria-label="View ${esc(field.name)}, ${esc(field.city)}, ${esc(field.price)} JD per hour"><div class="field-media"><img src="${esc(image)}" alt="Football pitch at ${esc(field.name)}" width="800" height="520" loading="lazy" decoding="async"><span class="field-format">${esc(field.type)}</span></div><div class="field-card-info"><p class="field-place">${esc([field.area, field.city].filter(Boolean).join(", "))}</p><h3>${esc(field.name)}</h3><span class="field-availability">${availability}</span><div class="field-card-bottom"><span class="field-price">${esc(field.price)} JD <small>/ hour</small></span><span class="field-arrow" aria-hidden="true">↗</span></div></div></a>`;
   }
   function emptyFields() {
-    return `<div class="empty-fields"><div class="empty-fields-photo"><img src="assets/images/matchday-pitch.webp" alt="An illuminated football pitch, shown as promotional imagery" width="1600" height="900" loading="lazy"></div><div class="empty-fields-copy"><span class="fl-eyebrow">YOUR NEXT GAME IS OUT THERE</span><h3>${filters ? "LET’S FIND<br>ANOTHER MATCH." : "GREAT GAMES<br>START HERE."}</h3><p>${filters ? "No fields match this search. Try another location, date, or time." : "No fields published yet. Explore KICKS, or register as a field owner to bring your pitch to the community."}</p><a class="text-link" href="${filters ? "Pages/Fields/fields.html" : "Pages/Auth/register.html"}">${filters ? "Explore all fields" : "List your field"} <span aria-hidden="true">↗</span></a></div></div>`;
+    return `<div class="empty-fields"><div class="empty-fields-photo"><img src="assets/images/matchday-pitch.webp" alt="An illuminated football pitch, shown as promotional imagery" width="1600" height="900" loading="lazy"></div><div class="empty-fields-copy"><span class="fl-eyebrow">YOUR NEXT GAME IS OUT THERE</span><h3>${filters ? "LET’S FIND<br>ANOTHER MATCH." : "GREAT GAMES<br>START HERE."}</h3><p>${filters ? "No fields match this search. Try another location, date, or time." : "No fields published yet. Explore KICKS, or register as a field owner to bring your pitch to the community."}</p><a class="text-link" href="${filters ? "/fields" : "/auth/register"}">${filters ? "Explore all fields" : "List your field"} <span aria-hidden="true">↗</span></a></div></div>`;
   }
   function gameCard(game, fields) {
     const field = fields.find((f) => f.id === game.fieldId);
@@ -82,7 +82,7 @@
       : spots
         ? `${spots} ${spots === 1 ? "spot" : "spots"} left`
         : "Full";
-    return `<a class="fl-game-row" href="Pages/OpenGames/game-details.html?id=${encodeURIComponent(game.id)}"><span class="game-date-block">${esc(month)}<strong>${esc(day)}</strong></span><div class="game-row-main"><h3>${esc(game.title)}</h3><p>${esc(field.name)} · ${esc(field.city)}</p><div class="game-row-detail"><span>${esc(game.time)} · ${esc(field.type)}</span><span>${esc(label)}</span><span>${esc(game.price)} JD / player</span></div></div><span class="game-row-arrow" aria-hidden="true">↗</span></a>`;
+    return `<a class="fl-game-row" href="/open-games/details?id=${encodeURIComponent(game.id)}"><span class="game-date-block">${esc(month)}<strong>${esc(day)}</strong></span><div class="game-row-main"><h3>${esc(game.title)}</h3><p>${esc(field.name)} · ${esc(field.city)}</p><div class="game-row-detail"><span>${esc(game.time)} · ${esc(field.type)}</span><span>${esc(label)}</span><span>${esc(game.price)} JD / player</span></div></div><span class="game-row-arrow" aria-hidden="true">↗</span></a>`;
   }
   function cupCard(cup, fields) {
     const field = fields.find((f) => f.id === cup.fieldId);
@@ -93,7 +93,7 @@
         : cup.teams < cup.capacity
           ? "Registration open"
           : "Full";
-    return `<a class="fl-cup-row" href="Pages/Tournaments/tournament-details.html?id=${encodeURIComponent(cup.id)}"><div class="cup-topline"><span>${esc(label)}</span><span>${esc(cup.date)}</span></div><h3>${esc(cup.name)}</h3><div class="cup-meta"><span>${esc(field.city)}</span><span>${esc(field.type)}</span><span>${esc(cup.teams)} / ${esc(cup.capacity)} teams</span></div><div class="cup-row-bottom"><span>${esc(cup.fee)} JD / team</span><span aria-hidden="true">↗</span></div></a>`;
+    return `<a class="fl-cup-row" href="/tournaments/details?id=${encodeURIComponent(cup.id)}"><div class="cup-topline"><span>${esc(label)}</span><span>${esc(cup.date)}</span></div><h3>${esc(cup.name)}</h3><div class="cup-meta"><span>${esc(field.city)}</span><span>${esc(field.type)}</span><span>${esc(cup.teams)} / ${esc(cup.capacity)} teams</span></div><div class="cup-row-bottom"><span>${esc(cup.fee)} JD / team</span><span aria-hidden="true">↗</span></div></a>`;
   }
   function renderHighlights() {
     const fields = store.list("fields"),

@@ -232,3 +232,10 @@ body[data-dashboard="admin"] #sqlPaymentRefund .dash-btn { display:inline-flex; 
 body[data-dashboard="admin"] #sqlPaymentRefund .dash-btn.secondary { border-color:var(--desk-rule); background:var(--desk-paper); color:var(--desk-ink); }
 body[data-dashboard="admin"] #sqlPaymentRefund .dash-btn:disabled { opacity:.6; cursor:progress; }
 .kx-col-actions .kx-refund-btn { margin-inline-end:6px; }
+
+.kx-dashboard .team-approvals {grid-column:1/-1;padding:clamp(16px,2vw,26px);border:1px solid var(--desk-rule);border-radius:22px;background:var(--desk-paper);color:var(--desk-ink)}
+.team-approvals h2 {margin:0 0 14px;font-size:21px}
+.team-approvals form {border-top:1px solid var(--desk-rule);padding-block:14px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.team-approvals form div {flex:1 1 220px;min-width:0;overflow-wrap:anywhere}
+.team-approvals p {color:var(--desk-muted);margin:4px 0 0}
+html[lang^=ar] .team-approvals [lang=en],html:not([lang^=ar]) .team-approvals [lang=ar] {display:none}

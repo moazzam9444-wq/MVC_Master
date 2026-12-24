@@ -1,7 +1,7 @@
 
 (() => {
   const getElement = (id) => document.getElementById(id);
-  let registering = location.pathname.endsWith("/register.html");
+  let registering = location.pathname.endsWith("/auth/register");
   const form = getElement("authForm");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const card = document.querySelector(".auth-panel");
@@ -10,7 +10,7 @@
   // Both URLs share one form. Turning the card changes its mode in place.
   function updateMode() {
     document.body.classList.toggle("register-page", registering);
-    form.action = registering ? "/Pages/Auth/register.html" : "/Pages/Auth/login.html";
+    form.action = registering ? "/auth/register" : "/auth/login";
     document.title = registering ? "Join the team | KICKS" : "Welcome back | KICKS";
     form.querySelector(".role-fieldset").hidden = !registering;
     getElement("nameGroup").hidden = !registering;
@@ -26,9 +26,9 @@
     const requestedRole = form.dataset.requestedRole || new URLSearchParams(location.search).get("role");
     if (registering && ["player", "owner"].includes(requestedRole)) form.querySelector('[name="role"][value="' + requestedRole + '"]').checked = true;
     getElement("switchCopy").innerHTML = registering
-      ? 'Already have an account? <a href="login.html">Log in</a>'
-      : 'New to the team? <a href="register.html">Create an account</a>';
-    getElement("switchCopy").querySelector("a").href = (registering ? "login.html" : "register.html") + location.search;
+      ? 'Already have an account? <a href="/auth/login">Log in</a>'
+      : 'New to the team? <a href="/auth/register">Create an account</a>';
+    getElement("switchCopy").querySelector("a").href = (registering ? "/auth/login" : "/auth/register") + location.search;
     updateRole();
   }
   function updateProofName() {
@@ -110,7 +110,7 @@
         await turn.finished;
       }
       history.pushState(null, "", link.href);
-      registering = location.pathname.endsWith("/register.html");
+      registering = location.pathname.endsWith("/auth/register");
       updateMode();
       window.scrollTo({ top: 0, behavior: "instant" });
       if (!reducedMotion.matches) {
@@ -122,7 +122,7 @@
     } finally { delete card.dataset.turning; form.inert = false; }
   });
   addEventListener("popstate", () => {
-    registering = location.pathname.endsWith("/register.html");
+    registering = location.pathname.endsWith("/auth/register");
     updateMode();
   });
   document.querySelectorAll("[data-password]").forEach((button) =>

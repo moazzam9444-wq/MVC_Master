@@ -13,8 +13,8 @@ static class DataPresentationTests
   void Check(bool ok,string label){if(!ok)throw new Exception("FAIL: "+label);passed++;Console.WriteLine("PASS: "+label);}
   try{
    using var guest=factory.NewClient();
-   foreach(var path in new[]{"/index.html","/Pages/Auth/login.html"}){var html=await guest.GetStringAsync(path);Check(!html.Contains("name=\"kicks-data-presentation\""),"protected home/auth excluded: "+path);}
-   foreach(var path in new[]{"/Pages/Fields/fields.html","/Pages/Fields/field-details.html?id=1","/Pages/OpenGames/open-games.html","/Pages/Teams/teams.html","/Pages/Challenges/challenges.html","/Pages/Tournaments/tournaments.html"}){
+   foreach(var path in new[]{"/","/auth/login"}){var html=await guest.GetStringAsync(path);Check(!html.Contains("name=\"kicks-data-presentation\""),"protected home/auth excluded: "+path);}
+   foreach(var path in new[]{"/fields","/fields/details?id=1","/open-games","/teams","/challenges","/tournaments"}){
     using var response=await guest.GetAsync(path);if(response.StatusCode!=HttpStatusCode.OK){Check(response.StatusCode==HttpStatusCode.NotFound,"existing missing detail remains missing: "+path);continue;}
     var html=await response.Content.ReadAsStringAsync();Check(html.Contains("name=\"kicks-data-presentation\""),"public content opted in: "+path);Check(Regex.Matches(html,"src=\"/js/data-pager.js").Count==1,"one shared pager dependency: "+path);
    }
@@ -22,10 +22,10 @@ static class DataPresentationTests
     using var scope=factory.Services.CreateScope();var users=scope.ServiceProvider.GetRequiredService<UserManager<User>>();var email="data-ui-"+Guid.NewGuid().ToString("N")+"@example.test";
     var user=new User{UserName=email,Email=email,FullName="Data Presentation Test "+role,Status="Active",EmailConfirmed=true};
     Check((await users.CreateAsync(user,"DashboardVisualTest2026!")).Succeeded,"isolated identity: "+role);created.Add(user.Id);Check((await users.AddToRoleAsync(user,role)).Succeeded,"existing role: "+role);
-    using var client=factory.NewClient();var form=await client.GetStringAsync("/Pages/Auth/login.html");var token=WebUtility.HtmlDecode(Regex.Match(form,"name=\"__RequestVerificationToken\"[^>]*value=\"([^\"]+)\"").Groups[1].Value);
-    using var login=await client.PostAsync("/Pages/Auth/login.html",new FormUrlEncodedContent(new Dictionary<string,string>{{"Email",email},{"Password","DashboardVisualTest2026!"},{"__RequestVerificationToken",token}}));Check(login.StatusCode==HttpStatusCode.Redirect,"unchanged login: "+role);
-    var dashboard=await client.GetStringAsync("/Pages/Dashboard/"+role+".html");Check(dashboard.Contains("name=\"kicks-data-presentation\""),"content scope: "+role);Check(dashboard.IndexOf("/css/data-presentation.css")>dashboard.IndexOf("/css/dashboard/chrome.css"),"component layer follows protected chrome: "+role);
-    var paths=role=="admin"?new[]{"/Pages/Auth/accounts","/dashboard/records/fields","/dashboard/records/bookings","/dashboard/records/feedback","/payments/history"}:role=="owner"?new[]{"/owner/fields","/bookings"}:new[]{"/bookings"};
+    using var client=factory.NewClient();var form=await client.GetStringAsync("/auth/login");var token=WebUtility.HtmlDecode(Regex.Match(form,"name=\"__RequestVerificationToken\"[^>]*value=\"([^\"]+)\"").Groups[1].Value);
+    using var login=await client.PostAsync("/auth/login",new FormUrlEncodedContent(new Dictionary<string,string>{{"Email",email},{"Password","DashboardVisualTest2026!"},{"__RequestVerificationToken",token}}));Check(login.StatusCode==HttpStatusCode.Redirect,"unchanged login: "+role);
+    var dashboard=await client.GetStringAsync("/dashboard/"+role);Check(dashboard.Contains("name=\"kicks-data-presentation\""),"content scope: "+role);Check(dashboard.IndexOf("/css/data-presentation.css")>dashboard.IndexOf("/css/dashboard/chrome.css"),"component layer follows protected chrome: "+role);
+    var paths=role=="admin"?new[]{"/accounts","/dashboard/records/fields","/dashboard/records/bookings","/dashboard/records/feedback","/payments/history"}:role=="owner"?new[]{"/owner/fields","/bookings"}:new[]{"/bookings"};
     foreach(var path in paths){
      using var response=await client.GetAsync(path);Check(response.StatusCode==HttpStatusCode.OK,"existing read endpoint: "+role+path);var html=await response.Content.ReadAsStringAsync();
      Check(html.Contains("data-no-pagination"),"server dataset never client-paged: "+path);Check(html.Contains("data-kx-pager"),"shared server pager: "+path);

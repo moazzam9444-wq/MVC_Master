@@ -23,11 +23,11 @@
 
   // كل دور له صفحة داشبورد مختلفة.
   function dashboard(account = current()) {
-    if (!account) return url('Pages/Auth/login.html');
-    return url('Pages/Dashboard/' + account.role + '.html');
+    if (!account) return url('/auth/login');
+    return url('/dashboard/' + account.role);
   }
   function loginUrl() {
-    const target = new URL("Pages/Auth/login.html", siteRoot);
+    const target = new URL("/auth/login", siteRoot);
     target.searchParams.set(
       "returnTo",
       location.pathname + location.search + location.hash,
@@ -85,7 +85,7 @@
     const nav = document.querySelector("#mainNavbar");
     if (!nav) return;
     nav
-      .querySelectorAll('a[href*="Auth/login.html"]')
+      .querySelectorAll('a[href*="/auth/login"]')
       .forEach((link) => link.remove());
     let slot = document.getElementById("navbarAccount");
     if (!slot) {
@@ -98,9 +98,9 @@
     if (!account) {
       slot.innerHTML =
         '<a class="account-login" href="' +
-        url("Pages/Auth/login.html") +
+        url("/auth/login") +
         '" data-shell-en="Log in" data-shell-ar="تسجيل الدخول">Log in</a>' +
-        '<a class="account-register" href="' + url("Pages/Auth/register.html") +
+        '<a class="account-register" href="' + url("/auth/register") +
         '" data-shell-en="Sign up" data-shell-ar="إنشاء حساب">Sign up</a>';
       return;
     }

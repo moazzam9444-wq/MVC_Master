@@ -48,6 +48,7 @@ public sealed partial class TournamentService(
     {
         if (!Validator.TryValidateObject(input, new ValidationContext(input), [], true)
             || string.IsNullOrWhiteSpace(input.Name)
+            || input.EntryFee < KicksMvc.Services.Payments.PaymentRules.MinimumPaidJod
             || decimal.Round(input.EntryFee, 2) != input.EntryFee)
             throw new ActivityException("Check tournament text, capacity, format, fee and dates.", 400);
 

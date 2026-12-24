@@ -12,7 +12,7 @@ public sealed class WorkspaceService(KicksDbContext db, TimeProvider clock)
         var now=clock.GetUtcNow();
         var bookings=db.Bookings.AsNoTracking().Where(b=>role=="admin" || (role=="owner" ? b.OwnerId==actor && b.Field.OwnerId==actor : b.UserId==actor));
         var games=db.OpenGames.AsNoTracking().Where(g=>g.Status=="Scheduled" && g.EndsAt>now &&
-            (role=="admin" || (role=="owner" ? g.OrganizerId==actor : g.Participants.Any(p=>p.UserId==actor && p.Status=="Joined"))));
+            (role=="admin" || (role=="owner" ? g.OrganizerId==actor : g.Participants.Any(p=>p.UserId==actor && (p.Status=="Joined" || p.Status=="Pending" && db.GatewayPayments.Any(pay=>pay.GameParticipantId==p.Id && pay.Status=="Pending" && pay.HoldExpiresAt>now))))));
         var tournaments=db.Tournaments.AsNoTracking().Where(t=>t.Status!="Cancelled" && t.Status!="Archived" && t.Status!="Completed" && t.EndsAt>now &&
             (role=="admin" || (role=="owner" ? t.CreatedBy==actor : t.Registrations.Any(r=>r.Players.Any(p=>p.UserId==actor) && r.Status=="Registered"))));
         var metrics=new List<WorkspaceMetric>();
@@ -28,7 +28,7 @@ public sealed class WorkspaceService(KicksDbContext db, TimeProvider clock)
             if(role=="owner")metrics.Add(new("Your fields",await db.Fields.CountAsync(f=>f.OwnerId==actor),"Published and archived","#fields"));
             metrics.Add(new("Bookings",await bookings.CountAsync(),"All reservation statuses","#bookings"));
             metrics.Add(new("Open games",await games.CountAsync(),role=="owner"?"Your active games":"Your active joined games","#memberships"));
-            if(role=="owner")metrics.Add(new("Players joined",await db.GameParticipants.CountAsync(p=>p.Status=="Joined" && games.Any(g=>g.Id==p.GameId)),"Across your active Open Games","#memberships"));
+            if(role=="owner")metrics.Add(new("Players joined",await db.GameParticipants.CountAsync(p=>(p.Status=="Joined" || p.Status=="Pending" && db.GatewayPayments.Any(pay=>pay.GameParticipantId==p.Id && pay.Status=="Pending" && pay.HoldExpiresAt>now)) && games.Any(g=>g.Id==p.GameId)),"Across your active Open Games","#memberships"));
             metrics.Add(new("Tournaments",await tournaments.CountAsync(),role=="owner"?"Your active tournaments":"Your active team entries",role=="owner"?"#tournaments":"#registrations"));
         }
         var groups=await bookings.GroupBy(b=>b.Status).Select(g=>new {Status=g.Key,Count=g.Count()}).ToListAsync();
@@ -47,9 +47,9 @@ public sealed class WorkspaceService(KicksDbContext db, TimeProvider clock)
             .Select(b=>new WorkspaceRow(b.Field.Name,"#"+b.Id+" · "+b.DurationMinutes+" min · "+b.Price.ToString()+" JOD",b.StartsAt,b.Status,"#bookings",b.FieldId.ToString(),b.Id.ToString(),b.Player.FullName,b.DurationMinutes,b.Price)).ToListAsync();
         // Something that has started and not finished (a tournament over several days) is listed as running, dated by its end.
         var activity=await games.OrderBy(g=>g.StartsAt).ThenBy(g=>g.Id).Take(3)
-            .Select(g=>new WorkspaceRow(g.Title,g.Field.Name,g.StartsAt<=now?g.EndsAt:g.StartsAt,"Open game","/Pages/OpenGames/game-details.html?id="+g.Id,g.StartsAt<=now?"In progress":null)).ToListAsync();
+            .Select(g=>new WorkspaceRow(g.Title,g.Field.Name,g.StartsAt<=now?g.EndsAt:g.StartsAt,"Open game","/open-games/details?id="+g.Id,g.StartsAt<=now?"In progress":null)).ToListAsync();
         activity.AddRange(await tournaments.OrderBy(t=>t.StartsAt).ThenBy(t=>t.Id).Take(3)
-            .Select(t=>new WorkspaceRow(t.Name,t.Field.Name,t.StartsAt<=now?t.EndsAt:t.StartsAt,"Tournament","/Pages/Tournaments/tournament-details.html?id="+t.Id,t.StartsAt<=now?"In progress":null)).ToListAsync());
+            .Select(t=>new WorkspaceRow(t.Name,t.Field.Name,t.StartsAt<=now?t.EndsAt:t.StartsAt,"Tournament","/tournaments/details?id="+t.Id,t.StartsAt<=now?"In progress":null)).ToListAsync());
         var team=role=="player"?await db.Teams.AsNoTracking().Where(t=>t.CaptainId==actor||t.Members.Any(m=>m.UserId==actor)).Select(t=>new{t.Name,t.Id,t.CaptainId}).FirstOrDefaultAsync():null;
         var requests=team is null?0:await db.TeamRequests.CountAsync(r=>r.Status=="Pending" && (team.CaptainId==actor?r.TeamId==team.Id:r.UserId==actor));
         return new(role,metrics,statuses,recent,activity.OrderBy(a=>a.Context=="In progress"?0:1).ThenBy(a=>a.Date).Take(5).ToList(),team?.Name,requests,upcoming);
@@ -80,7 +80,7 @@ public sealed class WorkspaceService(KicksDbContext db, TimeProvider clock)
                     f.City,
                     f.CreatedAt,
                     f.IsArchived ? "Archived" : f.Owner.Status == "Active" ? "Published" : "Owner inactive",
-                    f.IsArchived || f.Owner.Status != "Active" ? null : "/Pages/Fields/field-details.html?id=" + f.Id,
+                    f.IsArchived || f.Owner.Status != "Active" ? null : "/fields/details?id=" + f.Id,
                     f.Owner.FullName,
                     f.Format,
                     null,
@@ -128,7 +128,7 @@ public sealed class WorkspaceService(KicksDbContext db, TimeProvider clock)
                 "#" + x.Id + " · " + x.Player.FullName + " · " + x.DurationMinutes + " min",
                 x.StartsAt,
                 x.Status,
-                "/Pages/Fields/field-details.html?id=" + x.FieldId,
+                "/fields/details?id=" + x.FieldId,
                 null,
                 "#" + x.Id,
                 x.Player.FullName,

@@ -4,7 +4,7 @@ namespace KicksMvc.Controllers;
 
 public class MeetingsController : Controller
 {
-    [HttpGet("/Pages/Meetings/meeting.html")]
+    [HttpGet("/meetings/details")]
     public IActionResult Legacy() => View();
 
 }

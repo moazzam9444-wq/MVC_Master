@@ -735,6 +735,9 @@ namespace KicksMvc.Data.Migrations
                         .HasColumnType("int")
                         .HasColumnName("user_id");
 
+                    b.Property<bool>("WaitingForRoster")
+                        .HasColumnType("bit");
+
                     b.HasKey("Id")
                         .HasName("PK_game_participants");
 
@@ -1037,6 +1040,9 @@ namespace KicksMvc.Data.Migrations
                     b.Property<decimal>("PlayerFee")
                         .HasColumnType("decimal(12,2)")
                         .HasColumnName("player_fee");
+
+                    b.Property<bool>("RecruitmentSent")
+                        .HasColumnType("bit");
 
                     b.Property<DateTimeOffset>("StartsAt")
                         .HasColumnType("datetimeoffset(0)")
@@ -1485,6 +1491,9 @@ namespace KicksMvc.Data.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(36)")
                         .HasColumnName("name");
+
+                    b.Property<bool>("PendingApproval")
+                        .HasColumnType("bit");
 
                     b.Property<string>("UsualMatchday")
                         .IsRequired()

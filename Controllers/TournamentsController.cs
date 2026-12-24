@@ -4,10 +4,10 @@ namespace KicksMvc.Controllers;
 
 public class TournamentsController : Controller
 {
-    [HttpGet("/Pages/Tournaments/tournaments.html")]
+    [HttpGet("/tournaments")]
     public IActionResult Index() => View();
 
-    [HttpGet("/Pages/Tournaments/tournament-details.html")]
+    [HttpGet("/tournaments/details")]
     public IActionResult Details() => View();
 
 }

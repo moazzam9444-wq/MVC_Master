@@ -203,8 +203,8 @@
     const isTeam = kind === "teams";
     const isChallenge = kind === "challenges";
     const directory = {
-      games: "/Pages/OpenGames/open-games.html", tournaments: "/Pages/Tournaments/tournaments.html",
-      teams: "/Pages/Teams/teams.html", challenges: "/Pages/Challenges/challenges.html"
+      games: "/open-games", tournaments: "/tournaments",
+      teams: "/teams", challenges: "/challenges"
     }[kind];
     const modes = isTeam ? [["my","My team"],["requests","My requests"],["discover","All teams"]]
       : isChallenge ? [["browse","Challenge board"],["sent","My challenges"],["received","My applications / invitations"]]
@@ -244,7 +244,7 @@
         meta.append(fragment);
       });
       badge.className = "kx-status";
-      badge.textContent = isTeam ? (item.isCaptain ? "Captain" : item.isMember ? "Member" : item.open ? "Recruiting" : "Closed") : item.status;
+      badge.textContent = isTeam ? (item.pendingApproval ? "Pending" : item.isCaptain ? "Captain" : item.isMember ? "Member" : item.open ? "Recruiting" : "Closed") : item.status;
       badge.dataset.status = badge.textContent;
       summary.append(title,meta,badge);
       const info = document.createElement("p");
@@ -254,7 +254,7 @@
         : item.count+" / "+item.capacity+(kind === "games" ? " players · "+item.durationMinutes+" minutes" : " teams · "+item.entryFee+" JOD per team");
       const link = document.createElement("a");
       link.href = isTeam ? directory+"?team="+item.id : isChallenge ? directory+"?mode="+form.elements.mode.value
-        : kind === "games" ? "/Pages/OpenGames/game-details.html?id="+item.id : "/Pages/Tournaments/tournament-details.html?id="+item.id;
+        : kind === "games" ? "/open-games/details?id="+item.id : "/tournaments/details?id="+item.id;
       link.textContent = isChallenge ? "Manage challenges" : "View details";link.dataset.uiEn = link.textContent;link.dataset.uiAr = isChallenge ? "إدارة التحديات" : "عرض التفاصيل";if(kind==="games"){link.className="dash-btn secondary competition-match-link";info.className="competition-match-info";}
       detail.append(summary,info);
       if (Array.isArray(item.participants) && item.participants.length) {
@@ -300,7 +300,7 @@
         + '<th scope="col">'+(games ? "Players" : "Teams")+'</th><th scope="col">Status</th><th scope="col"><span class="kx-sr-only">Actions</span></th></tr></thead><tbody></tbody></table>';
       const body = wrap.querySelector("tbody");
       for (const item of items) {
-        const href = games ? "/Pages/OpenGames/game-details.html?id="+item.id : "/Pages/Tournaments/tournament-details.html?id="+item.id;
+        const href = games ? "/open-games/details?id="+item.id : "/tournaments/details?id="+item.id;
         const count = Number(item.count) || 0, capacity = Number(item.capacity) || 0;
         const fill = capacity ? Math.min(100, Math.round(count / capacity * 100)) : 0;
         const extra = games ? ui(item.durationMinutes+" min", item.durationMinutes+" دقيقة")
@@ -554,7 +554,7 @@
     if (key === "bookingInfo") {
       const field = getRecord("fields", record.fieldId);
       const player = getRecord("users", record.userId);
-      return `<div class="table-venue"><img src="${escapeHtml(fieldThumbnail(field))}" alt="" loading="lazy"><div><strong class="table-primary" dir="auto">${escapeHtml(field?.name || "Unavailable field")}</strong><small class="table-secondary">${escapeHtml(player?.name || "Player")} · #${record.id}${record.challengeId ? `<br><a href="../Challenges/challenges.html?id=${record.challengeId}">${escapeHtml(record.teamNames?.join(" vs ") || "Team challenge")}</a>` : ""}</small></div></div>`;
+      return `<div class="table-venue"><img src="${escapeHtml(fieldThumbnail(field))}" alt="" loading="lazy"><div><strong class="table-primary" dir="auto">${escapeHtml(field?.name || "Unavailable field")}</strong><small class="table-secondary">${escapeHtml(player?.name || "Player")} · #${record.id}${record.challengeId ? `<br><a href="/challenges?id=${record.challengeId}">${escapeHtml(record.teamNames?.join(" vs ") || "Team challenge")}</a>` : ""}</small></div></div>`;
     }
     if (["price", "fee", "commission", "ownerNet"].includes(key)) return `<strong class="table-money">${Number(record[key] || 0).toFixed(2)} <small>JD</small></strong>`;
     if (key === "name" && kind === "users") return `<div class="table-person"><span class="table-initial" aria-hidden="true">${escapeHtml(record.name?.charAt(0) || "?")}</span><div><strong class="table-primary" dir="auto">${escapeHtml(record.name)}</strong><small class="table-secondary">${escapeHtml(record.email)}</small></div></div>`;
@@ -562,11 +562,11 @@
       const field = key === "fieldId" ? getRecord("fields", record.fieldId) : record;
       return `<div class="table-venue"><img src="${escapeHtml(fieldThumbnail(field))}" alt="" loading="lazy"><div><strong class="table-primary" dir="auto">${escapeHtml(field?.name || "Unavailable field")}</strong><small class="table-secondary">${escapeHtml(field?.city || "")}</small></div></div>`;
     }
-    if(key==='tournamentId')return `<a class="table-primary" href="../Tournaments/tournament-details.html?id=${record.tournamentId}" dir="auto">${escapeHtml(event?.name||"Tournament")}</a><small class="table-secondary">${escapeHtml(getRecord("fields",event?.fieldId)?.name||"")}</small>`;
+    if(key==='tournamentId')return `<a class="table-primary" href="/tournaments/details?id=${record.tournamentId}" dir="auto">${escapeHtml(event?.name||"Tournament")}</a><small class="table-secondary">${escapeHtml(getRecord("fields",event?.fieldId)?.name||"")}</small>`;
     if (["gameId", "tournamentId"].includes(key)) return `<strong class="table-primary" dir="auto">${escapeHtml(event?.title || event?.name || "Unavailable activity")}</strong><small class="table-secondary">${escapeHtml(getRecord("fields", event?.fieldId)?.name || "")}</small>`;
     if (["games", "tournaments"].includes(kind) && ["name", "title"].includes(key)) {
       const field = getRecord("fields", record.fieldId);
-      return `<div class="table-venue"><img src="${escapeHtml(fieldThumbnail(field))}" alt="" loading="lazy"><div><strong class="table-primary" dir="auto">${kind==='tournaments'?`<a href="../Tournaments/tournament-details.html?id=${record.id}">${escapeHtml(record[key])}</a>`:escapeHtml(record[key])}</strong><small class="table-secondary">${escapeHtml(field?.name || "Unavailable field")}</small></div></div>`;
+      return `<div class="table-venue"><img src="${escapeHtml(fieldThumbnail(field))}" alt="" loading="lazy"><div><strong class="table-primary" dir="auto">${kind==='tournaments'?`<a href="/tournaments/details?id=${record.id}">${escapeHtml(record[key])}</a>`:escapeHtml(record[key])}</strong><small class="table-secondary">${escapeHtml(field?.name || "Unavailable field")}</small></div></div>`;
     }
     if (["name", "title", "teamName"].includes(key)) return `<strong class="table-primary" dir="auto">${escapeHtml(record[key])}</strong>`;
     return getCellText(key, record[key]) || '<span class="table-secondary">—</span>';
@@ -586,7 +586,7 @@
         return `
         <tr data-search="${escapeHtml(searchText)}">
           ${cells.map((text) => "<td>" + text + "</td>").join("")}
-          ${role !== "player" ? `<td><div class="row-actions">${collectionName==='tournaments'?`<a class="dash-btn" href="../Tournaments/tournament-details.html?id=${record.id}">Details & bracket</a>`:''}${renderRowActions(collectionName, record)}</div></td>` : ""}
+          ${role !== "player" ? `<td><div class="row-actions">${collectionName==='tournaments'?`<a class="dash-btn" href="/tournaments/details?id=${record.id}">Details & bracket</a>`:''}${renderRowActions(collectionName, record)}</div></td>` : ""}
         </tr>`;
       })
       .join("");
@@ -623,7 +623,7 @@
   document.addEventListener('click',e=>{const b=e.target.closest('[data-payment-refund]');if(!b||view!=='revenue')return;e.preventDefault();e.stopPropagation();
    const ar=document.documentElement.lang.startsWith('ar'),amount=escapeHtml(b.dataset.amount),payer=escapeHtml(b.dataset.payer||'');document.getElementById('sqlPaymentRefund')?.remove();
    const d=document.createElement('dialog');d.id='sqlPaymentRefund';d.setAttribute('aria-labelledby','sqlPaymentRefundTitle');
-   d.innerHTML='<h2 id="sqlPaymentRefundTitle">'+(ar?'استرجاع هذه الدفعة؟':'Refund this payment?')+'</h2><p>'+(b.dataset.method==='jopacc'?(ar?'سيُسجّل استرجاع مبلغ '+amount+' دينار إلى '+payer+'. بيئة JoPACC التجريبية لا تحوّل أموالًا، فلن يُرسل أي مبلغ. لا يمكن التراجع عن هذه الخطوة.':'A refund of '+amount+' JOD to '+payer+' will be recorded. The JoPACC sandbox moves no money, so nothing is sent. This cannot be undone.'):(ar?'سيرجع مبلغ '+amount+' دينار إلى '+payer+' عبر Stripe في وضع الاختبار. لا يمكن التراجع عن هذه الخطوة.':amount+' JOD goes back to '+payer+' through Stripe in test mode. This cannot be undone.'))+'</p><p class="editor-error" role="alert"></p><div class="editor-actions"><button type="button" class="dash-btn secondary" data-close>'+(ar?'إلغاء':'Cancel')+'</button><button type="button" class="dash-btn" data-confirm>'+(ar?'استرجاع':'Refund')+'</button></div>';
+   d.innerHTML='<h2 id="sqlPaymentRefundTitle">'+(ar?'استرجاع هذه الدفعة؟':'Refund this payment?')+'</h2><p>'+(b.dataset.method==='jopacc'?(ar?'سيُسجّل استرجاع مبلغ '+amount+' دينار إلى '+payer+'. بيئة JoPACC الإلكترونية لا تحوّل أموالًا، فلن يُرسل أي مبلغ. لا يمكن التراجع عن هذه الخطوة.':'A refund of '+amount+' JOD to '+payer+' will be recorded. The JoPACC sandbox moves no money, so nothing is sent. This cannot be undone.'):(ar?'سيرجع مبلغ '+amount+' دينار إلى '+payer+' عبر Stripe في وضع الاختبار. لا يمكن التراجع عن هذه الخطوة.':amount+' JOD goes back to '+payer+' through Stripe in test mode. This cannot be undone.'))+'</p><p class="editor-error" role="alert"></p><div class="editor-actions"><button type="button" class="dash-btn secondary" data-close>'+(ar?'إلغاء':'Cancel')+'</button><button type="button" class="dash-btn" data-confirm>'+(ar?'استرجاع':'Refund')+'</button></div>';
    document.body.append(d);d.addEventListener('close',()=>d.remove());d.querySelector('[data-close]').onclick=()=>d.close();
    const ok=d.querySelector('[data-confirm]');ok.onclick=async()=>{ok.disabled=true;try{const form=new FormData();form.set('__RequestVerificationToken',JSON.parse(document.getElementById('kicks-auth-state').textContent).token);
     const r=await fetch('/payments/'+b.dataset.paymentRefund+'/refund',{method:'POST',body:form,credentials:'same-origin',headers:{Accept:'application/json'}});const data=await r.json().catch(()=>({}));
@@ -689,7 +689,7 @@
       const playerName = ownerView ? getRecord("users", booking.userId)?.name || "Player" : "";
       const search = Object.values(booking).join(" ") + " " + fieldName + " " + dateLabel + " " + playerName;
       return `<tr data-search="${escapeHtml(search.toLowerCase())}">
-        <td data-label="Field"><div class="reservation-field"><img src="${escapeHtml(fieldThumbnail(field))}" alt="" loading="lazy"><div><strong dir="auto">${escapeHtml(fieldName)}</strong><small>Booking #${escapeHtml(String(booking.id))}${ownerView ? " · " + escapeHtml(playerName) : ""}</small>${booking.challengeId ? `<small><a href="../Challenges/challenges.html?id=${booking.challengeId}">${escapeHtml(booking.teamNames?.join(" vs ") || "Team match")}</a></small>` : ""}</div></div></td>
+        <td data-label="Field"><div class="reservation-field"><img src="${escapeHtml(fieldThumbnail(field))}" alt="" loading="lazy"><div><strong dir="auto">${escapeHtml(fieldName)}</strong><small>Booking #${escapeHtml(String(booking.id))}${ownerView ? " · " + escapeHtml(playerName) : ""}</small>${booking.challengeId ? `<small><a href="/challenges?id=${booking.challengeId}">${escapeHtml(booking.teamNames?.join(" vs ") || "Team match")}</a></small>` : ""}</div></div></td>
         <td data-label="Date & time"><div class="reservation-schedule"><strong>${escapeHtml(dateLabel)}</strong><small>${escapeHtml(booking.time)} <span>· 1 hour</span></small></div></td>
         <td data-label="Amount"><strong class="reservation-price">${Number(booking.price || 0).toFixed(2)} <small>JD total</small></strong>${booking.splitPayment?`<small>${ownerView?'Two captain payments':('Your half: '+Number(booking.shares?.find(s=>s.userId===currentUserId)?.amount||0).toFixed(2)+' JD')}</small>`:''}</td>
         <td data-label="Payment"><div class="reservation-payment"><span class="payment-label payment-label--${paymentStyle}">${escapeHtml(payment)}</span><small>${escapeHtml(booking.splitPayment ? 'Split between both captains' : booking.challengeId ? "Booked by " + (getRecord("users", booking.userId)?.name || "Posting captain") : booking.paymentMethod || "No method recorded")}</small>${booking.splitPayment?`<small>${booking.shares.filter(s=>s.paid).length}/2 halves received${booking.status==='Pending'?' · Not confirmed yet':''}</small>`:''}</div></td>
@@ -697,7 +697,7 @@
       </tr>`;
     }).join("");
     getElement("dashboardView").innerHTML = `<section class="dash-panel reservations-panel" aria-label="Your bookings">
-      <div class="reservations-heading"><div><h2>${ownerView ? "Your field bookings" : "Your reservations"}</h2><p>Keep track of current bookings and completed booking history.</p></div>${ownerView ? "" : '<a class="dash-btn" href="../Fields/fields.html">Book a field</a>'}</div>
+      <div class="reservations-heading"><div><h2>${ownerView ? "Your field bookings" : "Your reservations"}</h2><p>Keep track of current bookings and completed booking history.</p></div>${ownerView ? "" : '<a class="dash-btn" href="/fields">Book a field</a>'}</div>
       <div class="reservations-tools"><label class="reservation-search" for="tableSearch"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><span class="visually-hidden">Search your bookings</span><input id="tableSearch" type="search" placeholder="Search by field, date or status"></label><span id="bookingResults" class="reservation-count">${records.length} booking${records.length === 1 ? "" : "s"}</span></div>
       <div class="table-wrap reservations-table-wrap"><table class="reservations-table" aria-label="Booking history"><thead><tr><th scope="col">Field</th><th scope="col">Date & time</th><th scope="col">Amount</th><th scope="col">Payment</th><th scope="col">Status</th></tr></thead><tbody>${rows}</tbody></table></div>
       <div id="emptySearch" class="reservations-empty" ${records.length ? "hidden" : ""}><h3>No bookings to show</h3><p>${records.length ? "Try a different field name, date or status." : "Your next game starts with the right pitch. Book a field to see it here."}</p></div>
@@ -861,7 +861,7 @@
   // نفس نافذة الإدخال تستخدم للإضافة والتعديل.
   function openEditor(kind, id, defaults = {}) {
     if(kind==='tournaments'&&!id&&role!=='admin'){showToast('Only an administrator can create a tournament.');return;}
-    if(kind==='registrations' && !id){location.assign(KicksAuth.url('Pages/Tournaments/tournaments.html'));return;}
+    if(kind==='registrations' && !id){location.assign(KicksAuth.url('/tournaments'));return;}
 
     const old = id ? getRecord(kind, id) : {};
     editing = { kind, old, defaults };

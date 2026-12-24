@@ -12,7 +12,7 @@ public class TournamentInput
     [Required] public DateTime? EndsLocal {get;set;}
     [AllowedValues(60,120)] public int MatchDurationMinutes {get;set;}=60;
     [Range(2,64)] public int Capacity {get;set;}=8;
-    [Range(typeof(decimal),"0","9999999999.99")] public decimal EntryFee {get;set;}
+    [Range(typeof(decimal),"0.50","9999999999.99")] public decimal EntryFee {get;set;} = 15;
     [StringLength(200)] public string? Prize {get;set;}
     [StringLength(40)] public string? Level {get;set;}="All levels";
     [Required,AllowedValues("Single elimination")] public string System {get;set;}="Single elimination";

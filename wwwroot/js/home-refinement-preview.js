@@ -25,14 +25,14 @@
   function render() {
     window.KicksHomePreview = { games };
     document.getElementById('home-fields-grid').innerHTML = fields.map(field => `
-      <a class="venue fl-field-card pitch-editorial" href="/Pages/Fields/fields.html">
+      <a class="venue fl-field-card pitch-editorial" href="/fields">
         <div class="venue-media"><img src="/assets/home-refinement/kicks-evening-pitch.webp" alt="Illustrative AI-generated football pitch" width="1672" height="941" loading="lazy"><span class="venue-tag">${field.format}</span></div>
         <div class="pitch-copy"><div class="pitch-identity"><p class="venue-meta">Amman / ${field.area}</p><h3>${field.name}</h3></div>
         <div class="pitch-foot"><p class="venue-price"><strong>${field.price} JD</strong><span>/ hour</span></p><span class="venue-link">View pitch ${arrow}</span></div></div>
       </a>`).join('');
-    document.getElementById('home-open-games-grid').innerHTML = games.map(game => window.KicksHomeCards.game(game, '/Pages/OpenGames/open-games.html')).join('');
-    document.getElementById('home-team-showcase').innerHTML = teams.map(team => window.KicksHomeCards.team({...team, city: 'Amman', count: team.players}, '/Pages/Teams/teams.html')).join('');
-    document.getElementById('home-tournaments-grid').innerHTML = window.KicksHomeCards.tournament({name: 'Demo · KICKS Community Cup', city: 'Amman', startsAt: '2026-11-28T17:00:00+03:00', format: '7v7', count: 4, capacity: 8, entryFee: 0}, '/Pages/Tournaments/tournaments.html');
+    document.getElementById('home-open-games-grid').innerHTML = games.map(game => window.KicksHomeCards.game(game, '/open-games')).join('');
+    document.getElementById('home-team-showcase').innerHTML = teams.map(team => window.KicksHomeCards.team({...team, city: 'Amman', count: team.players}, '/teams')).join('');
+    document.getElementById('home-tournaments-grid').innerHTML = window.KicksHomeCards.tournament({name: 'Demo · KICKS Community Cup', city: 'Amman', startsAt: '2026-11-28T17:00:00+03:00', format: '7v7', count: 4, capacity: 8, entryFee: 0}, '/tournaments');
     for (const id of ['home-fields-grid', 'home-open-games-grid', 'home-team-showcase']) {
       document.getElementById(id).setAttribute('aria-busy', 'false');
     }

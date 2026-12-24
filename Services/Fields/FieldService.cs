@@ -137,7 +137,7 @@ public sealed class FieldService(KicksDbContext db, IDataProtectionProvider prot
                 field.Longitude = input.Longitude;
                 field.LocationPrecision = "exact";
             }
-            if (KicksMvc.Services.Payments.PaymentRules.TooSmall(input.HourlyPrice)) throw new InvalidDataException(KicksMvc.Services.Payments.PaymentRules.Message);
+            if (input.HourlyPrice < KicksMvc.Services.Payments.PaymentRules.MinimumPaidJod) throw new InvalidDataException(KicksMvc.Services.Payments.PaymentRules.Message);
             field.Name = input.Name.Trim();
             field.City = input.City.Trim();
             field.Area = input.Area.Trim();

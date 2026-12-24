@@ -16,8 +16,8 @@
   const short = d => fmt(d,{day:'numeric',month:'short'});
   const dayName = d => d === today() ? t('Today','اليوم') : d === shift(today(),-1) ? t('Yesterday','مبارح') :
     d === shift(today(),1) ? t('Tomorrow','بكرة') : fmt(d,{weekday:'short'});
-  const source = '/Pages/World/';
-  const booking = '/Pages/Fields/fields.html';
+
+  const booking = '/fields';
   const codes = ['PL','PD','SA','BL1','FL1','CL','EC','WC','DED','PPL','ELC','BSA'];
   let date = query.get('date');
   if (!Array.from({length:15},(_,i)=>shift(today(),i-7)).includes(date)) date = today();
@@ -45,7 +45,7 @@
   }
   root.addEventListener('error',e=>{if(e.target.matches('img'))e.target.remove();},true);
   const club = team => `<span class="wf-club">${crest(team)}<bdi>${esc(team.name)}</bdi></span>`;
-  const teamLink = team => team.id > 0 ? `<a class="wf-team" href="${source}team.html?id=${team.id}">${club(team)}</a>` : club(team);
+  const teamLink = team => team.id > 0 ? `<a class="wf-team" href="/world-football/team?id=${team.id}">${club(team)}</a>` : club(team);
   function cta(title=t('Watching with friends?','بتحضروا المباراة مع بعض؟')) {
     return `<section class="wf-cta"><h2>${title}</h2><p>${t('Book a pitch near you','احجز ملعب قريب منك')}</p>
       <a class="wf-primary" href="${booking}">${t('Book a pitch','احجز ملعب')}${arrow}</a></section>`;
@@ -82,7 +82,7 @@
     const scheduled = !played && !status(m.status);
     const kickoff = `<time datetime="${esc(m.kickoff)}" dir="ltr">${time(m.kickoff)}</time>`;
     const result = scheduled ? kickoff : score(s);
-    return `<a class="wf-row ${scheduled?'wf-scheduled':''}" href="${source}match.html?id=${m.id}">
+    return `<a class="wf-row ${scheduled?'wf-scheduled':''}" href="/world-football/match?id=${m.id}">
       <span class="wf-when">${withDate?short(m.kickoff):''}${kickoff}${status(m.status)}</span>
       ${side('home',final && s.home>s.away)}<span class="wf-score ${played?'':'wf-vs'}">${result}</span>
       ${side('away',final && s.away>s.home)}${arrow}</a>`;
@@ -159,7 +159,7 @@
     const day=dayKey(new Date(m.kickoff));
     const scheduled = !hasScore(m.score) && !status(m.status);
     const results = t('Last five','آخر خمس نتائج');
-    return `<a class="wf-back" href="${source}world.html?date=${day}">${arrow}${t('Matches','المباريات')} · ${short(day)}</a>
+    return `<a class="wf-back" href="/world-football?date=${day}">${arrow}${t('Matches','المباريات')} · ${short(day)}</a>
       <section class="wf-card wf-board">
         ${button('table',esc(m.competition.name)+' · '+round(m)+arrow,m.competition.code,'wf-caption')}
         <div class="wf-duel">${teamLink(m.home)}<div><h1>${scheduled?`<time dir="ltr">${time(m.kickoff)}</time>`:score(m.score)}</h1>${status(m.status,true)}
@@ -179,7 +179,7 @@
       if(!positions.has(key)) positions.set(key,[]);
       positions.get(key).push(player.name);
     }
-    return `<a class="wf-back" href="${source}world.html">${arrow}${t('World football','كرة العالم')}</a>
+    return `<a class="wf-back" href="/world-football">${arrow}${t('World football','كرة العالم')}</a>
       <section class="wf-card wf-board">${crest(p.team)}<h1>${esc(p.team.name)}</h1>
       <p>${[p.country,p.founded?t('Founded ','تأسس ')+p.founded:'',p.venue].filter(Boolean).map(esc).join(' · ')}</p>
       ${colors.map(c=>`<span class="wf-swatch" title="${c}" style="background:${c}"></span>`).join('')}</section>
@@ -272,7 +272,7 @@
   }
   function update(focus) {
     term='';
-    const url=source+'world.html?date='+date+(comp?'&comp='+comp:'')+(tables?'&tab=tables':'');
+    const url='/world-football?date='+date+(comp?'&comp='+comp:'')+(tables?'&tab=tables':'');
     if(page!=='world') return location.assign(url);
     history.replaceState(null,'',url);
     render(focus);

@@ -1,10 +1,10 @@
 const date = new Intl.DateTimeFormat("en-GB", {day:"numeric",month:"short",year:"numeric",timeZone:"Asia/Amman"});
 const time = new Intl.DateTimeFormat("en-GB", {hour:"2-digit",minute:"2-digit",timeZone:"Asia/Amman"});
 const catalogues = {
-    fields: {api:"fields", route:"Fields/field-details.html?id=", info:r=>[r.city,r.type,r.price+" JOD / hour"]},
-    games: {api:"games", route:"OpenGames/game-details.html?id=", filter:r=>r.status==="Open" && r.capacity>r.count, badge:r=>date.format(new Date(r.startsAt))+" · "+time.format(new Date(r.startsAt)), info:r=>[r.field,r.city,(r.capacity-r.count)+" places left"]},
-    teams: {api:"teams?recruiting=true", route:"Teams/teams.html?team=", badge:r=>r.initials, info:r=>[r.city,r.level,r.format]},
-    tournaments: {api:"tournaments", route:"Tournaments/tournament-details.html?id=", badge:r=>date.format(new Date(r.startsAt)), info:r=>[r.status,r.field,r.city]}
+    fields: {api:"fields", route:"/fields/details?id=", info:r=>[r.city,r.type,r.price+" JOD / hour"]},
+    games: {api:"games", route:"/open-games/details?id=", filter:r=>r.status==="Open" && r.capacity>r.count, badge:r=>date.format(new Date(r.startsAt))+" · "+time.format(new Date(r.startsAt)), info:r=>[r.field,r.city,(r.capacity-r.count)+" places left"]},
+    teams: {api:"teams?recruiting=true", route:"/teams?team=", badge:r=>r.initials, info:r=>[r.city,r.level,r.format]},
+    tournaments: {api:"tournaments", route:"/tournaments/details?id=", badge:r=>date.format(new Date(r.startsAt)), info:r=>[r.status,r.field,r.city]}
 };
 function element(tag,text){
     const node=document.createElement(tag);
@@ -15,7 +15,7 @@ function card(kind,record){
     const spec=catalogues[kind];
     const link=document.createElement("a");
     link.className="record";
-    link.href="/Pages/"+spec.route+encodeURIComponent(record.id);
+    link.href=spec.route+encodeURIComponent(record.id);
     if(kind==="fields"){
         const src=record.images?.[0];
         const image=document.createElement(src?.startsWith("/media/fields/")?"img":"div");

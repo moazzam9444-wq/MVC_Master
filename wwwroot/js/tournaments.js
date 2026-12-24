@@ -58,7 +58,7 @@
         ? "Single elimination: winners advance through quarter-finals, semi-finals and the final."
         : "Two groups of four teams. The top two in each group advance to semi-finals, followed by the final.";
     getElement("cupFieldLink").href =
-      `../Fields/field-details.html?id=${field.id}`;
+      `/fields/details?id=${field.id}`;
     getElement("cupPrize").textContent = cup.prize;
     getElement("cupFee").textContent = cup.fee;
     getElement("cupAvailability").textContent = status(cup);
@@ -69,11 +69,11 @@
     function renderRegistered(){
       const host=getElement('registeredTeamList');if(!host)return;const permitted=KicksStore.tournamentAccess(cup.id).view;host.parentElement.hidden=!permitted;if(!permitted){host.replaceChildren();return;}
       const rows=KicksStore.list('registrations').filter(r=>r.tournamentId===cup.id && r.status==='Registered');
-      host.innerHTML=rows.length?rows.map(r=>{const team=KicksStore.list('teams').find(t=>t.id===r.teamId);return '<p>'+(team?'<a href="../Teams/teams.html?team='+encodeURIComponent(team.id)+'">'+KicksStore.escape(team.name)+'</a>':KicksStore.escape(r.teamName))+(r.roster?' · '+r.roster.length+' registered players':'')+'</p>'+(r.roster?'<details><summary>Registered squad</summary><ul>'+r.roster.map(m=>'<li>'+KicksStore.escape(m.name||KicksStore.find('users',m.userId)?.name||'Player')+' · '+KicksStore.escape(m.position)+'</li>').join('')+'</ul></details>':'')}).join(''):'<p>No teams registered yet.</p>';
+      host.innerHTML=rows.length?rows.map(r=>{const team=KicksStore.list('teams').find(t=>t.id===r.teamId);return '<p>'+(team?'<a href="/teams?team='+encodeURIComponent(team.id)+'">'+KicksStore.escape(team.name)+'</a>':KicksStore.escape(r.teamName))+(r.roster?' · '+r.roster.length+' registered players':'')+'</p>'+(r.roster?'<details><summary>Registered squad</summary><ul>'+r.roster.map(m=>'<li>'+KicksStore.escape(m.name||KicksStore.find('users',m.userId)?.name||'Player')+' · '+KicksStore.escape(m.position)+'</li>').join('')+'</ul></details>':'')}).join(''):'<p>No teams registered yet.</p>';
     }
     renderRegistered();
     if (detailAccount?.role === 'admin') {
-      getElement('registeredTeamList')?.insertAdjacentHTML('beforebegin','<p><a href="../Dashboard/admin.html#registrations">Manage team registrations & demo refunds ↗</a></p>');
+      getElement('registeredTeamList')?.insertAdjacentHTML('beforebegin','<p><a href="/dashboard/admin#registrations">Manage team registrations & demo refunds ↗</a></p>');
     }
     window.addEventListener('kicks-account-change',renderRegistered);
     window.addEventListener('storage',renderRegistered);
@@ -226,7 +226,7 @@
       getElement('cupTeamCount').textContent=`${cup.teams} / ${cup.capacity} teams · ${remaining(cup)} ${remaining(cup)===1?'spot':'spots'} left`;
       getElement('cupProgress').max=cup.capacity;getElement('cupProgress').value=cup.teams;
       getElement('cupLocation').textContent=`${venue.name} · ${venue.area}, ${venue.city}`;
-      getElement('cupFieldLink').href=`../Fields/field-details.html?id=${venue.id}`;
+      getElement('cupFieldLink').href=`/fields/details?id=${venue.id}`;
       getElement('cupPhoto').src=KicksAuth.fieldImage(venue);
       getElement('cupPhoto').alt=`Football pitch at ${venue.name}`;
       getElement('cupSystem').textContent=cup.bracket?.started || cup.system==='Single elimination'
@@ -304,7 +304,7 @@
             <progress value="${cup.teams}" max="${cup.capacity}" aria-label="Registered teams"></progress>
             <div class="cup-card-bottom">
               <p><strong>${cup.fee} JD</strong><span> / team</span></p>
-              <a href="tournament-details.html?id=${cup.id}">View tournament ↗<span class="visually-hidden">: ${KicksStore.escape(cup.name)}</span></a>
+              <a href="/tournaments/details?id=${cup.id}">View tournament ↗<span class="visually-hidden">: ${KicksStore.escape(cup.name)}</span></a>
             </div>
           </div>
         </article>`;
@@ -315,7 +315,7 @@
     if(event.type==='keydown' && !['Enter',' '].includes(event.key))return;
     if(event.target.closest('a,button,input,select'))return;
     const card=event.target.closest('[data-cup-id]');if(!card)return;
-    event.preventDefault();location.assign('tournament-details.html?id='+card.dataset.cupId);
+    event.preventDefault();location.assign('/tournaments/details?id='+card.dataset.cupId);
   }
   getElement('cupGrid').addEventListener('click',openCard);
   getElement('cupGrid').addEventListener('keydown',openCard);

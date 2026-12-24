@@ -3,6 +3,7 @@ namespace KicksMvc.Models.Entities;
 public class OpenGame
 {
     public int Id { get; set; }
+    public bool RecruitmentSent { get; set; }
     public int OrganizerId { get; set; }
     public int FieldId { get; set; }
     public string Title { get; set; } = string.Empty;

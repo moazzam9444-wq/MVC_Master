@@ -22,7 +22,7 @@
     const clock = glyph('<circle cx="10" cy="10" r="7"/><path d="M10 6v4l3 2"/>');
     const level = glyph('<path d="M4 15v-3m6 3V8m6 7V4"/>');
     const chips = [[game.format,pitch],[game.level,level],[game.durationMinutes ? `${game.durationMinutes} min` : '',clock]].filter(([value])=>value);
-    const href = previewHref || `Pages/OpenGames/game-details.html?id=${encodeURIComponent(game.id)}`;
+    const href = previewHref || `/open-games/details?id=${encodeURIComponent(game.id)}`;
     const progress = knownCapacity ? `<div class="game-capacity" style="--game-fill:${Math.min(count,capacity)/capacity};--game-slots:${Math.min(40,Math.ceil(capacity))}"><div class="game-capacity-label"><span dir="auto">${esc(availability)}</span><small>${esc(count)} / ${esc(capacity)} players</small></div><progress value="${Math.min(count,capacity)}" max="${capacity}" aria-label="${esc(count)} of ${esc(capacity)} players joined"></progress><span class="game-meter-track" aria-hidden="true"><span class="game-meter-fill"></span></span></div>` : `<div class="game-capacity"><span dir="auto">${esc(availability)}</span></div>`;
     const entry = game.noPayment === true ? '<strong>Free</strong><small>No payment required</small>' : Number(game.playerFee)>0 ? `<strong>${esc(Number(game.playerFee).toFixed(2))} JOD</strong><small>Per player · test payment</small>` : '<strong>View price</strong><small>See match details</small>';
     return `<a class="game-row fl-game-row game-ticket" data-game-full="${full}" href="${esc(href)}"><span class="game-ticket-glow" aria-hidden="true"></span>
@@ -43,7 +43,7 @@
     if (knownCount) facts.push(['Teams', `${cup.count}${knownCapacity ? ' / '+cup.capacity : ''}`]);
     if (cup.format) facts.push(['Format', cup.format]);
     if (typeof cup.entryFee === 'number' && Number.isFinite(cup.entryFee) && cup.entryFee >= 0) facts.push(['Entry / team', cup.entryFee === 0 ? 'Free' : `${cup.entryFee.toFixed(2)} JOD`]);
-    const href = previewHref || `Pages/Tournaments/tournament-details.html?id=${encodeURIComponent(cup.id)}`;
+    const href = previewHref || `/tournaments/details?id=${encodeURIComponent(cup.id)}`;
     const photo = /^\/media\//.test(cup.image || '') ? `<img src="${esc(cup.image)}" alt="${esc(cup.field || 'Football venue for '+cup.name)}" width="600" height="400" loading="lazy" decoding="async">` : '';
     return `<article class="glory-tournament" data-glory-tournament="${esc(cup.id)}"><a class="glory-venue" href="${esc(href)}" aria-label="View ${esc(cup.name)}">${photo}<span class="glory-city" dir="auto">${esc(cup.city || 'View venue')}</span></a><div class="glory-tournament-copy"><div class="glory-tournament-meta"><span class="glory-registration${registration?' is-open':''}">${esc(cup.status || 'View details')}</span><time${Number.isFinite(start.getTime())?` datetime="${esc(cup.startsAt)}"`:''}>${esc(date)}</time></div><h4 dir="auto"><a href="${esc(href)}">${esc(cup.name)}</a></h4>${cup.field ? `<p class="glory-field" dir="auto">${esc(cup.field)}</p>` : ''}<dl class="glory-entry-facts">${facts.map(([label,value])=>`<div><dt>${label}</dt><dd><bdi>${esc(value)}</bdi></dd></div>`).join('')}</dl></div><div class="glory-entry-actions"><a class="glory-entry-link" href="${esc(href)}"><span>${registration?'View registration':'View tournament'}</span><span aria-hidden="true">↗</span></a><button type="button" class="glory-preview-draw" data-glory-select="${esc(cup.id)}" aria-pressed="false" aria-label="Show tournament path for ${esc(cup.name)}">Show tournament path <span aria-hidden="true">↑</span></button></div></article>`;
   }
@@ -61,7 +61,7 @@
     const badge = safeLogo
       ? `<img src="${esc(team.logo)}" width="160" height="176" loading="lazy" decoding="async" alt="">`
       : esc(team.initials || String(team.name || '').slice(0, 2));
-    const href = previewHref || `Pages/Teams/teams.html?team=${encodeURIComponent(team.id)}`;
+    const href = previewHref || `/teams?team=${encodeURIComponent(team.id)}`;
     const players = typeof team.count === 'number' && Number.isFinite(team.count) && team.count >= 0 ? `<div class="team-roster-count"><dt>Players</dt><dd>${esc(team.count)}</dd></div>` : '';
     const pin='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>';
     return `<article class="ed-club team-profile-card club-card">

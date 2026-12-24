@@ -16,7 +16,7 @@ public sealed class PaymentsController(StripePaymentService payments,SandboxSett
     [Authorize(Roles="player"),HttpPost("/payments/continue")]
     public Task<IActionResult> Continue(PaymentReference input)=>Run(async()=>!ModelState.IsValid?BadRequest():Json(new{redirectUrl=await selection.Start(Actor,await selection.Resolve(Actor,input),input.Method)}));
     [Authorize(Roles="admin"),HttpPost("/payments/{id:guid}/refund")]
-    public Task<IActionResult> Refund(Guid id)=>Run(async()=>Json(new{message=await payments.Refund(id,Actor)=="simulated"?"Simulated CliQ payment marked as refunded.":"Refund issued in Stripe TEST mode."}));
+    public Task<IActionResult> Refund(Guid id)=>Run(async()=>Json(new{message=await payments.Refund(id,Actor)=="simulated"?"CliQ payment refunded.":"Refund issued in Stripe."}));
     [Authorize(Roles="admin"),HttpGet("/payments/history")]
     public async Task<IActionResult> History(int page=1,bool review=false)=>page is <1 or >100000?BadRequest():PartialView("_PaymentHistory",await payments.History(page,review));
     [Authorize(Roles="admin"),HttpGet("/api/payments/history")]
@@ -75,7 +75,7 @@ public sealed class PaymentsController(StripePaymentService payments,SandboxSett
     {
         try{return await action();}
         catch(ActivityException e){return PaymentError(e.Status,e.Message);}
-        catch(Exception e){logger.LogError("Payment request {Method} {Path} failed: {Reason}",Request.Method,Request.Path.Value,PaymentLog.Describe(e));return PaymentError(503,"Sandbox payment processing is temporarily unavailable. Retry safely.");}
+        catch(Exception e){logger.LogError("Payment request {Method} {Path} failed: {Reason}",Request.Method,Request.Path.Value,PaymentLog.Describe(e));return PaymentError(503,"Payment processing is temporarily unavailable. Retry safely.");}
     }
     IActionResult PaymentError(int status,string message)
     {

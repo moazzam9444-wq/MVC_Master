@@ -8,7 +8,7 @@ const header=document.createElement('header');header.className='competition-head
 const title=body.querySelector('h1'),meta=body.querySelector('.eyebrow'),status=body.querySelector('.tu-status');
 const heading=document.createElement('div');heading.className='competition-heading';
 if(meta)heading.append(meta);if(title)heading.append(title);header.append(heading);if(status)header.append(status);
-const back=document.createElement('a');back.href='tournaments.html';back.className='competition-back';back.textContent='← All tournaments';header.prepend(back);
+const back=document.createElement('a');back.href='/tournaments';back.className='competition-back';back.textContent='← All tournaments';header.prepend(back);
 const aside=document.createElement('aside');aside.className='competition-aside';aside.setAttribute('aria-label','Venue photograph and tournament actions');if(image)aside.append(image);
 const actions=body.querySelector('.tu-actions');if(actions)aside.append(actions);
 body.classList.add('competition-overview');intro.prepend(header);intro.append(aside);

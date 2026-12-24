@@ -31,7 +31,7 @@
  menu.addEventListener('click',e=>{if(drawer&&e.target.closest('a'))setDrawer(false);});
  function scroll(){header.classList.toggle('home-nav-scrolled',scrollY>40);}addEventListener('scroll',scroll,{passive:true});scroll();mobile.addEventListener('change',()=>setDrawer(false));setDrawer(false);
  for(const a of header.querySelectorAll('a'))if(new URL(a.href).pathname===location.pathname)a.setAttribute('aria-current','page');
- if(!['player','owner','admin'].includes(window.KicksAuth?.current()?.role)){const teams=header.querySelector('a[href="Pages/Teams/teams.html"]');if(teams)teams.href='Pages/Teams/explore.html';}
+ if(!['player','owner','admin'].includes(window.KicksAuth?.current()?.role)){const teams=header.querySelector('a[href="/teams"]');if(teams)teams.href='/teams/explore';}
  function labels(){header.querySelectorAll('.avatar-button span,.avatar-menu strong,.avatar-menu small').forEach(el=>el.dir='auto');const theme=header.querySelector('.theme-toggle');if(theme)theme.setAttribute('aria-label','Switch to '+(document.documentElement.dataset.theme==='dark'?'light':'dark')+' theme');header.querySelectorAll('.account-login').forEach(a=>{if(a.textContent!=='Log in')a.textContent='Log in';});const logout=header.querySelector('#logoutAccount');if(logout)logout.textContent='Log out';header.querySelectorAll('.avatar-button img').forEach(img=>{img.width=36;img.height=36;});}
  new MutationObserver(labels).observe(document.querySelector('#navbarAccount'),{childList:true});document.addEventListener('DOMContentLoaded',labels,{once:true});addEventListener('kicks-theme-change',labels);
 })();

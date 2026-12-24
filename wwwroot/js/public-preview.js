@@ -48,7 +48,7 @@
    document.querySelectorAll('a[href]').forEach(link=>{
     const raw=link.getAttribute('href');if(!raw||raw.startsWith('#')||link.hasAttribute('download'))return;
     let url;try{url=new URL(raw,location.href);}catch{return;}
-    if(url.origin!==location.origin||!(/^\/Pages\//i.test(url.pathname)||url.pathname==='/index.html'||url.pathname==='/')||/\/Pages\/Dashboard\//i.test(url.pathname)||url.searchParams.get('preview')==='0'||url.searchParams.get('preview')==='1')return;
+    if(url.origin!==location.origin||!(/^\/Pages\//i.test(url.pathname)||url.pathname==='/'||url.pathname==='/')||/\/Pages\/Dashboard\//i.test(url.pathname)||url.searchParams.get('preview')==='0'||url.searchParams.get('preview')==='1')return;
     url.searchParams.set('preview','1');link.href=url.href;
    });
   }
@@ -59,7 +59,7 @@
   const bar=document.createElement('aside');bar.className='public-preview-banner';bar.setAttribute('aria-label','Temporary design preview');
   bar.innerHTML='<div><strong>معاينة ببيانات تجريبية</strong><span>الأسماء والأرقام والصور للعرض فقط. لا يتم حفظ حجوزات أو حسابات أو مدفوعات.</span></div><button type="button">إيقاف المعاينة</button><p role="status" aria-live="polite"></p>';
   const header=document.getElementById('site-header');if(header)header.after(bar);else document.body.prepend(bar);
-  bar.querySelector('button').onclick=()=>{try{sessionStorage.removeItem(key);}catch{}const url=new URL(location.href);url.searchParams.set('preview','0');url.searchParams.delete('team');if(url.pathname.includes('field-details'))url.pathname='/Pages/Fields/fields.html';if(url.pathname.includes('game-details'))url.pathname='/Pages/OpenGames/open-games.html';if(url.pathname.includes('tournament-details'))url.pathname='/Pages/Tournaments/tournaments.html';url.searchParams.delete('id');location.assign(url.href);};
+  bar.querySelector('button').onclick=()=>{try{sessionStorage.removeItem(key);}catch{}const url=new URL(location.href);url.searchParams.set('preview','0');url.searchParams.delete('team');if(url.pathname.includes('field-details'))url.pathname='/fields';if(url.pathname.includes('game-details'))url.pathname='/open-games';if(url.pathname.includes('tournament-details'))url.pathname='/tournaments';url.searchParams.delete('id');location.assign(url.href);};
   document.addEventListener('submit',event=>{if(event.target.matches('#filterForm,#filters,#actFilters,#tuFilters'))return;event.preventDefault();event.stopImmediatePropagation();bar.querySelector('[role=status]').textContent='هذه معاينة فقط. أوقف المعاينة لتنفيذ عمليات حقيقية.';},true);
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});else ready();

@@ -4,7 +4,7 @@
     var title = teams ? "Teams" : "Challenges";
     var player = User.IsInRole("player");
     var guest = User.Identity?.IsAuthenticated != true;
-    var destination = teams ? "/Pages/Teams/teams.html" : "/Pages/Challenges/challenges.html";
+    var destination = teams ? "/teams" : "/challenges";
 }
 <!doctype html>
 <html lang="en">
@@ -34,7 +34,7 @@
    @if (guest)
    {
     <p class="kx-copy">Sign in with a player account to @(teams ? "explore the team directory" : "view your team's challenges").</p>
-    <a class="kx-btn kx-btn--primary" style="margin-top:24px" href="/Pages/Auth/login.html?returnTo=@Uri.EscapeDataString(teams ? "/Pages/Teams/explore.html" : destination)">Sign in to explore @title.ToLowerInvariant()</a>
+    <a class="kx-btn kx-btn--primary" style="margin-top:24px" href="/auth/login?returnTo=@Uri.EscapeDataString(teams ? "/teams/explore" : destination)">Sign in to explore @title.ToLowerInvariant()</a>
    }
    else if (player)
    {
@@ -43,7 +43,7 @@
    else
    {
     <p class="kx-copy">@(teams ? "Team membership and roster tools are available to player accounts." : "Team challenges are available to player accounts.") With your current account, you can explore Open Games and tournaments.</p>
-    <a class="kx-btn kx-btn--primary" style="margin-top:24px" href="/Pages/OpenGames/open-games.html">Explore Open Games</a>
+    <a class="kx-btn kx-btn--primary" style="margin-top:24px" href="/open-games">Explore Open Games</a>
    }
   </section>
  </main>

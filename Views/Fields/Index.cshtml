@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@@400;500;600;700;800&family=Oswald:wght@@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="/css/style.css">
 <script src="/js/dialogs.js" asp-append-version="true" defer></script>
 <script src="/js/fields.js" asp-append-version="true" defer></script>
 <link rel="stylesheet" href="/css/account.css" asp-append-version="true">
@@ -82,7 +82,7 @@
     </form></section>
   </section>
   <section class="kx-wrap kx-grounds" aria-labelledby="resultsCount">
-    @if(User.IsInRole("owner")){<a class="kx-btn kx-btn--primary" href="/Pages/Dashboard/owner.html?addField=1#fields"><svg class="kx-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add your field</a>}
+    @if(User.IsInRole("owner")){<a class="kx-btn kx-btn--primary" href="/dashboard/owner?addField=1#fields"><svg class="kx-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add your field</a>}
     <div id="results" class="kx-results results">
       <div class="kx-results-tools results-toolbar"><div role="status" aria-live="polite"><h2 id="resultsCount"></h2><p id="activeFilters" hidden><button type="button" data-clear>Clear all</button></p></div><div class="kx-assistant-slot" data-kx-assistant-slot></div><div class="kx-sort sort-control"><label for="sortFields" class="kx-label">Sort by</label><select id="sortFields" class="kx-control" aria-label="Sort grounds"><option value="recommended">Recommended</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="rating">Top rated</option></select></div>
         <div class="pitch-layout" role="group" aria-label="Results layout">
@@ -99,7 +99,7 @@
       <div class="kx-results-bottom"><p id="resultsRange"></p><nav id="pagination" class="kx-pagination pagination-controls" aria-label="Field results pages"></nav></div>
     </div>
   </section>
-  <section class="kx-wrap kx-next-chapter"><div><p class="kx-kicker">MAKE IT A MATCH</p><h2 class="kx-h2">The pitch is ready.<br>Find your people.</h2></div><a class="kx-btn kx-btn--secondary" href="../OpenGames/open-games.html">Explore open games <svg class="kx-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></section>
+  <section class="kx-wrap kx-next-chapter"><div><p class="kx-kicker">MAKE IT A MATCH</p><h2 class="kx-h2">The pitch is ready.<br>Find your people.</h2></div><a class="kx-btn kx-btn--secondary" href="/open-games">Explore open games <svg class="kx-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></section>
   <noscript><div class="kx-wrap kx-empty"><h2>Find a field</h2><p>Enable JavaScript to load the venue catalogue and filters.</p></div></noscript>
 </main>
 @await Html.PartialAsync("_PublicFooter")

@@ -1,0 +1,18 @@
+<fieldset class="roles" id="roleSet" style="min-width:0"><legend data-i="acct"></legend>
+    <label><input type="radio" name="role" value="player" checked><svg class="auth-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg><span data-i="player"></span></label>
+    <label><input type="radio" name="role" value="owner"><svg class="auth-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zM12 5v14M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM2 9h3v6H2M22 9h-3v6h3"/></svg><span data-i="owner"></span></label></fieldset>
+<div class="field" id="nameGroup">
+    <div class="box"><svg class="auth-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>
+        <input id="fullName" name="fullName" autocomplete="name" maxlength="100" placeholder=" " aria-describedby="nameError"><label for="fullName" data-i="name"></label></div><p class="err" id="nameError"></p></div>
+<div class="field">
+    <div class="box"><svg class="auth-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>
+        <input id="email" name="email" value="@Model.Email" type="email" autocomplete="username" required maxlength="254" placeholder=" " aria-describedby="emailError mailHint"><label for="email" data-i="email"></label><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><p class="hint" id="mailHint"></p><p class="err" id="emailError"></p></div>
+<div class="field">
+    <div class="box pw"><svg class="auth-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>
+        <input id="password" name="password" type="password" autocomplete="current-password" required placeholder=" " aria-describedby="passwordHint passwordError"><label for="password" data-i="pass"></label><button class="eye" type="button" data-password="password" aria-pressed="false"></button></div><p id="passwordHint" hidden><span data-i="r1"></span><span data-i="r2"></span><span data-i="r3"></span></p><p class="err" id="passwordError"></p></div>
+<div class="field" id="confirmGroup">
+    <div class="box pw"><svg class="auth-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>
+        <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" placeholder=" " aria-describedby="confirmError"><label for="confirmPassword" data-i="confirm"></label><button class="eye" type="button" data-password="confirmPassword" aria-pressed="false"></button></div><p class="err" id="confirmError"></p></div>
+<div class="field" id="ownerProofGroup"><span class="lbl" data-i="proof"></span><div class="proof"><input id="ownerProof" name="OwnerProof" type="file" accept="application/pdf,image/jpeg,image/png,image/webp" aria-describedby="proofHint proofError proofFileName"><label class="pb" for="ownerProof"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-4 4 4-4 4 4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg><span data-i="attach"></span></label><span id="proofFileName" class="fn" aria-live="polite"></span></div><p id="proofHint" class="hint" data-i="proofHint"></p><p class="err" id="proofError"></p></div>
+<div id="approvalNotice" hidden><svg class="auth-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 7v5l3 2"/></svg><span data-i="approval"></span></div>
+<button id="submitAuth" class="go" type="submit"><span id="submitLabel"></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ar"/></svg></button>

@@ -45,11 +45,11 @@ static class PitchPlannerTests
    Check((await users.CreateAsync(user,password)).Succeeded,"create isolated "+role);owned.Add(user);
    Check((await users.AddToRoleAsync(user,role)).Succeeded,"assign "+role);
    var client=app.CreateClient(new(){AllowAutoRedirect=false});
-   var html=await client.GetStringAsync("/Pages/Auth/login.html");
+   var html=await client.GetStringAsync("/auth/login");
    var csrf=WebUtility.HtmlDecode(Regex.Match(html,"name=\"__RequestVerificationToken\"[^>]*value=\"([^\"]+)\"").Groups[1].Value);
-   using var signed=await client.PostAsync("/Pages/Auth/login.html",new FormUrlEncodedContent(new Dictionary<string,string>{{"Email",email},{"Password",password},{"__RequestVerificationToken",csrf}}));
+   using var signed=await client.PostAsync("/auth/login",new FormUrlEncodedContent(new Dictionary<string,string>{{"Email",email},{"Password",password},{"__RequestVerificationToken",csrf}}));
    Check(signed.StatusCode==HttpStatusCode.Redirect,"login "+role);
-   html=await client.GetStringAsync("/Pages/Dashboard/"+role+".html");
+   html=await client.GetStringAsync("/dashboard/"+role);
    var state=Regex.Match(html,"<script id=\"kicks-auth-state\"[^>]*>(.*?)</script>",RegexOptions.Singleline).Groups[1].Value;
    var token=JsonDocument.Parse(state).RootElement.GetProperty("token").GetString()!;
    return(client,token);
@@ -66,7 +66,7 @@ static class PitchPlannerTests
     var (client,token)=await SignIn(role);using(client){using var denied=await Post(client,new PitchPlannerRequest(),token);Check(Access.Denied(denied),role+" denied");}
    }
    var (owner,ownerToken)=await SignIn("owner");using(owner){
-    var html=await owner.GetStringAsync("/Pages/Dashboard/owner.html");
+    var html=await owner.GetStringAsync("/dashboard/owner");
     Check(html.Contains("/js/pitch-planner.js")&&html.Contains("/js/pitch-planner-core.js")&&html.Contains("/css/dashboard/pitch-planner.css"),"owner mounts planner assets");
     using(var r=await Post(owner,new PitchPlannerRequest(),""))Check(r.StatusCode==HttpStatusCode.BadRequest,"POST requires anti-forgery");
     var input=new PitchPlannerRequest{Notes="west bench. email private@example.test password: SecretExample"};

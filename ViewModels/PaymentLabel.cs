@@ -29,7 +29,7 @@ public static class PaymentLabel
         if (raw.StartsWith(cliq, StringComparison.Ordinal))
         {
             var inner = Known.GetValueOrDefault(raw[cliq.Length..]) ?? new(raw[cliq.Length..], raw[cliq.Length..], "none");
-            text = new(inner.En + " · CliQ demo", inner.Ar + " · تجربة CliQ", inner.Tone);
+            text = new(inner.En + " · CliQ", inner.Ar + " · CliQ", inner.Tone);
         }
         else text = Known.GetValueOrDefault(raw) ?? new(raw, raw, "none");
         return financialReview ? new(text.En + " · In financial review", text.Ar + " · قيد المراجعة المالية", "pending") : text;

@@ -3,6 +3,7 @@ namespace KicksMvc.Models.Entities;
 public class Team
 {
     public int Id { get; set; }
+    public bool PendingApproval { get; set; }
     public int CaptainId { get; set; }
     public string Name { get; set; } = string.Empty;
     public string City { get; set; } = string.Empty;

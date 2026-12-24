@@ -44,6 +44,32 @@ public sealed class OpenGameService(KicksDbContext db, FieldService fields, Acti
         return await db.OpenGames.SingleAsync(g => g.Id == id);
     }
 
+    public async Task Recruit()
+    {
+        var now = rules.Now;
+        var ids = await db.OpenGames.Where(g => !g.RecruitmentSent && g.Status == "Scheduled"
+            && g.StartsAt <= now.AddHours(4) && g.StartsAt > now.AddMinutes(30)
+            && fields.PublicFields.Any(f => f.Id == g.FieldId))
+            .Select(g => g.Id).ToListAsync();
+        foreach (var id in ids)
+        {
+            await using var tx = await db.Database.BeginTransactionAsync();
+            var game = await Gate(id);
+            if (game.RecruitmentSent || game.Status != "Scheduled" || game.StartsAt <= rules.Now.AddMinutes(30)) continue;
+            await payments.ExpireGameHolds(id);
+            var missing = game.Capacity - await db.GameParticipants.CountAsync(p => p.GameId == id && (p.Status == "Joined" || p.Status == "Pending"));
+            if (missing <= 0) continue;
+            var players = await db.UserRoles.Where(r => db.Roles.Any(role => role.Id == r.RoleId && role.Name == "player")
+                && db.Users.Any(u => u.Id == r.UserId && u.Status == "Active")).Select(r => r.UserId).ToListAsync();
+            var field = await db.Fields.Where(f => f.Id == game.FieldId).Select(f => f.Name).SingleAsync();
+            new NotificationService(db).Notify(players, "game.spots", new { name = field, start = game.StartsAt, missing },
+                $"/open-games/details?id={id}#reserve");
+            game.RecruitmentSent = true;
+            await db.SaveChangesAsync();
+            await tx.CommitAsync();
+        }
+    }
+
     static void Owner(OpenGame g, int actor, Field field)
     {
         if (g.OrganizerId != actor || field.OwnerId != actor)
@@ -62,7 +88,7 @@ public sealed class OpenGameService(KicksDbContext db, FieldService fields, Acti
     public async Task<object> QuoteGame(int actor, GameInput input)
     {
         var start = rules.Start(input);
-        if (input.PlayerFee < 0 || input.PlayerFee > 99999 || decimal.Round(input.PlayerFee, 2) != input.PlayerFee)
+        if (input.PlayerFee < KicksMvc.Services.Payments.PaymentRules.MinimumPaidJod || input.PlayerFee > 99999 || decimal.Round(input.PlayerFee, 2) != input.PlayerFee)
             throw new ActivityException("Enter a valid player price with up to two decimal places.", 400);
         if (KicksMvc.Services.Payments.PaymentRules.TooSmall(input.PlayerFee))
             throw new ActivityException(KicksMvc.Services.Payments.PaymentRules.Message, 400);
@@ -94,7 +120,7 @@ public sealed class OpenGameService(KicksDbContext db, FieldService fields, Acti
             DurationMinutes = q.Duration,
             q.Capacity,
             q.PlayerFee,
-            Payment = q.PlayerFee > 0 ? "Each player pays through Stripe TEST or CliQ simulation before joining." : "Free to join"
+            Payment = q.PlayerFee > 0 ? "Each player pays online to confirm their place." : "Free to join"
         };
     }
 
@@ -125,7 +151,7 @@ public sealed class OpenGameService(KicksDbContext db, FieldService fields, Acti
             return (existing.Id, true);
         }
 
-        if (q.Expiry < rules.Now || q.Start <= rules.Now || !rules.Valid(q.Start, q.Duration) || q.Capacity is < 2 or > 30)
+        if (q.PlayerFee < KicksMvc.Services.Payments.PaymentRules.MinimumPaidJod || q.Expiry < rules.Now || q.Start <= rules.Now || !rules.Valid(q.Start, q.Duration) || q.Capacity is < 2 or > 30)
             throw new ActivityException("This creation quote expired or is invalid.");
         await Eligible(actor, q.FieldId);
         if (await FieldOccupancy.Occupied(db, q.FieldId, q.Start, q.Start.AddMinutes(q.Duration)))
@@ -143,7 +169,7 @@ public sealed class OpenGameService(KicksDbContext db, FieldService fields, Acti
 
     public async Task<bool> Join(int actor, int id, string position) => (await JoinWithPayment(actor, id, position)).Replay;
 
-    // Joins a free game straight away; for a paid game, holds a place and returns the payment link.
+    // Reserve without charging. The final join opens the payment round for the roster.
     public async Task<(bool Replay, string? PaymentUrl)> JoinWithPayment(int actor, int id, string position)
     {
         await using var tx = await db.Database.BeginTransactionAsync();
@@ -183,11 +209,15 @@ public sealed class OpenGameService(KicksDbContext db, FieldService fields, Acti
             row = new() { GameId = id, UserId = actor, Position = position };
             db.GameParticipants.Add(row);
         }
-        row.Status = game.PlayerFee > 0 ? "Pending" : "Joined";
+        row.Status = "Joined";
+        row.WaitingForRoster = game.PlayerFee > 0;
         row.Position = position;
         await db.SaveChangesAsync();
 
-        var payment = game.PlayerFee > 0 ? (Guid?)await payments.Add(row, game.PlayerFee, game.StartsAt) : null;
+        await payments.OpenRound(game);
+        var payment = row.Status == "Pending"
+            ? await db.GatewayPayments.Where(p => p.GameParticipantId == row.Id && p.Status == "Pending").Select(p => (Guid?)p.Id).SingleAsync()
+            : null;
         await tx.CommitAsync();
         return (false, payment is null ? null : "/payments/" + payment);
     }
@@ -211,6 +241,7 @@ public sealed class OpenGameService(KicksDbContext db, FieldService fields, Acti
 
         await payments.Cancel(gameParticipantId: row.Id);
         row.Status = "Left";
+        row.WaitingForRoster = false;
         await db.SaveChangesAsync();
         await tx.CommitAsync();
     }
@@ -232,7 +263,7 @@ public sealed class OpenGameService(KicksDbContext db, FieldService fields, Acti
                 .Where(p => p.GameId == id && (p.Status == "Joined" || p.Status == "Pending"))
                 .Select(p => p.UserId)
                 .ToListAsync();
-            new NotificationService(db, actor).Notify(notify, "game.cancelled", new { name = game.Title }, "/Pages/OpenGames/open-games.html");
+            new NotificationService(db, actor).Notify(notify, "game.cancelled", new { name = game.Title }, "/open-games");
             game.Status = "Cancelled";
             await payments.Cancel(gameId: id);
             foreach (var participant in await db.GameParticipants.Where(p => p.GameId == id && p.Status == "Pending").ToListAsync())
@@ -246,6 +277,7 @@ public sealed class OpenGameService(KicksDbContext db, FieldService fields, Acti
             game.Title = input.Title.Trim();
             if (game.Title.Length == 0) throw new ActivityException("Enter a title.", 400);
             game.Capacity = input.Capacity;
+            await payments.OpenRound(game);
             game.Level = input.Level?.Trim() ?? "All levels";
         }
 
@@ -284,7 +316,7 @@ public sealed class OpenGameService(KicksDbContext db, FieldService fields, Acti
         // The viewer's own place in each game.
         var mineRows = await db.GameParticipants
             .Where(p => ids.Contains(p.GameId) && p.UserId == actor)
-            .Select(p => new { p.GameId, p.Status })
+            .Select(p => new { p.GameId, p.Status, p.WaitingForRoster })
             .ToListAsync();
         // Places held per game while a payment is still open.
         var heldRows = await db.GameParticipants
@@ -306,7 +338,7 @@ public sealed class OpenGameService(KicksDbContext db, FieldService fields, Acti
         var roster = ownedIds.Count == 0
             ? []
             : await db.GameParticipants
-                .Where(p => ownedIds.Contains(p.GameId) && p.Status == "Joined")
+                .Where(p => ownedIds.Contains(p.GameId) && (p.Status == "Joined" || p.Status == "Pending" && db.GatewayPayments.Any(x => x.GameParticipantId == p.Id && x.Status == "Pending" && x.HoldExpiresAt > now)))
                 .OrderBy(p => p.Id)
                 .Select(p => new { p.GameId, Id = p.UserId, Name = p.User.FullName, p.Position, p.Status })
                 .ToListAsync();
@@ -352,10 +384,12 @@ public sealed class OpenGameService(KicksDbContext db, FieldService fields, Acti
                 g.Capacity,
                 g.Level,
                 g.PlayerFee,
-                Count = count,
+                Count = count + held,
                 HeldCount = held,
                 AvailablePlaces = Math.Max(0, g.Capacity - count - held),
-                Joined = mine == "Joined",
+                Joined = mine == "Joined" || ownHold,
+                WaitingForRoster = upcoming && mineRows.Any(p => p.GameId == g.Id && p.WaitingForRoster && p.Status == "Joined"),
+                PaymentDeadline = payment?.HoldExpiresAt,
                 Participation = mine,
                 IsOwner = owner,
                 Status = g.Status == "Cancelled" ? "Cancelled"
@@ -366,10 +400,10 @@ public sealed class OpenGameService(KicksDbContext db, FieldService fields, Acti
                 CanJoin = eligible
                     && upcoming
                     && rules.Valid(g.StartsAt, g.DurationMinutes)
-                    && (g.PlayerFee == 0 || g.StartsAt >= rules.Now.AddMinutes(30) || ownHold)
-                    && (count + held < g.Capacity || ownHold)
-                    && mine != "Joined",
-                CanLeave = upcoming && mine == "Joined" && g.StartsAt - rules.Now >= TimeSpan.FromHours(1),
+                    && (g.PlayerFee == 0 || g.StartsAt >= rules.Now.AddMinutes(30))
+                    && count + held < g.Capacity
+                    && mine != "Joined" && !ownHold,
+                CanLeave = upcoming && (mine == "Joined" || ownHold) && g.StartsAt - rules.Now >= TimeSpan.FromHours(1),
                 CanManage = owner && upcoming,
                 Version = owner ? Version(g) : null,
                 Participants = participants,
@@ -416,10 +450,10 @@ public sealed class OpenGameService(KicksDbContext db, FieldService fields, Acti
         var q = db.OpenGames.AsNoTracking().Where(g => g.Status == "Scheduled" && g.EndsAt > rules.Now);
         q = owner
             ? q.Where(g => g.OrganizerId == actor && g.Field.OwnerId == actor)
-            : q.Where(g => db.GameParticipants.Any(p => p.GameId == g.Id && p.UserId == actor && p.Status == "Joined"));
+            : q.Where(g => db.GameParticipants.Any(p => p.GameId == g.Id && p.UserId == actor && (p.Status == "Joined" || p.Status == "Pending" && db.GatewayPayments.Any(x => x.GameParticipantId == p.Id && x.Status == "Pending" && x.HoldExpiresAt > rules.Now))));
 
         var total = await q.CountAsync();
-        var participants = await db.GameParticipants.CountAsync(p => p.Status == "Joined" && q.Any(g => g.Id == p.GameId));
+        var participants = await db.GameParticipants.CountAsync(p => (p.Status == "Joined" || p.Status == "Pending" && db.GatewayPayments.Any(x => x.GameParticipantId == p.Id && x.Status == "Pending" && x.HoldExpiresAt > rules.Now)) && q.Any(g => g.Id == p.GameId));
         var byField = owner ? await q.GroupBy(g => g.FieldId).Select(g => new { FieldId = g.Key, Count = g.Count() }).ToListAsync() : null;
         var items = await q.OrderBy(g => g.StartsAt).Take(12).Select(g => new { g.Id, g.Title, g.FieldId, g.StartsAt, g.DurationMinutes }).ToListAsync();
         return new { Total = total, Participants = participants, ByField = byField, Items = items };

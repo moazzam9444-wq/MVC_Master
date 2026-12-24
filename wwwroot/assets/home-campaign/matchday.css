@@ -88,7 +88,7 @@
  .p01 #main .ground-choice{grid-template-columns:62px minmax(0,1fr) auto}
 }
 @media(max-width:760px){
- .p01 #main .fw-stage{margin-inline:-5vw}
+
  .p01 #main>:is(.how,.grounds,.crafted-games,.football-world,.campaign-close){padding-inline:5vw}
  .p01 #main :is(.how-heading,.grounds-heading,.cg-heading,.fw-heading) h2{font-size:clamp(39px,9vw,56px)}
  [lang=ar] .p01 #main :is(.how-heading,.grounds-heading,.cg-heading,.fw-heading) h2{font-size:clamp(30px,7.8vw,42px)}

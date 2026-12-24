@@ -2,10 +2,10 @@
 const section=document.querySelector('.football-world');
 const root=document.documentElement;
 const places=['teams','challenges','tournaments'];
-const routes={teams:'/Pages/Teams/teams.html',challenges:'/Pages/Challenges/challenges.html',tournaments:'/Pages/Tournaments/tournaments.html'};
+const routes={teams:'/teams',challenges:'/challenges',tournaments:'/tournaments'};
 const words={
- en:{heading:'Your people.\nYour next level.',intro:'Build a squad. Find your rivals.\nMake a run for the title.',illustration:'An illustrative KICKS football campus',overview:'Full campus',flat:'2D view',spatial:'3D view',loading:'Opening the campus…',teams:'Teams',challenges:'Challenges',tournaments:'Tournaments',short_teams:'Build your squad',short_challenges:'Find your rivals',short_tournaments:'Play for the title',place_teams:'The training ground',place_challenges:'The challenge arena',place_tournaments:'The championship',chapter_overview:'Football, together',title_overview:'A place for your ambition.',body_overview:'Every journey starts with people. Explore the campus, build your team and discover your next challenge.',chapter_teams:'Teams / Your people',title_teams:'The squad comes first.',body_teams:'Find a local team, meet your teammates and build a squad that keeps coming back.',chapter_challenges:'Challenges / Your rivals',title_challenges:'Same game. New rivals.',body_challenges:'Put your team in the game. Explore open challenges and find the right opposition for your next match.',chapter_tournaments:'Tournaments / Your ambition',title_tournaments:'Make your run.',body_tournaments:'Explore upcoming competitions, check registration requirements and take your team into the tournament.',cta_teams:'Explore teams',cta_challenges:'Explore challenges',cta_tournaments:'Explore tournaments',community:'From the KICKS community',loading_data:'Finding community listings…',unavailable:'Explore the directory for current opportunities.',players:'players',recruiting:'Recruiting',open:'Open challenge',registration:'Registration open',registered:'teams registered',fallback:'The 2D campus is ready. All features and links are available.',map:'Illustrative football campus: training ground, challenge arena and championship stadium',controls:'Choose your football experience',hotspots:'Explore campus locations'},
- ar:{heading:'ناسك.\nوطموحك أكبر.',intro:'كوّن فريقك. لاقِ منافسيك.\nوابدأ مشوارك عاللقب.',illustration:'مجمع كرة قدم توضيحي لتجربة كيكس',overview:'المجمع كامل',flat:'عرض ثنائي الأبعاد',spatial:'عرض ثلاثي الأبعاد',loading:'جاري تجهيز المجمع…',teams:'الفرق',challenges:'التحديات',tournaments:'البطولات',short_teams:'كوّن فريقك',short_challenges:'لاقِ منافسيك',short_tournaments:'نافس عاللقب',place_teams:'ساحة الفريق',place_challenges:'ساحة التحدي',place_tournaments:'ملعب البطولة',chapter_overview:'كرة القدم بتجمعنا',title_overview:'مساحة لطموح فريقك.',body_overview:'البداية دايمًا مع الناس. اكتشف المجمع، كوّن فريقك ولاقِ تحدّيكم الجاي.',chapter_teams:'الفرق / ناسك',title_teams:'البداية من الفريق.',body_teams:'لاقِ فريق قريب منك، تعرّف على لاعبين وكونوا شلّة بترجع عالملعب كل مرة.',chapter_challenges:'التحديات / منافسيك',title_challenges:'نفس اللعبة. منافس جديد.',body_challenges:'دخّل فريقك جو المنافسة. شوف التحديات المفتوحة ولاقوا المنافس المناسب لمباراتكم الجايّة.',chapter_tournaments:'البطولات / طموحك',title_tournaments:'ابدأ مشوارك عاللقب.',body_tournaments:'اكتشف البطولات الجايّة، راجع شروط التسجيل وخد فريقك لتجربة المنافسة.',cta_teams:'اكتشف الفرق',cta_challenges:'شوف التحديات',cta_tournaments:'اكتشف البطولات',community:'من مجتمع كيكس',loading_data:'جاري تحميل فرص اللعب…',unavailable:'اكتشف الفرص المتاحة في الدليل.',players:'لاعبين',recruiting:'يبحث عن لاعبين',open:'تحدٍ مفتوح',registration:'التسجيل متاح',registered:'فرق مسجّلة',fallback:'العرض ثنائي الأبعاد جاهز. كل الأقسام والروابط متاحة.',map:'مجمع كرة قدم توضيحي: ساحة الفريق وساحة التحدي وملعب البطولة',controls:'اختار تجربتك مع كرة القدم',hotspots:'اكتشف أماكن المجمع'}
+ en:{heading:'Your people.\nYour next level.',intro:'Build a squad. Find your rivals.\nMake a run for the title.',illustration:'Select a pitch to explore',overview:'Full campus',flat:'2D view',spatial:'3D view',loading:'Opening the campus…',teams:'Teams',challenges:'Challenges',tournaments:'Tournaments',short_teams:'Build your squad',short_challenges:'Find your rivals',short_tournaments:'Play for the title',place_teams:'Teams',place_challenges:'Challenges',place_tournaments:'Tournaments',chapter_overview:'Football, together',title_overview:'Find your team.',body_overview:'Join a team looking for players, or start one with friends.',chapter_teams:'Teams / Your people',title_teams:'The squad comes first.',body_teams:'Find a local team, meet your teammates and build a squad that keeps coming back.',chapter_challenges:'Challenges / Your rivals',title_challenges:'Same game. New rivals.',body_challenges:'Put your team in the game. Explore open challenges and find the right opposition for your next match.',chapter_tournaments:'Tournaments / Your ambition',title_tournaments:'Make your run.',body_tournaments:'Explore upcoming competitions, check registration requirements and take your team into the tournament.',cta_teams:'Explore teams',cta_challenges:'Explore challenges',cta_tournaments:'Explore tournaments',community:'From the KICKS community',loading_data:'Finding community listings…',unavailable:'Explore the directory for current opportunities.',players:'players',recruiting:'Recruiting',open:'Open challenge',registration:'Registration open',registered:'teams registered',fallback:'The 2D campus is ready. All features and links are available.',map:'Illustrative football campus: training ground, challenge arena and championship stadium',controls:'Choose your football experience',hotspots:'Explore campus locations'},
+ ar:{heading:'ناسك.\nوطموحك أكبر.',intro:'كوّن فريقك. لاقِ منافسيك.\nوابدأ مشوارك عاللقب.',illustration:'اختر ملعبًا لاستكشافه',overview:'المجمع كامل',flat:'عرض ثنائي الأبعاد',spatial:'عرض ثلاثي الأبعاد',loading:'جاري تجهيز المجمع…',teams:'الفرق',challenges:'التحديات',tournaments:'البطولات',short_teams:'كوّن فريقك',short_challenges:'لاقِ منافسيك',short_tournaments:'نافس عاللقب',place_teams:'الفرق',place_challenges:'التحديات',place_tournaments:'البطولات',chapter_overview:'كرة القدم بتجمعنا',title_overview:'اعثر على فريقك.',body_overview:'انضم لفريق ناقصه لاعبين أو كوّن فريقك مع أصحابك.',chapter_teams:'الفرق / ناسك',title_teams:'البداية من الفريق.',body_teams:'لاقِ فريق قريب منك، تعرّف على لاعبين وكونوا شلّة بترجع عالملعب كل مرة.',chapter_challenges:'التحديات / منافسيك',title_challenges:'نفس اللعبة. منافس جديد.',body_challenges:'دخّل فريقك جو المنافسة. شوف التحديات المفتوحة ولاقوا المنافس المناسب لمباراتكم الجايّة.',chapter_tournaments:'البطولات / طموحك',title_tournaments:'ابدأ مشوارك عاللقب.',body_tournaments:'اكتشف البطولات الجايّة، راجع شروط التسجيل وخد فريقك لتجربة المنافسة.',cta_teams:'اكتشف الفرق',cta_challenges:'شوف التحديات',cta_tournaments:'اكتشف البطولات',community:'من مجتمع كيكس',loading_data:'جاري تحميل فرص اللعب…',unavailable:'اكتشف الفرص المتاحة في الدليل.',players:'لاعبين',recruiting:'يبحث عن لاعبين',open:'تحدٍ مفتوح',registration:'التسجيل متاح',registered:'فرق مسجّلة',fallback:'العرض ثنائي الأبعاد جاهز. كل الأقسام والروابط متاحة.',map:'مجمع كرة قدم توضيحي: ساحة الفريق وساحة التحدي وملعب البطولة',controls:'اختار تجربتك مع كرة القدم',hotspots:'اكتشف أماكن المجمع'}
 };
 let selected='overview',api,ready=false,loading=true,flat=false,failed=false,visible=false,disposed=false,booting;
 const data=new Map(),requests=new AbortController(),reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -26,11 +26,38 @@ function listings(){
  else {meta.push(new Intl.DateTimeFormat(root.lang==='ar'?'ar-JO-u-nu-latn':'en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Amman'}).format(new Date(record.startsAt)));if(key==='challenges')meta.push(text.open);else meta.push(num(record.count)+' / '+num(record.capacity)+' '+text.registered,text.registration);}
  copy.append(element('p','fw-live-label',text.community),name,element('p','',meta.join(' · ')));live.append(copy);
 }
+// Match each floating marker to the icon in its navigation button.
+const leaders=new Map([...section.querySelectorAll('[data-leader]')].map(g=>[g.dataset.leader,g]));
+for(const button of hotspots){
+ const control=buttons.find(b=>b.dataset.select===button.dataset.place);
+ const icon=control.querySelector('svg,.fw-control-vs').cloneNode(true);
+ button.querySelector('.fw-pin-dot').replaceWith(icon);
+}
+function positionLabels(points){
+ const width=stage.clientWidth,height=stage.clientHeight;
+ for(const button of hotspots){
+  const key=button.dataset.place,point=points[key],leader=leaders.get(key);
+  const zoomed=ready&&!flat&&!failed&&selected!=='overview';
+  const hide=!point||zoomed||(selected!=='overview'&&key!==selected);
+  if(hide&&document.activeElement===button){
+   buttons.find(b=>b.dataset.select===key).focus({preventScroll:true});
+  }
+  button.hidden=hide;
+  leader.style.display=hide?'none':'';
+  if(hide)continue;
+  const endX=Math.round(point.x),endY=Math.round(point.y);
+  const x=Math.max(24,Math.min(width-24,endX));
+  const y=Math.max(25,endY-Math.min(height*.19,width*.14,110));
+  button.style.transform='translate('+x+'px,'+y+'px) translate(-50%,-50%)';
+  leader.firstElementChild.setAttribute('d','M'+x+' '+y+'L'+endX+' '+endY);
+  leader.lastElementChild.setAttribute('cx',endX);
+  leader.lastElementChild.setAttribute('cy',endY);
+ }
+}
 function flatLabels(){
- const width=stage.clientWidth,height=stage.clientHeight,scale=Math.min(width/740,height/450),ox=(width-740*scale)/2,oy=(height-450*scale)/2;
- const anchors={teams:[342,169],challenges:[487,85],tournaments:[554,244]};
- hotspots.forEach(button=>{button.hidden=false;const a=anchors[button.dataset.place],x=Math.min(width-button.offsetWidth/2-12,Math.max(button.offsetWidth/2+12,(a[0]-180)*scale+ox)),y=(a[1]+30)*scale+oy;
- button.style.left='0';button.style.top='0';button.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) translate(-50%,-100%)';});
+ const width=stage.clientWidth,height=stage.clientHeight,scale=Math.min(width/740,height/450);
+ const pin=(x,y)=>({x:width/2+(x-520)*scale,y:height/2+(y-182)*scale});
+ positionLabels({teams:pin(342,169),challenges:pin(487,85),tournaments:pin(557,245)});
 }
 function graphicsState(){
  const bounds=stage.getBoundingClientRect();visible=bounds.bottom>0&&bounds.top<innerHeight;
@@ -59,16 +86,11 @@ function select(key,announce=true){
 }
 function fallback(){failed=true;graphicsState();section.querySelector('.fw-status').textContent=w().fallback;}
 function project(points){
- if(flat||failed)return;
- const width=stage.clientWidth,height=stage.clientHeight;
- hotspots.forEach(button=>{const key=button.dataset.place,point=points[key];if(!point||(selected!=='overview'&&key!==selected)){button.hidden=true;return;}
-  button.hidden=false;const x=Math.min(width-button.offsetWidth/2-12,Math.max(button.offsetWidth/2+12,point.x));const y=Math.min(height-20,Math.max(50,point.y));
-  button.style.left='0';button.style.top='0';button.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) translate(-50%,-100%)';
- });
+ if(!flat&&!failed)positionLabels(points);
 }
 async function boot(){
  if(api||failed||disposed)return;if(booting)return booting;
- booting=(async()=>{try{const module=await import('./world-scene.js?v=1');if(disposed)return;api=module.createFootballWorld({canvas,host:stage,reduced:still(),onProject:project,onSelect:select,onFallback:fallback,onReady(){ready=true;graphicsState();}});api.setTheme(root.dataset.theme==='dark');api.select(selected,true);graphicsState();}catch{fallback();}})();return booting;
+ booting=(async()=>{try{const module=await import('./world-scene.js?v=3');if(disposed)return;api=module.createFootballWorld({canvas,host:stage,reduced:still(),onProject:project,onSelect:select,onFallback:fallback,onReady(){ready=true;graphicsState();}});api.setTheme(root.dataset.theme==='dark');api.select(selected,true);graphicsState();}catch{fallback();}})();return booting;
 }
 buttons.forEach((button,i)=>{
  button.addEventListener('click',()=>select(button.dataset.select));
@@ -76,7 +98,7 @@ buttons.forEach((button,i)=>{
 });
 hotspots.forEach(button=>button.addEventListener('click',()=>select(button.dataset.place)));
 section.querySelector('[data-overview]').addEventListener('click',()=>select('overview'));
-section.querySelector('[data-graphics-toggle]').addEventListener('click',()=>{if(failed){section.querySelector('.fw-status').textContent=w().fallback;return;}flat=!flat;graphicsState();if(!flat)boot();});
+section.querySelector('[data-graphics-toggle]').addEventListener('click',()=>{if(failed){section.querySelector('.fw-status').textContent=w().fallback;return;}flat=!flat;graphicsState();if(!flat){boot();api?.reproject();}});
 const modeObserver=new MutationObserver(motionChange);const motion=document.querySelector('#motion');if(motion)modeObserver.observe(motion,{attributes:true,attributeFilter:['aria-pressed']});
 const rootObserver=new MutationObserver(records=>{if(records.some(r=>r.attributeName==='lang'))sync();if(records.some(r=>r.attributeName==='data-theme'))api?.setTheme(root.dataset.theme==='dark');});rootObserver.observe(root,{attributes:true,attributeFilter:['lang','data-theme']});
 function motionChange(){section.dataset.still=String(still());api?.setReduced(still());if(still())section.getAnimations({subtree:true}).forEach(animation=>animation.cancel());}

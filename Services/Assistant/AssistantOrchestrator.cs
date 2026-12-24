@@ -61,7 +61,7 @@ public sealed class AssistantOrchestrator(AssistantPlanner planner,AssistantTurn
                     foreach(var e in guidanceEntries)if(!links.Any(l=>l.Url==e.Href))links.Add(new(LinkTitle(e.Id,ar),e.Href));
                     return new(message,new(),empty,plan.Mode,false,plan.Topic,links,"guide",new(plan.Mode,"guide",new(),plan.FallbackReason,0));
                 case "private":
-                    if(user.Identity?.IsAuthenticated!=true||!int.TryParse(user.FindFirstValue(ClaimTypes.NameIdentifier),out var actor)){message=T("Sign in to view your own account information. I cannot access someone else's records.","سجّل دخول حتى تشوف بيانات حسابك فقط. ما بقدر أعرض بيانات شخص ثاني.");links.Add(new(T("Sign in","تسجيل الدخول"),"/Pages/Auth/login.html"));break;}
+                    if(user.Identity?.IsAuthenticated!=true||!int.TryParse(user.FindFirstValue(ClaimTypes.NameIdentifier),out var actor)){message=T("Sign in to view your own account information. I cannot access someone else's records.","سجّل دخول حتى تشوف بيانات حسابك فقط. ما بقدر أعرض بيانات شخص ثاني.");links.Add(new(T("Sign in","تسجيل الدخول"),"/auth/login"));break;}
                     if(plan.Topic=="payment")
                     {
                         if(!user.IsInRole("player")){message=user.IsInRole("owner")?T("Payments for your pitches' bookings are on your owner dashboard: open Bookings and see the revenue section.","دفعات حجوزات ملاعبك بتلاقيها بلوحة المالك: افتح الحجوزات وشوف قسم الإيرادات."):user.IsInRole("admin")?T("Review every payment from the admin dashboard, under Payment review.","بتراجع كل الدفعات من لوحة الإدارة، بقسم مراجعة المدفوعات."):T("Sign in with the player account that paid to see its payments.","سجّل دخول بحساب اللاعب اللي دفع حتى تشوف دفعاته.");break;}
@@ -73,7 +73,7 @@ public sealed class AssistantOrchestrator(AssistantPlanner planner,AssistantTurn
                     {
                         if(!user.IsInRole("owner")){message=T("Only the field owner can view their managed fields.","إدارة الملاعب الخاصة متاحة لحساب المالك فقط.");break;}
                         var own=await ownerFields.ListAsync(new(),actor);
-                        results=new(own.Items.Select(v=>new AssistantItem("fields",v.Id,v.Name,v.City,v.Area,v.Type,v.Price,v.Photo,"/Pages/Dashboard/owner.html#fields",null,v.IsArchived?"Archived":"Published",null)).ToArray(),own.Total,own.Page,0);
+                        results=new(own.Items.Select(v=>new AssistantItem("fields",v.Id,v.Name,v.City,v.Area,v.Type,v.Price,v.Photo,"/dashboard/owner#fields",null,v.IsArchived?"Archived":"Published",null)).ToArray(),own.Total,own.Page,0);
                         message=T($"You manage {own.Total} fields. Use your Fields page to edit or archive them.",$"عندك {own.Total} ملعب بإدارتك. التعديل والأرشفة من صفحة ملاعبك.");break;
                     }
                     if(plan.Topic=="teams"&&user.IsInRole("player")){results=await TeamResults(actor,new TeamListInput{Tab="my"});message=T($"Found {AssistantCounts.Phrase("teams",results.Total,false)} linked to your account.",$"لقيت {AssistantCounts.Phrase("teams",results.Total,true)} مرتبطة بحسابك.");break;}
@@ -95,7 +95,7 @@ public sealed class AssistantOrchestrator(AssistantPlanner planner,AssistantTurn
                     {
                         if(plan.Intent=="nearby"){message=T("Challenge proposals are scoped to your captain account. Choose a city to filter them; nearby discovery supports fields, games and tournaments.","التحديات حسب حساب الكابتن. احكي المدينة لتصفيتها؛ البحث القريب مدعوم للملاعب والمباريات والبطولات.");break;}
                         if(user.Identity?.IsAuthenticated!=true||!user.IsInRole("player")||!int.TryParse(user.FindFirstValue(ClaimTypes.NameIdentifier),out var captain))
-                        {message=T("Challenge proposals are between specific captains. Sign in as a player captain to view your sent/received proposals; there is no public join-any-challenge board.","التحديات مقترحات بين كباتن فرق محددة. سجّل دخول بحساب لاعب كابتن عشان تشوف المرسل والمستلم؛ ما في قائمة عامة ينضم إلها أي فريق.");links.Add(new(T("Team challenges","تحديات الفرق"),"/Pages/Challenges/challenges.html"));break;}
+                        {message=T("Challenge proposals are between specific captains. Sign in as a player captain to view your sent/received proposals; there is no public join-any-challenge board.","التحديات مقترحات بين كباتن فرق محددة. سجّل دخول بحساب لاعب كابتن عشان تشوف المرسل والمستلم؛ ما في قائمة عامة ينضم إلها أي فريق.");links.Add(new(T("Team challenges","تحديات الفرق"),"/challenges"));break;}
                         results=await website.Challenges(captain,f,ct);
                     }
                     else if(f.Kind=="tournaments")
@@ -110,7 +110,7 @@ public sealed class AssistantOrchestrator(AssistantPlanner planner,AssistantTurn
                         if(f.RecordId is int teamId)
                         {
                             var team=JsonSerializer.SerializeToElement(await teams.Detail(0,teamId));
-                            results=new([new("teams",teamId,team.GetProperty("Name").GetString()!,team.GetProperty("City").GetString()!,team.GetProperty("Area").GetString()??"",team.GetProperty("Format").GetString()!,0,team.GetProperty("Logo").GetString()??"","/Pages/Teams/teams.html?team="+teamId,null,team.GetProperty("Members").GetArrayLength()+" / "+team.GetProperty("Capacity").GetInt32()+" players",null)],1,1,0);
+                            results=new([new("teams",teamId,team.GetProperty("Name").GetString()!,team.GetProperty("City").GetString()!,team.GetProperty("Area").GetString()??"",team.GetProperty("Format").GetString()!,0,team.GetProperty("Logo").GetString()??"","/teams?team="+teamId,null,team.GetProperty("Members").GetArrayLength()+" / "+team.GetProperty("Capacity").GetInt32()+" players",null)],1,1,0);
                         }
                         else results=await TeamResults(0,new(){Search=f.Search,City=f.City,Format=f.Format,Recruiting=false},f.ExcludeCity);
                     }
@@ -142,7 +142,7 @@ public sealed class AssistantOrchestrator(AssistantPlanner planner,AssistantTurn
             return new(collected.Take(6).ToArray(),collected.Count,1,0);
         }
         var data=JsonSerializer.SerializeToElement(await teams.List(actor,input));
-        var rows=data.GetProperty("Items").EnumerateArray().Select(x=>new AssistantItem("teams",x.GetProperty("Id").GetInt32(),x.GetProperty("Name").GetString()!,x.GetProperty("City").GetString()!,x.GetProperty("Area").GetString()??"",x.GetProperty("Format").GetString()!,0,x.GetProperty("Logo").GetString()??"","/Pages/Teams/teams.html?team="+x.GetProperty("Id").GetInt32(),null,x.GetProperty("Open").GetBoolean()?"Recruiting":"Closed",null)).ToArray();
+        var rows=data.GetProperty("Items").EnumerateArray().Select(x=>new AssistantItem("teams",x.GetProperty("Id").GetInt32(),x.GetProperty("Name").GetString()!,x.GetProperty("City").GetString()!,x.GetProperty("Area").GetString()??"",x.GetProperty("Format").GetString()!,0,x.GetProperty("Logo").GetString()??"","/teams?team="+x.GetProperty("Id").GetInt32(),null,x.GetProperty("Open").GetBoolean()?"Recruiting":"Closed",null)).ToArray();
         return new(rows,data.GetProperty("Total").GetInt32(),data.GetProperty("Page").GetInt32(),0);
     }
     static string Clarify(bool ar,AssistantRequest input,AssistantFilters filters)
@@ -164,6 +164,6 @@ public sealed class AssistantOrchestrator(AssistantPlanner planner,AssistantTurn
         return ar?"بتدور على ملعب، مباراة، بطولة أو فريق؟ أو بدك شرح لخطوة بالموقع؟ وضّحلي قصدك عشان ما أعطيك نتائج مش مناسبة.":"Are you looking for a field, game, tournament or team, or help with a website step? Please clarify so I do not show unrelated results.";
     }
     static string LinkTitle(string topic,bool ar)=>(ar?"افتح ":"Open ")+AssistantKnowledgeService.Title(topic,ar);
-    static string Dashboard(ClaimsPrincipal user)=>user.IsInRole("owner")?"/Pages/Dashboard/owner.html":user.IsInRole("admin")?"/Pages/Dashboard/admin.html":"/Pages/Dashboard/player.html";
+    static string Dashboard(ClaimsPrincipal user)=>user.IsInRole("owner")?"/dashboard/owner":user.IsInRole("admin")?"/dashboard/admin":"/dashboard/player";
 }
 

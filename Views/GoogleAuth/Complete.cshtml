@@ -15,7 +15,7 @@
 @await Html.PartialAsync("_PublicHeader")
 
 <main class="google-completion-card">
-    <a class="google-home" href="/index.html">@await Html.PartialAsync("_KicksLogo")</a>
+    <a class="google-home" href="/">@await Html.PartialAsync("_KicksLogo")</a>
     <h1>@(Model.LinkExisting ? "Link your Google account" : "Complete your registration")</h1>
     <p class="google-identity">Google account <strong>@Model.Email</strong></p>
     <div asp-validation-summary="All" class="google-errors" role="alert"></div>
@@ -49,7 +49,7 @@
             <button type="submit">Submit registration for review</button>
         </form>
     }
-    <a class="google-back" href="/Pages/Auth/login.html">Back to log in</a>
+    <a class="google-back" href="/auth/login">Back to log in</a>
 </main>
 <script src="/js/google-auth.js" asp-append-version="true" defer></script>
 @await Html.PartialAsync("_PublicFooter")

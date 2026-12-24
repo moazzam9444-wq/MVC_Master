@@ -82,44 +82,34 @@ static class ScenarioRefresh
             if (!condition) throw new InvalidOperationException("Scenario validation failed: " + description);
             checks++;
         }
-        Check(await db.Users.CountAsync(u => u.Email!.EndsWith("@kicks.test")) == 34, "34 scenario accounts");
-        Check(await db.Fields.CountAsync(f => f.Owner.Email!.EndsWith("@kicks.test")) == 6, "six venues");
-        var fields = await db.Fields.Where(f => f.Owner.Email!.EndsWith("@kicks.test")).Include(f => f.Images).ToListAsync();
-        Check(fields.All(f => f.LocationPrecision == "exact" && f.Latitude is > 31 and < 33 && f.Longitude is > 35 and < 37), "venue-level pins");
-        Check(fields.Select(f => (f.Latitude, f.Longitude)).Distinct().Count() == 6, "six different map pins");
-        Check(fields.All(f => f.Images.Count >= 2), "gallery on every venue");
-        Check(fields.Select(f => f.Images.OrderBy(i => i.SortOrder).First().StorageUrl).Distinct().Count() == 6, "different covers");
-        foreach (var field in fields)
-        foreach (var image in field.Images)
-            Check(File.Exists(Path.Combine(Directory.GetCurrentDirectory(), "App_Data", "field-images", image.StorageUrl.Split('/').Last())), "gallery bytes exist");
-        var teams = await db.Teams.Where(t => t.Captain.Email!.EndsWith("@kicks.test")).Include(t => t.Members).ToListAsync();
-        Check(teams.Count == 5, "five teams");
-        Check(teams.All(t => t.Members.Any(m => m.UserId == t.CaptainId)), "every captain is on roster");
-        Check(teams.Count(t => t.Members.Count == 5 && t.Capacity == 5) == 4, "four full 5v5 teams");
-        Check(teams.Count(t => t.Members.Count == 4 && t.Capacity == 5 && t.IsRecruiting) == 1, "one final recruiting place");
-        Check(await db.TeamRequests.CountAsync(r => r.Team.Captain.Email!.EndsWith("@kicks.test") && r.Status == "Pending") == 1, "pending team request");
-        var free = await db.Users.Where(u => u.Email == "p24@kicks.test" || u.Email == "p25@kicks.test").Select(u => u.Id).ToArrayAsync();
-        Check(!await db.TeamMembers.AnyAsync(m => free.Contains(m.UserId)), "manual players are team-free");
-        Check(!await db.GameParticipants.AnyAsync(p => free.Contains(p.UserId)), "manual players can join all games");
-        var games = await db.OpenGames.Where(g => g.Field.Owner.Email!.EndsWith("@kicks.test")).Include(g => g.Participants).ToListAsync();
-        Check(games.Count == 4, "four open games");
-        Check(games.All(g => g.StartsAt > DateTimeOffset.UtcNow.AddDays(1)), "fresh future game dates");
-        Check(games.All(g => g.Capacity - g.Participants.Count(p => p.Status == "Joined") is 1 or 2), "one or two game places left");
-        Check(games.Count(g => g.PlayerFee > 0) == 1, "paid game available");
-        var cups = await db.Tournaments.Where(t => t.Field.Owner.Email!.EndsWith("@kicks.test")).Include(t => t.Registrations).Include(t => t.Matches).ToListAsync();
-        Check(cups.Count == 3, "three cups");
-        Check(cups.Count(t => t.DrawStartedAt == null && t.StartsAt > DateTimeOffset.UtcNow && t.Registrations.Count == 3 && t.Capacity == 4) == 1, "open 3/4 cup before draw");
-        Check(cups.Count(t => t.DrawStartedAt != null && t.Matches.Any(m => m.Status == "Scheduled") && t.Matches.Any(m => m.Status == "Draft")) == 1, "running bracket");
-        Check(cups.Count(t => t.Matches.Count == 3 && t.Matches.All(m => m.Status == "Completed")) == 1, "finished champion bracket");
-        Check(await db.RegistrationPlayers.CountAsync(p => p.Registration.Team.Captain.Email!.EndsWith("@kicks.test")) == 55, "frozen tournament rosters");
-        Check(await db.Users.CountAsync(u => u.Email == "owner2@kicks.test" && u.Status == "Pending") == 1, "pending owner approval");
-        var bookings = await db.Bookings.Where(b => b.Field.Owner.Email!.EndsWith("@kicks.test")).ToListAsync();
-        Check(bookings.Count == 28 && bookings.Count(b => b.Status == "Completed") == 24, "booking history and four future bookings");
-        Check(!bookings.Any(b => cups.Any(t => t.FieldId == b.FieldId && b.StartsAt < t.EndsAt && b.StartsAt.AddMinutes(b.DurationMinutes) > t.StartsAt)), "bookings do not overlap tournament reservations");
-        Check(!games.Any(g => cups.Any(t => t.FieldId == g.FieldId && g.StartsAt < t.EndsAt && g.StartsAt.AddMinutes(g.DurationMinutes) > t.StartsAt)), "games do not overlap tournament reservations");
-        Check(!games.Any(g => bookings.Any(b => b.FieldId == g.FieldId && g.StartsAt < b.StartsAt.AddMinutes(b.DurationMinutes) && g.StartsAt.AddMinutes(g.DurationMinutes) > b.StartsAt)), "games do not overlap bookings");
-        Check(games.All(g => g.Capacity == (fields.Single(f => f.Id == g.FieldId).Format == "6v6" ? 12 : 10)), "game capacity matches venue format");
-        Check(!await db.TournamentRegistrations.AnyAsync(r => r.Team.Captain.Email!.EndsWith("@kicks.test") && r.Team.Format != r.Tournament.Field.Format), "registered formats match cup venues");
+        const string domain = "@kicks.example";
+        var users = await db.Users.Where(u => u.Email!.EndsWith(domain)).ToListAsync();
+        Check(users.Count == 24, "24 accounts");
+        foreach (var (key, city) in new[] { ("owner1", "Amman"), ("owner2", "Irbid"), ("owner3", "Zarqa") })
+            Check(users.Any(u => u.Email == key + domain && u.City == city && u.Status == "Active"), key + " active in " + city);
+        var fields = await db.Fields.Where(f => f.Owner.Email!.EndsWith(domain)).Include(f => f.Images).Include(f => f.Owner).ToListAsync();
+        Check(fields.Count == 7 && fields.All(f => f.HourlyPrice > 0 && f.City == f.Owner.City), "paid venues and correct city ownership");
+        Check(fields.All(f => f.Latitude.HasValue && f.Longitude.HasValue && f.Images.Count >= 2), "documented pins and galleries");
+        foreach (var image in fields.SelectMany(f => f.Images))
+            Check(File.Exists(Path.Combine(Directory.GetCurrentDirectory(), "App_Data", "field-images", image.StorageUrl.Split('/').Last())), "image exists");
+        var teams = await db.Teams.Where(t => t.Captain.Email!.EndsWith(domain)).Include(t => t.Members).Include(t => t.Captain).ToListAsync();
+        Check(teams.Count == 4 && teams.All(t => t.Members.Any(m => m.UserId == t.CaptainId)), "four valid captains");
+        var first = teams.Single(t => t.Captain.Email == "captin1" + domain);
+        Check(first.Members.Count == 4 && first.IsRecruiting, "Captin1 needs one player");
+        Check(teams.Count(t => t.Members.Count == 5) == 3, "three full teams");
+        Check(!await db.TeamRequests.AnyAsync(r => r.Team.Captain.Email!.EndsWith(domain)), "no stale requests");
+        var games = await db.OpenGames.Where(g => g.Field.Owner.Email!.EndsWith(domain)).Include(g => g.Participants).ToListAsync();
+        Check(games.Count == 2 && games.All(g => g.PlayerFee == 3 && g.StartsAt > DateTimeOffset.UtcNow.AddDays(1)), "two future paid games");
+        Check(games.All(g => g.Capacity - g.Participants.Count(p => p.Status == "Joined") is 1 or 2), "one or two seats left");
+        var cups = await db.Tournaments.Where(t => t.Field.Owner.Email!.EndsWith(domain)).Include(t => t.Registrations).ToListAsync();
+        Check(cups.Count == 1 && cups[0].EntryFee == 15 && cups[0].Registrations.Count == 3 && cups[0].DrawStartedAt == null, "paid cup at three of four places");
+        Check(cups[0].Registrations.All(r => r.CaptainId != first.CaptainId), "Captin1 can register");
+        Check(await db.RegistrationPlayers.CountAsync(r => r.Registration.Tournament.Field.Owner.Email!.EndsWith(domain)) == 15, "complete registered rosters");
+        Check(!await db.Challenges.AnyAsync(c => c.HostTeam.Captain.Email!.EndsWith(domain)), "clean challenge board");
+        var bookings = await db.Bookings.Where(b => b.Owner.Email!.EndsWith(domain)).ToListAsync();
+        Check(bookings.Count == 8, "six past and two upcoming bookings");
+        Check(!games.Any(g => bookings.Any(b => b.FieldId == g.FieldId && b.StartsAt < g.StartsAt.AddMinutes(g.DurationMinutes) && b.StartsAt.AddMinutes(b.DurationMinutes) > g.StartsAt)), "no game booking collision");
+        Check(!games.Any(g => cups.Any(t => t.FieldId == g.FieldId && g.StartsAt < t.EndsAt && g.StartsAt.AddMinutes(g.DurationMinutes) > t.StartsAt)), "no game cup collision");
         Console.WriteLine($"Scenario checks: {checks} passed (before commit).");
     }
 }

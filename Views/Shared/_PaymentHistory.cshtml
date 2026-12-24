@@ -9,10 +9,10 @@
 }
 <section class="dash-panel kx-payments" id="sqlPaymentHistory">
 <div class="panel-heading kx-payments-head">
- <div><h2><span data-ui-en="Payments" data-ui-ar="المدفوعات">Payments</span> <span class="kx-test-badge" data-ui-en="Test mode" data-ui-ar="وضع تجريبي">Test mode</span></h2>
+ <div><h2><span data-ui-en="Payments" data-ui-ar="المدفوعات">Payments</span></h2>
   <p class="kx-payments-lead" data-ui-en="Online payments for bookings, team entries and open games. No real money is collected." data-ui-ar="المدفوعات الإلكترونية للحجوزات ومشاركات الفرق والمباريات المفتوحة. لا تُحصَّل أموال حقيقية.">Online payments for bookings, team entries and open games. No real money is collected.</p></div>
  <div class="workspace-actions">
-  @if(CliqSettings.Enabled){<a class="kx-link-quiet" href="/payments/cliq/history" data-ui-en="CliQ test log" data-ui-ar="سجل CliQ التجريبي">CliQ test log</a>}
+  @if(CliqSettings.Enabled){<a class="kx-link-quiet" href="/payments/cliq/history" data-ui-en="CliQ payment history" data-ui-ar="سجل مدفوعات CliQ">CliQ payment history</a>}
  </div>
 </div>
 
@@ -23,7 +23,7 @@
  <div class="@(Model.ReviewCount > 0 ? "is-alert" : "")"><dt data-ui-en="Needs review" data-ui-ar="تحتاج مراجعة">Needs review</dt><dd><b>@Model.ReviewCount</b> <small data-ui-en="payments" data-ui-ar="دفعات">payments</small></dd></div>
 </dl>
 <details class="kx-howto"><summary data-ui-en="How are these totals counted?" data-ui-ar="كيف تُحسب هذه المبالغ؟">How are these totals counted?</summary>
- <p data-ui-en="Only completed payments count. Pending, cancelled and under-review payments, and CliQ tests, are left out. Payment-provider fees are not deducted here." data-ui-ar="تُحتسب المدفوعات المكتملة فقط. لا تدخل المدفوعات المعلّقة أو الملغاة أو التي تحت المراجعة، ولا تجارب CliQ. لا تُخصم رسوم مزوّد الدفع هنا.">Only completed payments count. Pending, cancelled and under-review payments, and CliQ tests, are left out. Payment-provider fees are not deducted here.</p></details>
+ <p data-ui-en="Only completed payments count. Pending, cancelled and under-review payments, and CliQ payments without bank confirmation, are left out. Payment-provider fees are not deducted here." data-ui-ar="تُحتسب المدفوعات المكتملة فقط. لا تدخل المدفوعات المعلّقة أو الملغاة أو التي تحت المراجعة، ولا دفعات CliQ التي لم تؤكدها جهة مصرفية. لا تُخصم رسوم مزوّد الدفع هنا.">Only completed payments count. Pending, cancelled and under-review payments, and CliQ payments without bank confirmation, are left out. Payment-provider fees are not deducted here.</p></details>
 
 <div class="kx-pay-tabs" role="group" aria-label="Filter">
  @if(Model.ReviewOnly){<button type="button" class="kx-pay-tab" data-payment-page="1" data-review="False" data-ui-en="All payments" data-ui-ar="كل المدفوعات">All payments</button><span class="kx-pay-tab is-on" aria-current="true"><span data-ui-en="Needs review" data-ui-ar="تحتاج مراجعة">Needs review</span> <b>@Model.ReviewCount</b></span>}
@@ -42,7 +42,7 @@
   <td data-label="Status" class="kx-col-status">@await Html.PartialAsync("_DashboardStatus", p.Status)@if(p.FinancialReview){<small class="kx-flag" data-ui-en="Needs review" data-ui-ar="تحتاج مراجعة">Needs review</small>}</td>
   <td data-label="Booking allocation" class="kx-sheet-col" data-booking="@(p.CommissionRate is null ? "no" : "yes")" data-rate="@p.CommissionRate?.ToString("0.##", inv)" data-site="@p.Commission?.ToString("0.00", inv)" data-venue="@p.OwnerNet?.ToString("0.00", inv)" data-counted="@(p.CommissionCredited ? "yes" : "no")">@if(p.CommissionRate is decimal rate){@p.Commission?.ToString("0.00", inv)<text> JOD · </text>@p.OwnerNet?.ToString("0.00", inv)<text> JOD</text>}else{<text>—</text>}</td>
   <td data-label="Review" class="kx-sheet-col">@(p.FinancialReview?"Manual financial review required":p.Status=="Refunded"?"Refunded to the payer":"—")</td>
-  <td data-label="Actions" class="kx-col-actions">@if(p.FinancialReview&&p.Status=="Paid"){<button type="button" class="kx-btn kx-btn--secondary kx-btn--small kx-refund-btn" data-payment-refund="@p.Id" data-amount="@p.AmountJod.ToString("0.00", inv)" data-payer="@p.Payer" data-method="@(p.ViaJopacc ? "jopacc" : "stripe")"><span data-ui-en="Refund" data-ui-ar="استرجاع">Refund</span></button>}<button type="button" class="kx-eye-btn kx-cell-button">@Html.Raw(eye)<span data-ui-en="View" data-ui-ar="عرض">View</span></button></td>
+  <td data-label="Actions" class="kx-col-actions">@if((p.BookingId!=null || p.RegistrationId!=null) && p.FinancialReview && p.Status=="Paid"){<button type="button" class="kx-btn kx-btn--secondary kx-btn--small kx-refund-btn" data-payment-refund="@p.Id" data-amount="@p.AmountJod.ToString("0.00", inv)" data-payer="@p.Payer" data-method="@(p.ViaJopacc ? "jopacc" : "stripe")"><span data-ui-en="Refund" data-ui-ar="استرجاع">Refund</span></button>}<button type="button" class="kx-eye-btn kx-cell-button">@Html.Raw(eye)<span data-ui-en="View" data-ui-ar="عرض">View</span></button></td>
  </tr>}
 @if(Model.Total==0){<tr><td colspan="5"><div class="phase8-empty"><h3 data-ui-en="No payments here" data-ui-ar="لا توجد مدفوعات هنا">No payments here</h3><p data-ui-en="Payments appear here once players pay online." data-ui-ar="تظهر المدفوعات هنا عندما يدفع اللاعبون إلكترونياً.">Payments appear here once players pay online.</p></div></td></tr>}
 </tbody></table></div>@await Html.PartialAsync("_DataPager", Tuple.Create(Model.Page,Model.PageSize,Model.Total,"data-payment-page","payments",Model.ReviewOnly.ToString()))</section>

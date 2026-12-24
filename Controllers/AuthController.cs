@@ -15,15 +15,15 @@ namespace KicksMvc.Controllers;
 public class AuthController(UserManager<User> users, SignInManager<User> signIn,
     KicksDbContext db, OwnershipDocumentStore documents) : Controller
 {
-    [AllowAnonymous, HttpGet("/Pages/Auth/login.html")]
+    [AllowAnonymous, HttpGet("/auth/login")]
     public IActionResult Login(string? returnTo = null) => User.Identity?.IsAuthenticated == true
         ? LocalRedirect(AccountAccess.Home(User)) : View(new LoginViewModel { ReturnTo = returnTo });
 
-    [AllowAnonymous, HttpGet("/Pages/Auth/register.html")]
+    [AllowAnonymous, HttpGet("/auth/register")]
     public IActionResult Register(string? role = null, string? returnTo = null) => User.Identity?.IsAuthenticated == true
         ? LocalRedirect(AccountAccess.Home(User)) : View(new RegisterViewModel { Role = role == "owner" ? "owner" : "player", ReturnTo = returnTo });
 
-    [AllowAnonymous, HttpPost("/Pages/Auth/register.html"), EnableRateLimiting("authentication")]
+    [AllowAnonymous, HttpPost("/auth/register"), EnableRateLimiting("authentication")]
     [RequestSizeLimit(1200000), RequestFormLimits(MultipartBodyLengthLimit = 1100000)]
     public async Task<IActionResult> Register(RegisterViewModel input)
     {
@@ -75,11 +75,11 @@ public class AuthController(UserManager<User> users, SignInManager<User> signIn,
             if (key is not null) documents.Delete(key);
             throw;
         }
-        TempData["AuthNotice"] = "Request submitted. An administrator will review your information and assign your account role. You can log in once approved.";
+        TempData["AuthNotice"] = "registration-pending";
         return RedirectToAction(nameof(Login));
     }
 
-    [AllowAnonymous, HttpPost("/Pages/Auth/login.html"), EnableRateLimiting("authentication")]
+    [AllowAnonymous, HttpPost("/auth/login"), EnableRateLimiting("authentication")]
     public async Task<IActionResult> Login(LoginViewModel input)
     {
         if (User.Identity?.IsAuthenticated == true) return LocalRedirect(AccountAccess.Home(User));
@@ -101,14 +101,14 @@ public class AuthController(UserManager<User> users, SignInManager<User> signIn,
         return View(input);
     }
 
-    [Authorize, HttpPost("/Pages/Auth/logout")]
+    [Authorize, HttpPost("/auth/logout")]
     public async Task<IActionResult> Logout()
     {
         await signIn.SignOutAsync();
-        return LocalRedirect("/index.html");
+        return LocalRedirect("/");
     }
 
-    [AllowAnonymous, HttpGet("/Pages/Auth/access-denied.html")]
+    [AllowAnonymous, HttpGet("/auth/access-denied")]
     public IActionResult AccessDenied() { Response.StatusCode = 403; return View(); }
 
     private IActionResult RegistrationErrors(RegisterViewModel input)

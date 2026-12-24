@@ -219,21 +219,21 @@ window.KicksGuide = function ({panel, dock, profile, ask, open, bubble, busy, tr
   };
 
   const role=['player','owner','admin'].includes(profile?.role)?profile.role:null;
-  const dashboard=role?'/Pages/Dashboard/'+role+'.html':'';
+  const dashboard=role?'/dashboard/'+role:'';
   // Only these destinations can be opened. Spoken input never becomes a URL.
   const routes=[
-    ['/index.html','home|home page|main|الرئيسية|الرئيسيه|الصفحة الرئيسية|هوم','Home','الرئيسية','Find a pitch to book or join an open game.','هنا يمكنك حجز ملعب أو الانضمام لمباراة مفتوحة.'],
-    ['/Pages/Fields/fields.html','fields?|pitches|pitch|venues|ملاعب|الملاعب|الفيلدز|حجز ملعب','Fields','الملاعب','Find a nearby pitch, compare prices and choose a time to play.','هنا يمكنك البحث عن ملعب قريب، ومقارنة الأسعار، واختيار موعد الحجز.'],
-    ['/Pages/OpenGames/open-games.html','open games?|games|المباريات المفتوحة|مباريات مفتوحة|المباريات|اوبن جيمز','Open games','المباريات المفتوحة','Choose a match and join as an individual player.','اختر مباراة فيها أماكن متاحة، وانضم إليها حتى لو لم يكن لديك فريق.'],
-    ['/Pages/Teams/teams.html','teams?|الفرق|فرق|التيمز','Teams','الفرق','Browse squads, request to join one or create your own team.','تصفح الفرق واطلب الانضمام لفريق أو أنشئ فريقك.'],
-    ['/Pages/Challenges/challenges.html','challenges?|التحديات|تحديات','Challenges','التحديات','Find opponents and review match proposals. Captains manage requests.','دور على فريق منافس وشوف عروض المباريات. الكابتن بيدير طلبات التحدي.'],
-    ['/Pages/Tournaments/tournaments.html','tournaments?|cups|البطولات|بطولات','Tournaments','البطولات','Check registration, participating teams, fixtures and knockout results.','شوف مواعيد التسجيل والفرق المشاركة وجدول المباريات ونتائج الأدوار.'],
-    ['/Pages/World/world.html','world football|world|standings|كرة العالم|كره العالم|الكرة العالمية|ترتيب الانديه|ترتيب الأندية','World Football','كرة العالم','Select a competition to follow fixtures, results and club standings.','اختار الدوري لتتابع مواعيد المباريات والنتائج وترتيب الأندية.'],
-    ['/Pages/About/about.html','about|about kicks|من نحن|عن كيكس','About','عن كيكس','See how players, captains and pitch owners use KICKS. Play the move to watch two passes and a goal.','هون بتعرف كيف كيكس بتجمع اللاعبين والكباتن وأصحاب الملاعب. اضغط على شغّل الهجمة، وشوف كيف تمريرتين بصنعوا هدف.'],
-    ['/Pages/Contact/contact.html','contact|contact us|تواصل معنا|التواصل','Contact','تواصل معنا','Send feedback or a question to the KICKS team.','ابعث سؤالك أو ملاحظتك لفريق كيكس.'],
-    ['/Pages/Auth/login.html','log in|login|sign in|تسجيل الدخول|الدخول','Log in','تسجيل الدخول','Sign in to access your account.','سجّل دخولك للوصول لحسابك.'],
-    ['/Pages/Auth/register.html','sign up|register|التسجيل|إنشاء حساب','Sign up','إنشاء حساب','Create a player or pitch owner account.','أنشئ حساب لاعب أو صاحب ملعب.'],
-    ['/Pages/Notifications/notifications.html','notifications|الإشعارات|إشعارات','Notifications','الإشعارات','Read your updates and open related items.','تابع آخر المستجدات وافتح التفاصيل من كل إشعار.',true],
+    ['/','home|home page|main|الرئيسية|الرئيسيه|الصفحة الرئيسية|هوم','Home','الرئيسية','Find a pitch to book or join an open game.','هنا يمكنك حجز ملعب أو الانضمام لمباراة مفتوحة.'],
+    ['/fields','fields?|pitches|pitch|venues|ملاعب|الملاعب|الفيلدز|حجز ملعب','Fields','الملاعب','Find a nearby pitch, compare prices and choose a time to play.','هنا يمكنك البحث عن ملعب قريب، ومقارنة الأسعار، واختيار موعد الحجز.'],
+    ['/open-games','open games?|games|المباريات المفتوحة|مباريات مفتوحة|المباريات|اوبن جيمز','Open games','المباريات المفتوحة','Choose a match and join as an individual player.','اختر مباراة فيها أماكن متاحة، وانضم إليها حتى لو لم يكن لديك فريق.'],
+    ['/teams','teams?|الفرق|فرق|التيمز','Teams','الفرق','Browse squads, request to join one or create your own team.','تصفح الفرق واطلب الانضمام لفريق أو أنشئ فريقك.'],
+    ['/challenges','challenges?|التحديات|تحديات','Challenges','التحديات','Find opponents and review match proposals. Captains manage requests.','دور على فريق منافس وشوف عروض المباريات. الكابتن بيدير طلبات التحدي.'],
+    ['/tournaments','tournaments?|cups|البطولات|بطولات','Tournaments','البطولات','Check registration, participating teams, fixtures and knockout results.','شوف مواعيد التسجيل والفرق المشاركة وجدول المباريات ونتائج الأدوار.'],
+    ['/world-football','world football|world|standings|كرة العالم|كره العالم|الكرة العالمية|ترتيب الانديه|ترتيب الأندية','World Football','كرة العالم','Select a competition to follow fixtures, results and club standings.','اختار الدوري لتتابع مواعيد المباريات والنتائج وترتيب الأندية.'],
+    ['/about','about|about kicks|من نحن|عن كيكس','About','عن كيكس','See how players, captains and pitch owners use KICKS. Play the move to watch two passes and a goal.','هون بتعرف كيف كيكس بتجمع اللاعبين والكباتن وأصحاب الملاعب. اضغط على شغّل الهجمة، وشوف كيف تمريرتين بصنعوا هدف.'],
+    ['/contact','contact|contact us|تواصل معنا|التواصل','Contact','تواصل معنا','Send feedback or a question to the KICKS team.','ابعث سؤالك أو ملاحظتك لفريق كيكس.'],
+    ['/auth/login','log in|login|sign in|تسجيل الدخول|الدخول','Log in','تسجيل الدخول','Sign in to access your account.','سجّل دخولك للوصول لحسابك.'],
+    ['/auth/register','sign up|register|التسجيل|إنشاء حساب','Sign up','إنشاء حساب','Create a player or pitch owner account.','أنشئ حساب لاعب أو صاحب ملعب.'],
+    ['/notifications/history','notifications|الإشعارات|إشعارات','Notifications','الإشعارات','Read your updates and open related items.','تابع آخر المستجدات وافتح التفاصيل من كل إشعار.',true],
     ...[
       ['overview','dashboard|my dashboard|لوحة التحكم|الداشبورد|حسابي','Dashboard','لوحة التحكم'],
       ['profile','my profile|profile|ملفي الشخصي|الملف الشخصي','Profile','الملف الشخصي'],
@@ -280,7 +280,7 @@ window.KicksGuide = function ({panel, dock, profile, ask, open, bubble, busy, tr
       };
       return (tabs[location.hash.slice(1)]||tabs.overview)[a?1:0];
     }
-    const route=byPath(path==='/'?'/index.html':path);
+    const route=byPath(path==='/'?'/':path);
     if(route)return nameOf(route,a)+'. '+description(route,a);
     const heading=document.querySelector('main h1,#viewTitle')?.innerText.trim().replace(/\s+/g,' ').slice(0,85);
     const title=heading||document.title.split('|')[0];

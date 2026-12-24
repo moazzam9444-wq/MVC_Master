@@ -11,17 +11,16 @@ public class HomeController : Controller
     public IActionResult Status(int code){code=code is 403 or 404 or 500?code:404;Response.StatusCode=code;return View("Status",code);}
 
     [HttpGet("/")]
-    [HttpGet("/index.html")]
     public IActionResult Index() => View("Index");
 
     // Guests keep the introduction; authenticated community viewers open the directory.
-    [HttpGet("/Pages/Teams/explore.html")]
-    public IActionResult TeamsIntroduction() => Redirect("/Pages/Teams/teams.html");
+    [HttpGet("/teams/explore")]
+    public IActionResult TeamsIntroduction() => Redirect("/teams");
 
-    [HttpGet("/Pages/About/about.html")]
+    [HttpGet("/about")]
     public IActionResult About() => View();
 
-    [HttpGet("/Pages/Contact/contact.html")]
+    [HttpGet("/contact")]
     public IActionResult Contact() => View();
 
 }

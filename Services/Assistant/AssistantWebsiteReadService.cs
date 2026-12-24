@@ -39,7 +39,7 @@ public sealed class AssistantWebsiteReadService(TournamentService tournaments,Ch
                     if(venue?.Latitude==null||venue.Longitude==null||venue.LocationPrecision!="exact"){missing++;continue;}
                     km=AssistantDiscoveryService.Distance(location.Latitude,location.Longitude,(double)venue.Latitude,(double)venue.Longitude);if(km>location.RadiusKm)continue;
                 }
-                rows.Add(new("tournaments",id,Text(x,"Name"),city,Text(x,"Field"),Text(x,"Format"),fee,Text(x,"Image"),"/Pages/Tournaments/tournament-details.html?id="+id,start,
+                rows.Add(new("tournaments",id,Text(x,"Name"),city,Text(x,"Field"),Text(x,"Format"),fee,Text(x,"Image"),"/tournaments/details?id="+id,start,
                     $"{Text(detail,"Status")} · {count}/{capacity} registered · {held} held · {Math.Max(0,capacity-count-held)} remaining · registration closes {Text(detail,"RegistrationClosesAt")}",km,Facts:new(Text(detail,"Status"),count,capacity,held,detail.GetProperty("RegistrationClosesAt").ValueKind==JsonValueKind.String?detail.GetProperty("RegistrationClosesAt").GetDateTimeOffset():null)));
             }
             if(page*12<total&&page>=1000)throw new ActivityException("Search too broad; choose a city.");
@@ -78,7 +78,7 @@ public sealed class AssistantWebsiteReadService(TournamentService tournaments,Ch
                 if(proposal.FieldId is not int fieldId)
                 {
                     if(f.MinPrice!=null||f.MaxPrice!=null)continue;
-                    rows.Add(new("challenges",id,Text(x,"Host")+" / "+Text(x,"Target"),proposal.City,"",proposal.Format,0,"","/Pages/Challenges/challenges.html",start,status+" · "+direction+" · price not set",null,PriceKnown:false,Facts:facts));continue;
+                    rows.Add(new("challenges",id,Text(x,"Host")+" / "+Text(x,"Target"),proposal.City,"",proposal.Format,0,"","/challenges",start,status+" · "+direction+" · price not set",null,PriceKnown:false,Facts:facts));continue;
                 }
                 var venue=await fields.PublicFields.AsNoTracking().SingleOrDefaultAsync(v=>v.Id==fieldId,ct);if(venue==null)continue;
                 if(proposal.QuotedPrice is not decimal price||!Price(price,f))continue;
@@ -88,7 +88,7 @@ public sealed class AssistantWebsiteReadService(TournamentService tournaments,Ch
                     var schedule=await bookings.AvailabilityAsync(fieldId,DateOnly.FromDateTime(start.ToOffset(TimeSpan.FromHours(3)).DateTime),proposal.DurationMinutes);
                     if(!schedule.Slots.Any(slot=>slot.Available&&slot.Time==start.ToOffset(TimeSpan.FromHours(3)).ToString("HH:mm")))continue;
                 }
-                rows.Add(new("challenges",id,Text(x,"Host")+" / "+Text(x,"Target"),proposal.City,venue.Name,proposal.Format,price,"/assets/images/field1-home.webp","/Pages/Challenges/challenges.html",start,status+" · "+direction,null,Facts:facts));
+                rows.Add(new("challenges",id,Text(x,"Host")+" / "+Text(x,"Target"),proposal.City,venue.Name,proposal.Format,price,"/assets/images/field1-home.webp","/challenges",start,status+" · "+direction,null,Facts:facts));
             }
             if(page*12<total&&page>=1000)throw new ActivityException("Search too broad.");
         }while(page++*12<total);

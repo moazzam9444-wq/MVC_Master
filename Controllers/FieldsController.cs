@@ -9,10 +9,10 @@ namespace KicksMvc.Controllers;
 
 public class FieldsController(FieldService fields, FieldImageStore images, KicksDbContext db) : Controller
 {
-    [HttpGet("/Pages/Fields/fields.html")]
+    [HttpGet("/fields")]
     public IActionResult Index() => View();
 
-    [HttpGet("/Pages/Fields/field-details.html")]
+    [HttpGet("/fields/details")]
     public IActionResult Details() => View();
 
     [HttpGet("/api/fields")]

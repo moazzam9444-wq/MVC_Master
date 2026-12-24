@@ -3,7 +3,7 @@
   const configs=[{kind:'fields',search:'#searchForm',toolbar:'.results-toolbar',sort:'#sortFields'}, {kind:'games',search:'#gameSearchForm',toolbar:'.results-toolbar',sort:'#gameSort'}, {kind:'tournaments',search:'#cupFilters',toolbar:'.results-toolbar',sort:'#cupSort'}];
   const config=configs.find(c=>document.querySelector(c.search));if(!config)return;
   // Details pages contain hidden catalogue markup. Only mount on listing routes.
-  if(/(?:field|game|tournament)-details\.html$/.test(location.pathname))return;
+  if(/(?:fields|open-games|tournaments)\/details$/.test(location.pathname))return;
   let position=null,pending=false,currentRanks=null;
   const bar=document.createElement('div');bar.className='catalogue-nearby';bar.innerHTML='<button type="button" class="catalogue-nearby-button" aria-pressed="false"><span aria-hidden="true">◎</span> Near me <small>40 km</small></button><p role="status" aria-live="polite"></p>';
   const toolbar=document.querySelector(config.toolbar);

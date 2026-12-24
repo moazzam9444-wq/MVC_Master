@@ -160,5 +160,23 @@
       "note": "Existing KICKS artwork/stock; not a photograph of this named venue."
     },
     "configurationNote": "Prices, availability, teams, venue ownership accounts and events are controlled KICKS scenario data, not official business offers. Formats are scenario configuration except published 5v5 Marar and 6v6 North Amman."
+  },
+  {
+    "key": "golden-ball",
+    "city": "Zarqa",
+    "url": "https://tashatgo.com/listing/golden-ball/",
+    "latitude": 32.04689585304396,
+    "longitude": 36.09508657116484,
+    "locationNote": "Listing text says Jabal Tariq behind Zarqa governorate. Listing city label is inconsistent. Pin retained exactly from listing. Verify before public launch.",
+    "photos": [
+      {
+        "file": "tests/Playground/assets/venues/golden-ball-1.jpg",
+        "sha256": "efc77d02a37ab7dd36996577d4f8e740760617c4f191b60398d3aba1aa7c5900"
+      },
+      {
+        "file": "tests/Playground/assets/venues/golden-ball-2.jpg",
+        "sha256": "29259153a7a9955d3b9e8238522e14551441323109b71a75408d048d3fcf2e93"
+      }
+    ]
   }
 ]

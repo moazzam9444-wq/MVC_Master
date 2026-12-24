@@ -480,14 +480,24 @@ html[data-theme] body:not(#kf-a):not(#kf-b):not(#kf-c):not(#kf-d) .kx-seg>button
 /* ===== Detail sheet (workspace.js) ===== */
 html[data-theme] body.kx-dashboard{--ks-surface:#FFFFFF;--ks-raised:#F5F7FA;--ks-line:#E1E7EE;--ks-text:#101C2C;--ks-muted:#5A687A;--ks-accent:#3F7A1C;--ks-accent-soft:#EAF5DC;--ks-accent-ink:#1E3F0D;--ks-danger:#B4233C;--ks-danger-soft:#FCE9EC;--ks-shadow:0 24px 60px rgba(16,28,44,.22)}
 html[data-theme=dark] body.kx-dashboard{--ks-surface:#13233A;--ks-raised:#0F1E32;--ks-line:#22364F;--ks-text:#F4F7FB;--ks-muted:#A9B7C7;--ks-accent:#B5FF36;--ks-accent-soft:rgba(181,255,54,.12);--ks-accent-ink:#D8FF9A;--ks-danger:#FF8A9C;--ks-danger-soft:rgba(219,95,118,.14);--ks-shadow:0 24px 60px rgba(0,0,0,.5)}
-html[data-theme] body dialog.kx-sheet{position:fixed;inset:0 0 0 auto;inline-size:min(480px,100vw);max-inline-size:100vw;block-size:100dvh;max-block-size:100dvh;margin:0;padding:0;border:0;border-start-start-radius:24px;border-end-start-radius:24px;background:var(--ks-surface);color:var(--ks-text);box-shadow:var(--ks-shadow);display:none;flex-direction:column;overflow:hidden}
-html[dir=rtl] body dialog.kx-sheet{inset:0 auto 0 0}
-html[data-theme] body dialog.kx-sheet[open]{display:flex;animation:kx-sheet-in .28s cubic-bezier(.22,1,.36,1)}
-html[data-theme] body dialog.kx-sheet::backdrop{background:rgba(6,14,24,.55);backdrop-filter:blur(3px)}
-@keyframes kx-sheet-in{from{transform:translateX(32px);opacity:0}to{transform:none;opacity:1}}
-html[dir=rtl] body dialog.kx-sheet[open]{animation-name:kx-sheet-in-rtl}
-@keyframes kx-sheet-in-rtl{from{transform:translateX(-32px);opacity:0}to{transform:none;opacity:1}}
-html[data-theme] body .kx-sheet .kx-sheet-top{position:relative;flex:none;block-size:200px;background:linear-gradient(135deg,#0B1A2C,#163257)}
+/* Native dialog keeps focus trapped and handles Escape in both directions. */
+html[data-theme] body dialog.kx-sheet {
+ position:fixed;inset:0 auto 0 50vw!important;translate:-50% 0;margin:auto 0!important;scrollbar-gutter:auto;
+ inline-size:min(620px,calc(100vw - 32px))!important;
+ block-size:fit-content!important;max-block-size:min(90dvh,880px)!important;
+ border:1px solid var(--ks-line)!important;border-radius:24px!important;
+ background:var(--ks-surface);color:var(--ks-text);padding:0!important;
+ box-shadow:0 32px 96px #06142640,0 8px 24px #06142618;
+ display:none;flex-direction:column;overflow:hidden!important;
+}
+html[data-theme] body dialog.kx-sheet[open]{display:flex;animation:kx-dialog-enter .22s cubic-bezier(.2,.75,.25,1)}
+html[data-theme] body dialog.kx-sheet::backdrop{background:#06132696;backdrop-filter:blur(6px)}
+@keyframes kx-dialog-enter{from{transform:translateY(10px) scale(.975);opacity:0}to{transform:none;opacity:1}}
+@media(max-height:560px){
+ html[data-theme] body dialog.kx-sheet .kx-sheet-top{block-size:62px}
+ html[data-theme] body dialog.kx-sheet .kx-sheet-foot{max-block-size:29dvh;overflow:auto;padding:10px 16px}
+}
+html[data-theme] body .kx-sheet .kx-sheet-top{position:relative;flex:none;block-size:clamp(120px,20dvh,200px);background:linear-gradient(135deg,#0B1A2C,#163257)}
 html[data-theme] body .kx-sheet .kx-sheet-top.is-plain{block-size:76px}
 html[data-theme] body .kx-sheet .kx-sheet-top img{inline-size:100%;block-size:100%;object-fit:cover}
 html[data-theme] body .kx-sheet .kx-sheet-top.is-plain img{display:none}
@@ -496,7 +506,7 @@ html[data-theme] body .kx-sheet .kx-sheet-kind{position:absolute;z-index:1;inset
 html[data-theme] body .kx-sheet .kx-sheet-close{position:absolute;z-index:1;inset-block-start:14px;inset-inline-end:14px;display:grid;place-items:center;inline-size:40px;block-size:40px;margin:0;padding:0;border:0;border-radius:50%;background:rgba(6,14,24,.55);color:#FFFFFF;cursor:pointer;backdrop-filter:blur(6px)}
 html[data-theme] body .kx-sheet .kx-sheet-close:hover{background:rgba(6,14,24,.8)}
 html[data-theme] body .kx-sheet :is(.kx-sheet-close,.kx-sheet-btn,.kx-sheet-mail):focus-visible{outline:3px solid #8DB5FF;outline-offset:2px}
-html[data-theme] body .kx-sheet .kx-sheet-body{flex:1;overflow-y:auto;overscroll-behavior:contain;display:grid;align-content:start;gap:22px;padding:22px 24px 28px}
+html[data-theme] body .kx-sheet .kx-sheet-body{flex:1 1 auto;min-block-size:0;overflow-y:auto;overscroll-behavior:contain;display:grid;align-content:start;gap:22px;padding:22px 24px 28px}
 html[data-theme] body .kx-sheet .kx-sheet-head{display:grid;gap:8px;justify-items:start}
 html[data-theme] body .kx-sheet .kx-sheet-head h2{margin:0;color:var(--ks-text);font:800 clamp(22px,2.2vw,26px)/1.2 var(--font-heading,inherit);letter-spacing:0;overflow-wrap:anywhere}
 html[data-theme] body .kx-sheet .kx-sheet-head p{margin:0;color:var(--ks-muted);font-size:14px;line-height:1.5}
@@ -539,20 +549,14 @@ html[data-theme] body .kx-sheet .kx-sheet-btn.is-primary:hover{transform:transla
 html[data-theme] body .kx-sheet .kx-sheet-btn.is-danger{border-color:transparent;background:var(--ks-danger-soft);color:var(--ks-danger)}
 html[data-theme] body .kx-sheet .kx-status.kx-sheet-status{margin:0}
 @media (max-width:640px){
-  html[data-theme] body dialog.kx-sheet,html[dir=rtl] body dialog.kx-sheet{inset:auto 0 0 0;inline-size:100vw;block-size:auto;max-block-size:92dvh;border-radius:24px 24px 0 0}
-  html[data-theme] body dialog.kx-sheet[open],html[dir=rtl] body dialog.kx-sheet[open]{animation-name:kx-sheet-up}
-  @keyframes kx-sheet-up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
   .kx-sheet .kx-sheet-top{block-size:160px}
   .kx-sheet .kx-sheet-body{padding:18px 18px 22px}
   .kx-sheet .kx-sheet-foot{padding-inline:18px}
 }
 @media (prefers-reduced-motion:reduce){html[data-theme] body dialog.kx-sheet[open]{animation:none}html[data-theme] body .kx-sheet.is-loading .kx-sheet-top{animation:none}.kx-sheet .kx-sheet-btn{transition:none}}
 
-html[data-theme] body dialog.kx-sheet{padding:0!important;margin:0!important;border:0!important;inline-size:min(480px,100vw)!important;max-inline-size:100vw!important;block-size:100dvh!important;max-block-size:100dvh!important;inset-block:0!important;inset-inline-start:auto!important;inset-inline-end:0!important;border-radius:24px 0 0 24px!important}
-html[dir=rtl] body dialog.kx-sheet{border-radius:0 24px 24px 0!important}
 html[data-theme] body .kx-sheet .kx-sheet-head{display:grid!important;flex-direction:initial;margin:0;padding:0;border:0;background:none}
 html[data-theme] body .kx-sheet .kx-sheet-foot{margin:0}
-@media (max-width:640px){html[data-theme] body dialog.kx-sheet{inset-block:auto 0!important;inset-inline:0!important;inline-size:100vw!important;block-size:auto!important;max-block-size:92dvh!important;border-radius:24px 24px 0 0!important}}
 /* ===== Tables across the three dashboards ===== */
 html[data-theme] body.kx-dashboard #dashboardView button.kx-cell-button{display:block;margin:0;padding:0;border:0;background:none;color:var(--kt-text);font:inherit;font-weight:700;text-align:start;cursor:pointer}
 html[data-theme] body.kx-dashboard #dashboardView button.kx-cell-button:hover{color:var(--kt-accent)}

@@ -15,15 +15,15 @@ public class TeamsController(TeamService teams, TeamLogoStore logos) : Controlle
 
     // ---------- Pages ----------
 
-    [AllowAnonymous, HttpGet("/Pages/Teams/teams.html")]
+    [AllowAnonymous, HttpGet("/teams")]
     public IActionResult Index(int? team = null) => team is > 0
-        ? Redirect("/Pages/Teams/team-details.html?id=" + team.Value)
+        ? Redirect("/teams/details?id=" + team.Value)
         : View();
 
-    [AllowAnonymous, HttpGet("/Pages/Teams/team-details.html")]
+    [AllowAnonymous, HttpGet("/teams/details")]
     public IActionResult Profile(int id)
     {
-        if (id < 1) return Redirect("/Pages/Teams/teams.html");
+        if (id < 1) return Redirect("/teams");
         ViewData["TeamId"] = id;
         return View("Index");
     }
@@ -44,6 +44,13 @@ public class TeamsController(TeamService teams, TeamLogoStore logos) : Controlle
         Json(User.Identity?.IsAuthenticated == true
             ? await teams.Detail(User.IsInRole("player") ? Actor : 0, id, page)
             : PublicTeam(await teams.Detail(0, id, page))));
+
+    [Authorize(Roles = "admin"), HttpPost("/teams/{id:int}/approve")]
+    public Task<IActionResult> Approve(int id) => Run(async () =>
+    {
+        await teams.Approve(Actor, id);
+        return Redirect("/dashboard/admin#overview");
+    });
 
     // ---------- Player: create, edit and join ----------
 

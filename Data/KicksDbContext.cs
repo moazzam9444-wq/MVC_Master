@@ -53,6 +53,7 @@ public class KicksDbContext(DbContextOptions<KicksDbContext> options) : Identity
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
+        modelBuilder.Entity<Team>().HasQueryFilter(t => !t.PendingApproval);
         GatewayPaymentMapping.Configure(modelBuilder);
         modelBuilder.Entity<Notification>(e =>
         {

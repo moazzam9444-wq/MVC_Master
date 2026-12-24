@@ -24,7 +24,7 @@
   catch(e){if(location.hash.split('?')[0]!==hash||version!==panelVersion)return;host.innerHTML='<section class="p8-error" role="alert"><p></p><button class="dash-btn secondary">Retry</button></section>';host.querySelector('p').textContent=e.message;host.querySelector('button').onclick=()=>panel(url,hash);window.KicksPanelFocus?.complete(restore);}
  }
  const ledger=(kind,page=1)=>panel('/dashboard/records/'+kind+'?'+new URLSearchParams({page,search:ledgerSearch}),'#'+kind);
- const accounts=(page=1,status=accountStatus)=>{accountStatus=['all','Pending','Active','Inactive','Rejected'].includes(status)?status:'all';return panel('/Pages/Auth/accounts?'+new URLSearchParams({page,search:accountsSearch,status:accountStatus}),'#users');};
+ const accounts=(page=1,status=accountStatus)=>{accountStatus=['all','Pending','Active','Inactive','Rejected'].includes(status)?status:'all';return panel('/accounts?'+new URLSearchParams({page,search:accountsSearch,status:accountStatus}),'#users');};
  const settings=()=>panel('/dashboard/settings','#settings');
  document.addEventListener('submit',async event=>{
   const form=event.target;

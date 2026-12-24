@@ -37,7 +37,7 @@ public sealed class BookingsController(BookingService bookings) : Controller
             var result = await bookings.CreateAsync(UserId, input.QuoteToken);
             var message = result.Booking.Status == "Cancelled" ? "This reservation was cancelled. No new reservation was created."
                 : result.Replay ? "Existing reservation returned; no duplicate was created."
-                : result.Booking.Status == "Pending" ? "Time held for 30 minutes. Review and complete sandbox payment to confirm."
+                : result.Booking.Status == "Pending" ? "Time held for 30 minutes. Review and complete payment to confirm."
                 : "Free reservation confirmed.";
             return StatusCode(result.Replay ? 200 : 201, new { booking = result.Booking, replay = result.Replay, message,
                 paymentUrl = result.Booking.Status == "Pending" && result.Booking.Price > 0 ? $"/payments/booking/{result.Booking.Id}" : null });
@@ -71,8 +71,8 @@ public sealed class BookingsController(BookingService bookings) : Controller
     public async Task<IActionResult> Cancel(int id, BookingStatusInput input)
     {
         if (!ModelState.IsValid) return InvalidInput();
-        return await Execute(async () => await bookings.CancelAsync(id, UserId, Owner, input.Version)
-            ? Json(new { message = "Reservation cancelled. History retained; any paid amount requires manual financial review. No automatic refund." })
+        return await Execute(async () => await bookings.CancelAsync(id, UserId, Owner, input.Version, input.AcceptNoRefund)
+            ? Json(new { message = "Reservation cancelled. The time slot is available again." })
             : NotFound());
     }
 

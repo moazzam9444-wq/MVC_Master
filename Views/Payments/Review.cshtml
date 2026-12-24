@@ -30,15 +30,15 @@
 <dl class="payment-status-summary"><dt>Status</dt><dd id="paymentStatus">@Model.Status</dd>
 @{var hold=Model.HoldExpiresAt.ToOffset(TimeSpan.FromHours(3));string[] monthsAr=["كانون الثاني","شباط","آذار","نيسان","أيار","حزيران","تموز","آب","أيلول","تشرين الأول","تشرين الثاني","كانون الأول"];}<dt>Hold expires</dt><dd data-shell-en="@hold.ToString("dd MMM yyyy HH:mm", System.Globalization.CultureInfo.InvariantCulture)" data-shell-ar="@hold.Day @monthsAr[hold.Month-1] @hold.Year، الساعة @hold.ToString("HH:mm")">@hold.ToString("dd MMM yyyy HH:mm", System.Globalization.CultureInfo.InvariantCulture)</dd>
 @if(!active){<dt>Total</dt><dd data-shell-en="@Model.AmountJod.ToString("0.00") JOD" data-shell-ar="@Model.AmountJod.ToString("0.00") دينار">@Model.AmountJod.ToString("0.00") JOD</dd>}</dl>
-<p id="paymentNotice" role="status">@(Model.Status=="Refunded"?"This payment was refunded to you through Stripe test mode.":Model.FinancialReview?"Payment received; an administrator will review it and can refund it.":Model.Status=="Paid"?"Payment verified. Your place is confirmed.":active?"Complete payment before your hold expires to confirm your place.":"This hold is closed. No new payment can be started.")</p>
+<p id="paymentNotice" role="status">@(Model.Status=="Refunded"?"This payment was refunded to you through Stripe.":Model.FinancialReview?"Payment received; an administrator will review it and can refund it.":Model.Status=="Paid"?"Payment verified. Your place is confirmed.":active?"Complete payment before your hold expires to confirm your place.":"This hold is closed. No new payment can be started.")</p>
 @if(active){<div id="paymentActions"><div data-payment-selection="@System.Text.Json.JsonSerializer.Serialize(ViewData["PaymentSelection"],new System.Text.Json.JsonSerializerOptions(System.Text.Json.JsonSerializerDefaults.Web))"></div>
 <form class="payment-cancel-form" method="post" action="/payments/@Model.Id/cancel">@Html.AntiForgeryToken()<button class="kp-cancel" id="cancelStripeHold">Cancel unpaid hold</button></form></div>}
 
 <nav class="payment-return-links" aria-label="Return to your activity">
-@if(active){<a href="/Pages/Payments/card-preview.html" target="_blank" rel="noopener">Try the interactive card preview</a>}
-@if(Model.GameParticipantId!=null){<a href="/Pages/OpenGames/open-games.html?mode=joined">My Open Games</a>}
-else if(Model.RegistrationId!=null){<a href="/Pages/Tournaments/tournaments.html?mode=registered">My team tournaments</a>}
-else{<a href="/Pages/Dashboard/player.html#bookings">My bookings</a>}
+@if(active){<a href="/payments/card-preview" target="_blank" rel="noopener">Try the interactive card preview</a>}
+@if(Model.GameParticipantId!=null){<a href="/open-games?mode=joined">My Open Games</a>}
+else if(Model.RegistrationId!=null){<a href="/tournaments?mode=registered">My team tournaments</a>}
+else{<a href="/dashboard/player#bookings">My bookings</a>}
 </nav></section></main>
 }
 <script src="/js/server-payments.js" asp-append-version="true" defer></script>

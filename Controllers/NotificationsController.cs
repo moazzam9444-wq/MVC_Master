@@ -14,7 +14,7 @@ public sealed class NotificationsController(KicksDbContext db) : Controller
     IQueryable<Notification> Mine => db.Notifications.Where(n => n.UserId == UserId);
     int UserId => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
 
-    [HttpGet("/Pages/Notifications/notifications.html")]
+    [HttpGet("/notifications/history")]
     public IActionResult Index() => View();
 
     [HttpGet("/notifications/unread-count")]
@@ -28,7 +28,7 @@ public sealed class NotificationsController(KicksDbContext db) : Controller
         var rows = await Mine.AsNoTracking().OrderByDescending(n => n.CreatedAt).ThenByDescending(n => n.Id)
             .Skip((page - 1) * take).Take(take + 1).ToListAsync();
         var items = rows.Take(take).Select(n => new { n.Id, n.Type, n.CreatedAt, n.ReadAt,
-            link = Url.IsLocalUrl(n.Link) ? n.Link : "/", text = Render(n, ar) });
+            link = Url.IsLocalUrl(n.Link) ? KicksMvc.Services.CleanPageRoutes.Link(n.Link) : "/", text = Render(n, ar) });
         return Json(new { items, hasMore = rows.Count > take, unreadCount = await Mine.CountAsync(n => n.ReadAt == null) });
     }
 
@@ -69,6 +69,10 @@ public sealed class NotificationsController(KicksDbContext db) : Controller
             "booking.cancelled" => ar ? $"انلغى الحجز رقم {id} في {name}." : $"Booking #{id} at {name} was cancelled.",
             "payment.refunded" => ar ? $"تم تسجيل استرداد {amount} دينار." : $"A refund of {amount} JOD was recorded.",
             "payment.review" => ar ? $"دفعة بقيمة {amount} دينار بحاجة لمراجعة." : $"A payment of {amount} JOD needs review.",
+            "game.payment" => ar ? $"اكتمل عدد لاعبي {name}. ادفع {amount} دينار خلال 30 دقيقة، قبل {time} بتوقيت عمّان." : $"{name} is full. Pay {amount} JOD within 30 minutes, by {time} Amman time.",
+            "game.spots" => ar ? $"مباراة في {name} يوم {time} بتوقيت عمّان. المقاعد المتبقية: {Get("missing")}. انضم الآن!" : $"Game at {name} on {time} Amman time. Spots left: {Get("missing")}. Join now!",
+            "team.review" => ar ? $"فريق {name} بانتظار موافقتك." : $"{name} is awaiting team approval.",
+            "team.approved" => ar ? $"تمت الموافقة على فريقك {name}." : $"Your team {name} was approved.",
             "game.cancelled" => ar ? $"ألغى المنظّم مباراة {name}." : $"The organizer cancelled {name}.",
             "team.request" => ar ? $"طلب انضمام جديد لفريق {name}." : $"A player asked to join {name}.",
             "team.accepted" => ar ? $"وافق فريق {name} على طلب انضمامك." : $"{name} accepted your join request.",

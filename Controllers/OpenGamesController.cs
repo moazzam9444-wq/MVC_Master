@@ -4,13 +4,13 @@ namespace KicksMvc.Controllers;
 
 public class OpenGamesController : Controller
 {
-    [HttpGet("/Pages/OpenGames/open-games.html")]
+    [HttpGet("/open-games")]
     public IActionResult Index() => View();
 
-    [HttpGet("/Pages/OpenGames/game-details.html")]
+    [HttpGet("/open-games/details")]
     public IActionResult Details() => View();
 
-    [HttpGet("/Pages/Payments/card-preview.html")]
+    [HttpGet("/payments/card-preview")]
     public IActionResult CardPreview() => View("~/Views/Payments/CardPreview.cshtml");
 
 }

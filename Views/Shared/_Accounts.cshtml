@@ -20,7 +20,7 @@
             </td><td data-label="Role"><span class="data-role">@(account.Role ?? "Unassigned")</span><small>Requested: @account.RequestedRole</small></td><td data-label="Status" class="kx-col-status">@await Html.PartialAsync("_DashboardStatus", account.Status)</td><td data-label="Review" class="account-review-cell kx-col-actions"><div class="account-review-controls">
                 @foreach (var document in account.Documents)
                 {
-                    <a class="account-document" href="/Pages/Auth/accounts/documents/@document.Id" download title="@document.FileName" aria-label="Download @document.FileName">
+                    <a class="account-document" href="/accounts/documents/@document.Id" download title="@document.FileName" aria-label="Download @document.FileName">
                         <svg class="account-document-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
                         <bdi class="account-document-name">@document.FileName</bdi>
                         <span class="account-document-action">Download <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg></span>
@@ -31,7 +31,7 @@
                     @* With scripts on, one Review button opens a sheet that drives this same form; the form stays the source. *@
                     <button type="button" class="dash-btn" data-account-review>Review</button>
                     <div class="account-review-source">
-                    <form method="post" action="/Pages/Auth/accounts/review" class="account-review-form">
+                    <form method="post" action="/accounts/review" class="account-review-form">
                         @Html.AntiForgeryToken()
                         <input type="hidden" name="Id" value="@account.Id" />
                         <input type="hidden" name="ConcurrencyStamp" value="@account.ConcurrencyStamp" />
@@ -43,7 +43,7 @@
                 }
                 else if (account.Role is "player" or "owner" && account.Status is "Active" or "Inactive")
                 {
-                    <form method="post" action="/Pages/Auth/accounts/status">
+                    <form method="post" action="/accounts/status">
                         @Html.AntiForgeryToken()
                         <input type="hidden" name="Id" value="@account.Id" />
                         <input type="hidden" name="ConcurrencyStamp" value="@account.ConcurrencyStamp" />

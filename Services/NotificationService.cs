@@ -8,9 +8,9 @@ namespace KicksMvc.Services;
 // Enqueue only. The operation that owns the transaction also owns SaveChanges.
 public sealed class NotificationService(KicksDbContext db, int? actor = null)
 {
-    public const string PlayerBookings = "/Pages/Dashboard/player.html#bookings";
-    public const string OwnerBookings = "/Pages/Dashboard/owner.html#bookings";
-    public static string Cup(int id) => $"/Pages/Tournaments/tournament-details.html?id={id}";
+    public const string PlayerBookings = "/dashboard/player#bookings";
+    public const string OwnerBookings = "/dashboard/owner#bookings";
+    public static string Cup(int id) => $"/tournaments/details?id={id}";
 
     public void Notify(IEnumerable<int> userIds, string type, object data, string link)
     {
@@ -26,7 +26,7 @@ public sealed class NotificationService(KicksDbContext db, int? actor = null)
     {
         var ids = await db.UserRoles.Where(u => db.Roles.Any(r => r.Id == u.RoleId && r.Name == "admin")
             && db.Users.Any(a => a.Id == u.UserId && a.Status == "Active")).Select(u => u.UserId).ToListAsync();
-        Notify(ids, type, data, "/Pages/Dashboard/admin.html#" + section);
+        Notify(ids, type, data, "/dashboard/admin#" + section);
     }
 
     public Task Review(GatewayPayment p) => Admins("payment.review", new { paymentId = p.Id, amount = p.AmountJod }, "revenue");

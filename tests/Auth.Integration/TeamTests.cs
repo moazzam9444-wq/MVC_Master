@@ -12,9 +12,9 @@ static class TeamTests
     const string Password="TemporaryTeams2026!";static int passed;
     static void Check(bool value,string name){if(!value)throw new Exception("FAIL: "+name);passed++;Console.WriteLine("PASS: "+name);}
     static async Task<JsonElement> Json(HttpResponseMessage r)=>JsonDocument.Parse(await r.Content.ReadAsStringAsync()).RootElement.Clone();
-    static async Task<string> Token(HttpClient client){var html=await client.GetStringAsync("/index.html");return JsonDocument.Parse(Regex.Match(html,"<script id=\"kicks-auth-state\" type=\"application/json\">(.*?)</script>",RegexOptions.Singleline).Groups[1].Value).RootElement.GetProperty("token").GetString()!;}
+    static async Task<string> Token(HttpClient client){var html=await client.GetStringAsync("/");return JsonDocument.Parse(Regex.Match(html,"<script id=\"kicks-auth-state\" type=\"application/json\">(.*?)</script>",RegexOptions.Singleline).Groups[1].Value).RootElement.GetProperty("token").GetString()!;}
     static async Task<HttpResponseMessage> Post(HttpClient c,string url,Dictionary<string,string>? data=null,bool csrf=true){data??=[];if(csrf)data["__RequestVerificationToken"]=await Token(c);return await c.PostAsync(url,new FormUrlEncodedContent(data));}
-    static async Task Login(HttpClient c,string email){using var r=await Post(c,"/Pages/Auth/login.html",new(){{"Email",email},{"Password",Password}});Check(r.StatusCode==HttpStatusCode.Redirect,"fixture signs in through Identity");}
+    static async Task Login(HttpClient c,string email){using var r=await Post(c,"/auth/login",new(){{"Email",email},{"Password",Password}});Check(r.StatusCode==HttpStatusCode.Redirect,"fixture signs in through Identity");}
     static Dictionary<string,string> Input(string name,string version="")=>new(){{"Name",name},{"City","Amman"},{"Area","Test district"},{"Bio","Temporary SQL team"},{"Initials","SQL"},{"Capacity","5"},{"Version",version},{"Open","true"}};
     static async Task<User> Account(UserManager<User> users,string marker,string suffix,string role="player"){var u=new User{Email=marker+"-"+suffix+"@example.test",UserName=marker+"-"+suffix+"@example.test",FullName="Temporary teams "+suffix,Status="Active",LockoutEnabled=true};if(!(await users.CreateAsync(u,Password)).Succeeded||!(await users.AddToRoleAsync(u,role)).Succeeded)throw new Exception("Fixture creation failed");return u;}
     public static async Task Fixture(string marker,bool cleanup)
@@ -32,7 +32,7 @@ static class TeamTests
             using var a=factory.NewClient();using var m=factory.NewClient();using var o=factory.NewClient();using var b=factory.NewClient();using var ow=factory.NewClient();using var anonymous=factory.NewClient();
             await Login(a,captain.Email!);await Login(m,member.Email!);await Login(o,outsider.Email!);await Login(b,second.Email!);await Login(ow,owner.Email!);
             var name="SQL "+marker[^12..]+" A";
-            using(var r=await anonymous.GetAsync("/Pages/Teams/teams.html"))Check(r.IsSuccessStatusCode,"anonymous Teams page available for browsing");using(var r=await Post(ow,"/teams",Input(name)))Check(!r.IsSuccessStatusCode,"owner cannot create a player team");
+            using(var r=await anonymous.GetAsync("/teams"))Check(r.IsSuccessStatusCode,"anonymous Teams page available for browsing");using(var r=await Post(ow,"/teams",Input(name)))Check(!r.IsSuccessStatusCode,"owner cannot create a player team");
             using(var r=await Post(a,"/teams",Input(name),false))Check(r.StatusCode==HttpStatusCode.BadRequest,"create requires CSRF");
             using(var r=await Post(a,"/teams",Input(new string('x',37))))Check(r.StatusCode==HttpStatusCode.BadRequest,"team name length validated");
             var input=Input(name);input["CaptainId"]=outsider.Id.ToString();input["OwnerId"]=owner.Id.ToString();input["Bio"]="";

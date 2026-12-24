@@ -17,7 +17,7 @@
         "Initiated" when Model.LastError != null => ("JoPACC did not confirm the payment. Nothing was charged and your place is still held. Try again.", "لم تؤكّد JoPACC الدفع. لم يُخصم أي مبلغ ومكانك ما زال محجوزًا. حاول مجددًا."),
         "Initiated" => ("JoPACC accepted your payment request. It is not paid yet: approve it below to pay. Your place is held until the timer ends.", "قبلت JoPACC طلب الدفع، لكنه لم يُدفع بعد. وافق عليه بالأسفل لإتمام الدفع. مكانك محجوز حتى ينتهي الوقت."),
         "Confirming" => ("Confirming your payment with JoPACC…", "جارٍ تأكيد الدفع مع JoPACC…"),
-        "Paid" => ("Payment confirmed through the JoPACC sandbox. Your place is confirmed. No real money was moved.", "تم تأكيد الدفع عبر بيئة JoPACC التجريبية وتأكيد مكانك. لم يتم تحويل أموال حقيقية."),
+        "Paid" => ("Payment confirmed through the JoPACC sandbox. Your place is confirmed. No real money was moved.", "تم تأكيد الدفع عبر بيئة JoPACC الإلكترونية وتأكيد مكانك. لم يتم تحويل أموال حقيقية."),
         "Failed" => ("JoPACC could not start this payment. Nothing was charged and your place is still held. Send the request again.", "تعذّر على JoPACC بدء هذا الدفع. لم يُخصم أي مبلغ ومكانك ما زال محجوزًا. أرسل الطلب مجددًا."),
         "Cancelled" => ("Payment cancelled. The reserved place has been released.", "تم إلغاء الدفع وإتاحة المكان مجددًا."),
         "Expired" => ("This hold has expired. Choose a new available time to try again.", "انتهت مهلة الحجز. اختر موعدًا متاحًا جديدًا للمحاولة."),
@@ -59,10 +59,10 @@
     <section class="cliq-demo" data-jopacc-payment="@Model.PaymentId" data-status="@status" data-expires="@payment.HoldExpiresAt.ToString("O")" data-refresh="@(status is "Creating" or "Confirming" ? "true" : "false")">
         <header class="cliq-heading">
             <span class="cliq-wordmark">JoPACC</span>
-            <span class="cliq-badge" data-demo-en="CliQ · Sandbox" data-demo-ar="CliQ · بيئة تجريبية">CliQ · Sandbox</span>
+            <span class="cliq-badge" data-demo-en="CliQ" data-demo-ar="CliQ">CliQ</span>
         </header>
         <h1 data-demo-en="Pay with CliQ" data-demo-ar="ادفع عبر CliQ">Pay with CliQ</h1>
-        <p class="cliq-intro" data-demo-en="Sent through the JoPACC sandbox. Test environment only; no real bank account is charged." data-demo-ar="يُرسل عبر بيئة JoPACC التجريبية. بيئة اختبار فقط ولا يُخصم من أي حساب بنكي حقيقي.">Sent through the JoPACC sandbox. Test environment only; no real bank account is charged.</p>
+        <p class="cliq-intro" data-demo-en="Pay through JoPACC. No real bank account will be charged during this presentation." data-demo-ar="ادفع عبر JoPACC. لن يُخصم من أي حساب بنكي حقيقي خلال هذا العرض.">Pay through JoPACC. No real bank account will be charged during this presentation.</p>
 
         <div class="cliq-amount">
             <span data-demo-en="Amount to pay" data-demo-ar="المبلغ المطلوب">Amount to pay</span>
@@ -111,8 +111,8 @@
         }
 
         <nav class="cliq-links" aria-label="Reservation navigation">
-            <a href="/Pages/Dashboard/player.html#@(payment.BookingId != null ? "bookings" : payment.GameParticipantId != null ? "memberships" : "registrations")" data-demo-en="View my reservations" data-demo-ar="عرض حجوزاتي">View my reservations</a>
-            <a href="/Pages/Fields/fields.html" data-demo-en="Find a pitch" data-demo-ar="ابحث عن ملعب">Find a pitch</a>
+            <a href="/dashboard/player#@(payment.BookingId != null ? "bookings" : payment.GameParticipantId != null ? "memberships" : "registrations")" data-demo-en="View my reservations" data-demo-ar="عرض حجوزاتي">View my reservations</a>
+            <a href="/fields" data-demo-en="Find a pitch" data-demo-ar="ابحث عن ملعب">Find a pitch</a>
         </nav>
 
         @if (Model.MessageId != null)

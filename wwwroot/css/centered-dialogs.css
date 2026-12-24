@@ -1,0 +1,63 @@
+/* Use the viewport centre even when a stable scrollbar gutter is reserved. */
+html:has(dialog:modal) {overflow:hidden;overscroll-behavior:none}
+html[data-theme] body dialog:modal {
+ position:fixed;
+ inset:0 auto 0 50vw!important;
+ margin:auto 0!important;
+ translate:-50% 0;
+ box-sizing:border-box;
+ max-inline-size:calc(100vw - 28px)!important;
+ max-block-size:calc(100dvh - 36px)!important;
+ overscroll-behavior:contain;
+ border-radius:clamp(18px,2vw,26px)!important;
+ box-shadow:0 32px 96px #06142642,0 6px 20px #0614261a;
+}
+html[data-theme] body dialog:modal::backdrop,html[data-theme] body .ka-backdrop{
+ background:rgb(6 19 38 / 58%);backdrop-filter:blur(6px)
+}
+html[data-theme] body dialog.kx-sheet:modal {max-block-size:min(90dvh,880px)!important}
+@media(prefers-reduced-motion:no-preference){
+ html[data-theme] body dialog:modal{animation:dialog-rise .21s cubic-bezier(.2,.75,.25,1)}
+ @keyframes dialog-rise{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+}
+@media(prefers-reduced-motion:reduce){html[data-theme] body dialog:modal{animation:none!important}}
+html[data-theme] body #kicksAssistant.ka-panel:not(.ka-expanded){
+ inset:50% auto auto 50vw!important;translate:-50% -50%;
+ width:min(560px,calc(100vw - 28px));height:min(630px,calc(var(--ka-viewport,100dvh) - 32px));
+ max-height:calc(100dvh - 32px);margin:0;transform-origin:center;border-radius:24px;
+}
+html[data-theme] body :is(.account-notice,.toast,#toast:not([hidden])){
+ position:fixed!important;inset:50% auto auto 50vw!important;translate:-50% -50%;
+ margin:0!important;width:fit-content;max-width:min(440px,calc(100vw - 32px));
+ transform:none!important;pointer-events:none;overflow-wrap:anywhere;
+}
+html[data-theme] body.kx-dashboard dialog#sqlBookingDialog[data-destructive] {width:min(490px,calc(100vw - 32px));padding:clamp(18px,3vw,30px)}
+#sqlBookingDialog .booking-warning{margin:18px 0 24px;padding:16px 18px;background:var(--desk-soft);border-radius:14px;line-height:1.8}
+#sqlBookingDialog[data-destructive=true] .booking-warning{border-inline-start:4px solid #ee8051}
+html[data-theme] body #sqlBookingDialog[data-destructive=true] #sqlBookingConfirm{background:#ac2338!important;color:white!important;border:0!important}
+#sqlBookingDialog .modal-actions{display:flex;flex-wrap:wrap;gap:10px}
+#sqlBookingDialog .modal-actions button{flex:1 1 auto;min-height:46px;white-space:normal}
+#sqlBookingDialog .editor-error:empty{display:none}
+html[data-theme] body.kx-dashboard #sqlBookingDialog[data-destructive] .dialog-header{
+ display:flex;align-items:center;justify-content:space-between;gap:14px;
+ margin:0 0 14px;padding:0;background:transparent;border:none;position:static;
+}
+html[data-theme] body.kx-dashboard #sqlBookingDialog[data-destructive] .dialog-header h2{
+ margin:0;font-size:clamp(20px,3vw,25px);font-weight:750;line-height:1.4
+}
+html[data-theme] body.kx-dashboard #sqlBookingDialog[data-destructive] .dialog-header button{
+ border-radius:50%;width:42px;height:42px;background:var(--desk-soft);color:var(--desk-ink)
+}
+html[data-theme] body.kx-dashboard #sqlBookingDialog[data-destructive] .modal-actions button{
+ font:700 14px/1.5 var(--desk-font);border-radius:14px!important;padding:12px 16px;white-space:normal
+}
+html[data-theme] body.kx-dashboard #sqlBookingDialog[data-destructive] .modal-actions button[data-booking-close]{
+ background:var(--desk-soft)!important;color:var(--desk-ink)!important;border:1px solid var(--desk-rule)!important;
+}
+@media(max-width:520px){#sqlBookingDialog .modal-actions{flex-direction:column;align-items:stretch}}
+
+
+html[data-theme] body #kicksAssistant.ka-panel.ka-open {transform:none}
+html[data-theme] body #kicksAssistant.ka-panel:not(.ka-expanded) {
+ top:calc(var(--ka-viewport,100dvh) / 2)!important;
+}

@@ -63,7 +63,7 @@
  const fine=matchMedia('(hover:hover) and (pointer:fine) and (min-width:900px)');
  const ownerLink=document.querySelector('.home-owner-cta');
  if(window.KicksAuth?.current()?.role==='owner'){
-  ownerLink.href='Pages/Dashboard/owner.html#fields';
+  ownerLink.href='/dashboard/owner#fields';
   document.querySelector('.home-owner-note').textContent='Open your fields workspace to add a pitch.';
  }
  const teams=document.getElementById('home-team-showcase'),illustration=document.querySelector('.home-team-illustration');
@@ -87,7 +87,7 @@
   if(data.tournamentsError){empty.innerHTML='Tournaments are temporarily unavailable. <button class="home-retry" type="button">Retry</button>';empty.querySelector('button').onclick=()=>document.dispatchEvent(new CustomEvent('kicks:home-retry'));}
   else empty.textContent='No upcoming tournaments yet. Get your team ready for the next one.';
   if(!items.length){cups.replaceChildren();return;}
-  cups.innerHTML=items.map(t=>'<a class="fl-cup-row home-tournament-card" href="Pages/Tournaments/tournament-details.html?id='+encodeURIComponent(t.id)+'"><div><p>'+esc(window.KicksHomeFormat.date(t.startsAt))+' / <span dir="auto">'+esc(t.city)+'</span></p><strong dir="auto">'+esc(t.name)+'</strong><p>'+esc(t.count)+' / '+esc(t.capacity)+' teams · '+esc(window.KicksHomeFormat.money(t.entryFee))+' / team</p><span>View tournament →</span></div></a>').join('');
+  cups.innerHTML=items.map(t=>'<a class="fl-cup-row home-tournament-card" href="/tournaments/details?id='+encodeURIComponent(t.id)+'"><div><p>'+esc(window.KicksHomeFormat.date(t.startsAt))+' / <span dir="auto">'+esc(t.city)+'</span></p><strong dir="auto">'+esc(t.name)+'</strong><p>'+esc(t.count)+' / '+esc(t.capacity)+' teams · '+esc(window.KicksHomeFormat.money(t.entryFee))+' / team</p><span>View tournament →</span></div></a>').join('');
  }
  document.addEventListener('kicks:home-rendered',e=>tournaments(e.detail||window.KicksHomeHighlights));
  tournaments(window.KicksHomeHighlights);

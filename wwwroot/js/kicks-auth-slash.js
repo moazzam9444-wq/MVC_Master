@@ -4,7 +4,7 @@
 const sc=document.getElementById('scene'),f=document.getElementById('authForm'),d=document.documentElement;
 if(!sc||!f||!sc.querySelector('.slashes'))return;
 const bars=[...sc.querySelectorAll('.slashes i')],labels=[...sc.querySelectorAll('.legend li')];
-const reg=()=>location.pathname.endsWith('/register.html');
+const reg=()=>location.pathname.endsWith('/auth/register');
 const owner=()=>reg()&&!!f.querySelector('[name=role][value=owner]')?.checked;
 const rules=[v=>v.length>=8,v=>/[a-z]/i.test(v),v=>/[0-9]/.test(v)];
 const TXT={en:{login:['Email','Password','Ready'],reg:['Your details','Password','Confirm']},

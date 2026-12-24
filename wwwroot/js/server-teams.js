@@ -57,7 +57,7 @@
     });
   }
   const profileRoot = $('[data-club]');
-  const teamUrl = (id) => '/Pages/Teams/team-details.html?id=' + id;
+  const teamUrl = (id) => '/teams/details?id=' + id;
   const crest = (t) =>
     `<div class="club-crest" aria-hidden="true">${t.logo ? `<img src="${esc(t.logo)}?crest=true" alt="">` : esc(t.initials)}</div>`;
   const capacity = (t, count) => `<div class="club-meter">
@@ -66,7 +66,7 @@
  </div>`;
   function status(t, count) {
     const open = t.open && count < t.capacity;
-    const label = t.isCaptain
+    const label = t.pendingApproval ? (document.documentElement.lang==='ar'?'بانتظار موافقة الإدارة':'Awaiting admin approval') : t.isCaptain
       ? 'Captain'
       : t.isMember
         ? 'Member'
@@ -190,6 +190,7 @@
   }
   function membership(t, count) {
     if (readOnly) return '<p>Viewing only. Team membership and captain actions remain with player accounts.</p>';
+    if (t.pendingApproval) return '<strong>'+(document.documentElement.lang==='ar'?'رح يوصلك إشعار لما توافق الإدارة على فريقك.':'You’ll be notified when the admin approves your team.')+'</strong>';
     if (t.isCaptain) return `<button class="club-btn" data-edit>${icon('edit')}Edit team</button>`;
     if (t.isMember) return '<button data-leave>Leave team</button>';
     if (t.requests.some((r) => r.status === 'Pending' && r.type === 'join')) return '<p>Request pending</p>';

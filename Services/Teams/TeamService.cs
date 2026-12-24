@@ -119,7 +119,7 @@ public sealed class TeamService(KicksDbContext db, IDataProtectionProvider prote
         if (await db.TeamMembers.AnyAsync(m => m.UserId == actor) || await db.Teams.AnyAsync(t => t.CaptainId == actor))
             throw new TeamRuleException("Each player may belong to one team. Leave your current team first.");
 
-        var team = new Team { CaptainId = actor };
+        var team = new Team { CaptainId = actor, PendingApproval = true };
         Apply(team, input);
         db.Teams.Add(team);
         await db.SaveChangesAsync();
@@ -128,10 +128,29 @@ public sealed class TeamService(KicksDbContext db, IDataProtectionProvider prote
         db.TeamMembers.Add(new() { UserId = actor, TeamId = team.Id });
         foreach (var p in input.Positions.Distinct()) db.TeamRecruitingPositions.Add(new() { TeamId = team.Id, Position = p });
 
+        await new NotificationService(db, actor).Admins("team.review", new { name = team.Name }, "overview");
         await CancelOtherPending(actor);
         await db.SaveChangesAsync();
         await tx.CommitAsync();
         return team.Id;
+    }
+
+    public Task<List<Team>> AwaitingApproval() => db.Teams.IgnoreQueryFilters().AsNoTracking()
+        .Where(t => t.PendingApproval).Include(t => t.Captain).OrderBy(t => t.Id).ToListAsync();
+
+    public async Task Approve(int actor, int id)
+    {
+        await using var tx = await db.Database.BeginTransactionAsync();
+        var team = await db.Teams.FromSqlInterpolated($"SELECT * FROM dbo.teams WITH(UPDLOCK,HOLDLOCK) WHERE id={id}")
+            .IgnoreQueryFilters().SingleOrDefaultAsync() ?? throw new TeamRuleException("Team not found.", 404);
+        if (team.PendingApproval)
+        {
+            team.PendingApproval = false;
+            new NotificationService(db, actor).Notify([team.CaptainId], "team.approved", new { name = team.Name },
+                $"/teams/details?id={id}");
+            await db.SaveChangesAsync();
+        }
+        await tx.CommitAsync();
     }
 
     public async Task Edit(int actor, int id, TeamInput input)
@@ -167,7 +186,7 @@ public sealed class TeamService(KicksDbContext db, IDataProtectionProvider prote
 
         var request = new TeamRequest { TeamId = id, UserId = actor, Position = input.Position, Message = input.Message?.Trim() };
         db.TeamRequests.Add(request);
-        new NotificationService(db, actor).Notify([team.CaptainId], "team.request", new { name = team.Name }, $"/Pages/Teams/team-details.html?id={id}");
+        new NotificationService(db, actor).Notify([team.CaptainId], "team.request", new { name = team.Name }, $"/teams/details?id={id}");
         await db.SaveChangesAsync();
         await tx.CommitAsync();
         return request.Id;
@@ -221,7 +240,7 @@ public sealed class TeamService(KicksDbContext db, IDataProtectionProvider prote
 
         if (request.RequestType == "join")
             new NotificationService(db, actor).Notify([request.UserId], accept ? "team.accepted" : "team.declined",
-                new { name = team.Name }, $"/Pages/Teams/team-details.html?id={id}");
+                new { name = team.Name }, $"/teams/details?id={id}");
         request.Status = accept ? "Accepted" : "Declined";
         request.ReviewedBy = actor;
         request.ReviewedAt = DateTimeOffset.UtcNow;
@@ -309,7 +328,7 @@ public sealed class TeamService(KicksDbContext db, IDataProtectionProvider prote
 
     public async Task<object> Detail(int actor, int id, int page = 1)
     {
-        var team = await db.Teams.AsNoTracking()
+        var team = await db.Teams.IgnoreQueryFilters().AsNoTracking().Where(t => !t.PendingApproval || t.CaptainId == actor)
             .Include(t => t.Captain)
             .Include(t => t.Members).ThenInclude(m => m.User)
             .Include(t => t.RecruitingPositions)
@@ -332,6 +351,7 @@ public sealed class TeamService(KicksDbContext db, IDataProtectionProvider prote
         {
             team.Id,
             team.Name,
+            team.PendingApproval,
             team.City,
             team.Area,
             team.Level,
@@ -382,7 +402,7 @@ public sealed class TeamService(KicksDbContext db, IDataProtectionProvider prote
         var captain = await db.Teams.Where(t => t.CaptainId == actor).Select(t => (int?)t.Id).SingleOrDefaultAsync();
 
         // Tabs and filters.
-        var query = db.Teams.AsNoTracking();
+        var query = db.Teams.IgnoreQueryFilters().AsNoTracking().Where(t => !t.PendingApproval || t.CaptainId == actor);
         if (input.Tab == "my") query = query.Where(t => t.Id == membership || t.CaptainId == actor);
         if (input.Tab == "requests") query = query.Where(t => db.TeamRequests.Any(r => r.TeamId == t.Id && r.UserId == actor));
         if (!string.IsNullOrWhiteSpace(input.Search))
@@ -409,6 +429,7 @@ public sealed class TeamService(KicksDbContext db, IDataProtectionProvider prote
             {
                 t.Id,
                 t.Name,
+                t.PendingApproval,
                 t.City,
                 t.Area,
                 t.Level,
@@ -438,6 +459,7 @@ public sealed class TeamService(KicksDbContext db, IDataProtectionProvider prote
             {
                 t.Id,
                 t.Name,
+                t.PendingApproval,
                 t.City,
                 t.Area,
                 t.Level,
@@ -467,7 +489,7 @@ public sealed class TeamService(KicksDbContext db, IDataProtectionProvider prote
     public async Task<string?> SetLogo(int actor, int id, string version, string logo)
     {
         await using var tx = await db.Database.BeginTransactionAsync();
-        var team = await Lock(id);
+        var team = await db.Teams.FromSqlInterpolated($"SELECT * FROM dbo.teams WITH(UPDLOCK,HOLDLOCK) WHERE id={id}").IgnoreQueryFilters().SingleOrDefaultAsync() ?? throw new TeamRuleException("Team not found.", 404);
         Captain(team, actor);
         Check(version, await Version(team));
 

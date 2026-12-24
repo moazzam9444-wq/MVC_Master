@@ -29,8 +29,8 @@ static class OwnerEarningsTests
    if(proof)db.StripeCheckoutAttempts.Add(new(){PaymentId=p.Id,Status="Paid",SessionId="cs_test_fixture_"+p.Id.ToString("N"),PaymentIntentId="pi_test_fixture_"+p.Id.ToString("N"),CreatedAt=DateTimeOffset.UtcNow});
    if(cliq)db.CliqDemoPayments.Add(new(){PaymentId=p.Id,Status="SimulatedPaid",CreatedAt=DateTimeOffset.UtcNow,UpdatedAt=DateTimeOffset.UtcNow});await db.SaveChangesAsync();return b;
   }
-  async Task<string> Token(HttpClient c){var h=await c.GetStringAsync("/index.html");return JsonDocument.Parse(Regex.Match(h,"<script id=\"kicks-auth-state\" type=\"application/json\">(.*?)</script>",RegexOptions.Singleline).Groups[1].Value).RootElement.GetProperty("token").GetString()!;}
-  async Task<HttpClient> Login(User u){var c=factory.NewClient();using var r=await c.PostAsync("/Pages/Auth/login.html",new FormUrlEncodedContent(new Dictionary<string,string>{{"Email",u.Email!},{"Password","OwnerEarnings2026!"},{"__RequestVerificationToken",await Token(c)}}));Check(r.StatusCode==HttpStatusCode.Redirect,"existing login");return c;}
+  async Task<string> Token(HttpClient c){var h=await c.GetStringAsync("/");return JsonDocument.Parse(Regex.Match(h,"<script id=\"kicks-auth-state\" type=\"application/json\">(.*?)</script>",RegexOptions.Singleline).Groups[1].Value).RootElement.GetProperty("token").GetString()!;}
+  async Task<HttpClient> Login(User u){var c=factory.NewClient();using var r=await c.PostAsync("/auth/login",new FormUrlEncodedContent(new Dictionary<string,string>{{"Email",u.Email!},{"Password","OwnerEarnings2026!"},{"__RequestVerificationToken",await Token(c)}}));Check(r.StatusCode==HttpStatusCode.Redirect,"existing login");return c;}
   try{
    var a=await Actor("owner");var b=await Actor("owner");var player=await Actor("player");var fa=await Venue(a);var fb=await Venue(b);
    var service=scope.ServiceProvider.GetRequiredService<BookingService>();var admin=scope.ServiceProvider.GetRequiredService<StripePaymentService>();var before=await admin.History(1,false);

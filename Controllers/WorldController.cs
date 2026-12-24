@@ -8,13 +8,13 @@ namespace KicksMvc.Controllers;
 [AllowAnonymous]
 public sealed class WorldController : Controller
 {
-    [HttpGet("/Pages/World/world.html")]
+    [HttpGet("/world-football")]
     public IActionResult Index() => View("Index", "world");
 
-    [HttpGet("/Pages/World/match.html")]
+    [HttpGet("/world-football/match")]
     public IActionResult Match(int id) => id > 0 && ModelState.IsValid ? View("Index", "match") : BadRequest();
 
-    [HttpGet("/Pages/World/team.html")]
+    [HttpGet("/world-football/team")]
     public IActionResult Team(int id) => id > 0 && ModelState.IsValid ? View("Index", "team") : BadRequest();
 }
 

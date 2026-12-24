@@ -45,8 +45,8 @@ public static class AccountAccess
     }
 
     public static string Home(ClaimsPrincipal user) => user.IsInRole(KicksRoles.Admin)
-        ? "/Pages/Dashboard/admin.html" : user.IsInRole(KicksRoles.Owner)
-        ? "/Pages/Dashboard/owner.html" : "/index.html";
+        ? "/dashboard/admin" : user.IsInRole(KicksRoles.Owner)
+        ? "/dashboard/owner" : "/";
 
     // Where to go after signing in. A page saved before login is kept, unless it is another role's
     // dashboard (for example the owner dashboard for an admin), which would only show Access denied.
@@ -54,9 +54,14 @@ public static class AccountAccess
     {
         if (string.IsNullOrEmpty(localReturnTo)) return Home(user);
         var path = localReturnTo.Split('?', '#')[0];
-        if (!path.StartsWith("/Pages/Dashboard/", StringComparison.OrdinalIgnoreCase)) return localReturnTo;
-        var own = user.IsInRole(KicksRoles.Admin) ? "/Pages/Dashboard/admin.html"
-            : user.IsInRole(KicksRoles.Owner) ? "/Pages/Dashboard/owner.html" : "/Pages/Dashboard/player.html";
+        if (CleanPageRoutes.Canonical(path) is string canonical)
+        {
+            localReturnTo = canonical + localReturnTo[path.Length..];
+            path = canonical;
+        }
+        if (!path.StartsWith("/dashboard/", StringComparison.OrdinalIgnoreCase)) return localReturnTo;
+        var own = user.IsInRole(KicksRoles.Admin) ? "/dashboard/admin"
+            : user.IsInRole(KicksRoles.Owner) ? "/dashboard/owner" : "/dashboard/player";
         return string.Equals(path, own, StringComparison.OrdinalIgnoreCase) ? localReturnTo : Home(user);
     }
 }

@@ -69,7 +69,7 @@
   }
   function link(field){
     const node=element('a','ground-action ff-action k-control k-primary');
-    node.href='/Pages/Fields/field-details.html?id='+encodeURIComponent(field.id);
+    node.href='/fields/details?id='+encodeURIComponent(field.id);
     node.setAttribute('aria-label',copy().view+' — '+name(field));
     node.textContent=copy().view;return node;
   }

@@ -8,7 +8,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 static class NavigationTests
 {
-    static readonly string[] Routes = ["/index.html", "/Pages/Fields/fields.html", "/Pages/OpenGames/open-games.html", "/Pages/Teams/teams.html", "/Pages/Challenges/challenges.html", "/Pages/Tournaments/tournaments.html", "/Pages/World/world.html", "/Pages/About/about.html", "/Pages/Contact/contact.html"];
+    static readonly string[] Routes = ["/", "/fields", "/open-games", "/teams", "/challenges", "/tournaments", "/world-football", "/about", "/contact"];
     public static async Task Run()
     {
         using var factory = new AuthFactory();
@@ -20,6 +20,21 @@ static class NavigationTests
         string Header(string html) => Regex.Match(html, "<header[^>]*data-public-header[^>]*>(.*?)</header>", RegexOptions.Singleline).Value;
         try
         {
+            using (var legacyClient = factory.NewClient())
+            {
+                var pages = typeof(KicksMvc.Services.CleanPageRoutes).GetField("Legacy", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic)!.GetValue(null) as Dictionary<string,string>;
+                foreach (var (old, target) in pages!)
+                {
+                    using var redirect = await legacyClient.GetAsync(old + "?id=123&returnTo=%2Ffields%3Fcity%3DIrbid");
+                    Check(redirect.StatusCode == HttpStatusCode.MovedPermanently && redirect.Headers.Location?.OriginalString == target + "?id=123&returnTo=%2Ffields%3Fcity%3DIrbid", "legacy bookmark preserves query " + old);
+                }
+                using var unsafePost = await legacyClient.PostAsync("/Pages/Auth/login.html", new FormUrlEncodedContent(new Dictionary<string,string>()));
+                Check(unsafePost.StatusCode == HttpStatusCode.BadRequest, "legacy POST still requires CSRF");
+                using var pageRequest = new HttpRequestMessage(HttpMethod.Get, "/dashboard/owner?tab=fields");
+                pageRequest.Headers.Accept.ParseAdd("text/html");
+                using var protectedPage = await legacyClient.SendAsync(pageRequest);
+                Check(protectedPage.Headers.Location?.ToString().Contains("/auth/login?") == true, "anonymous challenge uses clean login route");
+            }
             foreach (var role in new[] { "guest", "player", "owner", "admin" })
             {
                 using var client = factory.NewClient();
@@ -29,9 +44,9 @@ static class NavigationTests
                     var user = new User { UserName = email, Email = email, FullName = "Navigation " + role, Status = "Active", EmailConfirmed = true };
                     Check((await users.CreateAsync(user, "NavigationCheck2026!")).Succeeded, role + " isolated identity"); owned.Add(user);
                     Check((await users.AddToRoleAsync(user, role)).Succeeded, role + " existing role");
-                    var form = await client.GetStringAsync("/Pages/Auth/login.html");
+                    var form = await client.GetStringAsync("/auth/login");
                     var token = WebUtility.HtmlDecode(Regex.Match(form, "name=\"__RequestVerificationToken\"[^>]*value=\"([^\"]+)\"").Groups[1].Value);
-                    using var login = await client.PostAsync("/Pages/Auth/login.html", new FormUrlEncodedContent(new Dictionary<string,string> { ["Email"] = email, ["Password"] = "NavigationCheck2026!", ["__RequestVerificationToken"] = token }));
+                    using var login = await client.PostAsync("/auth/login", new FormUrlEncodedContent(new Dictionary<string,string> { ["Email"] = email, ["Password"] = "NavigationCheck2026!", ["__RequestVerificationToken"] = token }));
                     Check(login.StatusCode == HttpStatusCode.Redirect, role + " real Identity sign-in");
                 }
                 foreach (var route in Routes)
@@ -48,16 +63,16 @@ static class NavigationTests
                         ? selected.Count == 1 && selected[0].Value.Contains("href=\"" + route + "\"")
                         : selected.Count == 0, role + " correct active link on " + route);
                 }
-                var detail = Header(await client.GetStringAsync("/Pages/World/match.html?id=1"));
-                Check(Regex.IsMatch(detail, "href=\"/Pages/World/world.html\"[^>]+aria-current=\"page\""), role + " match details highlight World Football");
+                var detail = Header(await client.GetStringAsync("/world-football/match?id=1"));
+                Check(Regex.IsMatch(detail, "href=\"/world-football\"[^>]+aria-current=\"page\""), role + " match details highlight World Football");
                 if (role != "guest")
                 {
-                    var own = "/Pages/Dashboard/" + role + ".html";
+                    var own = "/dashboard/" + role;
                     using var dashboard = await client.GetAsync(own);
                     Check(dashboard.IsSuccessStatusCode, role + " own dashboard target");
                     foreach (var other in new[] { "player", "owner", "admin" }.Where(r => r != role))
                     {
-                        using var wrong = await client.GetAsync("/Pages/Dashboard/" + other + ".html");
+                        using var wrong = await client.GetAsync("/dashboard/" + other);
                         Check(Access.Denied(wrong), role + " other dashboard remains denied: " + other);
                     }
                 }

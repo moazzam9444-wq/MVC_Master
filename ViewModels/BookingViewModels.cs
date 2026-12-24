@@ -14,6 +14,7 @@ public sealed class BookingCreateInput
 }
 public sealed class BookingStatusInput
 {
+    public bool AcceptNoRefund { get; set; }
     [Required, StringLength(2000)] public string Version { get; set; } = "";
 }
 public sealed class BookingListInput
@@ -29,6 +30,7 @@ public sealed record BookingDisplay(int Id, int FieldId, string FieldName, strin
     DateTimeOffset StartsAt, DateTimeOffset EndsAt, int DurationMinutes, decimal Price, string Status, bool Ended,
     bool CanCancel, string Version, string? CancellationReason, DateTimeOffset? CancelledAt)
 {
+    public bool RequiresNoRefundConfirmation {get;init;}
     public string PaymentStatus {get;init;} = "Legacy / deferred";
     public bool FinancialReview {get;init;}
     public string? PaymentUrl {get;init;}

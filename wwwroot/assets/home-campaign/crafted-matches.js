@@ -90,7 +90,7 @@
     fee.append(node('strong','',new Intl.NumberFormat(locale(),{style:'currency',currency:'JOD',minimumFractionDigits:0,maximumFractionDigits:3}).format(g.playerFee)),node('span','',t().per));
     const mayJoin=['guest','player'].includes(root.dataset.viewerRole)&&g.canJoin&&!g.canManage&&!g.joined&&!g.paymentPending;
     const action=node('a','k-control k-primary',mayJoin?t().join:t().details);
-    action.href='/Pages/OpenGames/game-details.html?id='+g.id;
+    action.href='/open-games/details?id='+g.id;
     action.setAttribute('aria-label',action.textContent+' — '+g.title);
     entry.append(fee,action);
     content.append(city,venue,title);

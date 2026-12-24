@@ -26,8 +26,8 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@@400;500;600;700;800&family=Oswald:wght@@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="../../css/style.css" />
-    <link rel="stylesheet" href="../../css/fields.css" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/fields.css" />
     <link rel="stylesheet" href="/css/open-games.css" asp-append-version="true" />
 
     
@@ -56,7 +56,7 @@
     <a class="skip-link" href="#mainContent">Skip to content</a>
     @await Html.PartialAsync("_PublicHeader")
     <main id="mainContent" class="match-page">
-      <a class="match-back" href="/Pages/OpenGames/open-games.html"><i class="bi bi-arrow-left" aria-hidden="true"></i>Back to open games</a>
+      <a class="match-back" href="/open-games"><i class="bi bi-arrow-left" aria-hidden="true"></i>Back to open games</a>
       @{ ViewData["GamePage"] = true; }
       @await Html.PartialAsync("_Activities", "games")
     </main>

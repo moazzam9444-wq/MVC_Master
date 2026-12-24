@@ -40,6 +40,7 @@ public sealed class ChallengeService(KicksDbContext db, FieldService fields, Act
 
     public async Task<int> Create(int actor, ChallengeInput input)
     {
+        if (input.FieldId is null) throw new ActivityException("Choose a pitch to set the challenge price.", 400);
         var start = rules.Start(input);
         var hostId = await db.Teams.Where(t => t.CaptainId == actor).Select(t => (int?)t.Id).SingleOrDefaultAsync()
             ?? throw new ActivityException("Only a current team captain may send a challenge.", 403);
@@ -134,7 +135,7 @@ public sealed class ChallengeService(KicksDbContext db, FieldService fields, Act
         // Applying twice keeps the one pending application.
         if (!await db.ChallengeRequests.AnyAsync(r => r.ChallengeId == id && r.TeamId == teamId && r.Status == "Pending"))
         {
-            new NotificationService(db, actor).Notify([host.CaptainId], "challenge.request", new { name = team.Name }, $"/Pages/Challenges/challenge-details.html?id={id}");
+            new NotificationService(db, actor).Notify([host.CaptainId], "challenge.request", new { name = team.Name }, $"/challenges/details?id={id}");
             db.ChallengeRequests.Add(new() { ChallengeId = id, TeamId = teamId, Note = note?.Trim() });
             await db.SaveChangesAsync();
         }
@@ -268,13 +269,13 @@ public sealed class ChallengeService(KicksDbContext db, FieldService fields, Act
             {
                 other.Status = "Declined";
                 var captain = await db.Teams.Where(t => t.Id == other.TeamId).Select(t => t.CaptainId).SingleAsync();
-                new NotificationService(db, actor).Notify([captain], "challenge.declined", new { name = host.Name }, $"/Pages/Challenges/challenge-details.html?id={id}");
+                new NotificationService(db, actor).Notify([captain], "challenge.declined", new { name = host.Name }, $"/challenges/details?id={id}");
             }
         }
         if (decision is "accept" or "reject" && target != null)
             new NotificationService(db, actor).Notify([host.CaptainId, target.CaptainId],
                 decision == "accept" ? "challenge.accepted" : "challenge.declined",
-                new { name = actor == host.CaptainId ? host.Name : target.Name }, $"/Pages/Challenges/challenge-details.html?id={id}");
+                new { name = actor == host.CaptainId ? host.Name : target.Name }, $"/challenges/details?id={id}");
 
         await db.SaveChangesAsync();
         await tx.CommitAsync();

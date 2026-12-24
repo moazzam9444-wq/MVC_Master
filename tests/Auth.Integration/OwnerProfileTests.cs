@@ -15,13 +15,13 @@ static class OwnerProfileTests
     static void Check(bool value, string name) { if (!value) throw new Exception("FAIL: " + name); passed++; Console.WriteLine("PASS: " + name); }
     static async Task<string> Token(HttpClient client)
     {
-        var html = await client.GetStringAsync("/index.html");
+        var html = await client.GetStringAsync("/");
         var state = Regex.Match(html, "<script id=\"kicks-auth-state\" type=\"application/json\">(.*?)</script>", RegexOptions.Singleline);
         return JsonDocument.Parse(state.Groups[1].Value).RootElement.GetProperty("token").GetString()!;
     }
     static async Task Login(HttpClient client, string email)
     {
-        using var response = await client.PostAsync("/Pages/Auth/login.html", new FormUrlEncodedContent(new Dictionary<string,string>
+        using var response = await client.PostAsync("/auth/login", new FormUrlEncodedContent(new Dictionary<string,string>
             { ["Email"] = email, ["Password"] = Password, ["__RequestVerificationToken"] = await Token(client) }));
         Check(response.StatusCode == HttpStatusCode.Redirect, "Identity login for profile fixture");
     }

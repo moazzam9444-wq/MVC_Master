@@ -14,9 +14,9 @@ static class Phase8Tests
     const string Password="TemporaryPhase8Test2026!";
     static int passed;
     static void Check(bool ok,string text){if(!ok)throw new Exception("FAIL: "+text);passed++;Console.WriteLine("PASS: "+text);}
-    static async Task<string> Token(HttpClient c){var html=await c.GetStringAsync("/index.html");return JsonDocument.Parse(Regex.Match(html,"<script id=\"kicks-auth-state\" type=\"application/json\">(.*?)</script>",RegexOptions.Singleline).Groups[1].Value).RootElement.GetProperty("token").GetString()!;}
+    static async Task<string> Token(HttpClient c){var html=await c.GetStringAsync("/");return JsonDocument.Parse(Regex.Match(html,"<script id=\"kicks-auth-state\" type=\"application/json\">(.*?)</script>",RegexOptions.Singleline).Groups[1].Value).RootElement.GetProperty("token").GetString()!;}
     static async Task<HttpResponseMessage> Post(HttpClient c,string url,Dictionary<string,string> body,bool csrf=true){if(csrf)body["__RequestVerificationToken"]=await Token(c);return await c.PostAsync(url,new FormUrlEncodedContent(body));}
-    static async Task Login(HttpClient c,string email){using var r=await Post(c,"/Pages/Auth/login.html",new(){{"Email",email},{"Password",Password}});Check(r.StatusCode==HttpStatusCode.Redirect,"Identity login for isolated Phase 8 actor");}
+    static async Task Login(HttpClient c,string email){using var r=await Post(c,"/auth/login",new(){{"Email",email},{"Password",Password}});Check(r.StatusCode==HttpStatusCode.Redirect,"Identity login for isolated Phase 8 actor");}
     public static async Task Run()
     {
         var marker="phase8-test-"+Guid.NewGuid().ToString("N");using var factory=new AuthFactory();using var scope=factory.Services.CreateScope();var db=scope.ServiceProvider.GetRequiredService<KicksDbContext>();var users=scope.ServiceProvider.GetRequiredService<UserManager<User>>();

@@ -1,6 +1,7 @@
 @* TODO: needs backend data for period comparisons, revenue, occupancy, peak hours, and the earliest reservation across all bookings. *@
 @model WorkspaceOverview
 @inject TimeProvider Clock
+@inject KicksMvc.Services.Teams.TeamService TeamReviews
 @{
     var inv = System.Globalization.CultureInfo.InvariantCulture;
     var ammanToday = Clock.GetUtcNow().ToOffset(TimeSpan.FromHours(3)).ToString("yyyy-MM-dd", inv);
@@ -19,8 +20,26 @@
 <div class="workspace-overview @(quiet ? "workspace-quiet" : "")" id="sqlOverview" data-role="@Model.Role">
  <header class="workspace-intro">
   <div><h2>@(Model.Role == "admin" ? "Platform overview" : Model.Role == "owner" ? "Venue operations" : "Matchday overview")</h2><p>@(Model.Role == "admin" ? "Review accounts, reservations and payments." : Model.Role == "owner" ? "Manage your venues, reservations and competitions in one place." : "Your reservations, team and upcoming football, together.")</p></div>
-  <div class="workspace-actions"><a class="dash-btn" href="@(Model.Role == "admin" ? "#users?status=Pending" : Model.Role == "owner" ? "#fields" : "/Pages/Fields/fields.html")">@(Model.Role == "admin" ? "Review requests" : firstField ? "Add your first field" : Model.Role == "owner" ? "Manage fields" : "Find a pitch")</a><a class="dash-btn secondary" href="@(Model.Role == "admin" ? "#revenue?review=true" : "#messages")">@(Model.Role == "admin" ? "Payment review" : "Messages")</a></div>
+  <div class="workspace-actions"><a class="dash-btn" href="@(Model.Role == "admin" ? "#users?status=Pending" : Model.Role == "owner" ? "#fields" : "/fields")">@(Model.Role == "admin" ? "Review requests" : firstField ? "Add your first field" : Model.Role == "owner" ? "Manage fields" : "Find a pitch")</a><a class="dash-btn secondary" href="@(Model.Role == "admin" ? "#revenue?review=true" : "#messages")">@(Model.Role == "admin" ? "Payment review" : "Messages")</a></div>
  </header>
+ @if (Model.Role == "admin" && User.IsInRole("admin"))
+ {
+     var awaiting = await TeamReviews.AwaitingApproval();
+     if (awaiting.Count > 0)
+     {
+         <section class="team-approvals">
+             <h2><span lang="en">Teams awaiting approval</span><span lang="ar">فرق بانتظار الموافقة</span> (@awaiting.Count)</h2>
+             @foreach (var team in awaiting)
+             {
+                 <form method="post" action="/teams/@team.Id/approve">
+                     @Html.AntiForgeryToken()
+                     <div><strong>@team.Name</strong><p>@team.Captain.FullName · @team.City · @team.Format</p><p>@team.Bio</p></div>
+                     <button type="submit" class="dash-btn primary"><span lang="en">Approve team</span><span lang="ar">الموافقة على الفريق</span></button>
+                 </form>
+             }
+         </section>
+     }
+ }
  @if (nextBooking is not null)
  {
   var nextName = DisplayName.Split(nextBooking.Title);
@@ -39,7 +58,7 @@
  }
  @if (quiet)
  {
-  <section class="dash-panel workspace-first-use"><div><h2>@(Model.Role == "admin" ? "Ready for the next matchday" : firstField ? "Bring your pitch to the community" : "Your football starts here")</h2><p>@(Model.Role == "admin" ? "Use the review queues above to manage access and sandbox payment reviews. New reservations and competitions will appear here." : firstField ? "Add your venue, photos and facilities. Your reservations will appear here when players book." : Model.Role == "owner" ? "Your fields are ready. Manage your reservations or organise an Open Game." : "Find a local pitch or join an Open Game. Your reservations and upcoming activity will appear here.")</p></div><a class="dash-btn secondary" href="@(Model.Role == "admin" ? "#fields" : Model.Role == "owner" ? "#fields" : "/Pages/OpenGames/open-games.html")">@(Model.Role == "admin" ? "Review fields" : Model.Role == "owner" ? "Manage fields" : "Explore Open Games")</a></section>
+  <section class="dash-panel workspace-first-use"><div><h2>@(Model.Role == "admin" ? "Ready for the next matchday" : firstField ? "Bring your pitch to the community" : "Your football starts here")</h2><p>@(Model.Role == "admin" ? "Use the review queues above to manage access and payment reviews. New reservations and competitions will appear here." : firstField ? "Add your venue, photos and facilities. Your reservations will appear here when players book." : Model.Role == "owner" ? "Your fields are ready. Manage your reservations or organise an Open Game." : "Find a local pitch or join an Open Game. Your reservations and upcoming activity will appear here.")</p></div><a class="dash-btn secondary" href="@(Model.Role == "admin" ? "#fields" : Model.Role == "owner" ? "#fields" : "/open-games")">@(Model.Role == "admin" ? "Review fields" : Model.Role == "owner" ? "Manage fields" : "Explore Open Games")</a></section>
  }
  else
  {
@@ -56,7 +75,7 @@
  }
  </div>
  }
- @if (Model.Role == "player") { <section class="dash-panel phase8-team"><div><h2>@(Model.TeamName ?? "Football is better together")</h2><p>@(Model.TeamName is null ? "Create a team or find your place in a squad." : $"{Model.TeamRequests} pending team requests. Manage your roster and captaincy.")</p></div><div class="workspace-actions"><a class="dash-btn secondary" href="/Pages/Teams/teams.html">@(Model.TeamName is null ? "Explore teams" : "My team")</a><a class="dash-btn secondary" href="/Pages/Challenges/challenges.html">Team challenges</a></div></section> }
+ @if (Model.Role == "player") { <section class="dash-panel phase8-team"><div><h2>@(Model.TeamName ?? "Football is better together")</h2><p>@(Model.TeamName is null ? "Create a team or find your place in a squad." : $"{Model.TeamRequests} pending team requests. Manage your roster and captaincy.")</p></div><div class="workspace-actions"><a class="dash-btn secondary" href="/teams">@(Model.TeamName is null ? "Explore teams" : "My team")</a><a class="dash-btn secondary" href="/challenges">Team challenges</a></div></section> }
  @if (quiet)
  {
   @await Html.PartialAsync("_DashboardBookingsTable", Model.Bookings)

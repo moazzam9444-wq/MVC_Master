@@ -15,7 +15,7 @@ namespace KicksMvc.Controllers;
 [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
 public class AccountsController(KicksDbContext db, UserManager<User> users, OwnershipDocumentStore documents) : Controller
 {
-    [HttpGet("/Pages/Auth/accounts")]
+    [HttpGet("/accounts")]
     public async Task<IActionResult> Index(int page=1,string? search=null,string status="all")
     {
         var query=db.Users.AsNoTracking();
@@ -37,7 +37,7 @@ public class AccountsController(KicksDbContext db, UserManager<User> users, Owne
             u.OwnershipDocuments.Select(d => new AccountDocumentViewModel(d.Id, d.FileName)).ToList())).ToList());
     }
 
-    [HttpPost("/Pages/Auth/accounts/review")]
+    [HttpPost("/accounts/review")]
     public async Task<IActionResult> Review(AccountReviewViewModel input)
     {
         if (!ModelState.IsValid) return ReviewResult("Invalid account review.");
@@ -53,7 +53,7 @@ public class AccountsController(KicksDbContext db, UserManager<User> users, Owne
         user.ReviewedAt = DateTimeOffset.UtcNow;
         user.ReviewedBy = int.Parse(users.GetUserId(User)!);
         if (input.Decision == "approve")
-            new KicksMvc.Services.NotificationService(db, user.ReviewedBy).Notify([user.Id], "account.approved", new { }, $"/Pages/Dashboard/{input.AssignedRole}.html");
+            new KicksMvc.Services.NotificationService(db, user.ReviewedBy).Notify([user.Id], "account.approved", new { }, $"/dashboard/{input.AssignedRole}");
         var result = await users.UpdateAsync(user);
         if (result.Succeeded && input.Decision == "approve") result = await users.AddToRoleAsync(user, input.AssignedRole);
         if (result.Succeeded) result = await users.UpdateSecurityStampAsync(user);
@@ -62,7 +62,7 @@ public class AccountsController(KicksDbContext db, UserManager<User> users, Owne
         return ReviewResult(input.Decision == "approve" ? "Account approved." : "Registration rejected.");
     }
 
-    [HttpPost("/Pages/Auth/accounts/status")]
+    [HttpPost("/accounts/status")]
     public async Task<IActionResult> Status(AccountStatusViewModel input)
     {
         if (!ModelState.IsValid) return ReviewResult("Invalid account status.");
@@ -83,7 +83,7 @@ public class AccountsController(KicksDbContext db, UserManager<User> users, Owne
         return ReviewResult("Account access updated. Existing sessions have been revoked.");
     }
 
-    [HttpGet("/Pages/Auth/accounts/documents/{id:int}")]
+    [HttpGet("/accounts/documents/{id:int}")]
     public async Task<IActionResult> Document(int id)
     {
         var document = await db.OwnershipDocuments.AsNoTracking().SingleOrDefaultAsync(d => d.Id == id);
@@ -97,6 +97,6 @@ public class AccountsController(KicksDbContext db, UserManager<User> users, Owne
     private IActionResult ReviewResult(string message)
     {
         TempData["AccountNotice"] = message;
-        return LocalRedirect("/Pages/Dashboard/admin.html#users");
+        return LocalRedirect("/dashboard/admin#users");
     }
 }
