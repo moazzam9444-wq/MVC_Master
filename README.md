@@ -1,135 +1,78 @@
-# KICKS · Football in Jordan
+![KICKS — Make it matchday.](docs/project/kicks-header.png)
 
-[![KICKS — Book a pitch, build a team and organise a match. Open the presentation.](docs/project/KICKS-Cover.jpg)](docs/project/KICKS-Presentation.pdf)
+# KICKS · Local football in Jordan
 
-| Project materials | Read online | Editable file |
-| :--- | :--- | :--- |
-| **Project documentation** · 25 pages | [Read the report (PDF)](docs/project/KICKS-Documentation.pdf) | [Word (.docx)](docs/project/KICKS-Documentation.docx) |
-| **Presentation** · 10 slides | [View the slides (PDF)](docs/project/KICKS-Presentation.pdf) | [PowerPoint (.pptx)](docs/project/KICKS-Presentation.pptx) |
+KICKS brings players, captains and pitch owners together in one Arabic and English platform. Book a pitch for your group, take the last spot in a five-a-side game or lead your team through a knockout tournament.
 
-[Matchday](#matchday) · [Workspaces](#workspaces) · [Architecture](#architecture) · [Local setup](#local-setup) · [Integrations](#integrations)
+[**Documentation**](docs/project/KICKS-Documentation.pdf) · [Word](docs/project/KICKS-Documentation.docx) &nbsp; | &nbsp; [**Presentation**](docs/project/KICKS-Presentation.pdf) · [PowerPoint](docs/project/KICKS-Presentation.pptx)
 
-## Matchday
+## Matchday on KICKS
 
-Nine players are ready for a five-a-side game in Irbid. The tenth has just cancelled. A player nearby wants to play tonight but has no team. **KICKS** lets that player find the open spot, join the match and pay when the squad is complete.
-
-The same platform handles private pitch reservations, team recruitment and local competitions across Jordan. Players can switch between English and Arabic, use right-to-left layouts and choose a light or dark theme.
-
-### Two ways to play
-
-| | Reserve a pitch | Join an open game |
-| :--- | :--- | :--- |
-| **Who it suits** | A group that already has its players | An individual looking for a place |
-| **What to choose** | A venue, date, start time and duration | A scheduled match with room on the roster |
-| **When to pay** | At checkout for the requested session | Once the game fills, unpaid players receive a 30-minute payment request |
-| **If plans change** | Before kick-off, the player can cancel after accepting that the fee will be kept | An unpaid place opens up again when its deadline expires. A paid player who leaves forfeits the fee. |
-
-**Near Me** uses location permission to show pitches within 40 km, nearest first. The distance on each card is measured in a straight line. If a game still needs players in the four hours before kick-off, KICKS can send a one-time alert with the remaining places.
-
-### From a first game to a tournament
-
-1. **Join a team.** A player applies for a vacant position. The captain reviews the request and can accept the player without a membership fee.
-2. **Find an opponent.** A captain posts a challenge, reviews applications from other teams and agrees on a match with another captain.
-3. **Enter a cup.** The captain registers an eligible squad and pays the entry fee. The organiser runs the draw and advances winners through the bracket.
-4. **Follow the result.** The notification bell shows decisions, fixtures and results in the reader’s language. Private messages stay separate from these updates.
-
-## Workspaces
-
-| Who | What they can do |
+| If you want to… | How it works |
 | :--- | :--- |
-| **Visitor** | Browse fields, open games and World Football, or visit the About and Contact pages. |
-| **Player** | Reserve pitches, pay for matches, request team membership and track bookings and notifications. |
-| **Captain** | Manage the roster, answer applications, arrange challenges and register the team for competitions. Captain permissions belong to the player who leads the team. |
-| **Field owner** | Maintain venues and schedules, manage reservations, publish games, organise tournaments and review booking trends. |
-| **Administrator** | Review account applications, ownership documents, new teams and payments that need attention. |
+| **Find a pitch nearby** | Allow location access to see venues within 40 km, sorted by straight-line distance. Compare prices and available times before reserving a slot. |
+| **Play without a team** | Pick an open game by kick-off time, location and available places. Payment opens once the roster fills. |
+| **Build a squad** | Apply to join a team for free or create one for administrator approval. Captains review applications and manage the roster. |
+| **Find an opponent** | Post a challenge, review offers from other captains and agree on a match. |
+| **Compete for a title** | Register a squad for a cup. The organiser runs the draw, schedules fixtures and advances winners through the bracket. |
 
-### Beyond local fixtures
+### How the last spot works
 
-- **KICKS Assistant** answers questions in Arabic and English using site information and available listings. Players can ask about the current page, select a control for an explanation or use voice navigation.
-- **AI Tools** gives owners a conceptual pitch layout based on site dimensions and notes, with suggested positions for lighting, benches and entrances.
-- **World Football** brings fixtures, results, club details and league standings from football-data.org into a separate section of the site.
+Imagine a **5v5 game in Irbid** with nine players signed up. If the game is still short within four hours of kick-off and more than 30 minutes remain, KICKS alerts active players once with the number of places left.
 
-## Architecture
+When the tenth player joins, everyone who still owes a fee gets a **30-minute payment window**. If someone misses the deadline, their place reopens. Players who already paid keep their spots.
 
-KICKS runs on **ASP.NET Core MVC (.NET 10)**. Razor renders the pages, Identity authenticates accounts with cookies, and Entity Framework Core stores application data in SQL Server.
+[Open game logic](Services/Activities/OpenGameService.cs) · [Payment deadlines](Services/Payments/PaymentReservations.cs) · [Notifications](Services/NotificationService.cs)
 
-| Layer | Responsibility | Source |
-| :--- | :--- | :--- |
-| Web | Routes, requests, sign-in and access checks | [Program.cs](Program.cs) · [Controllers](Controllers/) |
-| Interface | Razor templates, shared navigation, styles and browser interactions | [Views](Views/) · [Static assets](wwwroot/) |
-| Business rules | Availability, capacity, payment deadlines and competition progress | [Bookings](Services/Bookings/BookingService.cs) · [Open games](Services/Activities/OpenGameService.cs) · [Tournaments](Services/Tournaments/TournamentService.cs) |
-| Persistence | Entity relationships, constraints and schema changes | [DbContext](Data/KicksDbContext.cs) · [Migrations](Data/Migrations/) |
-| Assistant | Conversation handling, site knowledge and permitted data lookups | [Assistant services](Services/Assistant/) · [Knowledge](Knowledge/) |
+## Managing the game
 
-**Example request.** A player chooses a time on `/fields/details`. The server checks the session against the field schedule and existing reservations, calculates the price and holds the slot for checkout. For Stripe payments, a verified webhook confirms the payment. The owner receives a booking notification and the player can see the reservation in their dashboard.
+**Pitch owners** manage venues, bookings and competitions from their dashboard. Booking charts show busy hours and demand by pitch. AI Tools turns site dimensions and notes into a proposed layout with lighting, benches and entrances.
 
-## Local setup
+**Administrators** review account applications, ownership documents, new teams and payments that need attention. A player cancelling a paid booking must acknowledge that the fee will be kept. An owner cancelling a paid booking sends the payment for review.
 
-Use **PowerShell**, the **.NET 10 SDK**, **SQL Server** and an authorised copy of a compatible KICKS database. The commands below use Windows Authentication.
+**Players** receive booking updates, team decisions and match results in their preferred language. Private conversations stay in Messages. The bilingual assistant can explain a page, respond to voice commands and help players find a game.
 
-### 1. Get the application
+**World Football** brings international fixtures, results and league tables into a separate section powered by the [football-data.org API](Services/WorldFootball/FootballDataClient.cs).
+
+## Inside the application
+
+KICKS uses **ASP.NET Core MVC on .NET 10**, with Razor views, Identity cookies and SQL Server through Entity Framework Core. The interface supports Arabic right-to-left layouts, English, light and dark themes, and mobile screens.
+
+| Area | Where to start |
+| :--- | :--- |
+| Requests and permissions | [Application startup](Program.cs) · [Controllers](Controllers/) |
+| Pages and shared components | [Razor views](Views/) · [Shared layouts](Views/Shared/) · [Design system](DESIGN.md) |
+| Match rules | [Bookings](Services/Bookings/BookingService.cs) · [Teams](Services/Teams/TeamService.cs) · [Tournaments](Services/Tournaments/TournamentService.cs) |
+| Data model | [Database context](Data/KicksDbContext.cs) · [Migrations](Data/Migrations/) |
+| Assistant | [Conversation services](Services/Assistant/) · [Site knowledge](Knowledge/) |
+
+## Run locally
+
+Use PowerShell with the **.NET 10 SDK**, **SQL Server** and a compatible KICKS database. The repository does not include a populated database. Startup leaves the schema and accounts unchanged. See the [database setup notes](database/README.md) before restoring a local copy.
+
+From the repository root, replace `KicksLocal` with the name of your restored database. This example uses Windows Authentication.
 
 ```powershell
-git clone --branch Mohammad-Update1 https://github.com/moazzam9444-wq/MVC_Master.git
-cd MVC_Master
 dotnet restore KicksMvc.sln
-dotnet tool restore
-dotnet build KicksMvc.csproj --no-restore
-```
-
-### 2. Connect SQL Server
-
-Restore the database on your local instance and replace `KicksLocal` below with its actual name. Normal startup does not create the schema, seed accounts or apply migrations. The [database notes](database/README.md) explain which SQL files are historical references.
-
-```powershell
 dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Server=localhost;Database=KicksLocal;Integrated Security=True;TrustServerCertificate=True"
-```
-
-Keep credentials, database backups and private uploads outside Git. New accounts and newly created teams require administrator approval, so the restored database needs an administrator for those workflows.
-
-### 3. Start KICKS
-
-```powershell
 $env:ASPNETCORE_ENVIRONMENT = 'Development'
 dotnet run --project KicksMvc.csproj --no-launch-profile --urls http://127.0.0.1:5602
 ```
 
-Open [KICKS locally](http://127.0.0.1:5602/) and browse `/fields`, `/open-games` or `/world-football`. Stop the process with **Ctrl+C**.
+Open [KICKS on localhost](http://127.0.0.1:5602/). To approve new accounts and teams, use an existing administrator account in your local database.
 
 <details>
-<summary><strong>Prepared presentation environment · Irbid matchday</strong></summary>
+<summary><strong>Optional integrations</strong></summary>
 
-On the configured Windows presentation machine, the [playground launcher](tests/Playground/Start-Playground.ps1) uses the existing **Kicks** database and port **5630**. It has its own database settings and requires the local payment configuration.
+Keep API keys and credentials in .NET User Secrets or environment variables.
 
-```powershell
-.\tests\Playground\Start-Playground.ps1
-```
-
-Open [the local playground](http://localhost:5630/). The [Arabic walkthrough](docs/playground.md) covers the prepared accounts, final open-game place, team application and Irbid cup draw. The roster and transactions are demonstration data.
-
-```powershell
-.\tests\Playground\Start-Playground.ps1 -Stop
-```
+- **Voice and chat.** For local model responses, start Ollama at `http://127.0.0.1:11434` and install the two [configured models](appsettings.json) with `ollama pull qwen2.5:7b` and `ollama pull embeddinggemma:300m`.
+- **World Football.** Set `FootballData:ApiKey` for fixtures and standings. [Setup guide](docs/world-football.md)
+- **Payments.** The [Stripe sandbox](docs/backend/STRIPE-SANDBOX-COMPLETE.md) uses signed webhooks to confirm payments. The demonstration environment also supports simulated CliQ payments and the JoPACC sandbox.
+- **Google sign-in.** Configure both `Authentication:Google:ClientId` and `Authentication:Google:ClientSecret`.
 
 </details>
 
-## Integrations
-
-| Feature | Local configuration |
-| :--- | :--- |
-| Assistant | Run Ollama at `http://127.0.0.1:11434` with the models below. See [model settings](appsettings.json). |
-| World Football | Store `FootballData:ApiKey` in .NET User Secrets. [Provider setup in Arabic](docs/world-football.md) |
-| Payments | Use [Stripe sandbox credentials and signed webhooks](docs/backend/STRIPE-SANDBOX-COMPLETE.md). The presentation environment also supports a CliQ simulation and the JoPACC sandbox. No real funds move in these flows. |
-| Google sign-in | Set both `Authentication:Google:ClientId` and `Authentication:Google:ClientSecret` in User Secrets to enable the provider. |
-
-```powershell
-ollama pull qwen2.5:7b
-ollama pull embeddinggemma:300m
-```
-
-For more detail, see the [pitch planner](docs/owner-ai-tools.md), [nearby search](docs/nearby-40-review.md), [design system](DESIGN.md) and [legacy URL mappings](Services/CleanPageRoutes.cs).
-
 ---
 
-**Mohammad Mustafa** · Orange Coding Academy – Irbid · Cohort 6<br>
-KICKS · Graduation project · 24 December 2026
+**Mohammad Mustafa** · Orange Coding Academy – Irbid · Cohort 6
