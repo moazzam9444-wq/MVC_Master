@@ -1,42 +1,54 @@
 ![KICKS — Make it matchday.](docs/project/kicks-header.png)
 
-# KICKS · Local football in Jordan
+# KICKS · Matchday
 
-KICKS brings players, captains and pitch owners together in one Arabic and English platform. Book a pitch for your group, take the last spot in a five-a-side game or lead your team through a knockout tournament.
+Find a nearby pitch in Jordan, join a match without a team or take your squad through a knockout tournament. Players, captains and pitch owners can switch between **Arabic and English** on mobile and desktop.
 
-[**Documentation**](docs/project/KICKS-Documentation.pdf) · [Word](docs/project/KICKS-Documentation.docx) &nbsp; | &nbsp; [**Presentation**](docs/project/KICKS-Presentation.pdf) · [PowerPoint](docs/project/KICKS-Presentation.pptx)
+**[Project report](docs/project/KICKS-Documentation.pdf)** · [Word](docs/project/KICKS-Documentation.docx) &nbsp; | &nbsp; **[Presentation](docs/project/KICKS-Presentation.pdf)** · [PowerPoint](docs/project/KICKS-Presentation.pptx) &nbsp; | &nbsp; [Run locally](#run-locally)
+
+## Technology stack
+
+<p align="center">
+  <a href="KicksMvc.csproj"><img src="docs/project/stack/csharp.svg" width="67" height="71" alt="C#"></a>
+  <a href="Program.cs"><img src="docs/project/stack/dotnet.svg" width="67" height="71" alt=".NET 10"></a>
+  <a href="Data/KicksDbContext.cs"><img src="docs/project/stack/microsoftsqlserver.svg" width="67" height="71" alt="SQL Server"></a>
+  <a href="Views/"><img src="docs/project/stack/html5.svg" width="67" height="71" alt="HTML5"></a>
+  <a href="wwwroot/"><img src="docs/project/stack/css.svg" width="67" height="71" alt="CSS"></a>
+  <a href="wwwroot/assets/"><img src="docs/project/stack/javascript.svg" width="67" height="71" alt="JavaScript"></a>
+  <a href="wwwroot/assets/home-campaign/world-scene.js"><img src="docs/project/stack/threedotjs.svg" width="67" height="71" alt="Three.js"></a>
+  <a href="Services/Payments/"><img src="docs/project/stack/stripe.svg" width="67" height="71" alt="Stripe"></a>
+  <a href="Services/Assistant/"><img src="docs/project/stack/ollama.svg" width="67" height="71" alt="Ollama"></a>
+  <a href="Program.cs"><img src="docs/project/stack/google.svg" width="67" height="71" alt="Google"></a>
+</p>
+
+**ASP.NET Core MVC** handles requests. Identity manages sign-in and roles. Razor renders the pages, Three.js powers the interactive football campus, and Entity Framework Core stores bookings, teams and competition results in SQL Server.
 
 ## Matchday on KICKS
 
-| If you want to… | How it works |
+### One spot left in Irbid
+
+A five-a-side game has nine players. With four hours to go, KICKS alerts active players that the match needs one more. The tenth player joins and everyone who still owes a fee gets **30 minutes to pay**. If a deadline passes, only the unpaid place reopens.
+
+[Follow the join request](Services/Activities/OpenGameService.cs) · [See how payment opens](Services/Payments/PaymentReservations.cs) · [Trace the notification](Services/NotificationService.cs)
+
+### From a pitch booking to a cup final
+
+| Who | What they can do |
 | :--- | :--- |
-| **Find a pitch nearby** | Allow location access to see venues within 40 km, sorted by straight-line distance. Compare prices and available times before reserving a slot. |
-| **Play without a team** | Pick an open game by kick-off time, location and available places. Payment opens once the roster fills. |
-| **Build a squad** | Apply to join a team for free or create one for administrator approval. Captains review applications and manage the roster. |
-| **Find an opponent** | Post a challenge, review offers from other captains and agree on a match. |
-| **Compete for a title** | Register a squad for a cup. The organiser runs the draw, schedules fixtures and advances winners through the bracket. |
+| **Player** | Find pitches within 40 km, sorted by straight-line distance. Compare rates, reserve a time or join an open game. Request team membership for free. |
+| **Captain** | Review applications, build a squad, challenge another team and register for tournaments. |
+| **Pitch owner** | Manage availability, track demand by hour and venue, run a tournament draw and advance winners through the bracket. |
+| **Administrator** | Review accounts, ownership documents, new teams and payments flagged after an owner cancels a paid booking. |
 
-### How the last spot works
+### More ways to use KICKS
 
-Imagine a **5v5 game in Irbid** with nine players signed up. If the game is still short within four hours of kick-off and more than 30 minutes remain, KICKS alerts active players once with the number of places left.
+- **Assistant** — Ask by voice or text about available games, select a page element for an explanation or navigate to another section.
+- **Pitch planner** — Enter site dimensions and preferences to see a proposed layout for floodlights, benches and entrances.
+- **World Football** — Follow fixtures, results and league tables through the [football-data.org integration](Services/WorldFootball/FootballDataClient.cs).
+- **Notifications** — Get booking updates, team decisions and results in your chosen language. Private conversations stay in Messages.
 
-When the tenth player joins, everyone who still owes a fee gets a **30-minute payment window**. If someone misses the deadline, their place reopens. Players who already paid keep their spots.
-
-[Open game logic](Services/Activities/OpenGameService.cs) · [Payment deadlines](Services/Payments/PaymentReservations.cs) · [Notifications](Services/NotificationService.cs)
-
-## Managing the game
-
-**Pitch owners** manage venues, bookings and competitions from their dashboard. Booking charts show busy hours and demand by pitch. AI Tools turns site dimensions and notes into a proposed layout with lighting, benches and entrances.
-
-**Administrators** review account applications, ownership documents, new teams and payments that need attention. A player cancelling a paid booking must acknowledge that the fee will be kept. An owner cancelling a paid booking sends the payment for review.
-
-**Players** receive booking updates, team decisions and match results in their preferred language. Private conversations stay in Messages. The bilingual assistant can explain a page, respond to voice commands and help players find a game.
-
-**World Football** brings international fixtures, results and league tables into a separate section powered by the [football-data.org API](Services/WorldFootball/FootballDataClient.cs).
-
-## Inside the application
-
-KICKS uses **ASP.NET Core MVC on .NET 10**, with Razor views, Identity cookies and SQL Server through Entity Framework Core. The interface supports Arabic right-to-left layouts, English, light and dark themes, and mobile screens.
+<details>
+<summary><strong>Explore the source code</strong></summary>
 
 | Area | Where to start |
 | :--- | :--- |
@@ -45,6 +57,8 @@ KICKS uses **ASP.NET Core MVC on .NET 10**, with Razor views, Identity cookies a
 | Match rules | [Bookings](Services/Bookings/BookingService.cs) · [Teams](Services/Teams/TeamService.cs) · [Tournaments](Services/Tournaments/TournamentService.cs) |
 | Data model | [Database context](Data/KicksDbContext.cs) · [Migrations](Data/Migrations/) |
 | Assistant | [Conversation services](Services/Assistant/) · [Site knowledge](Knowledge/) |
+
+</details>
 
 ## Run locally
 

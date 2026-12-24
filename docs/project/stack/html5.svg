@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 76 80" width="76" height="80" role="img" aria-label="HTML5">
+  <title>HTML5</title>
+  <!-- Simple Icons (CC0 1.0) https://github.com/simple-icons/simple-icons -->
+  <rect x=".5" y=".5" width="75" height="79" rx="13" fill="#0c1b2e" stroke="#293d54"/>
+  <g transform="translate(22 13) scale(1.33333)"><path fill="#ff804e" d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438zm7.031 9.75l-.232-2.718l10.059.003l.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426l-2.91.804l-2.955-.81l-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443l.744-8.157z"/></g>
+  <text x="38" y="65" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#f1f6ff">HTML5</text>
+</svg>
