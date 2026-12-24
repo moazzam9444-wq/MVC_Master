@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" role="img" font-family="Arial, sans-serif">
+<title>stack</title>
+<rect x=".5" y=".5" width="31" height="31" rx="10" fill="#0c1b2e" stroke="#36475b"/>
+<path transform="translate(4 4)" d="M2 7l10-5 10 5-10 5z M2 12l10 5 10-5 M2 17l10 5 10-5" stroke="#b6ff48" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+
+</svg>

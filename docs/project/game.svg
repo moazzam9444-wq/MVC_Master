@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" role="img" font-family="Arial, sans-serif">
+<title>game</title>
+<rect x=".5" y=".5" width="31" height="31" rx="10" fill="#0c1b2e" stroke="#36475b"/>
+<path transform="translate(4 4)" d="M3 5h18v14H3z M12 5v14 M3 9h3v6H3 M21 9h-3v6h3 M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0" stroke="#b6ff48" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+
+</svg>

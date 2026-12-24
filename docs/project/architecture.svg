@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="302" viewBox="0 0 720 302" role="img" font-family="Arial, sans-serif">
+<title>KICKS application architecture</title>
+<rect width="720" height="302" rx="20" fill="#0b1829"/>
+<path d="M210 57H260 M460 57H510 M360 90V118 M360 184V201H120V212 M360 201V212 M360 201H600V212" stroke="#b6ff48" stroke-width="2" fill="none"/>
+<g transform="translate(24 24)"><rect width="186" height="66" rx="12" fill="#162b42" stroke="#36506b"/>
+<text x="93" y="27" font-size="19" text-anchor="middle" font-weight="bold" fill="#fff">Browser</text>
+<text x="93" y="49" font-size="15" text-anchor="middle" fill="#c3d4e8">HTML · CSS · JS</text></g>
+<g transform="translate(260 24)"><rect width="200" height="66" rx="12" fill="#b6ff48" stroke="#b6ff48"/>
+<text x="100" y="27" font-size="19" text-anchor="middle" font-weight="bold" fill="#0b1829">ASP.NET Core</text>
+<text x="100" y="49" font-size="15" text-anchor="middle" fill="#244018">MVC · Identity</text></g>
+<g transform="translate(510 24)"><rect width="186" height="66" rx="12" fill="#162b42" stroke="#36506b"/>
+<text x="93" y="27" font-size="19" text-anchor="middle" font-weight="bold" fill="#fff">Razor views</text>
+<text x="93" y="49" font-size="15" text-anchor="middle" fill="#c3d4e8">Page templates</text></g>
+<g transform="translate(220 118)"><rect width="280" height="66" rx="12" fill="#162b42" stroke="#36506b"/>
+<text x="140" y="27" font-size="19" text-anchor="middle" font-weight="bold" fill="#fff">Application services</text>
+<text x="140" y="49" font-size="15" text-anchor="middle" fill="#c3d4e8">Bookings · Teams · Matches</text></g>
+<g transform="translate(18 212)"><rect width="204" height="66" rx="12" fill="#162b42" stroke="#36506b"/>
+<text x="102" y="27" font-size="19" text-anchor="middle" font-weight="bold" fill="#fff">SQL Server</text>
+<text x="102" y="49" font-size="15" text-anchor="middle" fill="#c3d4e8">Entity Framework Core</text></g>
+<g transform="translate(258 212)"><rect width="204" height="66" rx="12" fill="#162b42" stroke="#36506b"/>
+<text x="102" y="27" font-size="19" text-anchor="middle" font-weight="bold" fill="#fff">Ollama</text>
+<text x="102" y="49" font-size="15" text-anchor="middle" fill="#c3d4e8">Chat · Embeddings</text></g>
+<g transform="translate(498 212)"><rect width="204" height="66" rx="12" fill="#162b42" stroke="#36506b"/>
+<text x="102" y="27" font-size="19" text-anchor="middle" font-weight="bold" fill="#fff">External APIs</text>
+<text x="102" y="49" font-size="15" text-anchor="middle" fill="#c3d4e8">Payments · Football data</text></g>
+
+</svg>
